@@ -434,8 +434,79 @@ O resultado de forced layout foi 84,2 ms no original e 84,7 ms sem a atualizaç�
 - A coleta final: 15/15 amostras, zero erros JavaScript e zero falhas no arraste.
 - Uma tentativa anterior foi encerrada pelo limite de duração do sandbox; o conjunto completo foi reexecutado em uma sessão nova. Os dados parciais da tentativa interrompida não foram usados na tabela final.
 
-## 12. Estado atual e próxima ação
+## 13. Atribuição da Long Task e inspeção das leituras geométricas (28/11/2026)
 
-**Estado:** Etapas 2, 3 e 4 de instrumentação e A/B concluídas na branch `feat/auditoria-multirota`. As variantes são exclusivamente diagnósticas e dependem de `?perfAudit=1`; sem coletor, a implementação seleciona `full`. Nenhuma otimização definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+**Status:** origem funcional estreitada até a inicialização do Swiper; não foi aplicada otimização definitiva.
 
-**Próxima ação:** localizar a Long Task e o forced layout residual no bundle principal durante a montagem, com atribuição por script/função e leitura do Long Animation Frame. Priorizar o código que monta o DOM dos cartões e o fluxo React/Swiper; não alterar GSAP, efeitos visuais ou refresh sem evidência. Após identificar o ponto, fazer uma correção isolada, repetir o A/B e validar em aparelho físico.
+### 13.1 Reprodução com atribuição
+
+Nova reprodução local do build de produção, viewport 390 × 844, DPR 3, CPU 4×, latência 150 ms, download 200 KiB/s e upload 96 KiB/s. Três execuções da variante original:
+
+| Métrica | Mediana |
+|---|---:|
+| Intersection de Projetos → carrossel pronto | 1.297 ms |
+| Inicialização do Swiper | 40,6 ms |
+| Forced style/layout atribuído na janela | 50,3 ms |
+| P99 dos intervalos RAF | 99,9 ms |
+| Frames acima de 20 ms | 1 |
+| Long Tasks | 1 |
+| Execução do refresh (refreshInit → refresh) | 2,5 ms |
+
+As três execuções avançaram o carrossel por gesto e terminaram sem erros JavaScript. Em uma delas o forced layout foi 80,4 ms; as outras ficaram próximas de 50 ms, reforçando que o custo varia entre execuções, mas a Long Task permaneceu presente.
+
+### 13.2 Atribuição por Long Animation Frame
+
+Nos quadros longos, o navegador atribuiu o maior trabalho ao bundle principal, invocado por MessagePort.onmessage. A função GSAP no mesmo quadro teve participação pequena:
+
+- Callback do bundle principal: cerca de 89–95 ms de execução no quadro longo, com aproximadamente 48,5–54,2 ms de forced style/layout.
+- Callback GSAP: aproximadamente 9,5–9,7 ms de execução, com cerca de 0,9–1,4 ms de forced style/layout.
+
+Isso reforça que reduzir a duração da animação GSAP não é a primeira intervenção sustentada por evidência.
+
+### 13.3 Mapeamento da pilha de chamadas
+
+Foi feito um build local diagnóstico com sourcemaps e inspeção das APIs geométricas durante a montagem. As pilhas capturadas mostram chamadas do Swiper nesta sequência funcional:
+
+1. swiper-react.mjs — mountSwiper(), chamado pelo useIsomorphicLayoutEffect do wrapper React.
+2. swiper-core.mjs — init() e mount(), que consultam direção/estilos do contêiner e wrapper.
+3. updateSize() / measureSize() / contentBoxSize(), que consultam dimensões e estilos computados do contêiner.
+4. updateSlides(), que percorre os slides e consulta getComputedStyle(slide); no modo slidesPerView=auto, calcula tamanho, padding, margens e box-sizing de cada slide, podendo consultar também clientWidth e offsetWidth.
+
+As pilhas instrumentadas confirmaram consultas repetidas a getComputedStyle do Swiper, wrapper e slides, além de uma leitura de offsetWidth. O sourcemap local mapeou essas funções para os arquivos originais da dependência Swiper. O código fonte confirma o mecanismo de medição; a instrumentação de getters registra chamadas, mas por si só não prova que cada leitura causou flush síncrono. A atribuição quantitativa do forced layout vem do Long Animation Frame.
+
+### 13.4 A/B isolando o Coverflow
+
+Foi adicionada apenas no sandbox uma variante temporária swiper-no-coverflow, mantendo Swiper, seis cartões, imagens, gestos e demais recursos. Três execuções por variante, em ordem intercalada:
+
+| Métrica | full | swiper-no-coverflow |
+|---|---:|---:|
+| Forced layout (mediana) | 54,9 ms | 52,9 ms |
+| P99 dos frames | 116,6 ms | 100,1 ms |
+| Frames >20 ms | 2 | 2 |
+| Long Tasks | 1 | 1 |
+| Inicialização Swiper | 42,1 ms | 38,4 ms |
+| Refresh execution | 2,5 ms | 2,8 ms |
+
+Todos os gestos avançaram e não houve erros JavaScript. A diferença de forced layout foi pequena (2 ms), e a Long Task permaneceu. A retirada diagnóstica do Coverflow não explica nem resolve a pausa; não remover o efeito visual.
+
+### 13.5 Conclusão técnica
+
+A evidência aponta para a montagem do Swiper dentro do commit/layout React, especialmente a sequência mount → init → updateSize → updateSlides e as leituras de estilos/dimensões dos slides. A estratégia slidesPerView=auto inclui medições individuais de cada slide, mas o A/B anterior com largura numérica não mostrou melhora de fluidez consistente. O Coverflow também não é a causa principal.
+
+Não é correto afirmar que uma única chamada isolada foi provada como causa de todo o bloqueio. O resultado mais preciso é: o custo se concentra no ciclo de inicialização/medição do Swiper disparado pelo wrapper React; o próximo teste deve isolar o custo do commit React versus a inicialização imperativa do Swiper, sem retirar o efeito visual.
+
+### 13.6 Próxima ação
+
+1. Criar variante diagnóstica que preserve os mesmos seis slides e a mesma aparência, mas adie a inicialização imperativa do Swiper para depois do commit React (por exemplo, inicialização controlada após montagem, em frame separado).
+2. Comparar a mesma janela e o mesmo percurso, medindo Long Task, forced layout, P99 e gestos.
+3. Se o bloqueio persistir, testar a estratégia de montagem do Swiper com slides já medidos/estilos estabilizados; não assumir que simplesmente mover para outro frame reduz o custo total.
+4. Manter Coverflow, GSAP, scrub e refresh no baseline.
+5. Nenhuma alteração de produção deve ser aprovada sem A/B repetido e validação visual em aparelho físico.
+
+**Limite do ensaio:** a variante sem Coverflow foi temporária no sandbox e não foi commitada na branch. O build com sourcemaps também foi somente diagnóstico local. A árvore Git da branch não recebeu mudanças de código nesta etapa.
+
+## 14. Estado atual e próxima ação
+
+**Estado:** Etapas 2, 3, 4 e 5 de instrumentação e A/B concluídas na branch `feat/auditoria-multirota`. As variantes são exclusivamente diagnósticas e dependem de `?perfAudit=1`; sem coletor, a implementação seleciona `full`. Nenhuma otimização definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+
+**Próxima ação:** isolar o commit React da inicialização imperativa do Swiper, mantendo seis slides, Coverflow, GSAP e refresh. A atribuição já estreitou o custo para mount/init/updateSize/updateSlides; comparar inicialização adiada após o commit e verificar se reduz a pausa percebida sem apenas deslocá-la para outro frame. Após identificar o ponto, fazer uma correção isolada, repetir o A/B e validar em aparelho físico.
