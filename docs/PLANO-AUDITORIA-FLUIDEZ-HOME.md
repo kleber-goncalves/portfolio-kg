@@ -1,10 +1,10 @@
 # Plano de auditoria de fluidez da Home
 
-> **Status:** PLANEJADO — instrumentação e diagnóstico antes de otimizações
+> **Status:** EM EXECUÇÃO — diagnóstico das etapas 2 a 6 concluído; otimização definitiva pendente
 > **Data de registro:** 28/11/2026
 > **Repositório:** kleber-goncalves/portfolio-kg
 > **Branch de trabalho:** feat/auditoria-multirota
-> **Commit-base verificado:** 711eb68a46e39e346bfe7ac8a62e23b744930517
+> **Commit-base verificado para esta rodada:** 52839dbd766c2fc807182a9c0c63878abc46b349
 > **Rota sob análise:** /
 > **Preview de referência:** https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/
 > **Escopo inicial:** Home, com prioridade para a experiência mobile e para a entrada na seção de projetos/carrossel.
@@ -495,18 +495,90 @@ A evidência aponta para a montagem do Swiper dentro do commit/layout React, esp
 
 Não é correto afirmar que uma única chamada isolada foi provada como causa de todo o bloqueio. O resultado mais preciso é: o custo se concentra no ciclo de inicialização/medição do Swiper disparado pelo wrapper React; o próximo teste deve isolar o custo do commit React versus a inicialização imperativa do Swiper, sem retirar o efeito visual.
 
-### 13.6 Próxima ação
+### 13.6 Resultado da ação proposta
 
-1. Criar variante diagnóstica que preserve os mesmos seis slides e a mesma aparência, mas adie a inicialização imperativa do Swiper para depois do commit React (por exemplo, inicialização controlada após montagem, em frame separado).
-2. Comparar a mesma janela e o mesmo percurso, medindo Long Task, forced layout, P99 e gestos.
-3. Se o bloqueio persistir, testar a estratégia de montagem do Swiper com slides já medidos/estilos estabilizados; não assumir que simplesmente mover para outro frame reduz o custo total.
-4. Manter Coverflow, GSAP, scrub e refresh no baseline.
-5. Nenhuma alteração de produção deve ser aprovada sem A/B repetido e validação visual em aparelho físico.
-
-**Limite do ensaio:** a variante sem Coverflow foi temporária no sandbox e não foi commitada na branch. O build com sourcemaps também foi somente diagnóstico local. A árvore Git da branch não recebeu mudanças de código nesta etapa.
+A separação entre o commit/layout React e o Swiper.init() foi testada na Etapa 15 por meio de uma variante diagnóstica com Swiper Core. O resultado reduziu o custo medido, mas não eliminou a Long Task nem todo o trabalho de layout. Consulte a seção 15 para protocolo e números.
 
 ## 14. Estado atual e próxima ação
 
-**Estado:** Etapas 2, 3, 4 e 5 de instrumentação e A/B concluídas na branch `feat/auditoria-multirota`. As variantes são exclusivamente diagnósticas e dependem de `?perfAudit=1`; sem coletor, a implementação seleciona `full`. Nenhuma otimização definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+**Estado:** Etapas de instrumentação e diagnóstico 2 a 6 concluídas. A Etapa 15 confirmou ganho parcial ao separar o commit React da inicialização do Swiper. Nenhuma otimização foi promovida ao fluxo padrão: a Home continua usando swiper/react quando não há coletor de auditoria. A variante Core só é selecionada com ?perfAudit=1&perfVariant=core-init-next-frame.
 
-**Próxima ação:** isolar o commit React da inicialização imperativa do Swiper, mantendo seis slides, Coverflow, GSAP e refresh. A atribuição já estreitou o custo para mount/init/updateSize/updateSlides; comparar inicialização adiada após o commit e verificar se reduz a pausa percebida sem apenas deslocá-la para outro frame. Após identificar o ponto, fazer uma correção isolada, repetir o A/B e validar em aparelho físico.
+**Próxima ação:** investigar a Long Task remanescente no bundle principal durante o layout effect da seção, separando o trabalho de gsap.context/gsap.set/criação de ScrollTrigger do commit dos cartões. Em seguida, verificar o quadro perdido imediatamente após SwiperCore.init() e avaliar uma inicialização mais cooperativa sem reduzir Coverflow, scrub, velocidade de transição ou qualidade visual. A próxima decisão deve ser baseada em novos A/Bs; não adotar a variante Core como implementação permanente ainda.
+
+main e dev continuam fora do escopo. Não houve merge nem PR.
+
+## 15. Execução da Etapa 6 — separar commit React e inicialização do Swiper (28/11/2026)
+
+### 15.1 Variante experimental
+
+Foi criada a variante diagnóstica core-init-next-frame em src/pages/home/layouts/ProjetoCarouselMobile.jsx.
+
+- O React monta os mesmos seis slides e os mesmos ProjetoCard.
+- O markup usa as classes Swiper equivalentes (swiper, swiper-wrapper, swiper-slide).
+- O Swiper Core é construído com init: false e inicializado após dois callbacks requestAnimationFrame, permitindo uma oportunidade de pintura entre o commit dos slides e a inicialização.
+- Mantidos EffectCoverflow, slidesPerView: auto, centralização, spaceBetween: 16, grabCursor, velocidade de 500 ms, som no primeiro gesto, contador, GSAP, scrub e ScrollTrigger.refresh(true).
+- O caminho padrão full continua usando Swiper/SwiperSlide de swiper/react; a variante Core só existe quando o coletor está presente (?perfAudit=1&perfVariant=core-init-next-frame).
+- A limpeza cancela os frames pendentes, destrói a instância Core e remove os listeners de refresh.
+
+Também foram adicionados marcadores para construção da instância, espera até o frame separado, início/fim de init() e primeiro frame posterior. O script scripts/measure-home-carousel-performance.mjs passou a resumir cada janela separadamente.
+
+### 15.2 Protocolo A/B
+
+- **Ambiente:** vite preview local, build de produção do próprio commit de trabalho.
+- **Execuções:** 3 por variante, total de 6; ordem alternada por rodada (full/Core, Core/full, full/Core).
+- **Viewport:** 390 × 844, DPR 3.
+- **CPU:** throttling 4×.
+- **Rede:** latência 150 ms, download 200 KiB/s, upload 96 KiB/s.
+- **Variantes:** full (wrapper React atual) e core-init-next-frame (Core imperativo adiado).
+- A comparação não foi executada em aparelho físico. Ela isola as estratégias em Chromium sob emulação; a validação física continua pendente.
+
+### 15.3 Medianas das três execuções
+
+| Métrica | full | core-init-next-frame | Variação |
+|---|---:|---:|---:|
+| Projetos → carrossel pronto | 1.451,3 ms | 1.422,6 ms | −2,0% |
+| Inicialização Swiper medida | 44,0 ms | 21,7 ms | −50,7% |
+| Forced style/layout na janela completa | 57,2 ms | 34,6 ms | −39,5% |
+| P95 entre frames | 16,8 ms | 16,8 ms | igual |
+| P99 entre frames | 116,6 ms | 50,0 ms | −57,1% |
+| Frames acima de 20 ms | 3 | 3 | igual em contagem mediana |
+| Long Tasks na janela | 1 | 1 | sem redução |
+
+Medições adicionais exclusivas da variante Core:
+
+- Construção da instância com init: false: 4,9 ms.
+- Espera até a chamada de init(): 17,6 ms.
+- Execução síncrona de SwiperCore.init(): 22,8 ms.
+- init() até o primeiro frame seguinte: 18,0 ms; P99 da janela: 33,3 ms; uma amostra de frame acima de 20 ms.
+- Execução efetiva do ScrollTrigger.refresh(): aproximadamente 2,9 ms.
+
+### 15.4 Integridade visual e interação
+
+- As seis amostras de cada variante registraram zero erros JavaScript.
+- Os seis testes de gesto avançaram corretamente do slide 0 para o slide 1.
+- Ambas as variantes renderizaram seis slides.
+- A largura medida foi 347,09 px para o slide, diante do alvo de 347,10 px, nas duas estratégias.
+- Os efeitos do Coverflow, os cartões reais e os seis observers/tweens de imagem permaneceram ativos.
+
+### 15.5 Interpretação e limites
+
+A inicialização adiada apresentou melhora na janela completa; portanto, a hipótese de que o wrapper React e o init() síncrono concentravam parte do custo foi sustentada. A queda de P99 e forced layout foi consistente nas três amostras Core.
+
+A melhora, porém, é **parcial**:
+
+1. Uma Long Task permanece em ambas as variantes.
+2. A janela anterior à inicialização Core ainda registra forced layout mediano de aproximadamente 34,6 ms, atribuído pelo Long Animation Frame ao bundle principal da aplicação.
+3. A chamada síncrona de SwiperCore.init() ainda dura aproximadamente 22,8 ms, e o quadro posterior também pode ultrapassar 20 ms.
+4. O tempo total até a seção ficar pronta melhora pouco (cerca de 29 ms); a maior vantagem aparece na distribuição dos quadros e na quantidade de layout forçado.
+
+Assim, o experimento não prova que toda a pausa percebida foi removida, nem autoriza substituir permanentemente swiper/react. Ele demonstra que separar os ciclos melhora o pico de trabalho observado, mas ainda há custo no callback principal/React-layout e um frame caro após init().
+
+### 15.6 Validações
+
+- npm run build: PASS.
+- npm run lint: 0 erros; 4 avisos preexistentes em MenuDesktop.jsx, MenuMobile.jsx, logoLoop.jsx e MinhaTrajetoria.jsx. O aviso novo do hook experimental foi resolvido incluindo useCoreDeferredInit nas dependências.
+- npm test: 66/66 testes em 6 arquivos PASS.
+- git diff --check: PASS.
+- Nenhuma alteração em package.json/lockfile; Playwright e dependências Linux foram instalados apenas no sandbox de auditoria.
+
+**Decisão:** manter a variante Core como ferramenta temporária de auditoria. Não promover para o caminho normal, não reduzir animações e não remover GSAP/ScrollTrigger. A próxima investigação deve decompor o Long Animation Frame do bundle principal antes de decidir uma otimização definitiva.

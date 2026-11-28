@@ -21,6 +21,7 @@ const allowedVariants = new Set([
     "card-no-image-load-state",
     "card-effects-off",
     "card-optional-work-off",
+    "core-init-next-frame",
 ]);
 for (const variant of variants) {
     assert.ok(allowedVariants.has(variant), "Variante desconhecida: " + variant);
@@ -546,6 +547,36 @@ async function runSample(browser, run, variant) {
             swiperInitialization: variantActive.detail.useSwiper
                 ? summarizeWindow(snapshot, swiperStart, swiperReady)
                 : { available: false, reason: "swiper-disabled-by-diagnostic-variant" },
+            coreSwiperConstruction: summarizeWindow(
+                snapshot,
+                findEvent(events, "swiper:core-construction-start"),
+                findEvent(events, "swiper:core-instance-created"),
+            ),
+            coreSwiperDeferredWait: summarizeWindow(
+                snapshot,
+                findEvent(events, "swiper:core-init-deferred"),
+                findEvent(events, "swiper:core-init-start"),
+            ),
+            coreSwiperInitialization: summarizeWindow(
+                snapshot,
+                findEvent(events, "swiper:core-init-start"),
+                findEvent(events, "swiper:core-init-returned"),
+            ),
+            coreSwiperInitToNextFrame: summarizeWindow(
+                snapshot,
+                findEvent(events, "swiper:core-init-returned"),
+                findEvent(events, "swiper:core-next-frame-after-init"),
+            ),
+            swiperInitToDomReady: summarizeWindow(
+                snapshot,
+                swiperReady,
+                carouselDomReady,
+            ),
+            reactCommitToCoreInitialization: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:layout-effect-start"),
+                findEvent(events, "swiper:core-init-start"),
+            ),
             scrollTriggerRefreshRequestToInit: summarizeWindow(snapshot, refreshRequested, refreshInit),
             scrollTriggerRefreshExecution: summarizeWindow(snapshot, refreshInit, refreshComplete),
             scrollTriggerRefresh: summarizeWindow(snapshot, refreshRequested, refreshComplete),
@@ -709,6 +740,14 @@ const summary = {
             carouselModuleToLayoutEffectMs: medianFor("carouselModuleToLayoutEffect", "durationMs"),
             carouselLayoutEffectToDomReadyMs: medianFor("carouselLayoutEffectToDomReady", "durationMs"),
             swiperInitializationMs: medianFor("swiperInitialization", "durationMs"),
+            coreSwiperConstructionMs: medianFor("coreSwiperConstruction", "durationMs"),
+            coreSwiperDeferredWaitMs: medianFor("coreSwiperDeferredWait", "durationMs"),
+            coreSwiperInitializationMs: medianFor("coreSwiperInitialization", "durationMs"),
+            coreSwiperInitToNextFrameMs: medianFor("coreSwiperInitToNextFrame", "durationMs"),
+            coreSwiperInitToNextFrameP99Ms: medianFor("coreSwiperInitToNextFrame", "frames.p99Ms"),
+            coreSwiperInitToNextFrameFramesOver20ms: medianFor("coreSwiperInitToNextFrame", "frames.over20ms"),
+            swiperInitToDomReadyP99Ms: medianFor("swiperInitToDomReady", "frames.p99Ms"),
+            reactCommitToCoreInitializationMs: medianFor("reactCommitToCoreInitialization", "durationMs"),
             scrollTriggerRefreshExecutionMs: medianFor("scrollTriggerRefreshExecution", "durationMs"),
             cardObserverSetupCount: median(variantSamples.map((sample) => sample.cardDiagnostics.observerSetupCount)),
             cardImageTweenStartCount: median(variantSamples.map((sample) => sample.cardDiagnostics.imageTweenStartCount)),

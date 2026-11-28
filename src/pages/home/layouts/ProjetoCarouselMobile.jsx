@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MoveLeft, MoveRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import SwiperCore from "swiper";
 import { EffectCoverflow } from "swiper/modules";
 import { markHomePerformance } from "../../../utils/homePerformanceAudit";
 import { tecnologias } from "../../../data/tecnologias";
@@ -27,6 +28,7 @@ const DIAGNOSTIC_VARIANTS = new Set([
     "card-no-image-load-state",
     "card-effects-off",
     "card-optional-work-off",
+    "core-init-next-frame",
 ]);
 
 const CARD_WIDTH_VIEWPORT_RATIO = 0.89;
@@ -91,11 +93,14 @@ function ProjetoCarouselMobile({
     const lineRef = useRef(null);
     const contadorRef = useRef(null);
     const carouselRef = useRef(null);
+    const coreSwiperElementRef = useRef(null);
+    const coreSwiperInstanceRef = useRef(null);
 
     const [slideAtual, setSlideAtual] = useState(0);
     const diagnosticVariant = getCarouselDiagnosticVariant();
     const useFixedSizing = diagnosticVariant === "fixed-size";
     const useSwiper = !["swiper-off", "static-lite"].includes(diagnosticVariant);
+    const useCoreDeferredInit = diagnosticVariant === "core-init-next-frame";
     const useLightweightCards = diagnosticVariant === "cards-lite" || diagnosticVariant === "static-lite";
     const enableCardVisibilityObserver = !["card-no-observer", "card-effects-off", "card-optional-work-off"].includes(diagnosticVariant);
     const enableCardImageTween = !["card-no-image-tween", "card-effects-off", "card-optional-work-off"].includes(diagnosticVariant);
@@ -131,6 +136,7 @@ function ProjetoCarouselMobile({
             cardVisibilityObserverEnabled: enableCardVisibilityObserver && !useLightweightCards,
             cardImageTweenEnabled: enableCardImageTween && !useLightweightCards,
             cardImageLoadStateEnabled: enableCardImageLoadState && !useLightweightCards,
+            initializationMode: useCoreDeferredInit ? "swiper-core-next-frame" : "swiper-react-default",
             sizingMode: useFixedSizing ? "numeric-predictable" : useSwiper ? "auto" : "static",
             slidesPerView: useFixedSizing ? predictableSlidesPerView : "auto",
             targetCardWidth: typeof window === "undefined"
@@ -228,34 +234,148 @@ function ProjetoCarouselMobile({
             );
         }, sectionRef);
 
-        // O chunk mobile chega depois do chunk da seção; atualize as medidas
-        // após React montar o carrossel e seus ScrollTriggers.
+
+        // Na variante de auditoria, o React monta primeiro o DOM dos slides.
+        // O Swiper Core só inicializa após uma oportunidade real de pintura,
+        // isolando o custo geométrico do init do commit/layout inicial do React.
         let firstFrame = 0;
         let secondFrame = 0;
+        let refreshFrameOne = 0;
+        let refreshFrameTwo = 0;
+        let disposed = false;
+        let coreSwiper = null;
 
-        firstFrame = window.requestAnimationFrame(() => {
-            secondFrame = window.requestAnimationFrame(() => {
-                const slides = section.querySelectorAll(".swiper-slide, [data-carousel-slide]");
-                const images = Array.from(section.querySelectorAll("img"));
-                markHomePerformance("carousel:dom-ready", {
-                    slideCount: slides.length,
-                    imageCount: images.length,
-                    loadedImageCount: images.filter((image) => image.complete && image.naturalWidth > 0).length,
+        const refreshAndSignalReady = () => {
+            refreshFrameOne = window.requestAnimationFrame(() => {
+                if (useCoreDeferredInit) {
+                    markHomePerformance("swiper:core-next-frame-after-init", {
+                        initialized: coreSwiper?.initialized ?? false,
+                        activeIndex: coreSwiper?.activeIndex ?? null,
+                    });
+                }
+                refreshFrameTwo = window.requestAnimationFrame(() => {
+                    if (disposed) return;
+
+                    const slides = section.querySelectorAll(".swiper-slide, [data-carousel-slide]");
+                    const images = Array.from(section.querySelectorAll("img"));
+                    markHomePerformance("carousel:dom-ready", {
+                        slideCount: slides.length,
+                        imageCount: images.length,
+                        loadedImageCount: images.filter((image) => image.complete && image.naturalWidth > 0).length,
+                        initializationMode: useCoreDeferredInit ? "swiper-core-next-frame" : "swiper-react-default",
+                    });
+                    markHomePerformance("scrolltrigger:refresh-requested", {
+                        safe: true,
+                        triggerCount: ScrollTrigger.getAll().length,
+                    });
+                    ScrollTrigger.refresh(true);
+                    markHomePerformance("scrolltrigger:refresh-call-returned");
+                    markHomePerformance("carousel:on-ready");
+                    onReady?.();
                 });
-                markHomePerformance("scrolltrigger:refresh-requested", {
-                    safe: true,
-                    triggerCount: ScrollTrigger.getAll().length,
-                });
-                ScrollTrigger.refresh(true);
-                markHomePerformance("scrolltrigger:refresh-call-returned");
-                markHomePerformance("carousel:on-ready");
-                onReady?.();
             });
-        });
+        };
 
+        if (useCoreDeferredInit) {
+            const swiperElement = coreSwiperElementRef.current;
+
+            if (!swiperElement) {
+                markHomePerformance("swiper:core-element-missing");
+                refreshAndSignalReady();
+            } else {
+                markHomePerformance("swiper:core-construction-start", {
+                    slideCount: swiperElement.querySelectorAll(".swiper-slide").length,
+                });
+
+                coreSwiper = new SwiperCore(swiperElement, {
+                    init: false,
+                    modules: [EffectCoverflow],
+                    effect: "coverflow",
+                    slidesPerView: "auto",
+                    centeredSlides: true,
+                    spaceBetween: 16,
+                    grabCursor: true,
+                    speed: 500,
+                    coverflowEffect: {
+                        rotate: 0,
+                        stretch: 0,
+                        depth: 40,
+                        modifier: 1,
+                        scale: 0.94,
+                        slideShadows: false,
+                    },
+                    on: {
+                        beforeInit(swiper) {
+                            markHomePerformance("swiper:init-start", {
+                                slideCount: swiper.slides?.length || projects.length,
+                                initializationMode: "swiper-core-next-frame",
+                            });
+                        },
+                        init(swiper) {
+                            markHomePerformance("swiper:initialized", {
+                                slideCount: swiper.slides?.length || projects.length,
+                                activeIndex: swiper.activeIndex,
+                                sizingMode: "auto",
+                                slidesPerView: swiper.params.slidesPerView,
+                                containerWidth: swiper.width,
+                                calculatedSlideWidth: swiper.slidesSizesGrid?.[0] ?? null,
+                                initializationMode: "swiper-core-next-frame",
+                            });
+                        },
+                        sliderFirstMove() {
+                            requestUiSound("drag-start");
+                        },
+                        slideChange(swiper) {
+                            setSlideAtual(swiper.activeIndex);
+                        },
+                    },
+                });
+
+                coreSwiperInstanceRef.current = coreSwiper;
+                markHomePerformance("swiper:core-instance-created", {
+                    slideCount: coreSwiper.slides?.length || projects.length,
+                    initialized: coreSwiper.initialized,
+                });
+                markHomePerformance("swiper:core-init-deferred", {
+                    strategy: "two-requestAnimationFrame-callbacks",
+                    paintOpportunityFrames: 1,
+                });
+
+                firstFrame = window.requestAnimationFrame(() => {
+                    markHomePerformance("swiper:core-first-frame-after-react-commit");
+                    secondFrame = window.requestAnimationFrame(() => {
+                        if (disposed || !coreSwiper || coreSwiper.destroyed) return;
+
+                        markHomePerformance("swiper:core-init-start", {
+                            slideCount: swiperElement.querySelectorAll(".swiper-slide").length,
+                        });
+                        coreSwiper.init();
+                        markHomePerformance("swiper:core-init-returned", {
+                            initialized: coreSwiper.initialized,
+                            activeIndex: coreSwiper.activeIndex,
+                        });
+                        refreshAndSignalReady();
+                    });
+                });
+            }
+        } else {
+            // O caminho normal permanece com a inicialização do wrapper React.
+            firstFrame = window.requestAnimationFrame(() => {
+                secondFrame = window.requestAnimationFrame(refreshAndSignalReady);
+            });
+        }
         return () => {
+            disposed = true;
             window.cancelAnimationFrame(firstFrame);
             window.cancelAnimationFrame(secondFrame);
+            window.cancelAnimationFrame(refreshFrameOne);
+            window.cancelAnimationFrame(refreshFrameTwo);
+            if (coreSwiper && !coreSwiper.destroyed) {
+                coreSwiper.destroy(true, true);
+            }
+            if (coreSwiperInstanceRef.current === coreSwiper) {
+                coreSwiperInstanceRef.current = null;
+            }
             ScrollTrigger.removeEventListener("refreshInit", handleRefreshInit);
             ScrollTrigger.removeEventListener("refresh", handleRefreshComplete);
             ctx.revert();
@@ -271,6 +391,7 @@ function ProjetoCarouselMobile({
         enableCardVisibilityObserver,
         enableCardImageTween,
         enableCardImageLoadState,
+        useCoreDeferredInit,
     ]);
 
     return (
@@ -336,6 +457,24 @@ function ProjetoCarouselMobile({
 
             <div ref={carouselRef} className="w-full" data-carousel-variant={diagnosticVariant}>
                 {useSwiper ? (
+                    useCoreDeferredInit ? (
+                        <div
+                            ref={coreSwiperElementRef}
+                            className="swiper !w-full"
+                            data-swiper-core-audit
+                        >
+                            <div className="swiper-wrapper">
+                                {projects.map((project) => (
+                                    <div
+                                        key={project.numero}
+                                        className="swiper-slide !w-[89vw]"
+                                    >
+                                        {renderProjectCard(project)}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ) : (
                     <Swiper
                     modules={[EffectCoverflow]}
                     onBeforeInit={(swiper) => {
@@ -382,6 +521,7 @@ function ProjetoCarouselMobile({
                         </SwiperSlide>
                     ))}
                     </Swiper>
+                    )
                 ) : (
                     <div
                         className="flex w-full items-start justify-center gap-4 overflow-hidden"
