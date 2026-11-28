@@ -374,8 +374,68 @@ A atribuição no pacote instalado do Swiper reforça a hipótese: com `slidesPe
 
 Nenhuma otimização definitiva foi aplicada nesta etapa. As variantes diagnósticas continuam atrás do coletor e o modo normal permanece `full`.
 
-## 10. Estado atual e próxima ação
+## 11. Execução da Etapa 4 — dimensionamento do Swiper e decomposição de ProjetoCard (28/11/2026)
 
-**Estado:** Etapas 2 e 3 de instrumentação/A-B concluídas na branch `feat/auditoria-multirota`. Nenhuma alteração visual definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+**Status:** experiências diagnósticas concluídas; nenhuma otimização definitiva aprovada.
 
-**Próxima ação:** testar a configuração de dimensionamento dos slides e decompor o trabalho interno de `ProjetoCard` em fatores menores, mantendo GSAP e ScrollTrigger constantes. Não reduzir animações nem retirar o refresh antes dessa comparação.
+### 11.1 Dimensionamento previsível do Swiper
+
+Foi adicionada a variante temporária `fixed-size`, que substitui `slidesPerView="auto"` por um valor numérico calculado para produzir a mesma largura-alvo de 89vw. A classe fixa de largura do `SwiperSlide` é removida somente nessa variante, permitindo que o próprio Swiper aplique a largura calculada.
+
+| Viewport | Variante | Forced layout (mediana) | P99 dos frames | Frames >20ms | Long Tasks | Inicialização Swiper |
+|---|---|---:|---:|---:|---:|---:|
+| 390 × 844 | `full` (auto) | 65,4 ms | 100 ms | 3 | 1 | 42,4 ms |
+| 390 × 844 | `fixed-size` | 58,2 ms | 100 ms | 1 | 1 | 44,6 ms |
+| 440 × 956 | `full` (auto) | 56,7 ms | 116,8 ms | 2 | 1 | 43,8 ms |
+| 440 × 956 | `fixed-size` | 54,1 ms | 116,7 ms | 2 | 1 | 42,7 ms |
+
+Três execuções por variante em cada viewport; CPU 4×, latência 150 ms, download 200 KiB/s, upload 96 KiB/s, DPR 3.
+
+**Equivalência visual:** em 390 px, largura renderizada 347,09 px versus alvo 347,10 px; em 440 px, 391,59 px versus alvo 391,60 px. Todos os gestos sintéticos avançaram o slide.
+
+**Interpretação:** a variante numérica preserva a geometria e o gesto, mas não oferece uma redução consistente de custo. A diferença de forced layout foi modesta e o P99 praticamente não mudou; em 440 px, o P99 ficou virtualmente idêntico. Portanto, `fixed-size` não foi promovida ao modo normal. A Home continua em `slidesPerView="auto"`.
+
+### 11.2 Decomposição dos recursos de ProjetoCard
+
+Foram comparadas cinco variantes com Swiper, cartões reais, imagens responsivas e GSAP externo mantidos. Três execuções por variante; 15 amostras válidas no relatório final.
+
+| Variante | Forced layout (mediana) | P99 dos frames | Frames >20ms | Long Tasks |
+|---|---:|---:|---:|---:|
+| `full` | 84,2 ms | 166,6 ms | 4 | 1 |
+| `card-no-observer` | 103,8 ms | 150,0 ms | 4 | 1 |
+| `card-no-image-tween` | 93,1 ms | 133,2 ms | 4 | 1 |
+| `card-no-image-load-state` | 84,7 ms | 166,7 ms | 3 | 1 |
+| `card-optional-work-off` | 99,3 ms | 150,1 ms | 4 | 1 |
+
+Os contadores de instrumentação confirmaram os fatores efetivamente ativados/desativados. No modo original, seis observers e seis tweens foram iniciados. No modo combinado, os dois contadores ficaram em zero. As imagens tiveram duas atualizações de estado `onLoad` por janela de captura no cenário original; na variante sem estado, zero. As 15 amostras terminaram sem erros JavaScript e sem falha no gesto de arraste.
+
+**Interpretação:** retirar o IntersectionObserver por cartão, o tween GSAP da imagem ou ambos não produziu melhora consistente no forced layout ou no número de Long Tasks. A variante sem atualização de estado no `onLoad` também ficou praticamente igual ao original. Não há fundamento para retirar esses recursos da experiência normal.
+
+### 11.3 Observação sobre OptimizedImage
+
+O componente `OptimizedImage` chama `setLoadedSrc()` em `onLoad`, ainda que não exista `placeholderSrc` no uso dos cartões da Home. O teste confirmou que só duas imagens atualizaram o estado durante a janela medida, e suprimiu essas atualizações sem alterar `src`, `srcSet`, `sizes`, dimensões, lazy loading ou callbacks externos.
+
+O resultado de forced layout foi 84,2 ms no original e 84,7 ms sem a atualização. Isso não demonstra um ganho de performance. A possibilidade de condicionar o estado ao uso real de placeholder pode ser uma limpeza de responsabilidade do componente, mas não deve ser anunciada como correção da pausa.
+
+### 11.4 Conclusão da Etapa 4
+
+1. Não adotar `fixed-size`: preserva largura e gesto, mas o ganho de desempenho não foi consistente.
+2. Não remover observers dos cartões: o A/B não demonstrou benefício.
+3. Não remover tweens GSAP das imagens: além de preservar identidade visual, sua remoção não resolveu a Long Task.
+4. Não alterar `OptimizedImage` em produção por motivo de performance com base nesse A/B.
+5. O refresh do ScrollTrigger permaneceu na faixa de poucos milissegundos de execução; não é alvo de otimização nesta etapa.
+6. As Long Tasks continuaram em todas as variantes (mediana 1). O gargalo remanescente não está explicado apenas pelos três recursos internos dos cartões.
+
+### 11.5 Validações
+
+- `npm run lint`: 0 erros e 4 avisos de hooks existentes em outros componentes.
+- `npm test`: 66/66 PASS (6 arquivos).
+- `npm run build`: PASS; geração de SEO das rotas e sitemap concluída.
+- A coleta final: 15/15 amostras, zero erros JavaScript e zero falhas no arraste.
+- Uma tentativa anterior foi encerrada pelo limite de duração do sandbox; o conjunto completo foi reexecutado em uma sessão nova. Os dados parciais da tentativa interrompida não foram usados na tabela final.
+
+## 12. Estado atual e próxima ação
+
+**Estado:** Etapas 2, 3 e 4 de instrumentação e A/B concluídas na branch `feat/auditoria-multirota`. As variantes são exclusivamente diagnósticas e dependem de `?perfAudit=1`; sem coletor, a implementação seleciona `full`. Nenhuma otimização definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+
+**Próxima ação:** localizar a Long Task e o forced layout residual no bundle principal durante a montagem, com atribuição por script/função e leitura do Long Animation Frame. Priorizar o código que monta o DOM dos cartões e o fluxo React/Swiper; não alterar GSAP, efeitos visuais ou refresh sem evidência. Após identificar o ponto, fazer uma correção isolada, repetir o A/B e validar em aparelho físico.
