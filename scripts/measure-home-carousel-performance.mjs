@@ -567,8 +567,8 @@ async function runSample(browser, run, variant) {
         };
         const usesRealCards = !["cards-lite", "static-lite"].includes(variant);
         const projectsCount = carouselDomReady.detail.slideCount;
-        const expectedObserverCount = usesRealCards && !["card-no-observer", "card-effects-off"].includes(variant) ? projectsCount : 0;
-        const expectedImageTweenCount = usesRealCards && !["card-no-image-tween", "card-effects-off"].includes(variant) ? projectsCount : 0;
+        const expectedObserverCount = usesRealCards && !["card-no-observer", "card-effects-off", "card-optional-work-off"].includes(variant) ? projectsCount : 0;
+        const expectedImageTweenCount = usesRealCards && !["card-no-image-tween", "card-effects-off", "card-optional-work-off"].includes(variant) ? projectsCount : 0;
 
         assert.equal(cardDiagnostics.observerSetupCount, expectedObserverCount, "Quantidade de observers por cartão inesperada.");
         assert.equal(cardDiagnostics.imageTweenStartCount, expectedImageTweenCount, "Quantidade de tweens de imagem inesperada.");
