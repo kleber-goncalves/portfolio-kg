@@ -80,6 +80,27 @@ function summarizeWindow(snapshot, startEvent, endEvent) {
     const longAnimationFrames = snapshot.longAnimationFrames
         .map((entry) => ({ ...entry, overlapMs: overlap(entry, start, end) }))
         .filter((entry) => entry.overlapMs > 0);
+    const forcedStyleAndLayoutByScript = new Map();
+
+    for (const frame of longAnimationFrames) {
+        for (const script of frame.scripts ?? []) {
+            const durationMs = script.forcedStyleAndLayoutDuration ?? 0;
+            if (durationMs <= 0) continue;
+
+            const sourceURL = script.sourceURL ?? "unknown";
+            const sourceFunctionName = script.sourceFunctionName ?? "anonymous";
+            const key = sourceURL + " :: " + sourceFunctionName;
+            const current = forcedStyleAndLayoutByScript.get(key) ?? {
+                sourceURL,
+                sourceFunctionName,
+                durationMs: 0,
+            };
+            current.durationMs += durationMs;
+            forcedStyleAndLayoutByScript.set(key, current);
+        }
+    }
+    const forcedStyleAndLayoutAttribution = [...forcedStyleAndLayoutByScript.values()]
+        .sort((a, b) => b.durationMs - a.durationMs);
 
     return {
         available: true,
@@ -91,10 +112,11 @@ function summarizeWindow(snapshot, startEvent, endEvent) {
         longTaskTotalOverlapMs: longTasks.reduce((sum, entry) => sum + entry.overlapMs, 0),
         longestLongTaskMs: longTasks.reduce((max, entry) => Math.max(max, entry.overlapMs), 0),
         longAnimationFrameCount: longAnimationFrames.length,
-        forcedStyleAndLayoutMs: longAnimationFrames.reduce(
-            (sum, entry) => sum + (entry.forcedStyleAndLayoutDuration || 0),
+        forcedStyleAndLayoutMs: forcedStyleAndLayoutAttribution.reduce(
+            (sum, entry) => sum + entry.durationMs,
             0,
         ),
+        forcedStyleAndLayoutAttribution,
         longTasks,
         longAnimationFrames,
     };
@@ -142,12 +164,25 @@ async function installAuditCollector(context) {
                     scrollEvents: this.scrollEvents,
                     scrollDistancePx: this.scrollDistancePx,
                     stopped: this.stopped,
+                    images: Array.from(document.querySelectorAll("#projetos img")).map((image) => ({
+                        alt: image.alt,
+                        src: image.src,
+                        currentSrc: image.currentSrc,
+                        srcSet: image.srcset,
+                        sizes: image.sizes,
+                        loading: image.loading,
+                        complete: image.complete,
+                        naturalWidth: image.naturalWidth,
+                        naturalHeight: image.naturalHeight,
+                    })),
                     resources: performance.getEntriesByType("resource")
                         .filter((entry) =>
+                            entry.initiatorType === "img" ||
                             /ProjetosTeste2|ProjetoCarouselMobile|ProjetoDesktop|gsap|swiper/i.test(entry.name)
                         )
                         .map((entry) => ({
                             name: entry.name,
+                            initiatorType: entry.initiatorType,
                             startTime: entry.startTime,
                             duration: entry.duration,
                             responseStart: entry.responseStart,
@@ -395,6 +430,7 @@ async function runSample(browser, run) {
         assert.ok(carouselReady, "Não foi registrado o callback de prontidão do carrossel.");
 
         const segments = {
+            projectsImportDuringPreloader: summarizeWindow(snapshot, projectsImportStart, preloaderHidden),
             afterPreloaderUntilProjects: summarizeWindow(snapshot, preloaderHidden, projectsIntersection),
             projectsModuleLoad: summarizeWindow(snapshot, projectsImportStart, projectsImportResolved),
             carouselChunkLoad: summarizeWindow(snapshot, carouselChunkRequested, carouselChunkLoaded),
@@ -435,6 +471,7 @@ async function runSample(browser, run) {
             longTasks: snapshot.longTasks,
             longAnimationFrames: snapshot.longAnimationFrames,
             resourceTiming: snapshot.resources,
+            projectImagesAtCarouselReady: snapshot.images,
             pageErrors: errors,
         };
 

@@ -32,7 +32,7 @@ function ProjetoCarouselMobile({
         const section = sectionRef.current;
         if (!section) return undefined;
 
-        markHomePerformance("carousel:component-mounted", {
+        markHomePerformance("carousel:layout-effect-start", {
             projectCount: projects.length,
         });
 
@@ -129,6 +129,13 @@ function ProjetoCarouselMobile({
 
         firstFrame = window.requestAnimationFrame(() => {
             secondFrame = window.requestAnimationFrame(() => {
+                const slides = section.querySelectorAll(".swiper-slide");
+                const images = Array.from(section.querySelectorAll("img"));
+                markHomePerformance("carousel:dom-ready", {
+                    slideCount: slides.length,
+                    imageCount: images.length,
+                    loadedImageCount: images.filter((image) => image.complete && image.naturalWidth > 0).length,
+                });
                 markHomePerformance("scrolltrigger:refresh-requested", {
                     safe: true,
                     triggerCount: ScrollTrigger.getAll().length,
@@ -215,14 +222,13 @@ function ProjetoCarouselMobile({
                     modules={[EffectCoverflow]}
                     onBeforeInit={(swiper) => {
                         markHomePerformance("swiper:init-start", {
-                            slideCount: swiper.slides?.length ?? projects.length,
+                            slideCount: swiper.slides?.length || projects.length,
                         });
                     }}
                     onSwiper={(swiper) => {
                         markHomePerformance("swiper:initialized", {
-                            slideCount: swiper.slides?.length ?? projects.length,
+                            slideCount: swiper.slides?.length || projects.length,
                             activeIndex: swiper.activeIndex,
-                            imageCount: sectionRef.current?.querySelectorAll("img").length ?? 0,
                         });
                     }}
                     effect="coverflow"
