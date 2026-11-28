@@ -238,8 +238,58 @@ Registrar os arquivos alterados, motivo técnico, antes/depois das métricas, li
 
 Não será usado um único score de Lighthouse como critério de fluidez. A conclusão deve combinar trace, intervalos entre frames, tarefas longas, comportamento visual e repetição do teste.
 
-## 8. Estado atual e próxima ação
+## 8. Execução da Etapa 2 — instrumentação do carrossel (28/11/2026)
 
-**Estado:** plano registrado; nenhuma alteração de runtime foi realizada como parte deste documento.
+**Status:** instrumentação de código adicionada; captura no navegador ainda pendente.
 
-**Próxima ação autorizada:** executar a Etapa 0 e a Etapa 1, começando pela instrumentação da montagem do carrossel na branch feat/auditoria-multirota. Não aplicar otimizações preventivas antes de obter o trace e o baseline específico da montagem.
+### 8.1 Marcos registrados
+
+A instrumentação temporária marca:
+
+- Início, saída e remoção visual do preloader.
+- Entrada do IntersectionObserver de `DeferredProjects`.
+- Início e resolução do import de `ProjetosTeste2`.
+- Solicitação e resolução do chunk `ProjetoCarouselMobile`.
+- Avaliação do módulo, montagem do componente e criação da timeline GSAP.
+- Início da inicialização do Swiper (`onBeforeInit`) e conclusão (`onSwiper`), incluindo quantidade de slides/imagens.
+- Pedido de `ScrollTrigger.refresh(true)`, retorno síncrono da chamada e eventos reais globais `refreshInit`/`refresh`.
+- Callback de prontidão do carrossel.
+
+Os marcos da aplicação passam por `src/utils/homePerformanceAudit.js`, que apenas encaminha eventos para `window.__HOME_PERF_AUDIT__` quando o coletor existe. Sem coletor injetado, não inicia observers nem loop de frames.
+
+### 8.2 Coleta pelo Playwright
+
+Novo script: `scripts/measure-home-carousel-performance.mjs`.
+
+- Instala o coletor por `context.addInitScript` antes dos scripts da página.
+- Só inicializa a coleta quando a URL usa `?perfAudit=1`.
+- Mede intervalos entre frames com timestamps de `requestAnimationFrame`.
+- Observa `longtask` e `long-animation-frame`, incluindo atribuição de scripts e `forcedStyleAndLayoutDuration` quando suportado pelo Chromium.
+- Registra eventos de rolagem e Resource Timing dos chunks de Projetos, carrossel, GSAP e Swiper.
+- Segmenta a análise entre: saída do preloader e aproximação da seção; import de Projetos; chunk do carrossel; montagem até pronto; inicialização do Swiper; pedido, início e conclusão do refresh do ScrollTrigger; aproximação de Projetos até o carrossel pronto.
+- Padrão de execução: 390 × 844, DPR 3, CPU 4×, latência de 150 ms, download 200 KiB/s, upload 96 KiB/s, três execuções. As condições podem ser ajustadas pelas variáveis de ambiente documentadas no próprio script.
+- Salva JSON detalhado em `artifacts/home-carousel-performance/`.
+
+### 8.3 Limitações de interpretação
+
+- Um intervalo RAF acima de 16,7 ms é um indício para viewport de 60 Hz, não prova direta de um quadro perdido no painel físico.
+- A estimativa de quadros perdidos usa orçamento de 60 Hz; em dispositivos de 90/120 Hz ela não representa o refresh rate real.
+- `Long Tasks` registra tarefas de pelo menos 50 ms; a ausência de entradas não exclui jank abaixo desse limiar.
+- `Long Animation Frames` e `forcedStyleAndLayoutDuration` dependem do suporte do Chromium.
+- A chamada `ScrollTrigger.refresh(true)` pode ser segura/adiada; comparar o evento `refresh` com o horário da chamada, não apenas com o retorno síncrono.
+- A automação Chromium é um comparativo controlado, não substitui o teste físico em aparelho móvel.
+
+### 8.4 Próxima ação
+
+1. Executar o script contra a preview da branch, sem alterar animações ou remover refresh.
+2. Verificar se todos os marcos aparecem em ordem e se a coleta cobre o intervalo de montagem.
+3. Analisar medianas e atribuições para decidir qual hipótese merece A/B.
+4. Repetir pelo menos três execuções; depois validar no celular físico.
+
+Nenhuma otimização de GSAP, Swiper, ScrollTrigger, Lenis ou imagens é considerada aprovada nesta etapa.
+
+## 9. Estado atual e próxima ação
+
+**Estado:** plano e pontos de instrumentação implementados na branch; a primeira captura Playwright permanece pendente. O estado medido deve ser anexado ao documento depois da execução.
+
+**Próxima ação autorizada:** executar `scripts/measure-home-carousel-performance.mjs` contra a preview com `?perfAudit=1` e revisar o JSON gerado. Não aplicar otimizações preventivas antes de obter a coleta específica da montagem.

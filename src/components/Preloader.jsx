@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import imageMetadata from "../generated/imageMetadata.json";
+import { markHomePerformance } from "../utils/homePerformanceAudit";
 
 const TOTAL_STEPS = 4;
 const MIN_DISPLAY_TIME = 3000;
@@ -54,6 +55,7 @@ function Preloader() {
             new Promise((resolve) => window.setTimeout(resolve, duration));
 
         const prepareSite = async () => {
+            markHomePerformance("preloader:prepare-start");
             setCurrentLabel("Carregando sua identidade visual");
             await loadImage("/logo-completa-bra.svg");
 
@@ -119,12 +121,17 @@ function Preloader() {
             if (cancelled) return;
 
             if (!reducedMotion) {
+                markHomePerformance("preloader:exit-start", {
+                    durationMs: isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION,
+                    mobile: isMobileExperience,
+                });
                 setPhase("leaving");
                 await wait(isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION);
             }
 
             if (!cancelled) {
                 document.body.style.overflow = previousOverflow;
+                markHomePerformance("preloader:hidden");
                 setVisible(false);
             }
         };

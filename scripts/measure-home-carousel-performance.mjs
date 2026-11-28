@@ -1,0 +1,520 @@
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const baseUrl = process.env.HOME_PERF_URL
+    || "https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/";
+const runs = Math.max(1, Number.parseInt(process.env.HOME_PERF_RUNS || "3", 10));
+const viewport = { width: 390, height: 844 };
+const deviceScaleFactor = 3;
+const cpuThrottleRate = Number(process.env.HOME_PERF_CPU_RATE || 4);
+const networkLatencyMs = Number(process.env.HOME_PERF_NETWORK_LATENCY_MS || 150);
+const downloadBytesPerSecond = Number(process.env.HOME_PERF_DOWNLOAD_BPS || 200 * 1024);
+const uploadBytesPerSecond = Number(process.env.HOME_PERF_UPLOAD_BPS || 96 * 1024);
+const useThrottle = process.env.HOME_PERF_THROTTLE !== "0";
+
+function percentile(values, p) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    const index = Math.min(
+        sorted.length - 1,
+        Math.max(0, Math.ceil((p / 100) * sorted.length) - 1),
+    );
+    return sorted[index];
+}
+
+function median(values) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2
+        ? sorted[middle]
+        : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function overlap(entry, start, end) {
+    const entryEnd = entry.startTime + entry.duration;
+    return Math.max(0, Math.min(end, entryEnd) - Math.max(start, entry.startTime));
+}
+
+function summarizeFrames(frames) {
+    const intervals = frames.map((frame) => frame.deltaMs);
+    const droppedFrames = intervals.reduce(
+        (total, interval) => total + Math.max(0, Math.floor(interval / (1000 / 60)) - 1),
+        0,
+    );
+
+    return {
+        samples: intervals.length,
+        medianMs: median(intervals),
+        p95Ms: percentile(intervals, 95),
+        p99Ms: percentile(intervals, 99),
+        maxMs: intervals.length ? Math.max(...intervals) : null,
+        over16_7ms: intervals.filter((value) => value > 16.7).length,
+        over20ms: intervals.filter((value) => value > 20).length,
+        over33_3ms: intervals.filter((value) => value > 33.3).length,
+        over50ms: intervals.filter((value) => value > 50).length,
+        over20msPct: intervals.length
+            ? (intervals.filter((value) => value > 20).length / intervals.length) * 100
+            : null,
+        estimatedDroppedFrames: droppedFrames,
+    };
+}
+
+function findEvent(events, name, after = -Infinity) {
+    return events.find((event) => event.name === name && event.at >= after) ?? null;
+}
+
+function summarizeWindow(snapshot, startEvent, endEvent) {
+    if (!startEvent || !endEvent || endEvent.at < startEvent.at) {
+        return { available: false };
+    }
+
+    const start = startEvent.at;
+    const end = endEvent.at;
+    const frames = snapshot.frames.filter((frame) => frame.at >= start && frame.at <= end);
+    const longTasks = snapshot.longTasks
+        .map((entry) => ({ ...entry, overlapMs: overlap(entry, start, end) }))
+        .filter((entry) => entry.overlapMs > 0);
+    const longAnimationFrames = snapshot.longAnimationFrames
+        .map((entry) => ({ ...entry, overlapMs: overlap(entry, start, end) }))
+        .filter((entry) => entry.overlapMs > 0);
+
+    return {
+        available: true,
+        startEvent: startEvent.name,
+        endEvent: endEvent.name,
+        durationMs: end - start,
+        frames: summarizeFrames(frames),
+        longTaskCount: longTasks.length,
+        longTaskTotalOverlapMs: longTasks.reduce((sum, entry) => sum + entry.overlapMs, 0),
+        longestLongTaskMs: longTasks.reduce((max, entry) => Math.max(max, entry.overlapMs), 0),
+        longAnimationFrameCount: longAnimationFrames.length,
+        forcedStyleAndLayoutMs: longAnimationFrames.reduce(
+            (sum, entry) => sum + (entry.forcedStyleAndLayoutDuration || 0),
+            0,
+        ),
+        longTasks,
+        longAnimationFrames,
+    };
+}
+
+async function installAuditCollector(context) {
+    await context.addInitScript(() => {
+        if (new URLSearchParams(window.location.search).get("perfAudit") !== "1") return;
+
+        const state = {
+            startedAt: performance.now(),
+            events: [],
+            frames: [],
+            longTasks: [],
+            longAnimationFrames: [],
+            scrollEvents: 0,
+            scrollDistancePx: 0,
+            lastScrollY: window.scrollY,
+            stopped: false,
+            mark(name, detail = {}) {
+                const event = {
+                    name,
+                    at: performance.now(),
+                    detail,
+                };
+                this.events.push(event);
+
+                try {
+                    performance.mark("home-audit:" + name);
+                } catch {
+                    // A marca customizada não deve interromper a aplicação.
+                }
+            },
+            stop() {
+                this.stopped = true;
+                this.mark("audit:frame-monitor-stopped");
+            },
+            snapshot() {
+                return {
+                    startedAt: this.startedAt,
+                    events: this.events,
+                    frames: this.frames,
+                    longTasks: this.longTasks,
+                    longAnimationFrames: this.longAnimationFrames,
+                    scrollEvents: this.scrollEvents,
+                    scrollDistancePx: this.scrollDistancePx,
+                    stopped: this.stopped,
+                    resources: performance.getEntriesByType("resource")
+                        .filter((entry) =>
+                            /ProjetosTeste2|ProjetoCarouselMobile|ProjetoDesktop|gsap|swiper/i.test(entry.name)
+                        )
+                        .map((entry) => ({
+                            name: entry.name,
+                            startTime: entry.startTime,
+                            duration: entry.duration,
+                            responseStart: entry.responseStart,
+                            responseEnd: entry.responseEnd,
+                            transferSize: entry.transferSize,
+                            encodedBodySize: entry.encodedBodySize,
+                            decodedBodySize: entry.decodedBodySize,
+                        })),
+                };
+            },
+        };
+
+        window.__HOME_PERF_AUDIT__ = state;
+
+        let previousFrame = null;
+        const collectFrame = (timestamp) => {
+            if (state.stopped) return;
+
+            if (previousFrame !== null) {
+                state.frames.push({
+                    at: timestamp,
+                    deltaMs: timestamp - previousFrame,
+                });
+            }
+
+            previousFrame = timestamp;
+            requestAnimationFrame(collectFrame);
+        };
+        requestAnimationFrame(collectFrame);
+
+        window.addEventListener("scroll", () => {
+            const currentY = window.scrollY;
+            state.scrollEvents += 1;
+            state.scrollDistancePx += Math.abs(currentY - state.lastScrollY);
+            state.lastScrollY = currentY;
+        }, { passive: true });
+
+        if (typeof PerformanceObserver !== "undefined") {
+            try {
+                const longTaskObserver = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        state.longTasks.push({
+                            name: entry.name,
+                            startTime: entry.startTime,
+                            duration: entry.duration,
+                        });
+                    }
+                });
+                longTaskObserver.observe({ type: "longtask", buffered: true });
+            } catch {
+                // Long Tasks pode não estar habilitado em todos os Chromium.
+            }
+
+            try {
+                const longAnimationFrameObserver = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        state.longAnimationFrames.push({
+                            startTime: entry.startTime,
+                            duration: entry.duration,
+                            blockingDuration: entry.blockingDuration ?? null,
+                            renderStart: entry.renderStart ?? null,
+                            styleAndLayoutStart: entry.styleAndLayoutStart ?? null,
+                            forcedStyleAndLayoutDuration: entry.forcedStyleAndLayoutDuration ?? 0,
+                            scripts: (entry.scripts ?? []).map((script) => ({
+                                invoker: script.invoker ?? null,
+                                invokerType: script.invokerType ?? null,
+                                sourceURL: script.sourceURL ?? null,
+                                sourceFunctionName: script.sourceFunctionName ?? null,
+                                duration: script.duration ?? null,
+                                forcedStyleAndLayoutDuration: script.forcedStyleAndLayoutDuration ?? null,
+                            })),
+                        });
+                    }
+                });
+                longAnimationFrameObserver.observe({ type: "long-animation-frame", buffered: true });
+            } catch {
+                // Long Animation Frames é complementar; os intervalos RAF continuam disponíveis.
+            }
+        }
+    });
+}
+
+async function applyThrottling(context, page) {
+    if (!useThrottle) return null;
+
+    const client = await context.newCDPSession(page);
+    await client.send("Network.enable");
+    await client.send("Network.emulateNetworkConditions", {
+        offline: false,
+        latency: networkLatencyMs,
+        downloadThroughput: downloadBytesPerSecond,
+        uploadThroughput: uploadBytesPerSecond,
+        connectionType: "cellular3g",
+    });
+    await client.send("Emulation.setCPUThrottlingRate", {
+        rate: cpuThrottleRate,
+    });
+    return client;
+}
+
+async function scrollTowardProjects(page, client) {
+    const initial = await page.evaluate(() => ({
+        scrollY: window.scrollY,
+        viewportHeight: window.innerHeight,
+    }));
+
+    await page.evaluate(() => {
+        window.__HOME_PERF_AUDIT__?.mark("test:scroll-to-projects-start", {
+            scrollY: window.scrollY,
+        });
+    });
+
+    let gestures = 0;
+    let previousY = initial.scrollY;
+
+    while (gestures < 30) {
+        const state = await page.evaluate(() => ({
+            scrollY: window.scrollY,
+            viewportHeight: window.innerHeight,
+            projectsTop: document.querySelector("#projetos")?.getBoundingClientRect().top ?? null,
+        }));
+
+        if (state.projectsTop === null || state.projectsTop <= state.viewportHeight * 0.35) {
+            break;
+        }
+
+        if (client) {
+            await client.send("Input.synthesizeScrollGesture", {
+                x: Math.round(viewport.width / 2),
+                y: Math.round(viewport.height * 0.78),
+                yDistance: -420,
+                speed: 750,
+                gestureSourceType: "touch",
+            });
+        } else {
+            await page.mouse.wheel(0, 420);
+        }
+
+        await page.waitForTimeout(100);
+        let nextY = await page.evaluate(() => window.scrollY);
+
+        if (nextY <= previousY + 1) {
+            await page.mouse.wheel(0, 420);
+            await page.waitForTimeout(100);
+            nextY = await page.evaluate(() => window.scrollY);
+        }
+
+        previousY = nextY;
+        gestures += 1;
+    }
+
+    await page.evaluate(() => {
+        window.__HOME_PERF_AUDIT__?.mark("test:scroll-to-projects-end", {
+            scrollY: window.scrollY,
+        });
+    });
+
+    return {
+        initialScrollY: initial.scrollY,
+        finalScrollY: previousY,
+        gestures,
+    };
+}
+
+async function runSample(browser, run) {
+    const context = await browser.newContext({
+        viewport,
+        deviceScaleFactor,
+        isMobile: true,
+        hasTouch: true,
+        reducedMotion: "no-preference",
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+
+    try {
+        const client = await applyThrottling(context, page);
+        await installAuditCollector(context);
+
+        const url = new URL(baseUrl);
+        url.searchParams.set("perfAudit", "1");
+
+        await page.goto(url.toString(), {
+            waitUntil: "domcontentloaded",
+            timeout: 90000,
+        });
+
+        await page.waitForFunction(
+            () => window.__HOME_PERF_AUDIT__?.events?.some((event) => event.name === "preloader:hidden"),
+            null,
+            { timeout: 45000 },
+        );
+        await page.locator("#projetos").waitFor({ state: "attached", timeout: 30000 });
+        await page.waitForTimeout(700);
+
+        const scroll = await scrollTowardProjects(page, client);
+
+        await page.locator("#projetos .swiper").waitFor({
+            state: "attached",
+            timeout: 60000,
+        });
+        await page.waitForFunction(
+            () => window.__HOME_PERF_AUDIT__?.events?.some((event) => event.name === "carousel:on-ready"),
+            null,
+            { timeout: 60000 },
+        );
+
+        await page.waitForTimeout(1500);
+
+        const snapshot = await page.evaluate(() => {
+            const audit = window.__HOME_PERF_AUDIT__;
+            audit?.stop?.();
+            return audit?.snapshot?.() ?? null;
+        });
+
+        assert.ok(snapshot, "O coletor de performance não foi inicializado.");
+        const events = snapshot.events;
+        const preloaderHidden = findEvent(events, "preloader:hidden");
+        const projectsIntersection = findEvent(events, "projects:intersection");
+        const projectsImportStart = findEvent(events, "projects:module-import-start");
+        const projectsImportResolved = findEvent(events, "projects:module-import-resolved");
+        const carouselChunkRequested = findEvent(events, "carousel:chunk-requested");
+        const carouselChunkLoaded = findEvent(events, "carousel:chunk-loaded");
+        const carouselEvaluated = findEvent(events, "carousel:module-evaluated");
+        const swiperStart = findEvent(events, "swiper:init-start");
+        const swiperReady = findEvent(events, "swiper:initialized");
+        const refreshRequested = findEvent(events, "scrolltrigger:refresh-requested");
+        const refreshInit = refreshRequested
+            ? findEvent(events, "scrolltrigger:refresh-init", refreshRequested.at)
+            : null;
+        const refreshComplete = refreshInit
+            ? findEvent(events, "scrolltrigger:refresh-complete", refreshInit.at)
+            : null;
+        const carouselReady = findEvent(events, "carousel:on-ready");
+
+        assert.ok(projectsIntersection, "Não foi registrado o IntersectionObserver da seção Projetos.");
+        assert.ok(projectsImportStart, "Não foi registrado o início do import de ProjetosTeste2.");
+        assert.ok(projectsImportResolved, "Não foi registrado o término do import de ProjetosTeste2.");
+        assert.ok(carouselChunkRequested, "Não foi registrado o pedido do chunk mobile.");
+        assert.ok(carouselChunkLoaded, "Não foi registrado o carregamento do chunk mobile.");
+        assert.ok(swiperStart, "Não foi registrado o início da inicialização do Swiper.");
+        assert.ok(swiperReady, "Não foi registrado o Swiper inicializado.");
+        assert.ok(refreshRequested, "Não foi registrado o pedido de ScrollTrigger.refresh(true).");
+        assert.ok(carouselReady, "Não foi registrado o callback de prontidão do carrossel.");
+
+        const segments = {
+            afterPreloaderUntilProjects: summarizeWindow(snapshot, preloaderHidden, projectsIntersection),
+            projectsModuleLoad: summarizeWindow(snapshot, projectsImportStart, projectsImportResolved),
+            carouselChunkLoad: summarizeWindow(snapshot, carouselChunkRequested, carouselChunkLoaded),
+            carouselMountUntilReady: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, carouselReady),
+            swiperInitialization: summarizeWindow(snapshot, swiperStart, swiperReady),
+            scrollTriggerRefreshRequestToInit: summarizeWindow(snapshot, refreshRequested, refreshInit),
+            scrollTriggerRefreshExecution: summarizeWindow(snapshot, refreshInit, refreshComplete),
+            scrollTriggerRefresh: summarizeWindow(snapshot, refreshRequested, refreshComplete),
+            projectsStartToCarouselReady: summarizeWindow(snapshot, projectsIntersection, carouselReady),
+            preloaderHiddenToCarouselReady: summarizeWindow(snapshot, preloaderHidden, carouselReady),
+        };
+
+        const sample = {
+            run,
+            baseUrl: url.origin + url.pathname,
+            viewport,
+            deviceScaleFactor,
+            cpuThrottleRate: useThrottle ? cpuThrottleRate : 1,
+            network: useThrottle
+                ? {
+                    latencyMs: networkLatencyMs,
+                    downloadBytesPerSecond,
+                    uploadBytesPerSecond,
+                }
+                : "unthrottled",
+            scroll,
+            scrollEvents: snapshot.scrollEvents,
+            scrollDistancePx: snapshot.scrollDistancePx,
+            markerTimeline: events.map((event) => ({
+                name: event.name,
+                atMs: Number(event.at.toFixed(2)),
+                sincePreloaderHiddenMs: preloaderHidden
+                    ? Number((event.at - preloaderHidden.at).toFixed(2))
+                    : null,
+                detail: event.detail,
+            })),
+            segments,
+            longTasks: snapshot.longTasks,
+            longAnimationFrames: snapshot.longAnimationFrames,
+            resourceTiming: snapshot.resources,
+            pageErrors: errors,
+        };
+
+        console.log(JSON.stringify({
+            run,
+            projectsToReadyMs: segments.projectsStartToCarouselReady.durationMs ?? null,
+            swiperInitMs: segments.swiperInitialization.durationMs ?? null,
+            refreshExecutionMs: segments.scrollTriggerRefreshExecution.durationMs ?? null,
+            mountP95FrameMs: segments.projectsStartToCarouselReady.frames?.p95Ms ?? null,
+            mountFramesOver20ms: segments.projectsStartToCarouselReady.frames?.over20ms ?? null,
+            mountLongTasks: segments.projectsStartToCarouselReady.longTaskCount ?? null,
+            mountForcedLayoutMs: segments.projectsStartToCarouselReady.forcedStyleAndLayoutMs ?? null,
+            resourceCount: snapshot.resources.length,
+            errors: errors.length,
+        }));
+
+        return sample;
+    } finally {
+        await context.close();
+    }
+}
+
+function medianSegment(samples, segmentName, metric) {
+    const values = samples
+        .map((sample) => metric.split(".").reduce((value, key) => value?.[key], sample.segments[segmentName]))
+        .filter((value) => Number.isFinite(value));
+    return median(values);
+}
+
+const browser = await chromium.launch({
+    headless: true,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+});
+const samples = [];
+
+try {
+    for (let run = 1; run <= runs; run += 1) {
+        samples.push(await runSample(browser, run));
+    }
+} finally {
+    await browser.close();
+}
+
+const summary = {
+    measuredAt: new Date().toISOString(),
+    baseUrl,
+    runs,
+    viewport,
+    deviceScaleFactor,
+    cpuThrottleRate: useThrottle ? cpuThrottleRate : 1,
+    network: useThrottle
+        ? {
+            latencyMs: networkLatencyMs,
+            downloadBytesPerSecond,
+            uploadBytesPerSecond,
+        }
+        : "unthrottled",
+    medians: {
+        projectsStartToCarouselReadyMs: medianSegment(samples, "projectsStartToCarouselReady", "durationMs"),
+        projectMountP95FrameMs: medianSegment(samples, "projectsStartToCarouselReady", "frames.p95Ms"),
+        projectMountP99FrameMs: medianSegment(samples, "projectsStartToCarouselReady", "frames.p99Ms"),
+        projectMountFramesOver20ms: medianSegment(samples, "projectsStartToCarouselReady", "frames.over20ms"),
+        projectMountFramesOver33ms: medianSegment(samples, "projectsStartToCarouselReady", "frames.over33_3ms"),
+        projectMountLongTaskCount: medianSegment(samples, "projectsStartToCarouselReady", "longTaskCount"),
+        scrollTriggerRefreshRequestToInitMs: medianSegment(samples, "scrollTriggerRefreshRequestToInit", "durationMs"),
+        scrollTriggerRefreshExecutionMs: medianSegment(samples, "scrollTriggerRefreshExecution", "durationMs"),
+        scrollTriggerRefreshRequestToCompleteMs: medianSegment(samples, "scrollTriggerRefresh", "durationMs"),
+        forcedStyleAndLayoutMs: medianSegment(samples, "projectsStartToCarouselReady", "forcedStyleAndLayoutMs"),
+    },
+    samples,
+};
+
+const outputDirectory = path.resolve("artifacts/home-carousel-performance");
+mkdirSync(outputDirectory, { recursive: true });
+const outputPath = path.join(
+    outputDirectory,
+    "home-carousel-performance-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json",
+);
+writeFileSync(outputPath, JSON.stringify(summary, null, 2));
+
+console.log("\nHOME CAROUSEL PERFORMANCE SUMMARY");
+console.log(JSON.stringify(summary.medians, null, 2));
+console.log("Full report: " + outputPath);

@@ -1,6 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 
 import useResponsive from "../../../hooks/useResponsive";
+import { markHomePerformance } from "../../../utils/homePerformanceAudit";
 
 // ============================================================
 // IMAGENS — UMA OU MAIS POR PROJETO
@@ -13,8 +14,21 @@ import projeto04 from "../assets/projetos/projeto04/dnc-arq.png";
 import projeto05 from "../assets/projetos/projeto05/dashboard-de-vendas.png";
 import projeto06 from "../assets/projetos/projeto06/cafena.png";
 
-const ProjetoDesktop = lazy(() => import("./ProjetoDesktop"));
-const ProjetoCarouselMobile = lazy(() => import("./ProjetoCarouselMobile"));
+const ProjetoDesktop = lazy(() => {
+    markHomePerformance("projects:desktop-chunk-requested");
+    return import("./ProjetoDesktop").then((module) => {
+        markHomePerformance("projects:desktop-chunk-loaded");
+        return module;
+    });
+});
+
+const ProjetoCarouselMobile = lazy(() => {
+    markHomePerformance("carousel:chunk-requested");
+    return import("./ProjetoCarouselMobile").then((module) => {
+        markHomePerformance("carousel:chunk-loaded");
+        return module;
+    });
+});
 
 function MobileCarouselPlaceholder({ projectCount }) {
     return (
@@ -40,6 +54,12 @@ function MobileCarouselPlaceholder({ projectCount }) {
 
 function Projetos({ experienceMode = "full", onReady }) {
     const { isMobileLayout } = useResponsive();
+
+    useLayoutEffect(() => {
+        markHomePerformance("projects:layout-mounted", {
+            layout: isMobileLayout ? "mobile" : "desktop",
+        });
+    }, [isMobileLayout]);
 
     const projetos = [
         {

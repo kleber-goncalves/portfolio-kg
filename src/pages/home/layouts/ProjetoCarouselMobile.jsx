@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MoveLeft, MoveRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow } from "swiper/modules";
+import { markHomePerformance } from "../../../utils/homePerformanceAudit";
 import { tecnologias } from "../../../data/tecnologias";
 import { requestUiSound } from "../../../utils/uiSfxEvents";
 
@@ -13,6 +14,7 @@ import "swiper/css/effect-coverflow";
 import ProjetoCard from "../components/ProjetoCard";
 
 gsap.registerPlugin(ScrollTrigger);
+markHomePerformance("carousel:module-evaluated");
 
 function ProjetoCarouselMobile({
     projects = [],
@@ -29,6 +31,24 @@ function ProjetoCarouselMobile({
     useLayoutEffect(() => {
         const section = sectionRef.current;
         if (!section) return undefined;
+
+        markHomePerformance("carousel:component-mounted", {
+            projectCount: projects.length,
+        });
+
+        const handleRefreshInit = () => {
+            markHomePerformance("scrolltrigger:refresh-init", {
+                triggerCount: ScrollTrigger.getAll().length,
+            });
+        };
+        const handleRefreshComplete = () => {
+            markHomePerformance("scrolltrigger:refresh-complete", {
+                triggerCount: ScrollTrigger.getAll().length,
+            });
+        };
+
+        ScrollTrigger.addEventListener("refreshInit", handleRefreshInit);
+        ScrollTrigger.addEventListener("refresh", handleRefreshComplete);
 
         const ctx = gsap.context(() => {
             gsap.set(titleRef.current, {
@@ -49,6 +69,8 @@ function ProjetoCarouselMobile({
                 y: 75,
                 opacity: 0,
             });
+
+            markHomePerformance("carousel:gsap-initialization-start");
 
             const timeline = gsap.timeline({
                 scrollTrigger: {
@@ -86,6 +108,8 @@ function ProjetoCarouselMobile({
                 "+=0.5",
             );
 
+            markHomePerformance("carousel:gsap-timeline-created");
+
             timeline.to(
                 carouselRef.current,
                 {
@@ -105,7 +129,13 @@ function ProjetoCarouselMobile({
 
         firstFrame = window.requestAnimationFrame(() => {
             secondFrame = window.requestAnimationFrame(() => {
+                markHomePerformance("scrolltrigger:refresh-requested", {
+                    safe: true,
+                    triggerCount: ScrollTrigger.getAll().length,
+                });
                 ScrollTrigger.refresh(true);
+                markHomePerformance("scrolltrigger:refresh-call-returned");
+                markHomePerformance("carousel:on-ready");
                 onReady?.();
             });
         });
@@ -113,6 +143,8 @@ function ProjetoCarouselMobile({
         return () => {
             window.cancelAnimationFrame(firstFrame);
             window.cancelAnimationFrame(secondFrame);
+            ScrollTrigger.removeEventListener("refreshInit", handleRefreshInit);
+            ScrollTrigger.removeEventListener("refresh", handleRefreshComplete);
             ctx.revert();
         };
     }, [onReady]);
@@ -181,6 +213,18 @@ function ProjetoCarouselMobile({
             <div ref={carouselRef} className="w-full">
                 <Swiper
                     modules={[EffectCoverflow]}
+                    onBeforeInit={(swiper) => {
+                        markHomePerformance("swiper:init-start", {
+                            slideCount: swiper.slides?.length ?? projects.length,
+                        });
+                    }}
+                    onSwiper={(swiper) => {
+                        markHomePerformance("swiper:initialized", {
+                            slideCount: swiper.slides?.length ?? projects.length,
+                            activeIndex: swiper.activeIndex,
+                            imageCount: sectionRef.current?.querySelectorAll("img").length ?? 0,
+                        });
+                    }}
                     effect="coverflow"
                     slidesPerView="auto"
                     centeredSlides={true}
