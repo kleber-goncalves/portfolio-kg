@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `dc56adecc7f976f617bb0639d68cec8682efa18c`
-- **Data do commit analisado:** 2026-11-28T17:53:03-03:00
-- **Mensagem do commit:** fix(test): aceitar variante sem efeitos opcionais dos cards
+- **Commit de código analisado:** `445975f433ca6cc22ddb94ba38c6e3c82faed084`
+- **Data do commit analisado:** 2026-11-28T18:06:37-03:00
+- **Mensagem do commit:** docs(perf): registrar testes do Swiper e ProjetoCard
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `445975f` | 2026-11-28 | docs(perf): registrar testes do Swiper e ProjetoCard |
+| `0395739` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `dc56ade` | 2026-11-28 | fix(test): aceitar variante sem efeitos opcionais dos cards |
 | `b89f2fd` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `002526c` | 2026-11-28 | test(perf): medir atualizacao de estado no carregamento das imagens |
 | `b59b9a3` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `12c2216` | 2026-11-28 | fix(test): validar contagem de cartões após DOM pronto |
 | `9ec4297` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `e9bc9c6` | 2026-11-28 | test(perf): isolar observers e tweens dos cards da Home |
-| `60b72f0` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
