@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `ddc41f195828f347fbdac881faab1397f4f46c6f`
-- **Data do commit analisado:** 2026-11-28T17:23:05-03:00
-- **Mensagem do commit:** docs(perf): registrar A/B intercalado do carrossel
+- **Commit de código analisado:** `b953d1f71027b60c24353957a8ca29f291dd131a`
+- **Data do commit analisado:** 2026-11-28T17:27:59-03:00
+- **Mensagem do commit:** test(perf): comparar dimensionamento previsível do Swiper
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `b953d1f` | 2026-11-28 | test(perf): comparar dimensionamento previsível do Swiper |
+| `63a413d` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `ddc41f1` | 2026-11-28 | docs(perf): registrar A/B intercalado do carrossel |
 | `50dcdd0` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `6c2521f` | 2026-11-28 | test(perf): intercalar variantes A/B da montagem |
 | `8ffee37` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `8e0e929` | 2026-11-28 | chore(home): declarar dependencias da auditoria do carrossel |
 | `c3d9a8e` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `9c22bce` | 2026-11-28 | perf(home): adicionar variantes controladas de montagem do carrossel |
-| `8b64564` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
