@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `6a3b9a6f602ec886823dbcd4c083b35487bb0da9`
-- **Data do commit analisado:** 2026-11-28T19:33:37-03:00
-- **Mensagem do commit:** perf(home): separar init do Swiper para auditoria
+- **Commit de código analisado:** `669e02bb6111f1fb97068b4c2806bf19dcad9b57`
+- **Data do commit analisado:** 2026-11-28T20:05:25-03:00
+- **Mensagem do commit:** perf(home): decompor fase React e GSAP no carrossel
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `669e02b` | 2026-11-28 | perf(home): decompor fase React e GSAP no carrossel |
+| `a664417` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `6a3b9a6` | 2026-11-28 | perf(home): separar init do Swiper para auditoria |
 | `52839db` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `13144bd` | 2026-11-28 | docs(perf): atribuir reflow à inicialização do Swiper |
 | `36c99ee` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `445975f` | 2026-11-28 | docs(perf): registrar testes do Swiper e ProjetoCard |
 | `0395739` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `dc56ade` | 2026-11-28 | fix(test): aceitar variante sem efeitos opcionais dos cards |
-| `b89f2fd` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
