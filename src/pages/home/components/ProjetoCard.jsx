@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import OptimizedImage from "../../../components/OptimizedImage";
+import { markHomePerformance } from "../../../utils/homePerformanceAudit";
 
 function ProjetoCard({
     numero,
@@ -11,6 +12,8 @@ function ProjetoCard({
     imagens = [],
     demo,
     github,
+    enableVisibilityObserver = true,
+    enableImageTween = true,
 }) {
     const cardRef = useRef(null);
     const imageRef = useRef(null);
@@ -36,10 +39,15 @@ function ProjetoCard({
     const imagemSelecionada = imagensDisponiveis[indiceImagemAtual] ?? null;
 
     useEffect(() => {
-        const card = cardRef.current;
+        if (!enableVisibilityObserver) {
+            markHomePerformance("project-card:observer-skipped");
+            return undefined;
+        }
 
+        const card = cardRef.current;
         if (!card) return undefined;
 
+        markHomePerformance("project-card:observer-setup");
         const observer = new IntersectionObserver(
             ([entry]) => {
                 setAtivo(entry.isIntersecting);
@@ -53,8 +61,9 @@ function ProjetoCard({
 
         return () => {
             observer.disconnect();
+            markHomePerformance("project-card:observer-cleanup");
         };
-    }, []);
+    }, [enableVisibilityObserver]);
 
     // Só alterna imagens quando há duas ou mais imagens disponíveis.
     useEffect(() => {
@@ -73,8 +82,14 @@ function ProjetoCard({
     }, [quantidadeImagens, ativo, pausado]);
 
     useEffect(() => {
-        if (!imageRef.current || !imagemSelecionada) return;
+        if (!enableImageTween) {
+            markHomePerformance("project-card:image-tween-skipped");
+            return undefined;
+        }
 
+        if (!imageRef.current || !imagemSelecionada) return undefined;
+
+        markHomePerformance("project-card:image-tween-start");
         gsap.fromTo(
             imageRef.current,
             {
@@ -88,12 +103,15 @@ function ProjetoCard({
                 ease: "power2.out",
             },
         );
-    }, [imagemSelecionada]);
+        return undefined;
+    }, [imagemSelecionada, enableImageTween]);
 
     useEffect(() => {
+        const image = imageRef.current;
+
         return () => {
-            if (imageRef.current) {
-                gsap.killTweensOf(imageRef.current);
+            if (image) {
+                gsap.killTweensOf(image);
             }
         };
     }, []);

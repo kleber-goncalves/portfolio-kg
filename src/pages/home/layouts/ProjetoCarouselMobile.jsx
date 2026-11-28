@@ -22,6 +22,9 @@ const DIAGNOSTIC_VARIANTS = new Set([
     "swiper-off",
     "cards-lite",
     "static-lite",
+    "card-no-observer",
+    "card-no-image-tween",
+    "card-effects-off",
 ]);
 
 const CARD_WIDTH_VIEWPORT_RATIO = 0.89;
@@ -90,8 +93,10 @@ function ProjetoCarouselMobile({
     const [slideAtual, setSlideAtual] = useState(0);
     const diagnosticVariant = getCarouselDiagnosticVariant();
     const useFixedSizing = diagnosticVariant === "fixed-size";
-    const useSwiper = diagnosticVariant === "full" || useFixedSizing || diagnosticVariant === "cards-lite";
+    const useSwiper = !["swiper-off", "static-lite"].includes(diagnosticVariant);
     const useLightweightCards = diagnosticVariant === "cards-lite" || diagnosticVariant === "static-lite";
+    const enableCardVisibilityObserver = !["card-no-observer", "card-effects-off"].includes(diagnosticVariant);
+    const enableCardImageTween = !["card-no-image-tween", "card-effects-off"].includes(diagnosticVariant);
     const predictableSlidesPerView = getPredictableSlidesPerView();
 
     const renderProjectCard = (project) => useLightweightCards ? (
@@ -106,6 +111,8 @@ function ProjetoCarouselMobile({
             imagens={project.imagens}
             demo={project.demo}
             github={project.github}
+            enableVisibilityObserver={enableCardVisibilityObserver}
+            enableImageTween={enableCardImageTween}
         />
     );
 
@@ -117,6 +124,8 @@ function ProjetoCarouselMobile({
             variant: diagnosticVariant,
             useSwiper,
             lightweightCards: useLightweightCards,
+            cardVisibilityObserverEnabled: enableCardVisibilityObserver && !useLightweightCards,
+            cardImageTweenEnabled: enableCardImageTween && !useLightweightCards,
             sizingMode: useFixedSizing ? "numeric-predictable" : useSwiper ? "auto" : "static",
             slidesPerView: useFixedSizing ? predictableSlidesPerView : "auto",
             targetCardWidth: typeof window === "undefined"
@@ -246,7 +255,17 @@ function ProjetoCarouselMobile({
             ScrollTrigger.removeEventListener("refresh", handleRefreshComplete);
             ctx.revert();
         };
-    }, [onReady, diagnosticVariant, projects.length, useLightweightCards, useSwiper]);
+    }, [
+        onReady,
+        diagnosticVariant,
+        projects.length,
+        useLightweightCards,
+        useSwiper,
+        useFixedSizing,
+        predictableSlidesPerView,
+        enableCardVisibilityObserver,
+        enableCardImageTween,
+    ]);
 
     return (
         <div

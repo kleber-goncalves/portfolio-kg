@@ -10,7 +10,16 @@ const variants = (process.env.HOME_PERF_VARIANTS || process.env.HOME_PERF_VARIAN
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
-const allowedVariants = new Set(["full", "fixed-size", "swiper-off", "cards-lite", "static-lite"]);
+const allowedVariants = new Set([
+    "full",
+    "fixed-size",
+    "swiper-off",
+    "cards-lite",
+    "static-lite",
+    "card-no-observer",
+    "card-no-image-tween",
+    "card-effects-off",
+]);
 for (const variant of variants) {
     assert.ok(allowedVariants.has(variant), "Variante desconhecida: " + variant);
 }
@@ -546,12 +555,26 @@ async function runSample(browser, run, variant) {
             ? await inspectSwiperLayout(page)
             : { available: false, reason: "swiper-disabled-by-diagnostic-variant" };
         const swipeValidation = await validateSwiperSwipe(page, client, variantActive.detail.useSwiper);
+        const cardDiagnostics = {
+            observerSetupCount: events.filter((event) => event.name === "project-card:observer-setup").length,
+            observerSkippedCount: events.filter((event) => event.name === "project-card:observer-skipped").length,
+            imageTweenStartCount: events.filter((event) => event.name === "project-card:image-tween-start").length,
+            imageTweenSkippedCount: events.filter((event) => event.name === "project-card:image-tween-skipped").length,
+        };
+        const usesRealCards = !["cards-lite", "static-lite"].includes(variant);
+        const expectedObserverCount = usesRealCards && !["card-no-observer", "card-effects-off"].includes(variant) ? projectsCount : 0;
+        const expectedImageTweenCount = usesRealCards && !["card-no-image-tween", "card-effects-off"].includes(variant) ? projectsCount : 0;
+        const projectsCount = variantActive.detail.projectCount ?? 6;
+
+        assert.equal(cardDiagnostics.observerSetupCount, expectedObserverCount, "Quantidade de observers por cartão inesperada.");
+        assert.equal(cardDiagnostics.imageTweenStartCount, expectedImageTweenCount, "Quantidade de tweens de imagem inesperada.");
 
         const sample = {
             run,
             variant,
             swiperLayout,
             swipeValidation,
+            cardDiagnostics,
             baseUrl: url.origin + url.pathname,
             viewport,
             deviceScaleFactor,
@@ -595,6 +618,8 @@ async function runSample(browser, run, variant) {
             slideWidthPx: swiperLayout.renderedSlideWidth ?? null,
             targetCardWidthPx: swiperLayout.targetCardWidth ?? null,
             swipeAdvanced: swipeValidation.advanced ?? null,
+            cardObserverSetupCount: cardDiagnostics.observerSetupCount,
+            cardImageTweenStartCount: cardDiagnostics.imageTweenStartCount,
             resourceCount: snapshot.resources.length,
             errors: errors.length,
         }));
@@ -677,6 +702,8 @@ const summary = {
             carouselLayoutEffectToDomReadyMs: medianFor("carouselLayoutEffectToDomReady", "durationMs"),
             swiperInitializationMs: medianFor("swiperInitialization", "durationMs"),
             scrollTriggerRefreshExecutionMs: medianFor("scrollTriggerRefreshExecution", "durationMs"),
+            cardObserverSetupCount: median(variantSamples.map((sample) => sample.cardDiagnostics.observerSetupCount)),
+            cardImageTweenStartCount: median(variantSamples.map((sample) => sample.cardDiagnostics.imageTweenStartCount)),
         }];
     })),
     samples,
