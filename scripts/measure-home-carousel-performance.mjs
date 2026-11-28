@@ -6,6 +6,14 @@ import { chromium } from "playwright";
 const baseUrl = process.env.HOME_PERF_URL
     || "https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/";
 const runs = Math.max(1, Number.parseInt(process.env.HOME_PERF_RUNS || "3", 10));
+const variants = (process.env.HOME_PERF_VARIANTS || process.env.HOME_PERF_VARIANT || "full")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+const allowedVariants = new Set(["full", "swiper-off", "cards-lite", "static-lite"]);
+for (const variant of variants) {
+    assert.ok(allowedVariants.has(variant), "Variante desconhecida: " + variant);
+}
 const viewport = { width: 390, height: 844 };
 const deviceScaleFactor = 3;
 const cpuThrottleRate = Number(process.env.HOME_PERF_CPU_RATE || 4);
@@ -347,7 +355,7 @@ async function scrollTowardProjects(page, client) {
     };
 }
 
-async function runSample(browser, run) {
+async function runSample(browser, run, variant) {
     const context = await browser.newContext({
         viewport,
         deviceScaleFactor,
@@ -365,6 +373,7 @@ async function runSample(browser, run) {
 
         const url = new URL(baseUrl);
         url.searchParams.set("perfAudit", "1");
+        url.searchParams.set("perfVariant", variant);
 
         await page.goto(url.toString(), {
             waitUntil: "domcontentloaded",
@@ -381,12 +390,10 @@ async function runSample(browser, run) {
 
         const scroll = await scrollTowardProjects(page, client);
 
-        await page.locator("#projetos .swiper").waitFor({
-            state: "attached",
-            timeout: 60000,
-        });
         await page.waitForFunction(
-            () => window.__HOME_PERF_AUDIT__?.events?.some((event) => event.name === "carousel:on-ready"),
+            () => window.__HOME_PERF_AUDIT__?.events?.some(
+                (event) => event.name === "carousel:on-ready",
+            ),
             null,
             { timeout: 60000 },
         );
@@ -418,14 +425,24 @@ async function runSample(browser, run) {
             ? findEvent(events, "scrolltrigger:refresh-complete", refreshInit.at)
             : null;
         const carouselReady = findEvent(events, "carousel:on-ready");
+        const variantActive = findEvent(events, "carousel:variant-active");
+        const carouselDomReady = findEvent(events, "carousel:dom-ready");
 
         assert.ok(projectsIntersection, "Não foi registrado o IntersectionObserver da seção Projetos.");
         assert.ok(projectsImportStart, "Não foi registrado o início do import de ProjetosTeste2.");
         assert.ok(projectsImportResolved, "Não foi registrado o término do import de ProjetosTeste2.");
         assert.ok(carouselChunkRequested, "Não foi registrado o pedido do chunk mobile.");
         assert.ok(carouselChunkLoaded, "Não foi registrado o carregamento do chunk mobile.");
-        assert.ok(swiperStart, "Não foi registrado o início da inicialização do Swiper.");
-        assert.ok(swiperReady, "Não foi registrado o Swiper inicializado.");
+        assert.ok(variantActive, "A variante diagnóstica não foi registrada.");
+        assert.equal(variantActive.detail.variant, variant, "A variante ativa difere da solicitada.");
+        if (variantActive.detail.useSwiper) {
+            assert.ok(swiperStart, "Não foi registrado o início da inicialização do Swiper.");
+            assert.ok(swiperReady, "Não foi registrado o Swiper inicializado.");
+        } else {
+            assert.equal(swiperStart, null, "O Swiper não deveria inicializar nesta variante.");
+            assert.equal(swiperReady, null, "O Swiper não deveria inicializar nesta variante.");
+        }
+        assert.ok(carouselDomReady, "Não foi registrado o momento em que o DOM ficou pronto.");
         assert.ok(refreshRequested, "Não foi registrado o pedido de ScrollTrigger.refresh(true).");
         assert.ok(carouselReady, "Não foi registrado o callback de prontidão do carrossel.");
 
@@ -435,7 +452,11 @@ async function runSample(browser, run) {
             projectsModuleLoad: summarizeWindow(snapshot, projectsImportStart, projectsImportResolved),
             carouselChunkLoad: summarizeWindow(snapshot, carouselChunkRequested, carouselChunkLoaded),
             carouselMountUntilReady: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, carouselReady),
-            swiperInitialization: summarizeWindow(snapshot, swiperStart, swiperReady),
+            carouselReactCommit: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, findEvent(events, "carousel:layout-effect-start")),
+            carouselDomCommit: summarizeWindow(snapshot, findEvent(events, "carousel:layout-effect-start"), carouselDomReady),
+            swiperInitialization: variantActive.detail.useSwiper
+                ? summarizeWindow(snapshot, swiperStart, swiperReady)
+                : { available: false, reason: "swiper-disabled-by-diagnostic-variant" },
             scrollTriggerRefreshRequestToInit: summarizeWindow(snapshot, refreshRequested, refreshInit),
             scrollTriggerRefreshExecution: summarizeWindow(snapshot, refreshInit, refreshComplete),
             scrollTriggerRefresh: summarizeWindow(snapshot, refreshRequested, refreshComplete),
@@ -445,6 +466,7 @@ async function runSample(browser, run) {
 
         const sample = {
             run,
+            variant,
             baseUrl: url.origin + url.pathname,
             viewport,
             deviceScaleFactor,
@@ -477,6 +499,7 @@ async function runSample(browser, run) {
 
         console.log(JSON.stringify({
             run,
+            variant,
             projectsToReadyMs: segments.projectsStartToCarouselReady.durationMs ?? null,
             swiperInitMs: segments.swiperInitialization.durationMs ?? null,
             refreshExecutionMs: segments.scrollTriggerRefreshExecution.durationMs ?? null,
@@ -508,8 +531,10 @@ const browser = await chromium.launch({
 const samples = [];
 
 try {
-    for (let run = 1; run <= runs; run += 1) {
-        samples.push(await runSample(browser, run));
+    for (const variant of variants) {
+        for (let run = 1; run <= runs; run += 1) {
+            samples.push(await runSample(browser, run, variant));
+        }
     }
 } finally {
     await browser.close();
@@ -518,7 +543,8 @@ try {
 const summary = {
     measuredAt: new Date().toISOString(),
     baseUrl,
-    runs,
+    runsPerVariant: runs,
+    variants,
     viewport,
     deviceScaleFactor,
     cpuThrottleRate: useThrottle ? cpuThrottleRate : 1,
@@ -541,6 +567,22 @@ const summary = {
         scrollTriggerRefreshRequestToCompleteMs: medianSegment(samples, "scrollTriggerRefresh", "durationMs"),
         forcedStyleAndLayoutMs: medianSegment(samples, "projectsStartToCarouselReady", "forcedStyleAndLayoutMs"),
     },
+    variantMedians: Object.fromEntries(variants.map((variant) => {
+        const variantSamples = samples.filter((sample) => sample.variant === variant);
+        const medianFor = (segmentName, metric) => medianSegment(variantSamples, segmentName, metric);
+        return [variant, {
+            projectsStartToCarouselReadyMs: medianFor("projectsStartToCarouselReady", "durationMs"),
+            projectMountP95FrameMs: medianFor("projectsStartToCarouselReady", "frames.p95Ms"),
+            projectMountP99FrameMs: medianFor("projectsStartToCarouselReady", "frames.p99Ms"),
+            projectMountFramesOver20ms: medianFor("projectsStartToCarouselReady", "frames.over20ms"),
+            projectMountLongTaskCount: medianFor("projectsStartToCarouselReady", "longTaskCount"),
+            projectMountForcedStyleAndLayoutMs: medianFor("projectsStartToCarouselReady", "forcedStyleAndLayoutMs"),
+            carouselReactCommitMs: medianFor("carouselReactCommit", "durationMs"),
+            carouselDomCommitMs: medianFor("carouselDomCommit", "durationMs"),
+            swiperInitializationMs: medianFor("swiperInitialization", "durationMs"),
+            scrollTriggerRefreshExecutionMs: medianFor("scrollTriggerRefreshExecution", "durationMs"),
+        }];
+    })),
     samples,
 };
 
@@ -553,5 +595,5 @@ const outputPath = path.join(
 writeFileSync(outputPath, JSON.stringify(summary, null, 2));
 
 console.log("\nHOME CAROUSEL PERFORMANCE SUMMARY");
-console.log(JSON.stringify(summary.medians, null, 2));
+console.log(JSON.stringify(summary.variantMedians, null, 2));
 console.log("Full report: " + outputPath);

@@ -16,6 +16,53 @@ import ProjetoCard from "../components/ProjetoCard";
 gsap.registerPlugin(ScrollTrigger);
 markHomePerformance("carousel:module-evaluated");
 
+const DIAGNOSTIC_VARIANTS = new Set([
+    "full",
+    "swiper-off",
+    "cards-lite",
+    "static-lite",
+]);
+
+function getCarouselDiagnosticVariant() {
+    if (typeof window === "undefined" || !window.__HOME_PERF_AUDIT__) {
+        return "full";
+    }
+
+    const requested = new URLSearchParams(window.location.search).get("perfVariant");
+
+    return DIAGNOSTIC_VARIANTS.has(requested) ? requested : "full";
+}
+
+function LightweightDiagnosticCard({ project }) {
+    return (
+        <article className="flex h-auto min-h-[68vh] w-[89vw] shrink-0 flex-col self-start overflow-hidden rounded-3xl bg-neutral-900">
+            <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-neutral-950">
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950">
+                    <span className="text-5xl font-light text-white/20">{project.numero}</span>
+                </div>
+            </div>
+            <div className="flex h-auto flex-col p-5">
+                <h3 className="mt-2 text-3xl font-bold uppercase text-white">
+                    {project.titulo}
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-white">
+                    {project.descricao}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tecnologias.map((technology) => (
+                        <span
+                            key={technology}
+                            className="inline-flex rounded-full border border-white/20 px-3 py-1.5 text-xs text-white"
+                        >
+                            {technology}
+                        </span>
+                    ))}
+                </div>
+            </div>
+        </article>
+    );
+}
+
 function ProjetoCarouselMobile({
     projects = [],
     onReady,
@@ -27,13 +74,37 @@ function ProjetoCarouselMobile({
     const carouselRef = useRef(null);
 
     const [slideAtual, setSlideAtual] = useState(0);
+    const diagnosticVariant = getCarouselDiagnosticVariant();
+    const useSwiper = diagnosticVariant === "full" || diagnosticVariant === "cards-lite";
+    const useLightweightCards = diagnosticVariant === "cards-lite" || diagnosticVariant === "static-lite";
+
+    const renderProjectCard = (project) => useLightweightCards ? (
+        <LightweightDiagnosticCard project={project} />
+    ) : (
+        <ProjetoCard
+            numero={project.numero}
+            titulo={project.titulo}
+            descricao={project.descricao}
+            tecnologias={project.tecnologias}
+            tecnologiasConfig={tecnologias}
+            imagens={project.imagens}
+            demo={project.demo}
+            github={project.github}
+        />
+    );
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
         if (!section) return undefined;
 
+        markHomePerformance("carousel:variant-active", {
+            variant: diagnosticVariant,
+            useSwiper,
+            lightweightCards: useLightweightCards,
+        });
         markHomePerformance("carousel:layout-effect-start", {
             projectCount: projects.length,
+            variant: diagnosticVariant,
         });
 
         const handleRefreshInit = () => {
@@ -129,7 +200,7 @@ function ProjetoCarouselMobile({
 
         firstFrame = window.requestAnimationFrame(() => {
             secondFrame = window.requestAnimationFrame(() => {
-                const slides = section.querySelectorAll(".swiper-slide");
+                const slides = section.querySelectorAll(".swiper-slide, [data-carousel-slide]");
                 const images = Array.from(section.querySelectorAll("img"));
                 markHomePerformance("carousel:dom-ready", {
                     slideCount: slides.length,
@@ -217,8 +288,9 @@ function ProjetoCarouselMobile({
                 </div>
             </div>
 
-            <div ref={carouselRef} className="w-full">
-                <Swiper
+            <div ref={carouselRef} className="w-full" data-carousel-variant={diagnosticVariant}>
+                {useSwiper ? (
+                    <Swiper
                     modules={[EffectCoverflow]}
                     onBeforeInit={(swiper) => {
                         markHomePerformance("swiper:init-start", {
@@ -251,24 +323,31 @@ function ProjetoCarouselMobile({
                     }}
                     className="!w-full"
                 >
-                    {projects.map((projeto) => (
+                    {projects.map((project) => (
                         <SwiperSlide
-                            key={projeto.numero}
+                            key={project.numero}
                             className="!w-[89vw]"
                         >
-                            <ProjetoCard
-                                numero={projeto.numero}
-                                titulo={projeto.titulo}
-                                descricao={projeto.descricao}
-                                tecnologias={projeto.tecnologias}
-                                tecnologiasConfig={tecnologias}
-                                imagens={projeto.imagens}
-                                demo={projeto.demo}
-                                github={projeto.github}
-                            />
+                            {renderProjectCard(project)}
                         </SwiperSlide>
                     ))}
-                </Swiper>
+                    </Swiper>
+                ) : (
+                    <div
+                        className="flex w-full items-start justify-center gap-4 overflow-hidden"
+                        data-carousel-static-track
+                    >
+                        {projects.map((project) => (
+                            <div
+                                key={project.numero}
+                                className="w-[89vw] shrink-0"
+                                data-carousel-slide
+                            >
+                                {renderProjectCard(project)}
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
 
             <div
