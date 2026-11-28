@@ -28,6 +28,22 @@
 
 ## 3. Estado atual versus plano futuro
 
+### Auditoria de fluidez pós-separação — Home (28/11/2026)
+
+- **Escopo atual:** investigar a experiência de rolagem da Home após a saída do preloader, com prioridade mobile e foco na aproximação/montagem do carrossel de projetos. O objetivo da separação era deixar cada página mais leve; esta auditoria verifica o resultado em runtime sem presumir que a arquitetura ou uma biblioteca específica seja a causa.
+- **Plano operacional:** `docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md`. Ele contém arquitetura relevante, evidências, hipóteses, protocolo de instrumentação, etapas A/B e critérios de sucesso.
+- **Branch de trabalho:** `feat/auditoria-multirota`; commit-base documental verificado: `711eb68a46e39e346bfe7ac8a62e23b744930517`. Não alterar `main` nem `dev`, nem fazer merge/PR sem autorização.
+- **PageSpeed apresentado pelo usuário em 28/11/2026:** mobile Performance 93, Accessibility 100, Best Practices 100, SEO 100; FCP 1,5 s; LCP 3,2 s; TBT 0 ms; CLS 0; Speed Index 2,5 s. Esse relatório é bom para carregamento, mas não substitui a medição de fluidez durante a rolagem.
+- **Sinal a investigar:** o diagnóstico reportou 51 ms associados a forced reflow; houve entradas de 7 ms, 22 ms e 1 ms para ProjetoCarouselMobile, além de 19 ms para GSAP e 1 ms para useResponsive. Isso direciona o trace, mas ainda não prova a causa exata nem uma pausa única de 51 ms.
+- **Imagem:** PageSpeed reportou GTA VI com 58,9 KiB e economia estimada de 14,4 KiB; conferir currentSrc, sizes, largura real do card e dimensão exibida como frente paralela à investigação de frames.
+- **Código confirmado:** Home.jsx monta HeroSectionTransition, DeferredProjects e Footer diferido. DeferredProjects usa IntersectionObserver com rootMargin de 1000px e carrega ProjetosTeste2 sob demanda; a composição mobile carrega ProjetoCarouselMobile, que monta Swiper/GSAP/ScrollTrigger e solicita ScrollTrigger.refresh(true) após dois frames.
+- **Comparação de implementação:** SmoothScroll.jsx é idêntico entre main e feat/auditoria-multirota. A lógica de ProjetoCarouselMobile foi preservada na movimentação de pasta, então não atribuir a regressão ao Lenis ou à simples troca de caminho. A chamada de refresh e a montagem lazy precisam ser instrumentadas antes de qualquer refatoração.
+- **Preloader:** a espera mínima desktop da branch é 3000 ms; mobile 650 ms, com saída mobile de 240 ms. Isso controla principalmente o tempo de revelação. Não tratar como explicação da fluidez depois que a camada sai; verificar apenas se módulos/componentes estão sendo montados em paralelo à animação do splash.
+- **Histórico de medição:** um teste sintético anterior de distância fixa não demonstrou uma regressão geral de FPS (P95/P99 de 16,8/33,3 ms em ambas as versões; frames >20 ms de 2,61% em main e 2,69% na branch). Ele não isolou a montagem do carrossel; a próxima medição precisa correlacionar frames perdidos com os marcos de montagem.
+- **Próxima ação:** reconfirmar o baseline, instrumentar observer/import/mount/Swiper/ScrollTrigger.refresh/onReady e coletar frames/long tasks/Chrome Performance trace. Não otimizar duração de animações nem remover refresh antes de um A/B controlado.
+- **Status de código:** esta atualização é documental. Nenhuma alteração de runtime, merge, PR ou deploy foi solicitada ou realizada.
+
+
 ### Implementado no código analisado
 
 - Hero com apresentações distintas para desktop e mobile.
