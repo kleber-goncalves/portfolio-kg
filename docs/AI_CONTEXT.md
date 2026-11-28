@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `85514aba561e1393fd6393a8978395ea21084444`
-- **Data do commit analisado:** 2026-11-28T16:32:56-03:00
-- **Mensagem do commit:** perf(home): instrumentar montagem do carrossel
+- **Commit de código analisado:** `3b324f64551469400633d84cf02d516dbad54146`
+- **Data do commit analisado:** 2026-11-28T16:43:23-03:00
+- **Mensagem do commit:** perf(home): refinar medicao de montagem do carrossel
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `3b324f6` | 2026-11-28 | perf(home): refinar medicao de montagem do carrossel |
+| `ff1b77d` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `85514ab` | 2026-11-28 | perf(home): instrumentar montagem do carrossel |
 | `dc2c8bd` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `4e10238` | 2026-11-28 | docs(performance): planejar auditoria de fluidez da Home |
 | `711eb68` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `732bb6a` | 2026-11-28 | fix(mobile): manter texto do splash visível |
 | `4b61f12` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `2b00d29` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `d963baf` | 2026-11-28 | perf(seo): preload do retrato na rota Sobre mobile |
 
 <!-- END AUTO-GENERATED SECTION -->
