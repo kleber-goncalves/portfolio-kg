@@ -304,8 +304,78 @@ Os marcos passam por `src/utils/homePerformanceAudit.js`, que apenas encaminha e
 
 Nenhuma otimização visual ou de animação foi aprovada nesta etapa. A próxima intervenção deve mirar a operação que gera forced layout durante a montagem, se o trace mais detalhado confirmar a atribuição.
 
-## 9. Estado atual e próxima ação
+## 9. Execução da Etapa 3 — A/B de montagem do carrossel (28/11/2026)
 
-**Estado:** plano e pontos de instrumentação implementados na branch; a primeira captura Playwright permanece pendente. O estado medido deve ser anexado ao documento depois da execução.
+**Status:** quatro variantes diagnósticas comparadas em três rodadas intercaladas (12 capturas no total). Build de produção aprovado; todas as capturas terminaram sem erros JavaScript.
 
-**Próxima ação autorizada:** executar `scripts/measure-home-carousel-performance.mjs` contra a preview com `?perfAudit=1` e revisar o JSON gerado. Não aplicar otimizações preventivas antes de obter a coleta específica da montagem.
+### 9.1 Variantes controladas
+
+Todas mantiveram a mesma seção, preloader, timeline GSAP, `scrub: 1`, callbacks de prontidão, espera de dois `requestAnimationFrame` e chamada `ScrollTrigger.refresh(true)`. O parâmetro `perfVariant` só é lido quando o coletor foi injetado por `?perfAudit=1`; fora desse contexto, o componente sempre escolhe `full`.
+
+| Variante | Motor do carrossel | Conteúdo dos cartões |
+|---|---|---|
+| `full` | Swiper original | `ProjetoCard` real |
+| `swiper-off` | trilha estática horizontal | `ProjetoCard` real |
+| `cards-lite` | Swiper original | cartões diagnósticos simplificados |
+| `static-lite` | trilha estática horizontal | cartões diagnósticos simplificados |
+
+Os cartões simplificados retiram, para fins de diagnóstico, a montagem de `ProjetoCard`, incluindo `OptimizedImage`, controles/estados por cartão, IntersectionObserver individual e tween de imagem. Eles não substituem o cartão visual definitivo e não são uma alteração da experiência normal.
+
+A ordem foi intercalada entre as três rodadas para reduzir o viés de aquecimento:
+
+- Rodada 1: `full` → `swiper-off` → `cards-lite` → `static-lite`.
+- Rodada 2: `swiper-off` → `cards-lite` → `static-lite` → `full`.
+- Rodada 3: `cards-lite` → `static-lite` → `full` → `swiper-off`.
+
+### 9.2 Resultados — mediana de 3 execuções por variante
+
+Protocolo: viewport 390 × 844, DPR 3, CPU 4×, latência 150 ms, download 200 KiB/s, upload 96 KiB/s. Preview local de produção, mesma sessão Chromium e configuração de rede/CPU.
+
+| Métrica | `full` | `swiper-off` | `cards-lite` | `static-lite` |
+|---|---:|---:|---:|---:|
+| Forced style/layout atribuído | 55,9 ms | 39,0 ms | 32,4 ms | 28,9 ms |
+| P95 de intervalo entre frames | 16,8 ms | 16,8 ms | 16,8 ms | 16,8 ms |
+| P99 de intervalo entre frames | 116,6 ms | 66,6 ms | 66,7 ms | 33,4 ms |
+| Frames acima de 20 ms | 3 | 2 | 2 | 2 |
+| Long Tasks por janela (mediana) | 1 | 1 | 1 | 0 |
+| Intersection de Projetos → pronto | 1.317 ms | 1.267 ms | 1.241 ms | 1.201 ms |
+| Módulo do carrossel → início de `useLayoutEffect` | 99,8 ms | 49,0 ms | 64,6 ms | 11,3 ms |
+| Inicialização do Swiper | 43,9 ms | — | 30,1 ms | — |
+| Execução de `ScrollTrigger.refresh` | 3,0 ms | 2,5 ms | 2,4 ms | 2,6 ms |
+
+### 9.3 Interpretação
+
+1. **O Swiper contribui.** Mantendo os cartões reais, desligar o Swiper reduziu o forced style/layout mediano de 55,9 ms para 39,0 ms (aprox. 30,2%) e o P99 de 116,6 ms para 66,6 ms.
+2. **A árvore completa de cartões também contribui.** Mantendo o Swiper, trocar `ProjetoCard` pela versão diagnóstica leve reduziu o forced style/layout para 32,4 ms (aprox. 42,0% abaixo do original). A inicialização do Swiper caiu de 43,9 ms para 30,1 ms (aprox. 31,4%), indicando que a complexidade do DOM/estilo dos slides também interfere no custo de inicialização.
+3. **A combinação explica a maior parte do pico observado.** Com motor e cartões simplificados, o forced style/layout mediano foi 28,9 ms (aprox. 48,3% abaixo do original), P99 33,4 ms e nenhuma Long Task mediana nessa janela.
+4. **Há custo residual.** Mesmo em `static-lite`, ainda aparecem aproximadamente 28,9 ms de forced style/layout atribuído sobretudo ao bundle principal. Portanto, não devemos afirmar que Swiper ou ProjetoCard explica 100% do reflow; a próxima análise deve localizar a operação restante no caminho de renderização/layout do React.
+5. **A chamada de refresh continua pequena.** Em todas as variantes a execução de `ScrollTrigger.refresh(true)` ficou aproximadamente entre 2,4 e 3,0 ms. Não há motivo, nesta evidência, para removê-la.
+6. **O GSAP foi preservado no experimento.** As quatro variantes mantiveram a timeline e o refresh. Os resultados não sustentam reduzir duração, scrub ou identidade visual como primeira intervenção.
+
+A atribuição no pacote instalado do Swiper reforça a hipótese: com `slidesPerView="auto"`, o código percorre os slides e consulta `getComputedStyle()`, largura, paddings e margens para calcular os tamanhos e as grades; também lê dimensões do contêiner. Essa rotina é compatível com forced layout quando ocorre após alterações do DOM/estilo. A leitura do código da biblioteca é evidência do mecanismo; a contribuição quantitativa, por sua vez, vem do A/B acima.
+
+**Conclusão da Etapa 3:** a pausa não é responsabilidade exclusiva do GSAP nem do `ScrollTrigger.refresh`. O A/B mostra contribuições do cálculo de slides do Swiper e da montagem dos cartões reais. A variante estática simplificada é apenas uma referência diagnóstica: não é proposta de substituir a interface.
+
+### 9.4 Validações e limites
+
+- `npm run build`: PASS no commit da instrumentação intercalada.
+- `npm test`: 66/66 PASS em validação imediatamente anterior; as últimas mudanças após esse teste foram apenas no runner de auditoria/documentação.
+- ESLint: 0 erros; 5 avisos de hooks não relacionados a esta etapa.
+- Deployment Preview do commit `6c2521f0ed2ae26fea0b41ff72f53d4a33ffed66`: READY, check Vercel success.
+- 12 amostras A/B, todas sem erros JavaScript.
+- A taxa de 60 Hz usada para estimar intervalos é uma referência de laboratório; não substitui a observação em aparelho físico.
+
+### 9.5 Próxima etapa
+
+1. Isolar a estratégia de dimensionamento do Swiper: comparar `slidesPerView="auto"` com uma largura/quantidade de slides previsível que preserve a apresentação do coverflow.
+2. No `ProjetoCard`, separar em A/B o custo de `OptimizedImage`, IntersectionObserver por cartão e tween GSAP da imagem; não retirar tudo de uma vez.
+3. Manter a mesma timeline externa, scrub e refresh para que as variantes comparem somente a operação investigada.
+4. Escolher a menor mudança que preserve aparência, acessibilidade, gestos e responsividade, depois validar em aparelho físico.
+
+Nenhuma otimização definitiva foi aplicada nesta etapa. As variantes diagnósticas continuam atrás do coletor e o modo normal permanece `full`.
+
+## 10. Estado atual e próxima ação
+
+**Estado:** Etapas 2 e 3 de instrumentação/A-B concluídas na branch `feat/auditoria-multirota`. Nenhuma alteração visual definitiva, merge ou PR foi realizada. `main` e `dev` permanecem intactas.
+
+**Próxima ação:** testar a configuração de dimensionamento dos slides e decompor o trabalho interno de `ProjetoCard` em fatores menores, mantendo GSAP e ScrollTrigger constantes. Não reduzir animações nem retirar o refresh antes dessa comparação.
