@@ -398,9 +398,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `732bb6aa2fc767441d7f4f1a8b77a26e3857b4f8`
-- **Data do commit analisado:** 2026-11-28T13:17:17-03:00
-- **Mensagem do commit:** fix(mobile): manter texto do splash visível
+- **Commit de código analisado:** `4e10238b8c54fbd2b50e97e32830bbe9e5f9dbbd`
+- **Data do commit analisado:** 2026-11-28T16:26:42-03:00
+- **Mensagem do commit:** docs(performance): planejar auditoria de fluidez da Home
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -519,13 +519,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `4e10238` | 2026-11-28 | docs(performance): planejar auditoria de fluidez da Home |
+| `711eb68` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `732bb6a` | 2026-11-28 | fix(mobile): manter texto do splash visível |
 | `4b61f12` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `2b00d29` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `d963baf` | 2026-11-28 | perf(seo): preload do retrato na rota Sobre mobile |
 | `16e4430` | 2026-11-28 | perf: antecipar carregamento do logo global |
 | `be10528` | 2026-11-28 | style(mobile): exibir preloader compacto sem animações longas |
-| `36286e7` | 2026-11-28 | perf(mobile): reduzir bloqueio do preloader inicial |
-| `c4551e5` | 2026-11-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
