@@ -452,8 +452,8 @@ async function runSample(browser, run, variant) {
             projectsModuleLoad: summarizeWindow(snapshot, projectsImportStart, projectsImportResolved),
             carouselChunkLoad: summarizeWindow(snapshot, carouselChunkRequested, carouselChunkLoaded),
             carouselMountUntilReady: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, carouselReady),
-            carouselReactCommit: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, findEvent(events, "carousel:layout-effect-start")),
-            carouselDomCommit: summarizeWindow(snapshot, findEvent(events, "carousel:layout-effect-start"), carouselDomReady),
+            carouselModuleToLayoutEffect: summarizeWindow(snapshot, carouselEvaluated ?? carouselChunkLoaded, findEvent(events, "carousel:layout-effect-start")),
+            carouselLayoutEffectToDomReady: summarizeWindow(snapshot, findEvent(events, "carousel:layout-effect-start"), carouselDomReady),
             swiperInitialization: variantActive.detail.useSwiper
                 ? summarizeWindow(snapshot, swiperStart, swiperReady)
                 : { available: false, reason: "swiper-disabled-by-diagnostic-variant" },
@@ -530,9 +530,16 @@ const browser = await chromium.launch({
 });
 const samples = [];
 
+const orderByRound = {};
+
 try {
-    for (const variant of variants) {
-        for (let run = 1; run <= runs; run += 1) {
+    for (let run = 1; run <= runs; run += 1) {
+        // Intercale a posição inicial de cada variante para reduzir viés de aquecimento.
+        const offset = (run - 1) % variants.length;
+        const roundOrder = [...variants.slice(offset), ...variants.slice(0, offset)];
+        orderByRound[run] = roundOrder;
+
+        for (const variant of roundOrder) {
             samples.push(await runSample(browser, run, variant));
         }
     }
@@ -545,6 +552,7 @@ const summary = {
     baseUrl,
     runsPerVariant: runs,
     variants,
+    orderByRound,
     viewport,
     deviceScaleFactor,
     cpuThrottleRate: useThrottle ? cpuThrottleRate : 1,
@@ -577,8 +585,8 @@ const summary = {
             projectMountFramesOver20ms: medianFor("projectsStartToCarouselReady", "frames.over20ms"),
             projectMountLongTaskCount: medianFor("projectsStartToCarouselReady", "longTaskCount"),
             projectMountForcedStyleAndLayoutMs: medianFor("projectsStartToCarouselReady", "forcedStyleAndLayoutMs"),
-            carouselReactCommitMs: medianFor("carouselReactCommit", "durationMs"),
-            carouselDomCommitMs: medianFor("carouselDomCommit", "durationMs"),
+            carouselModuleToLayoutEffectMs: medianFor("carouselModuleToLayoutEffect", "durationMs"),
+            carouselLayoutEffectToDomReadyMs: medianFor("carouselLayoutEffectToDomReady", "durationMs"),
             swiperInitializationMs: medianFor("swiperInitialization", "durationMs"),
             scrollTriggerRefreshExecutionMs: medianFor("scrollTriggerRefreshExecution", "durationMs"),
         }];
