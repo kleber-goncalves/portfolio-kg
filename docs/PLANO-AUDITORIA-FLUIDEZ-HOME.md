@@ -238,80 +238,71 @@ Registrar os arquivos alterados, motivo técnico, antes/depois das métricas, li
 
 Não será usado um único score de Lighthouse como critério de fluidez. A conclusão deve combinar trace, intervalos entre frames, tarefas longas, comportamento visual e repetição do teste.
 
-## 8. Execução da Etapa 2 — instrumentação e primeira coleta (28/11/2026)
+## 8. Execução da Etapa 2 — instrumentação e capturas corrigidas (28/11/2026)
 
-**Status:** instrumentação implementada, build/testes aprovados e seis capturas concluídas: três no preview local de produção e três no deployment Preview da Vercel.
+**Status:** instrumentação implementada e validada; seis capturas corrigidas concluídas: três no preview local e três no deployment Preview da Vercel.
 
-### 8.1 Marcos registrados
+### 8.1 Instrumentação
 
-A instrumentação temporária marca:
+A camada temporária registra:
 
 - Início, saída e remoção visual do preloader.
-- Entrada do IntersectionObserver de `DeferredProjects`.
-- Início e resolução do import de `ProjetosTeste2`.
-- Solicitação e resolução do chunk `ProjetoCarouselMobile`.
-- Avaliação do módulo, início do `useLayoutEffect`, criação da timeline GSAP e momento em que o DOM dos slides/imagens já está disponível.
-- Início da inicialização do Swiper (`onBeforeInit`) e conclusão (`onSwiper`), com fallback da quantidade de slides.
-- Pedido de `ScrollTrigger.refresh(true)`, retorno síncrono da chamada e eventos globais reais `refreshInit`/`refresh`.
+- Disparo do IntersectionObserver de `DeferredProjects`, início/fim do import de `ProjetosTeste2` e solicitação/resolução do chunk `ProjetoCarouselMobile`.
+- Avaliação do módulo, início do `useLayoutEffect`, inicialização do Swiper (`onBeforeInit` e `onSwiper`) e momento em que os seis slides e imagens estão presentes no DOM.
+- Criação da timeline GSAP, pedido de `ScrollTrigger.refresh(true)`, retorno síncrono, eventos reais globais `refreshInit`/`refresh` e callback de prontidão.
+- Intervalos RAF, Long Tasks, Long Animation Frames, atribuição do forced style/layout por script, Resource Timing e estado final das imagens.
 
-Os marcos passam por `src/utils/homePerformanceAudit.js`, que apenas encaminha eventos para `window.__HOME_PERF_AUDIT__` quando o coletor existe. Sem coletor injetado, não instala observadores nem loop de frames.
+Os marcos passam por `src/utils/homePerformanceAudit.js`, que apenas encaminha eventos para `window.__HOME_PERF_AUDIT__` quando o coletor existe. Sem o coletor injetado, não instala observadores nem loop de frames. A coleta Playwright só inicia com `?perfAudit=1`.
 
-### 8.2 Coleta pelo Playwright
+### 8.2 Protocolo e validação
 
-Novo script: `scripts/measure-home-carousel-performance.mjs`.
+- Viewport 390 × 844, DPR 3, CPU 4×, latência de 150 ms, download 200 KiB/s e upload 96 KiB/s.
+- Três execuções no preview local de produção e três execuções no preview publicado da Vercel.
+- `npm run build`: PASS.
+- `npm test`: 66/66 testes PASS.
+- `npm run lint`: 0 erros; 6 avisos de hooks não corrigidos nesta etapa.
+- Deployment Preview do commit de instrumentação: READY.
+- As seis capturas terminaram sem erros JavaScript.
 
-- Instala o coletor via `context.addInitScript` antes dos scripts da aplicação.
-- Só ativa a coleta quando a URL usa `?perfAudit=1`.
-- Mede intervalos entre frames por `requestAnimationFrame`.
-- Observa `longtask` e `long-animation-frame`, incluindo atribuição a scripts e `forcedStyleAndLayoutDuration` por script.
-- Registra eventos de rolagem, Resource Timing dos chunks e uma fotografia do estado das imagens no DOM (URL selecionada, sizes/srcSet, carregamento e dimensões naturais).
-- Segmenta o tempo de import de Projetos que ocorre enquanto o preloader ainda está visível, o carregamento dos chunks, a montagem até o pronto, a inicialização do Swiper e o pedido/início/conclusão do refresh.
-- Protocolo: 390 × 844, DPR 3, CPU 4×, latência de 150 ms, download 200 KiB/s, upload 96 KiB/s, três execuções por alvo.
-- Relatórios JSON completos: `artifacts/home-carousel-performance/`.
+**Correção da instrumentação:** a primeira versão do relatório somava apenas o campo de forced style/layout no nível superior do Long Animation Frame. No Chromium usado, o valor relevante estava nos registros `scripts[].forcedStyleAndLayoutDuration`. O agregador foi corrigido para somar e atribuir esses valores por script. Os números abaixo são da nova rodada com a agregação corrigida, não da primeira saída.
 
-### 8.3 Resultados medidos
+### 8.3 Resultados corrigidos
 
 | Métrica (mediana de 3 execuções) | Preview local | Preview Vercel |
 |---|---:|---:|
-| Intersection de Projetos → carrossel pronto | 1.321 ms | 1.217 ms |
-| P95 do intervalo entre frames durante esse intervalo | 16,8 ms | 16,7 ms |
-| P99 do intervalo entre frames | 100,1 ms | 100,0 ms |
-| Frames acima de 20 ms | 2 | 2 |
-| Long Tasks no intervalo | 1 | 1 |
-| Maior Long Task observada por execução | 94–105 ms | 93–96 ms |
-| Long Animation Frame observado por execução | 110–131 ms | 115–122 ms |
-| Forced style/layout atribuído aos scripts do Long Animation Frame | 52,3–56,0 ms | 50,8–57,4 ms |
-| Swiper init (`onBeforeInit` → `onSwiper`) | ~43,6 ms | ~41,6 ms |
-| Pedido de refresh → evento `refreshInit` | ~211 ms | ~214 ms |
-| Execução de refresh (`refreshInit` → `refresh`) | ~2,3 ms | ~2,8 ms |
+| Intersection de Projetos → carrossel pronto | 1.300 ms | 1.221 ms |
+| P95 do intervalo entre frames | 16,8 ms | 16,8 ms |
+| P99 do intervalo entre frames | 116,7 ms | 99,9 ms |
+| Frames acima de 20 ms | 3 | 2 |
+| Long Tasks por execução | 1 | 1 |
+| Duração da Long Task | 91–103 ms | 88–89 ms |
+| Forced style/layout atribuído a scripts | 48,9–90,3 ms (mediana 59,8 ms) | 50,9–54,3 ms (mediana 52,3 ms) |
+| Parte atribuída ao bundle principal | 48,6–88,5 ms | 49,5–52,3 ms |
+| Parte atribuída ao callback GSAP | 0,3–1,8 ms | 0,5–2,0 ms |
+| Swiper init (`onBeforeInit` → `onSwiper`) | 45,6 ms | 39,6 ms |
+| Import de Projetos durante o preloader | 230,2 ms | 211,9 ms |
+| Pedido de refresh → evento `refreshInit` | 207,8 ms | 214,1 ms |
+| Execução do refresh (`refreshInit` → `refresh`) | 2,8 ms | 3,7 ms |
 
 **Leitura principal:**
 
-1. O padrão foi reproduzido nas seis execuções: uma tarefa longa de aproximadamente 93–105 ms durante a janela de montagem/inicialização do carrossel, acompanhada de um Long Animation Frame de aproximadamente 110–131 ms. Em todos os ensaios remotos e locais houve um intervalo de frame de aproximadamente 100–117 ms na janela; isso é compatível com a travadinha percebida na entrada do carrossel, embora a automação não substitua a observação de um painel físico.
-2. A atribuição disponível no `long-animation-frame` localizou aproximadamente 50–57 ms de style/layout forçado no chunk de entrada React da aplicação. A parcela atribuída ao callback do GSAP ficou pequena (aproximadamente 0,2–1,6 ms de style/layout forçado). Isso **não absolve GSAP de todo custo**, mas nesta captura ele não foi o principal responsável pelo reflow prolongado.
-3. O `ScrollTrigger.refresh(true)` não aparece como causa primária do bloqueio observado: o início real do refresh ocorreu cerca de 203–219 ms depois do pedido, e a execução medida ficou em aproximadamente 0,7–3 ms. O intervalo maior é a espera/scheduling da modalidade segura, não 214 ms de processamento do refresh.
-4. `DeferredProjects` foi solicitado aproximadamente 162–218 ms antes de `preloader:hidden`, por causa do `rootMargin: 1000px`. Isso confirma que o import começa enquanto o splash ainda está visível. A sobreposição será medida explicitamente no relatório; por si só, não prova que o preloader causa a travadinha depois de sair.
-5. A mediana P95 ficou próxima de 16,7 ms, mas o P99 perto de 100 ms. Isso mostra por que uma média ou P95 isolado poderia esconder a pausa localizada. Os intervalos foram medidos pela taxa simulada de 60 Hz e são proxies; a taxa real de atualização de aparelhos de 90/120 Hz requer medição específica.
+1. A tarefa longa foi reproduzida em 6/6 execuções, na janela de montagem/inicialização do carrossel. O P95 próximo de 16,8 ms não mostra o problema sozinho; o P99 chegou a 116,7 ms local e 99,9 ms na preview. Portanto, o custo é concentrado em poucos quadros, o que explica por que uma média ou o score geral do Lighthouse pode parecer bom mesmo quando a entrada do carrossel apresenta uma travadinha.
+2. A atribuição de Long Animation Frame coloca a maior parte do forced style/layout no bundle principal da aplicação (aprox. 49–89 ms local; 50–52 ms na preview). A participação atribuída ao callback do GSAP foi bem menor (aprox. 0,3–2 ms). Isso não prova que GSAP nunca contribua, mas nesta janela não sustenta reduzir primeiro a duração das animações.
+3. O `ScrollTrigger.refresh(true)` não aparece como causa primária do bloqueio capturado: o evento `refreshInit` ocorre cerca de 208–214 ms após o pedido, mas a execução entre `refreshInit` e `refresh` dura em torno de 3 ms. O intervalo maior corresponde à espera/scheduling do modo seguro, não a 214 ms de trabalho síncrono.
+4. O import de Projetos começou cerca de 212–230 ms antes de `preloader:hidden`, devido ao `rootMargin: 1000px`. Logo, parte da preparação é antecipada enquanto o splash está visível. Isso quantifica a sobreposição, mas não comprova que o preloader seja responsável por uma perda de fluidez depois que sai.
+5. Na captura da DOM após o carrossel ficar pronto, 2 dos 6 previews de imagem estavam carregados; os quatro restantes continuavam lazy. O relatório agora registra `currentSrc`, `sizes`, `srcSet`, estado de carregamento e dimensões naturais para permitir uma análise de seleção de imagem independente da medição de FPS.
 
-**Conclusão provisória:** a prioridade de investigação passa a ser o trabalho de commit/layout React do carrossel e a medição de geometria que ocorre durante essa montagem. Não há evidência nesta coleta para começar reduzindo a duração das animações ou removendo `ScrollTrigger.refresh(true)`.
+**Conclusão provisória:** há evidência repetida de uma pausa localizada no trabalho de commit/layout React da montagem do carrossel/Swiper. Não há evidência nesta rodada para atribuir o bloqueio principal à execução do `ScrollTrigger.refresh(true)` ou ao callback GSAP, nem para mudar a duração do `scrub` por tentativa.
 
-### 8.4 Validações
+### 8.4 Próxima etapa
 
-- `npm run build`: PASS.
-- `npm run lint`: 0 erros; 6 avisos de hooks (registrados, não corrigidos nesta etapa de instrumentação).
-- `npm test`: 66/66 testes PASS.
-- Deployment Preview da Vercel para o commit de instrumentação: READY.
-- Playwright: três execuções no preview local e três no preview Vercel, sem erros JavaScript.
-- A instalação inicial do Chromium no sandbox exigiu instalar as dependências de sistema via Playwright; depois disso a coleta concluiu normalmente.
+1. Capturar um trace de performance mais detalhado e identificar qual leitura geométrica/operação de layout ocorre no bundle principal durante a montagem.
+2. Fazer A/B isolando um único fator por vez na montagem React/Swiper, mantendo GSAP, scrub e refresh inalterados no primeiro teste.
+3. Comparar três execuções por variante, com o mesmo aparelho/viewport e protocolo.
+4. Só depois avaliar se alguma sequência de animação contribui materialmente para o custo.
+5. Repetir o teste em aparelho físico; CPU throttling no Chromium não reproduz completamente GPU, aquecimento, memória ou taxa de atualização do celular.
 
-### 8.5 Próxima etapa
-
-1. Usar o trace/atribuição do Long Animation Frame para localizar a operação geométrica do commit React/Swiper que causa forced layout.
-2. Fazer A/B isolando apenas o trabalho de montagem/Swiper, sem mudar a animação GSAP e sem remover o refresh.
-3. Repetir o protocolo de três execuções em cada variação.
-4. Depois comparar em celular físico, pois CPU throttling no Chromium não reproduz exatamente GPU, aquecimento, memória ou refresh rate do aparelho.
-
-Nenhuma otimização visual ou de animação foi aprovada ainda. A próxima intervenção deve mirar a operação que gera forced layout durante a montagem, se o trace mais detalhado confirmar o mesmo comportamento.
+Nenhuma otimização visual ou de animação foi aprovada nesta etapa. A próxima intervenção deve mirar a operação que gera forced layout durante a montagem, se o trace mais detalhado confirmar a atribuição.
 
 ## 9. Estado atual e próxima ação
 
