@@ -562,9 +562,9 @@ async function runSample(browser, run, variant) {
             imageTweenSkippedCount: events.filter((event) => event.name === "project-card:image-tween-skipped").length,
         };
         const usesRealCards = !["cards-lite", "static-lite"].includes(variant);
+        const projectsCount = carouselDomReady.detail.slideCount;
         const expectedObserverCount = usesRealCards && !["card-no-observer", "card-effects-off"].includes(variant) ? projectsCount : 0;
         const expectedImageTweenCount = usesRealCards && !["card-no-image-tween", "card-effects-off"].includes(variant) ? projectsCount : 0;
-        const projectsCount = variantActive.detail.projectCount ?? 6;
 
         assert.equal(cardDiagnostics.observerSetupCount, expectedObserverCount, "Quantidade de observers por cartão inesperada.");
         assert.equal(cardDiagnostics.imageTweenStartCount, expectedImageTweenCount, "Quantidade de tweens de imagem inesperada.");
