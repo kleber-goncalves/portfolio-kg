@@ -18,10 +18,24 @@ markHomePerformance("carousel:module-evaluated");
 
 const DIAGNOSTIC_VARIANTS = new Set([
     "full",
+    "fixed-size",
     "swiper-off",
     "cards-lite",
     "static-lite",
 ]);
+
+const CARD_WIDTH_VIEWPORT_RATIO = 0.89;
+const SWIPER_SPACE_BETWEEN = 16;
+
+function getPredictableSlidesPerView() {
+    const viewportWidth = typeof window === "undefined" ? 390 : window.innerWidth;
+    const targetSlideWidth = viewportWidth * CARD_WIDTH_VIEWPORT_RATIO;
+
+    // O contêiner do Swiper ocupa a largura do viewport. A fórmula faz o
+    // dimensionamento numérico gerar a mesma largura de 89vw usada no layout.
+    return (viewportWidth + SWIPER_SPACE_BETWEEN) /
+        (targetSlideWidth + SWIPER_SPACE_BETWEEN);
+}
 
 function getCarouselDiagnosticVariant() {
     if (typeof window === "undefined" || !window.__HOME_PERF_AUDIT__) {
@@ -75,8 +89,10 @@ function ProjetoCarouselMobile({
 
     const [slideAtual, setSlideAtual] = useState(0);
     const diagnosticVariant = getCarouselDiagnosticVariant();
-    const useSwiper = diagnosticVariant === "full" || diagnosticVariant === "cards-lite";
+    const useFixedSizing = diagnosticVariant === "fixed-size";
+    const useSwiper = diagnosticVariant === "full" || useFixedSizing || diagnosticVariant === "cards-lite";
     const useLightweightCards = diagnosticVariant === "cards-lite" || diagnosticVariant === "static-lite";
+    const predictableSlidesPerView = getPredictableSlidesPerView();
 
     const renderProjectCard = (project) => useLightweightCards ? (
         <LightweightDiagnosticCard project={project} />
@@ -101,6 +117,11 @@ function ProjetoCarouselMobile({
             variant: diagnosticVariant,
             useSwiper,
             lightweightCards: useLightweightCards,
+            sizingMode: useFixedSizing ? "numeric-predictable" : useSwiper ? "auto" : "static",
+            slidesPerView: useFixedSizing ? predictableSlidesPerView : "auto",
+            targetCardWidth: typeof window === "undefined"
+                ? null
+                : Number((window.innerWidth * CARD_WIDTH_VIEWPORT_RATIO).toFixed(2)),
         });
         markHomePerformance("carousel:layout-effect-start", {
             projectCount: projects.length,
@@ -301,10 +322,14 @@ function ProjetoCarouselMobile({
                         markHomePerformance("swiper:initialized", {
                             slideCount: swiper.slides?.length || projects.length,
                             activeIndex: swiper.activeIndex,
+                            sizingMode: useFixedSizing ? "numeric-predictable" : "auto",
+                            slidesPerView: swiper.params.slidesPerView,
+                            containerWidth: swiper.width,
+                            calculatedSlideWidth: swiper.slidesSizesGrid?.[0] ?? null,
                         });
                     }}
                     effect="coverflow"
-                    slidesPerView="auto"
+                    slidesPerView={useFixedSizing ? predictableSlidesPerView : "auto"}
                     centeredSlides={true}
                     spaceBetween={16}
                     grabCursor={true}
@@ -326,7 +351,7 @@ function ProjetoCarouselMobile({
                     {projects.map((project) => (
                         <SwiperSlide
                             key={project.numero}
-                            className="!w-[89vw]"
+                            className={useFixedSizing ? "" : "!w-[89vw]"}
                         >
                             {renderProjectCard(project)}
                         </SwiperSlide>

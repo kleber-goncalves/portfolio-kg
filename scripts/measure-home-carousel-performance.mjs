@@ -10,11 +10,14 @@ const variants = (process.env.HOME_PERF_VARIANTS || process.env.HOME_PERF_VARIAN
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
-const allowedVariants = new Set(["full", "swiper-off", "cards-lite", "static-lite"]);
+const allowedVariants = new Set(["full", "fixed-size", "swiper-off", "cards-lite", "static-lite"]);
 for (const variant of variants) {
     assert.ok(allowedVariants.has(variant), "Variante desconhecida: " + variant);
 }
-const viewport = { width: 390, height: 844 };
+const viewport = {
+    width: Math.max(320, Number.parseInt(process.env.HOME_PERF_VIEWPORT_WIDTH || "390", 10)),
+    height: Math.max(640, Number.parseInt(process.env.HOME_PERF_VIEWPORT_HEIGHT || "844", 10)),
+};
 const deviceScaleFactor = 3;
 const cpuThrottleRate = Number(process.env.HOME_PERF_CPU_RATE || 4);
 const networkLatencyMs = Number(process.env.HOME_PERF_NETWORK_LATENCY_MS || 150);
@@ -355,6 +358,81 @@ async function scrollTowardProjects(page, client) {
     };
 }
 
+async function inspectSwiperLayout(page) {
+    return page.locator("#projetos .swiper").evaluate((element) => {
+        const swiper = element.swiper;
+        if (!swiper) return { available: false };
+
+        const slide = swiper.slides?.[0];
+        const card = slide?.querySelector("article");
+        const slideRect = slide?.getBoundingClientRect();
+        const cardRect = card?.getBoundingClientRect();
+
+        return {
+            available: true,
+            activeIndex: swiper.activeIndex,
+            slideCount: swiper.slides?.length ?? 0,
+            containerWidth: Number(swiper.width?.toFixed(2) ?? 0),
+            slidesPerView: swiper.params.slidesPerView,
+            calculatedSlideWidth: Number(swiper.slidesSizesGrid?.[0]?.toFixed(2) ?? 0),
+            renderedSlideWidth: Number(slideRect?.width?.toFixed(2) ?? 0),
+            renderedCardWidth: Number(cardRect?.width?.toFixed(2) ?? 0),
+            targetCardWidth: Number((window.innerWidth * 0.89).toFixed(2)),
+        };
+    });
+}
+
+async function validateSwiperSwipe(page, client, useSwiper) {
+    if (!useSwiper) return { available: false, reason: "swiper-not-used" };
+    if (!client) return { available: false, reason: "CDP-client-unavailable" };
+
+    const locator = page.locator("#projetos .swiper");
+    const box = await locator.boundingBox();
+    if (!box) return { available: false, reason: "swiper-not-visible" };
+
+    const before = await locator.evaluate((element) => element.swiper?.activeIndex ?? null);
+    if (!Number.isInteger(before)) return { available: false, reason: "swiper-instance-unavailable" };
+
+    const startX = Math.round(box.x + box.width * 0.78);
+    const endX = Math.round(box.x + box.width * 0.22);
+    const y = Math.round(box.y + Math.min(box.height * 0.45, 220));
+
+    await client.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ id: 1, x: startX, y, radiusX: 8, radiusY: 8, force: 1 }],
+    });
+
+    for (let step = 1; step <= 10; step += 1) {
+        const progress = step / 10;
+        await client.send("Input.dispatchTouchEvent", {
+            type: "touchMove",
+            touchPoints: [{
+                id: 1,
+                x: Math.round(startX + (endX - startX) * progress),
+                y,
+                radiusX: 8,
+                radiusY: 8,
+                force: 1,
+            }],
+        });
+        await page.waitForTimeout(18);
+    }
+
+    await client.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+    });
+    await page.waitForTimeout(650);
+
+    const after = await locator.evaluate((element) => element.swiper?.activeIndex ?? null);
+    return {
+        available: true,
+        before,
+        after,
+        advanced: Number.isInteger(after) && after > before,
+    };
+}
+
 async function runSample(browser, run, variant) {
     const context = await browser.newContext({
         viewport,
@@ -464,9 +542,16 @@ async function runSample(browser, run, variant) {
             preloaderHiddenToCarouselReady: summarizeWindow(snapshot, preloaderHidden, carouselReady),
         };
 
+        const swiperLayout = variantActive.detail.useSwiper
+            ? await inspectSwiperLayout(page)
+            : { available: false, reason: "swiper-disabled-by-diagnostic-variant" };
+        const swipeValidation = await validateSwiperSwipe(page, client, variantActive.detail.useSwiper);
+
         const sample = {
             run,
             variant,
+            swiperLayout,
+            swipeValidation,
             baseUrl: url.origin + url.pathname,
             viewport,
             deviceScaleFactor,
@@ -507,6 +592,9 @@ async function runSample(browser, run, variant) {
             mountFramesOver20ms: segments.projectsStartToCarouselReady.frames?.over20ms ?? null,
             mountLongTasks: segments.projectsStartToCarouselReady.longTaskCount ?? null,
             mountForcedLayoutMs: segments.projectsStartToCarouselReady.forcedStyleAndLayoutMs ?? null,
+            slideWidthPx: swiperLayout.renderedSlideWidth ?? null,
+            targetCardWidthPx: swiperLayout.targetCardWidth ?? null,
+            swipeAdvanced: swipeValidation.advanced ?? null,
             resourceCount: snapshot.resources.length,
             errors: errors.length,
         }));
