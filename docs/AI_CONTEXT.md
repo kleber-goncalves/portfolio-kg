@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `9c22bcefdb4468e26907993bbab80ac7baf76c98`
-- **Data do commit analisado:** 2026-11-28T16:57:08-03:00
-- **Mensagem do commit:** perf(home): adicionar variantes controladas de montagem do carrossel
+- **Commit de código analisado:** `8e0e9291b4bc70749a126be0aced810dea3b1ab1`
+- **Data do commit analisado:** 2026-11-28T16:57:52-03:00
+- **Mensagem do commit:** chore(home): declarar dependencias da auditoria do carrossel
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `8e0e929` | 2026-11-28 | chore(home): declarar dependencias da auditoria do carrossel |
+| `c3d9a8e` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `9c22bce` | 2026-11-28 | perf(home): adicionar variantes controladas de montagem do carrossel |
 | `8b64564` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `182abe2` | 2026-11-28 | docs(performance): registrar resultados da captura do carrossel |
 | `4803d9b` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `3b324f6` | 2026-11-28 | perf(home): refinar medicao de montagem do carrossel |
 | `ff1b77d` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `85514ab` | 2026-11-28 | perf(home): instrumentar montagem do carrossel |
-| `dc2c8bd` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
