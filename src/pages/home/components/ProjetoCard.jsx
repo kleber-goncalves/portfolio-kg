@@ -16,6 +16,8 @@ function ProjetoCard({
     enableImageTween = true,
     enableImageLoadState = true,
 }) {
+    markHomePerformance("project-card:render-start", { projectNumber: numero });
+
     const cardRef = useRef(null);
     const imageRef = useRef(null);
     const intervalRef = useRef(null);
@@ -136,7 +138,7 @@ function ProjetoCard({
         setImagemAtual(0);
     };
 
-    return (
+    const cardElement = (
         <article
             ref={cardRef}
             className="flex h-auto w-[89vw] shrink-0 flex-col self-start overflow-hidden rounded-3xl bg-neutral-900"
@@ -306,6 +308,12 @@ function ProjetoCard({
             </div>
         </article>
     );
+
+    markHomePerformance("project-card:render-complete", {
+        projectNumber: numero,
+    });
+
+    return cardElement;
 }
 
 export default ProjetoCard;

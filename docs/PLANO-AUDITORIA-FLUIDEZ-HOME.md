@@ -1,10 +1,10 @@
 # Plano de auditoria de fluidez da Home
 
-> **Status:** EM EXECUÇÃO — diagnóstico das etapas 2 a 6 concluído; otimização definitiva pendente
+> **Status:** EM EXECUÇÃO — diagnóstico das etapas 2 a 7 concluído; validação física e otimização definitiva pendentes
 > **Data de registro:** 28/11/2026
 > **Repositório:** kleber-goncalves/portfolio-kg
 > **Branch de trabalho:** feat/auditoria-multirota
-> **Commit-base verificado para esta rodada:** 52839dbd766c2fc807182a9c0c63878abc46b349
+> **Commit-base verificado para esta rodada:** a664417e01a3b5ca91e7bc65726e5f01556c8b59
 > **Rota sob análise:** /
 > **Preview de referência:** https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/
 > **Escopo inicial:** Home, com prioridade para a experiência mobile e para a entrada na seção de projetos/carrossel.
@@ -497,13 +497,15 @@ Não é correto afirmar que uma única chamada isolada foi provada como causa de
 
 ### 13.6 Resultado da ação proposta
 
-A separação entre o commit/layout React e o Swiper.init() foi testada na Etapa 15 por meio de uma variante diagnóstica com Swiper Core. O resultado reduziu o custo medido, mas não eliminou a Long Task nem todo o trabalho de layout. Consulte a seção 15 para protocolo e números.
+A separação entre o commit/layout React e o Swiper.init() foi testada na Etapa 15 por meio de uma variante diagnóstica com Swiper Core. A Etapa 16 decompôs o caminho React/GSAP/ScrollTrigger e apontou contribuição relevante do wrapper Swiper React no intervalo de montagem. Consulte as seções 15 e 16; a validação física ainda está pendente.
 
 ## 14. Estado atual e próxima ação
 
-**Estado:** Etapas de instrumentação e diagnóstico 2 a 6 concluídas. A Etapa 15 confirmou ganho parcial ao separar o commit React da inicialização do Swiper. Nenhuma otimização foi promovida ao fluxo padrão: a Home continua usando swiper/react quando não há coletor de auditoria. A variante Core só é selecionada com ?perfAudit=1&perfVariant=core-init-next-frame.
+**Estado:** Etapas 2 a 7 de instrumentação e diagnóstico concluídas. A Etapa 15 demonstrou ganho parcial ao separar o commit React da inicialização do Swiper Core. A Etapa 16 apontou que o maior intervalo adicional do modo full ocorre antes do useLayoutEffect do carrossel, no caminho de montagem do wrapper swiper/react e dos seus descendentes; o bloco GSAP/ScrollTrigger permanece praticamente igual entre as variantes.
 
-**Próxima ação:** investigar a Long Task remanescente no bundle principal durante o layout effect da seção, separando o trabalho de gsap.context/gsap.set/criação de ScrollTrigger do commit dos cartões. Em seguida, verificar o quadro perdido imediatamente após SwiperCore.init() e avaliar uma inicialização mais cooperativa sem reduzir Coverflow, scrub, velocidade de transição ou qualidade visual. A próxima decisão deve ser baseada em novos A/Bs; não adotar a variante Core como implementação permanente ainda.
+**Decisão atual:** nenhuma otimização foi promovida ao fluxo padrão. Sem coletor, a Home continua usando swiper/react. A variante Core permanece diagnóstica e só é selecionada por ?perfAudit=1&perfVariant=core-init-next-frame. Não reduzir durações GSAP, não retirar Coverflow e não remover ScrollTrigger.refresh() com base nestes dados.
+
+**Próxima ação:** validar full e core-init-next-frame em aparelho físico, verificando entrada visual, primeira pintura, swipe/arrasto, centralização, Coverflow, indicador/contador, redimensionamento/orientação e ausência de flash ou salto de layout. Se a paridade visual e funcional for confirmada, avaliar usar Swiper Core diretamente na implementação mobile, mantendo o comportamento e a animação. Só então preparar a alteração definitiva e repetir as medições em dispositivo real.
 
 main e dev continuam fora do escopo. Não houve merge nem PR.
 
@@ -582,3 +584,74 @@ Assim, o experimento não prova que toda a pausa percebida foi removida, nem aut
 - Nenhuma alteração em package.json/lockfile; Playwright e dependências Linux foram instalados apenas no sandbox de auditoria.
 
 **Decisão:** manter a variante Core como ferramenta temporária de auditoria. Não promover para o caminho normal, não reduzir animações e não remover GSAP/ScrollTrigger. A próxima investigação deve decompor o Long Animation Frame do bundle principal antes de decidir uma otimização definitiva.
+
+
+## 16. Execução da Etapa 7 — decomposição do commit React, GSAP e ScrollTrigger (28/11/2026)
+
+### 16.1 Instrumentação adicionada
+
+Foram acrescentados marcadores de auditoria, todos encaminhados pelo coletor ativado por ?perfAudit=1:
+
+- ProjetoCard.jsx: início e conclusão da execução da função de render de cada cartão.
+- OptimizedImage.jsx: início e conclusão da função de render das imagens identificadas com auditLabel="project-card".
+- ProjetoCarouselMobile.jsx: início/fim da conexão dos listeners de refresh; entrada no gsap.context; callback de contexto; início/fim dos quatro gsap.set; criação da timeline que registra o ScrollTrigger; população dos tweens; conclusão do contexto.
+- measure-home-carousel-performance.mjs: separa a janela do primeiro render dos seis cartões, a janela das seis imagens, o intervalo entre o último render de imagem/cartão e o useLayoutEffect pai, as fases GSAP/ScrollTrigger e a inicialização/primeiro frame do Swiper.
+
+A cronometria de cada componente foi calculada no runner a partir dos timestamps dos marcadores, fora dos componentes. Não foi colocado performance.now() diretamente no render React.
+
+### 16.2 Protocolo A/B
+
+- 3 execuções por variante, total de 6, com ordem alternada: full/Core, Core/full, full/Core.
+- Build de produção servido por vite preview local.
+- Viewport 390 × 844, DPR 3, CPU 4×, latência 150 ms, download 200 KiB/s e upload 96 KiB/s.
+- Variantes full (Swiper React) e core-init-next-frame (markup de slides montado pelo React e Swiper Core inicializado depois).
+- Os seis cartões e as seis imagens foram marcados em cada execução inicial.
+
+### 16.3 Resultados — mediana de três execuções
+
+| Métrica | full | core-init-next-frame | Variação aproximada |
+|---|---:|---:|---:|
+| Projetos → carrossel pronto | 1.480,6 ms | 1.445,4 ms | −2,4% |
+| Janela forced style/layout da montagem | 56,1 ms | 35,3 ms | −37,1% |
+| P99 entre frames | 116,7 ms | 66,5 ms | −43,0% |
+| Long Tasks na janela | 1 | 1 | sem redução |
+| Último render de ProjetoCard → useLayoutEffect | 67,1 ms | 38,5 ms | −42,6% |
+| Último render de OptimizedImage → useLayoutEffect | 67,0 ms | 37,4 ms | −44,2% |
+| gsap.set | 9,1 ms | 9,0 ms | praticamente igual |
+| Criação da timeline/ScrollTrigger | 4,1 ms | 4,0 ms | praticamente igual |
+| gsap.context completo | 14,5 ms | 14,2 ms | praticamente igual |
+| ScrollTrigger.refresh() efetivo | 2,6 ms | 2,9 ms | praticamente igual |
+| Inicialização Swiper medida | 42,2 ms | 20,1 ms | −52,4% |
+
+A execução isolada das funções de render dos seis ProjetoCard e das seis OptimizedImage totalizou poucos milissegundos. O tempo decorrido entre marcadores de início/fim de toda a lista é maior porque inclui o agendamento e o processamento dos descendentes pelo React; esse intervalo não deve ser confundido com tempo de CPU somado das funções dos componentes.
+
+### 16.4 Atribuição dos Long Animation Frames
+
+Nos seis ensaios, o frame longo da montagem incluiu um script do bundle principal (index-*.js) invocado por MessagePort.onmessage. No pacote scheduler instalado, esse callback está ligado a performWorkUntilDeadline, mecanismo usado para executar trabalho agendado pelo React.
+
+- Em full, o script MessagePort do bundle principal apresentou duração entre aproximadamente 92 e 110 ms nas amostras que continham a Long Animation Frame da montagem; o forced style/layout associado ao script ficou entre aproximadamente 49 e 69 ms.
+- Em core-init-next-frame, a duração correspondente ficou entre aproximadamente 56 e 71 ms; forced style/layout entre aproximadamente 32 e 39 ms.
+- A callback GSAP apareceu como FrameRequestCallback separada em capturas anteriores, com duração próxima de 5 ms e forced style/layout desprezível (aproximadamente 0,1–0,3 ms).
+
+Essa atribuição reforça que o trabalho caro está no callback do bundle principal/Scheduler que engloba a montagem/commit React e os efeitos síncronos do componente; não aponta a duração da animação GSAP como causa principal.
+
+**Limite de atribuição:** o navegador entrega forcedStyleAndLayoutDuration por script/Long Animation Frame, não por cada marcador interno. Como o mesmo callback de 60–110 ms cruza o fim do render dos cartões, o commit DOM, o useLayoutEffect e parte da inicialização, não é correto distribuir os 32–69 ms de forced layout entre essas subfases como se fossem medições independentes. Os marcadores delimitam o tempo decorrido de cada fase, mas não fornecem uma pilha de chamadas por leitura geométrica.
+
+### 16.5 Interpretação
+
+1. O intervalo entre a conclusão dos renders dos cartões/imagens e o useLayoutEffect pai foi cerca de 29 ms menor na variante Core. Como os cartões, imagens, GSAP e geometria foram preservados, isso aponta para custo do wrapper swiper/react e sua integração/montagem dos slides no ciclo React.
+2. O gsap.context, gsap.set e a criação do ScrollTrigger tiveram duração praticamente igual nas duas variantes. Não há evidência para reduzir as animações ou remover o Coverflow.
+3. O callback MessagePort/Scheduler continua sendo a origem observada da Long Animation Frame; na variante Core, a janela ainda contém uma Long Task e forced layout.
+4. A separação Core melhora o pico, mas não remove por completo os quadros perdidos. A montagem com wrapper React parece contribuir para uma parte substancial do custo adicional.
+
+**Conclusão:** a hipótese mais forte passa a ser o custo de integração do wrapper swiper/react no commit/montagem dos slides, e não o GSAP/ScrollTrigger em si. Isso é uma indicação consistente de A/B, não prova de que uma única leitura de estilo isolada explique toda a pausa.
+
+### 16.6 Validações e decisão
+
+- npm run build: PASS.
+- npm run lint: 0 erros; 4 avisos preexistentes em MenuDesktop.jsx, MenuMobile.jsx, logoLoop.jsx e MinhaTrajetoria.jsx.
+- npm test: 66/66 PASS.
+- git diff --check: PASS.
+- Em todas as seis execuções, os seis slides foram renderizados, os gestos avançaram e não houve erros JavaScript.
+
+**Decisão:** manter core-init-next-frame apenas como variante diagnóstica. A próxima validação deve ocorrer em aparelho físico, com comparação visual e tátil. Ainda não alterar a implementação padrão nem remover GSAP/ScrollTrigger.

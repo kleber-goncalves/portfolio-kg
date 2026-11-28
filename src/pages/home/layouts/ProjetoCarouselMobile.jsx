@@ -159,10 +159,17 @@ function ProjetoCarouselMobile({
             });
         };
 
+        markHomePerformance("carousel:refresh-listeners-attach-start");
         ScrollTrigger.addEventListener("refreshInit", handleRefreshInit);
         ScrollTrigger.addEventListener("refresh", handleRefreshComplete);
+        markHomePerformance("carousel:refresh-listeners-attached", {
+            triggerCount: ScrollTrigger.getAll().length,
+        });
 
+        markHomePerformance("carousel:gsap-context-call-start");
         const ctx = gsap.context(() => {
+            markHomePerformance("carousel:gsap-context-callback-start");
+            markHomePerformance("carousel:gsap-set-start");
             gsap.set(titleRef.current, {
                 opacity: 0,
                 x: -35,
@@ -181,9 +188,9 @@ function ProjetoCarouselMobile({
                 y: 75,
                 opacity: 0,
             });
+            markHomePerformance("carousel:gsap-set-complete");
 
-            markHomePerformance("carousel:gsap-initialization-start");
-
+            markHomePerformance("carousel:scrolltrigger-timeline-create-start");
             const timeline = gsap.timeline({
                 scrollTrigger: {
                     trigger: titleRef.current,
@@ -192,6 +199,10 @@ function ProjetoCarouselMobile({
                     scrub: 1,
                 },
             });
+            markHomePerformance("carousel:scrolltrigger-timeline-created", {
+                triggerCount: ScrollTrigger.getAll().length,
+            });
+            markHomePerformance("carousel:gsap-tween-population-start");
 
             timeline.to(titleRef.current, {
                 opacity: 1,
@@ -220,8 +231,6 @@ function ProjetoCarouselMobile({
                 "+=0.5",
             );
 
-            markHomePerformance("carousel:gsap-timeline-created");
-
             timeline.to(
                 carouselRef.current,
                 {
@@ -232,7 +241,10 @@ function ProjetoCarouselMobile({
                 },
                 "+=0.5",
             );
+            markHomePerformance("carousel:gsap-timeline-populated");
+            markHomePerformance("carousel:gsap-context-callback-complete");
         }, sectionRef);
+        markHomePerformance("carousel:gsap-context-call-complete");
 
 
         // Na variante de auditoria, o React monta primeiro o DOM dos slides.

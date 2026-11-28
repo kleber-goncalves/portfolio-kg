@@ -53,6 +53,10 @@ export function OptimizedImage({
     auditLabel,
     ...props
 }) {
+    if (auditLabel === "project-card") {
+        markHomePerformance("optimized-image:project-card:render-start");
+    }
+
     const metadata = resolveImageMetadata(src);
     const resolvedSrc = srcSet ? src : metadata?.src ?? src;
     const resolvedSrcSet = srcSet ?? metadata?.srcSet;
@@ -83,7 +87,7 @@ export function OptimizedImage({
         onLoad?.(event);
     };
 
-    return (
+    const imageElement = (
         <div
             className={["relative overflow-hidden", wrapperClassName].filter(Boolean).join(" ")}
             style={resolvedAspectRatio ? { aspectRatio: resolvedAspectRatio } : undefined}
@@ -128,6 +132,12 @@ export function OptimizedImage({
             />
         </div>
     );
+
+    if (auditLabel === "project-card") {
+        markHomePerformance("optimized-image:project-card:render-complete");
+    }
+
+    return imageElement;
 }
 
 export default OptimizedImage;

@@ -536,7 +536,84 @@ async function runSample(browser, run, variant) {
         assert.ok(refreshRequested, "Não foi registrado o pedido de ScrollTrigger.refresh(true).");
         assert.ok(carouselReady, "Não foi registrado o callback de prontidão do carrossel.");
 
+        const layoutEffectStart = findEvent(events, "carousel:layout-effect-start");
+        const gsapContextCallStart = findEvent(events, "carousel:gsap-context-call-start");
+        const initialRenderCutoff = layoutEffectStart?.at ?? Infinity;
+        const projectCardRenderStarts = events.filter((event) =>
+            event.name === "project-card:render-start" && event.at <= initialRenderCutoff
+        );
+        const projectCardRenderCompletes = events.filter((event) =>
+            event.name === "project-card:render-complete" && event.at <= initialRenderCutoff
+        );
+        const pendingCardRenders = new Map();
+        for (const event of projectCardRenderStarts) {
+            const key = String(event.detail?.projectNumber ?? "unknown");
+            const queue = pendingCardRenders.get(key) ?? [];
+            queue.push(event);
+            pendingCardRenders.set(key, queue);
+        }
+        const projectCardRenderDurations = [];
+        for (const event of projectCardRenderCompletes) {
+            const key = String(event.detail?.projectNumber ?? "unknown");
+            const queue = pendingCardRenders.get(key) ?? [];
+            const startEvent = queue.shift();
+            if (startEvent) projectCardRenderDurations.push(event.at - startEvent.at);
+        }
+        const firstProjectCardRender = projectCardRenderStarts[0] ?? null;
+        const lastProjectCardRender = projectCardRenderCompletes.at(-1) ?? null;
+        const optimizedImageRenderStarts = events.filter((event) =>
+            event.name === "optimized-image:project-card:render-start" && event.at <= initialRenderCutoff
+        );
+        const optimizedImageRenderCompletes = events.filter((event) =>
+            event.name === "optimized-image:project-card:render-complete" && event.at <= initialRenderCutoff
+        );
+        const optimizedImageRenderDurations = optimizedImageRenderCompletes.map((completeEvent, index) => {
+            const startEvent = optimizedImageRenderStarts[index];
+            return startEvent ? completeEvent.at - startEvent.at : null;
+        }).filter(Number.isFinite);
+        const firstOptimizedImageRender = optimizedImageRenderStarts[0] ?? null;
+        const lastOptimizedImageRender = optimizedImageRenderCompletes.at(-1) ?? null;
         const segments = {
+            projectCardRenderBodies: summarizeWindow(snapshot, firstProjectCardRender, lastProjectCardRender),
+            projectCardLastRenderToLayoutEffect: summarizeWindow(snapshot, lastProjectCardRender, layoutEffectStart),
+            optimizedImageRenderBodies: summarizeWindow(snapshot, firstOptimizedImageRender, lastOptimizedImageRender),
+            optimizedImageLastRenderToLayoutEffect: summarizeWindow(snapshot, lastOptimizedImageRender, layoutEffectStart),
+            layoutEffectPreGsap: summarizeWindow(snapshot, layoutEffectStart, gsapContextCallStart),
+            scrollTriggerListenerSetup: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:refresh-listeners-attach-start"),
+                findEvent(events, "carousel:refresh-listeners-attached"),
+            ),
+            gsapContextCallback: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:gsap-context-callback-start"),
+                findEvent(events, "carousel:gsap-context-callback-complete"),
+            ),
+            gsapSet: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:gsap-set-start"),
+                findEvent(events, "carousel:gsap-set-complete"),
+            ),
+            scrollTriggerTimelineCreation: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:scrolltrigger-timeline-create-start"),
+                findEvent(events, "carousel:scrolltrigger-timeline-created"),
+            ),
+            gsapTweenPopulation: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:gsap-tween-population-start"),
+                findEvent(events, "carousel:gsap-timeline-populated"),
+            ),
+            gsapContextTotal: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:gsap-context-call-start"),
+                findEvent(events, "carousel:gsap-context-call-complete"),
+            ),
+            gsapContextCompleteToSwiperConstruction: summarizeWindow(
+                snapshot,
+                findEvent(events, "carousel:gsap-context-call-complete"),
+                findEvent(events, "swiper:core-construction-start"),
+            ),
             projectsImportDuringPreloader: summarizeWindow(snapshot, projectsImportStart, preloaderHidden),
             afterPreloaderUntilProjects: summarizeWindow(snapshot, preloaderHidden, projectsIntersection),
             projectsModuleLoad: summarizeWindow(snapshot, projectsImportStart, projectsImportResolved),
@@ -635,6 +712,12 @@ async function runSample(browser, run, variant) {
                     : null,
                 detail: event.detail,
             })),
+            projectCardRenderCount: projectCardRenderDurations.length,
+            projectCardRenderDurationTotalMs: projectCardRenderDurations.reduce((sum, value) => sum + value, 0),
+            projectCardRenderDurationP95Ms: percentile(projectCardRenderDurations, 95),
+            optimizedImageRenderCount: optimizedImageRenderCompletes.length,
+            optimizedImageRenderDurationTotalMs: optimizedImageRenderDurations.reduce((sum, value) => sum + value, 0),
+            optimizedImageRenderDurationP95Ms: percentile(optimizedImageRenderDurations, 95),
             segments,
             longTasks: snapshot.longTasks,
             longAnimationFrames: snapshot.longAnimationFrames,
@@ -648,6 +731,22 @@ async function runSample(browser, run, variant) {
             variant,
             projectsToReadyMs: segments.projectsStartToCarouselReady.durationMs ?? null,
             swiperInitMs: segments.swiperInitialization.durationMs ?? null,
+            projectCardRenderCount: projectCardRenderDurations.length,
+            projectCardRenderDurationTotalMs: projectCardRenderDurations.reduce((sum, value) => sum + value, 0),
+            projectCardRenderDurationP95Ms: percentile(projectCardRenderDurations, 95),
+            optimizedImageRenderCount: optimizedImageRenderCompletes.length,
+            optimizedImageRenderDurationTotalMs: optimizedImageRenderDurations.reduce((sum, value) => sum + value, 0),
+            optimizedImageRenderDurationP95Ms: percentile(optimizedImageRenderDurations, 95),
+            optimizedImageRenderBodiesMs: segments.optimizedImageRenderBodies.durationMs ?? null,
+            optimizedImageLastRenderToLayoutEffectMs: segments.optimizedImageLastRenderToLayoutEffect.durationMs ?? null,
+            projectCardRenderBodiesMs: segments.projectCardRenderBodies.durationMs ?? null,
+            projectCardRenderForcedLayoutMs: segments.projectCardRenderBodies.forcedStyleAndLayoutMs ?? null,
+            projectCardLastRenderToLayoutEffectMs: segments.projectCardLastRenderToLayoutEffect.durationMs ?? null,
+            layoutEffectPreGsapMs: segments.layoutEffectPreGsap.durationMs ?? null,
+            gsapSetMs: segments.gsapSet.durationMs ?? null,
+            scrollTriggerTimelineCreationMs: segments.scrollTriggerTimelineCreation.durationMs ?? null,
+            gsapContextTotalMs: segments.gsapContextTotal.durationMs ?? null,
+            gsapContextForcedLayoutMs: segments.gsapContextTotal.forcedStyleAndLayoutMs ?? null,
             refreshExecutionMs: segments.scrollTriggerRefreshExecution.durationMs ?? null,
             mountP95FrameMs: segments.projectsStartToCarouselReady.frames?.p95Ms ?? null,
             mountFramesOver20ms: segments.projectsStartToCarouselReady.frames?.over20ms ?? null,
@@ -739,6 +838,25 @@ const summary = {
             projectMountForcedStyleAndLayoutMs: medianFor("projectsStartToCarouselReady", "forcedStyleAndLayoutMs"),
             carouselModuleToLayoutEffectMs: medianFor("carouselModuleToLayoutEffect", "durationMs"),
             carouselLayoutEffectToDomReadyMs: medianFor("carouselLayoutEffectToDomReady", "durationMs"),
+            projectCardRenderCount: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.projectCardRenderCount)),
+            projectCardRenderDurationTotalMs: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.projectCardRenderDurationTotalMs)),
+            projectCardRenderDurationP95Ms: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.projectCardRenderDurationP95Ms)),
+            optimizedImageRenderCount: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.optimizedImageRenderCount)),
+            optimizedImageRenderDurationTotalMs: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.optimizedImageRenderDurationTotalMs)),
+            optimizedImageRenderDurationP95Ms: median(samples.filter((sample) => sample.variant === variant).map((sample) => sample.optimizedImageRenderDurationP95Ms)),
+            projectCardRenderBodiesMs: medianFor("projectCardRenderBodies", "durationMs"),
+            projectCardRenderForcedLayoutMs: medianFor("projectCardRenderBodies", "forcedStyleAndLayoutMs"),
+            projectCardLastRenderToLayoutEffectMs: medianFor("projectCardLastRenderToLayoutEffect", "durationMs"),
+            optimizedImageRenderBodiesMs: medianFor("optimizedImageRenderBodies", "durationMs"),
+            optimizedImageLastRenderToLayoutEffectMs: medianFor("optimizedImageLastRenderToLayoutEffect", "durationMs"),
+            layoutEffectPreGsapMs: medianFor("layoutEffectPreGsap", "durationMs"),
+            scrollTriggerListenerSetupMs: medianFor("scrollTriggerListenerSetup", "durationMs"),
+            gsapSetMs: medianFor("gsapSet", "durationMs"),
+            scrollTriggerTimelineCreationMs: medianFor("scrollTriggerTimelineCreation", "durationMs"),
+            gsapTweenPopulationMs: medianFor("gsapTweenPopulation", "durationMs"),
+            gsapContextTotalMs: medianFor("gsapContextTotal", "durationMs"),
+            gsapContextForcedLayoutMs: medianFor("gsapContextTotal", "forcedStyleAndLayoutMs"),
+            gsapContextCompleteToSwiperConstructionMs: medianFor("gsapContextCompleteToSwiperConstruction", "durationMs"),
             swiperInitializationMs: medianFor("swiperInitialization", "durationMs"),
             coreSwiperConstructionMs: medianFor("coreSwiperConstruction", "durationMs"),
             coreSwiperDeferredWaitMs: medianFor("coreSwiperDeferredWait", "durationMs"),
