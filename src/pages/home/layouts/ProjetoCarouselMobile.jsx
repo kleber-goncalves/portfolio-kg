@@ -225,7 +225,7 @@ function ProjetoCarouselMobile({
             ScrollTrigger.removeEventListener("refresh", handleRefreshComplete);
             ctx.revert();
         };
-    }, [onReady]);
+    }, [onReady, diagnosticVariant, projects.length, useLightweightCards, useSwiper]);
 
     return (
         <div
