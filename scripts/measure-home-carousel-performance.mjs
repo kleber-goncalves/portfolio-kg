@@ -18,7 +18,9 @@ const allowedVariants = new Set([
     "static-lite",
     "card-no-observer",
     "card-no-image-tween",
+    "card-no-image-load-state",
     "card-effects-off",
+    "card-optional-work-off",
 ]);
 for (const variant of variants) {
     assert.ok(allowedVariants.has(variant), "Variante desconhecida: " + variant);
@@ -560,6 +562,8 @@ async function runSample(browser, run, variant) {
             observerSkippedCount: events.filter((event) => event.name === "project-card:observer-skipped").length,
             imageTweenStartCount: events.filter((event) => event.name === "project-card:image-tween-start").length,
             imageTweenSkippedCount: events.filter((event) => event.name === "project-card:image-tween-skipped").length,
+            imageLoadStateUpdateCount: events.filter((event) => event.name === "optimized-image:project-card:load-state-update").length,
+            imageLoadStateSkippedCount: events.filter((event) => event.name === "optimized-image:project-card:load-state-skipped").length,
         };
         const usesRealCards = !["cards-lite", "static-lite"].includes(variant);
         const projectsCount = carouselDomReady.detail.slideCount;
@@ -568,6 +572,9 @@ async function runSample(browser, run, variant) {
 
         assert.equal(cardDiagnostics.observerSetupCount, expectedObserverCount, "Quantidade de observers por cartão inesperada.");
         assert.equal(cardDiagnostics.imageTweenStartCount, expectedImageTweenCount, "Quantidade de tweens de imagem inesperada.");
+        if (["card-no-image-load-state", "card-optional-work-off"].includes(variant)) {
+            assert.equal(cardDiagnostics.imageLoadStateUpdateCount, 0, "O estado interno da imagem não deveria ser atualizado nesta variante.");
+        }
 
         const sample = {
             run,
@@ -620,6 +627,7 @@ async function runSample(browser, run, variant) {
             swipeAdvanced: swipeValidation.advanced ?? null,
             cardObserverSetupCount: cardDiagnostics.observerSetupCount,
             cardImageTweenStartCount: cardDiagnostics.imageTweenStartCount,
+            cardImageLoadStateUpdateCount: cardDiagnostics.imageLoadStateUpdateCount,
             resourceCount: snapshot.resources.length,
             errors: errors.length,
         }));
@@ -704,6 +712,7 @@ const summary = {
             scrollTriggerRefreshExecutionMs: medianFor("scrollTriggerRefreshExecution", "durationMs"),
             cardObserverSetupCount: median(variantSamples.map((sample) => sample.cardDiagnostics.observerSetupCount)),
             cardImageTweenStartCount: median(variantSamples.map((sample) => sample.cardDiagnostics.imageTweenStartCount)),
+            cardImageLoadStateUpdateCount: median(variantSamples.map((sample) => sample.cardDiagnostics.imageLoadStateUpdateCount)),
         }];
     })),
     samples,

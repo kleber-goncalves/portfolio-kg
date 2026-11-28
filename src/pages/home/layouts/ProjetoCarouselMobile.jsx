@@ -24,7 +24,9 @@ const DIAGNOSTIC_VARIANTS = new Set([
     "static-lite",
     "card-no-observer",
     "card-no-image-tween",
+    "card-no-image-load-state",
     "card-effects-off",
+    "card-optional-work-off",
 ]);
 
 const CARD_WIDTH_VIEWPORT_RATIO = 0.89;
@@ -95,8 +97,9 @@ function ProjetoCarouselMobile({
     const useFixedSizing = diagnosticVariant === "fixed-size";
     const useSwiper = !["swiper-off", "static-lite"].includes(diagnosticVariant);
     const useLightweightCards = diagnosticVariant === "cards-lite" || diagnosticVariant === "static-lite";
-    const enableCardVisibilityObserver = !["card-no-observer", "card-effects-off"].includes(diagnosticVariant);
-    const enableCardImageTween = !["card-no-image-tween", "card-effects-off"].includes(diagnosticVariant);
+    const enableCardVisibilityObserver = !["card-no-observer", "card-effects-off", "card-optional-work-off"].includes(diagnosticVariant);
+    const enableCardImageTween = !["card-no-image-tween", "card-effects-off", "card-optional-work-off"].includes(diagnosticVariant);
+    const enableCardImageLoadState = !["card-no-image-load-state", "card-optional-work-off"].includes(diagnosticVariant);
     const predictableSlidesPerView = getPredictableSlidesPerView();
 
     const renderProjectCard = (project) => useLightweightCards ? (
@@ -113,6 +116,7 @@ function ProjetoCarouselMobile({
             github={project.github}
             enableVisibilityObserver={enableCardVisibilityObserver}
             enableImageTween={enableCardImageTween}
+            enableImageLoadState={enableCardImageLoadState}
         />
     );
 
@@ -126,6 +130,7 @@ function ProjetoCarouselMobile({
             lightweightCards: useLightweightCards,
             cardVisibilityObserverEnabled: enableCardVisibilityObserver && !useLightweightCards,
             cardImageTweenEnabled: enableCardImageTween && !useLightweightCards,
+            cardImageLoadStateEnabled: enableCardImageLoadState && !useLightweightCards,
             sizingMode: useFixedSizing ? "numeric-predictable" : useSwiper ? "auto" : "static",
             slidesPerView: useFixedSizing ? predictableSlidesPerView : "auto",
             targetCardWidth: typeof window === "undefined"
@@ -265,6 +270,7 @@ function ProjetoCarouselMobile({
         predictableSlidesPerView,
         enableCardVisibilityObserver,
         enableCardImageTween,
+        enableCardImageLoadState,
     ]);
 
     return (

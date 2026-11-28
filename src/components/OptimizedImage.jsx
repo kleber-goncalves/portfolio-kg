@@ -1,5 +1,6 @@
 import { useState } from "react";
 import imageMetadata from "../generated/imageMetadata.json";
+import { markHomePerformance } from "../utils/homePerformanceAudit";
 
 /**
  * Imagem reutilizável com dimensões reservadas, carregamento configurável,
@@ -48,6 +49,8 @@ export function OptimizedImage({
     imageRef,
     onLoad,
     onError,
+    trackLoadState = true,
+    auditLabel,
     ...props
 }) {
     const metadata = resolveImageMetadata(src);
@@ -67,7 +70,16 @@ export function OptimizedImage({
             : undefined);
 
     const handleLoad = (event) => {
-        setLoadedSrc(resolvedSrc);
+        if (trackLoadState) {
+            setLoadedSrc(resolvedSrc);
+
+            if (auditLabel) {
+                markHomePerformance(`optimized-image:${auditLabel}:load-state-update`);
+            }
+        } else if (auditLabel) {
+            markHomePerformance(`optimized-image:${auditLabel}:load-state-skipped`);
+        }
+
         onLoad?.(event);
     };
 

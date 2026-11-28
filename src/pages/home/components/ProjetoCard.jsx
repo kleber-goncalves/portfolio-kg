@@ -14,6 +14,7 @@ function ProjetoCard({
     github,
     enableVisibilityObserver = true,
     enableImageTween = true,
+    enableImageLoadState = true,
 }) {
     const cardRef = useRef(null);
     const imageRef = useRef(null);
@@ -146,6 +147,8 @@ function ProjetoCard({
                     <OptimizedImage
                         key={imagemSelecionada}
                         imageRef={imageRef}
+                        trackLoadState={enableImageLoadState}
+                        auditLabel="project-card"
                         src={imagemSelecionada}
                         alt={"Captura de tela do projeto " + titulo}
                         width={1600}
