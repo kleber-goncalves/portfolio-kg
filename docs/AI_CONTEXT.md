@@ -398,16 +398,16 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `4e10238b8c54fbd2b50e97e32830bbe9e5f9dbbd`
-- **Data do commit analisado:** 2026-11-28T16:26:42-03:00
-- **Mensagem do commit:** docs(performance): planejar auditoria de fluidez da Home
+- **Commit de código analisado:** `85514aba561e1393fd6393a8978395ea21084444`
+- **Data do commit analisado:** 2026-11-28T16:32:56-03:00
+- **Mensagem do commit:** perf(home): instrumentar montagem do carrossel
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
 - **Dependências de desenvolvimento:** 12
 - **Workflows encontrados:** 18
-- **Scripts de automação encontrados:** 20
+- **Scripts de automação encontrados:** 21
 
 ### Scripts npm
 
@@ -490,6 +490,7 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 - `scripts/generate-seo-routes.mjs`
 - `scripts/lhci-set-experience-mode.cjs`
 - `scripts/measure-desktop-scroll-performance.mjs`
+- `scripts/measure-home-carousel-performance.mjs`
 - `scripts/optimize-project-images.mjs`
 - `scripts/summarize-lighthouse-modes.mjs`
 - `scripts/test-code-splitting.mjs`
@@ -519,13 +520,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `85514ab` | 2026-11-28 | perf(home): instrumentar montagem do carrossel |
+| `dc2c8bd` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `4e10238` | 2026-11-28 | docs(performance): planejar auditoria de fluidez da Home |
 | `711eb68` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `732bb6a` | 2026-11-28 | fix(mobile): manter texto do splash visível |
 | `4b61f12` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `2b00d29` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `d963baf` | 2026-11-28 | perf(seo): preload do retrato na rota Sobre mobile |
-| `16e4430` | 2026-11-28 | perf: antecipar carregamento do logo global |
-| `be10528` | 2026-11-28 | style(mobile): exibir preloader compacto sem animações longas |
 
 <!-- END AUTO-GENERATED SECTION -->
