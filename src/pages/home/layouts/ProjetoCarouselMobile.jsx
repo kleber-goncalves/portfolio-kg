@@ -45,13 +45,15 @@ function getPredictableSlidesPerView() {
 }
 
 function getCarouselDiagnosticVariant() {
+    // O Swiper Core é o caminho padrão no mobile. O wrapper swiper/react
+    // permanece acessível apenas durante auditorias A/B explícitas.
     if (typeof window === "undefined" || !window.__HOME_PERF_AUDIT__) {
-        return "full";
+        return "core-init-next-frame";
     }
 
     const requested = new URLSearchParams(window.location.search).get("perfVariant");
 
-    return DIAGNOSTIC_VARIANTS.has(requested) ? requested : "full";
+    return DIAGNOSTIC_VARIANTS.has(requested) ? requested : "core-init-next-frame";
 }
 
 function LightweightDiagnosticCard({ project }) {

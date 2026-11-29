@@ -1,10 +1,10 @@
 # Plano de auditoria de fluidez da Home
 
-> **Status:** EM EXECUÇÃO — diagnóstico das etapas 2 a 7 concluído; validação física e otimização definitiva pendentes
+> **Status:** IMPLEMENTAÇÃO MOBILE ATUALIZADA — Swiper Core adotado após A/B e validação manual no aparelho; monitoramento de regressões continua
 > **Data de registro:** 28/11/2026
 > **Repositório:** kleber-goncalves/portfolio-kg
 > **Branch de trabalho:** feat/auditoria-multirota
-> **Commit-base verificado para esta rodada:** a664417e01a3b5ca91e7bc65726e5f01556c8b59
+> **Commit-base verificado para esta rodada:** d352d6203ef36258eb2bc9b8d8df74b65e63e6c3
 > **Rota sob análise:** /
 > **Preview de referência:** https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/
 > **Escopo inicial:** Home, com prioridade para a experiência mobile e para a entrada na seção de projetos/carrossel.
@@ -501,11 +501,11 @@ A separação entre o commit/layout React e o Swiper.init() foi testada na Etapa
 
 ## 14. Estado atual e próxima ação
 
-**Estado:** Etapas 2 a 7 de instrumentação e diagnóstico concluídas. A Etapa 15 demonstrou ganho parcial ao separar o commit React da inicialização do Swiper Core. A Etapa 16 apontou que o maior intervalo adicional do modo full ocorre antes do useLayoutEffect do carrossel, no caminho de montagem do wrapper swiper/react e dos seus descendentes; o bloco GSAP/ScrollTrigger permanece praticamente igual entre as variantes.
+**Estado:** etapas de instrumentação e diagnóstico 2 a 7 concluídas. A Etapa 15 separou o commit React da inicialização do Swiper Core; a Etapa 16 isolou as fases e apontou o wrapper swiper/react como contribuinte relevante para o custo adicional de montagem. A validação manual no aparelho, informada pelo usuário em 28/11/2026, foi satisfatória.
 
-**Decisão atual:** nenhuma otimização foi promovida ao fluxo padrão. Sem coletor, a Home continua usando swiper/react. A variante Core permanece diagnóstica e só é selecionada por ?perfAudit=1&perfVariant=core-init-next-frame. Não reduzir durações GSAP, não retirar Coverflow e não remover ScrollTrigger.refresh() com base nestes dados.
+**Decisão atual:** Swiper Core com inicialização adiada passa a ser o caminho mobile padrão. O wrapper swiper/react fica disponível exclusivamente para auditorias A/B explícitas, por exemplo ?perfAudit=1&perfVariant=full. Preservados Coverflow, os seis cartões, os efeitos GSAP, scrub, contador, som e ScrollTrigger.refresh(). Não reduzir animações nem remover recursos visuais.
 
-**Próxima ação:** validar full e core-init-next-frame em aparelho físico, verificando entrada visual, primeira pintura, swipe/arrasto, centralização, Coverflow, indicador/contador, redimensionamento/orientação e ausência de flash ou salto de layout. Se a paridade visual e funcional for confirmada, avaliar usar Swiper Core diretamente na implementação mobile, mantendo o comportamento e a animação. Só então preparar a alteração definitiva e repetir as medições em dispositivo real.
+**Próxima ação:** monitorar a versão Core no uso real e repetir as medições de fluidez e as verificações globais das quatro rotas após a alteração. Se surgir regressão, comparar novamente com a variante full sem reverter preventivamente os efeitos visuais.
 
 main e dev continuam fora do escopo. Não houve merge nem PR.
 
@@ -583,7 +583,7 @@ Assim, o experimento não prova que toda a pausa percebida foi removida, nem aut
 - git diff --check: PASS.
 - Nenhuma alteração em package.json/lockfile; Playwright e dependências Linux foram instalados apenas no sandbox de auditoria.
 
-**Decisão:** manter a variante Core como ferramenta temporária de auditoria. Não promover para o caminho normal, não reduzir animações e não remover GSAP/ScrollTrigger. A próxima investigação deve decompor o Long Animation Frame do bundle principal antes de decidir uma otimização definitiva.
+**Decisão registrada ao fim da Etapa 15 (antes da decomposição da Etapa 16 e da validação manual):** manter a variante Core apenas como ferramenta diagnóstica até completar a investigação. Essa decisão foi supersedida pelas Etapas 16 e 17; o estado vigente é Core como caminho mobile padrão, com swiper/react reservado ao A/B explícito. Não reduzir animações nem remover GSAP/ScrollTrigger.
 
 
 ## 16. Execução da Etapa 7 — decomposição do commit React, GSAP e ScrollTrigger (28/11/2026)
@@ -654,4 +654,35 @@ Essa atribuição reforça que o trabalho caro está no callback do bundle princ
 - git diff --check: PASS.
 - Em todas as seis execuções, os seis slides foram renderizados, os gestos avançaram e não houve erros JavaScript.
 
-**Decisão:** manter core-init-next-frame apenas como variante diagnóstica. A próxima validação deve ocorrer em aparelho físico, com comparação visual e tátil. Ainda não alterar a implementação padrão nem remover GSAP/ScrollTrigger.
+**Decisão registrada ao fim da Etapa 16 (antes da validação manual):** manter core-init-next-frame apenas como variante diagnóstica até comparar visualmente no aparelho físico. Essa decisão foi posteriormente atualizada pela Etapa 17, depois que o usuário realizou os testes na preview e informou resultado satisfatório. A decisão vigente é adotar Swiper Core como padrão mobile; consulte a seção 17.
+
+
+## 17. Promoção do Swiper Core para o fluxo mobile padrão (28/11/2026)
+
+### 17.1 Validação manual no aparelho
+
+Após a disponibilização da variante core-init-next-frame na preview, o usuário realizou os próprios testes no aparelho e informou resultado satisfatório. A validação manual foi considerada suficiente para promover o fluxo, mantendo a instrumentação A/B para comparação futura.
+
+**Limite do registro:** não foi fornecido um relatório numérico do aparelho (FPS, modelo, versão do navegador ou gravação); portanto, o resultado é registrado como validação funcional/visual informada pelo usuário, não como benchmark quantitativo independente.
+
+### 17.2 Alteração aplicada
+
+A função getCarouselDiagnosticVariant agora seleciona core-init-next-frame quando não existe coletor de auditoria. O mesmo padrão é usado como fallback se a auditoria estiver ativa sem um perfVariant válido.
+
+- A navegação normal monta os slides com React, constrói Swiper Core com init:false e inicializa após a oportunidade de pintura já validada.
+- O modo swiper/react é mantido para A/B explícito com ?perfAudit=1&perfVariant=full.
+- Os demais perfVariants diagnósticos permanecem disponíveis somente quando o coletor de auditoria está ativo.
+- O markup, a largura dos slides, o Coverflow, a centralização, o espaço entre slides, a velocidade de 500 ms, os gestos, o contador, o som e a sequência GSAP/ScrollTrigger foram preservados.
+- Não houve alteração de main ou dev.
+
+### 17.3 Verificações técnicas
+
+- npm run build: PASS; geradas as quatro rotas SEO.
+- npm run lint: 0 erros; permanecem 4 avisos preexistentes de dependências de Hooks em MenuDesktop.jsx, MenuMobile.jsx, logoLoop.jsx e MinhaTrajetoria.jsx.
+- npm test: 66/66 testes em 6 arquivos PASS.
+- git diff --check: PASS.
+- Smoke Playwright local, viewport 390×844 e DPR 3: visitante sem parâmetros selecionou core-init-next-frame; os modos explícitos full e core-init-next-frame também foram selecionados corretamente. Nas três variantes, seis slides foram montados, o Swiper foi inicializado, a classe Coverflow estava presente, a largura dos slides ficou em ~347,09 px (89vw) e não houve erros JavaScript.
+- A/B pós-promoção em uma execução por variante confirmou o funcionamento dos dois modos. Essa amostra única é smoke test, não deve ser comparada como novo benchmark estatístico.
+- A validação manual no aparelho foi realizada pelo usuário na preview antes desta promoção. A nova implantação Preview da branch ainda será a confirmação integrada da alteração padrão.
+
+**Decisão:** Swiper Core é o fluxo mobile padrão. swiper/react permanece apenas como controle experimental A/B; não deve ser selecionado para visitantes sem auditoria.

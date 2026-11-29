@@ -30,20 +30,15 @@
 
 ### Auditoria de fluidez pós-separação — Home (28/11/2026)
 
-- **Escopo:** fluidez da Home após o preloader, principalmente mobile; preservar identidade visual, Coverflow, GSAP e ScrollTrigger.
-- **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md, com protocolo e resultados das etapas 2 a 7.
+- **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md — etapas 2 a 7 de diagnóstico e etapa 17 de promoção do Swiper Core.
 - **Branch:** feat/auditoria-multirota. Não alterar main/dev; sem merge ou PR sem pedido explícito.
 - **PageSpeed informado em 28/11/2026:** mobile Performance 93, Accessibility 100, Best Practices 100, SEO 100; FCP 1,5 s, LCP 3,2 s, TBT 0 ms, CLS 0, Speed Index 2,5 s. Isso mede carregamento, não fluidez durante rolagem.
-- **Instrumentação:** homePerformanceAudit.js só encaminha marcadores quando há coletor. scripts/measure-home-carousel-performance.mjs injeta o coletor com ?perfAudit=1 e grava JSON em artifacts/home-carousel-performance/.
-- **Etapas 2–5:** instrumentação das fases de carregamento, DOM, Swiper, refresh e Long Animation Frames; testes anteriores não justificaram remover Coverflow, observers, tweens de cartões ou OptimizedImage.
-- **Etapa 6 — React commit vs Swiper Core:** variante temporária core-init-next-frame monta os mesmos seis slides e inicializa Swiper Core após uma oportunidade de pintura. A/B alternado (3 execuções por variante): init 44,0/21,7 ms; forced layout 57,2/34,6 ms; P99 116,6/50,0 ms; Long Task continuou 1 por janela. Build PASS e 66/66 testes.
-- **Etapa 7 — decomposição de fases:** instrumentados os renders de ProjetoCard e OptimizedImage, a passagem até o useLayoutEffect, gsap.context, gsap.set, criação de timeline/ScrollTrigger, população dos tweens e refresh.
-- **A/B full/Core (3 execuções por variante, 390×844, DPR 3, CPU 4×, 150 ms de latência):** medianas Full/Core: janela forced layout 56,1/35,3 ms; P99 116,7/66,5 ms; último render de cartão até useLayoutEffect 67,1/38,5 ms; último render de imagem até useLayoutEffect 67,0/37,4 ms; GSAP context 14,5/14,2 ms; gsap.set 9,1/9,0 ms; criação timeline/ScrollTrigger 4,1/4,0 ms; refresh 2,6/2,9 ms; init Swiper 42,2/20,1 ms. Long Task permaneceu em 1 por janela.
-- **Atribuição:** os frames longos incluem MessagePort.onmessage do bundle principal (index-*.js), invocador usado pelo scheduler para performWorkUntilDeadline. Script de aplicação registrou ~49–69 ms de forced layout no Full e ~32–39 ms no Core; callback GSAP separada teve ~5 ms e ~0,1–0,3 ms de forced layout. O Long Animation Frame não distribui forced layout com precisão entre os marcadores internos.
-- **Interpretação:** o maior intervalo adicional está entre o render dos cartões/imagens e o useLayoutEffect pai, e diminui no Core; o tempo de GSAP/ScrollTrigger fica praticamente igual. Isso aponta para custo do wrapper swiper/react e sua montagem integrada ao ciclo React como contribuinte relevante, não para a duração da animação GSAP. Uma Long Task ainda permanece.
-- **Integridade:** seis cartões e seis imagens nas amostras; gestos passaram, geometria preservada, zero erros JS. Build PASS, ESLint 0 erros e 4 avisos preexistentes, npm test 66/66 PASS.
-- **Estado do código:** Core é somente diagnóstico (?perfAudit=1&perfVariant=core-init-next-frame). Sem coletor, full continua usando swiper/react. Não reduzir animações nem remover ScrollTrigger.refresh().
-- **Próxima ação:** validar full e Core em aparelho físico (primeira pintura, ausência de flash/salto, swipe, Coverflow, contador e redimensionamento). Só depois decidir se o mobile pode adotar Swiper Core diretamente.
+- **Diagnóstico A/B:** o wrapper swiper/react foi associado a custo adicional na montagem. Medianas Full/Core (3 execuções por variante): forced layout 56,1/35,3 ms; P99 116,7/66,5 ms; última imagem até useLayoutEffect 67,0/37,4 ms; GSAP context 14,5/14,2 ms; init Swiper 42,2/20,1 ms. Long Task permaneceu em 1 por janela.
+- **Preservação visual:** os seis cartões, imagens, Coverflow, centralização, gestos, contador, som, GSAP, scrub e ScrollTrigger.refresh() foram mantidos. Callback React Scheduler/MessagePort concentrou a maior parte do forced layout observado; não reduzir animações.
+- **Validação no aparelho:** usuário informou que realizou os testes da variante Core na preview e que o resultado ficou bom. Não há métrica quantitativa independente do aparelho.
+- **Implementação atual:** Swiper Core com init adiado após a oportunidade de pintura é o caminho padrão em src/pages/home/layouts/ProjetoCarouselMobile.jsx. swiper/react permanece somente como variante de auditoria A/B explícita: ?perfAudit=1&perfVariant=full.
+- **Verificações locais após a promoção:** build PASS, lint 0 erros (4 avisos preexistentes), 66/66 testes e diff check PASS. Smoke Playwright sem parâmetro confirmou Core padrão; testes explícitos full/Core mantiveram seis slides, Coverflow e zero erros. Preview Vercel da alteração padrão ainda deve ser confirmado.
+- **Próxima atividade:** monitorar Core no fluxo normal e continuar a validação de performance, SEO, acessibilidade e UI/UX nas quatro rotas. main e dev não foram alteradas.
 
 ### Implementado no código analisado
 
