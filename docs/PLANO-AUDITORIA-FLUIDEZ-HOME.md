@@ -1,13 +1,13 @@
 # Plano de auditoria de fluidez da Home
 
-> **Status:** IMPLEMENTAÇÃO MOBILE ATUALIZADA — Swiper Core adotado após A/B e validação manual no aparelho; monitoramento de regressões continua
-> **Data de registro:** 28/11/2026
+> **Status:** AUDITORIA INTEGRAL EXECUTADA — Swiper Core confirmado por A/B; Hero/Stack mobile permanece em investigação
+> **Data de registro:** 30/11/2026
 > **Repositório:** kleber-goncalves/portfolio-kg
 > **Branch de trabalho:** feat/auditoria-multirota
-> **Commit-base verificado para esta rodada:** d352d6203ef36258eb2bc9b8d8df74b65e63e6c3
+> **Commit-base verificado para esta rodada:** 7b2a70355c7e9872ad7d79c1dd4a4e3bd7bfeff4
 > **Rota sob análise:** /
-> **Preview de referência:** https://portfolio-jfap511ch-kleber-goncalves-s-projects.vercel.app/
-> **Escopo inicial:** Home, com prioridade para a experiência mobile e para a entrada na seção de projetos/carrossel.
+> **Preview de referência:** https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/
+> **Escopo desta rodada:** percurso integral da Home após a saída do preloader, mobile e desktop, com recorte por Hero/Stack, Projetos e footer.
 
 ## 1. Objetivo
 
@@ -686,3 +686,81 @@ A função getCarouselDiagnosticVariant agora seleciona core-init-next-frame qua
 - A validação manual no aparelho foi realizada pelo usuário na preview antes desta promoção. A nova implantação Preview da branch ainda será a confirmação integrada da alteração padrão.
 
 **Decisão:** Swiper Core é o fluxo mobile padrão. swiper/react permanece apenas como controle experimental A/B; não deve ser selecionado para visitantes sem auditoria.
+
+
+## 18. Auditoria integral pós-preloader — Home (30/11/2026)
+
+### 18.1 Protocolo e ambiente
+
+A auditoria percorreu a Home inteira após a remoção do preloader, incluindo Hero/Stack, Projetos e footer. O objetivo foi separar a fluidez da montagem do carrossel da experiência de rolagem nas demais partes da página.
+
+- **Preview:** https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/
+- **Branch:** feat/auditoria-multirota; HEAD analisado 7b2a70355c7e9872ad7d79c1dd4a4e3bd7bfeff4 (snapshot de documentação; código da aplicação permanece no commit 2ac7cebe4b2fa56237ed6b8b9803a3c65c390b29).
+- **Mobile:** viewport 390×844, DPR 3, CPU 4×, latência 150 ms, download 200 KiB/s e upload 96 KiB/s. Três percursos completos com gestos verticais touch simulados por Chromium/CDP.
+- **Desktop:** viewport 1440×900, DPR 1, CPU sem throttling artificial e rede sem throttling. Três percursos completos com rolagem.
+- A coleta de frames começou depois da saída do preloader e de uma espera de estabilização de 800 ms. As medianas abaixo são de três execuções em navegador automatizado; não são medições de FPS de um aparelho físico.
+- O scroll chegou ao fim da página em 3/3 execuções mobile e 3/3 desktop. A altura final mobile foi 3.044 px; a altura final desktop foi verificada em cada execução, sem falha de navegação.
+
+### 18.2 Resultados por seção
+
+Intervalo entre callbacks de requestAnimationFrame; menor é melhor. P95 representa a experiência predominante e P99 expõe os picos raros.
+
+| Ambiente / seção | P95 | P99 | Maior intervalo observado (mediana) |
+|---|---:|---:|---:|
+| Mobile — página inteira | 16,8 ms | 33,4 ms | 116,6 ms |
+| Mobile — Hero/Stack | 16,8 ms | 66,6 ms | 116,6 ms |
+| Mobile — Projetos | 16,8 ms | 33,3 ms | 33,4 ms |
+| Mobile — footer | 16,8 ms | 16,8 ms | 33,4 ms |
+| Desktop — página inteira | 16,8 ms | 33,3 ms | 33,4 ms |
+| Desktop — Hero/Stack | 16,8 ms | 33,4 ms | 33,4 ms |
+| Desktop — Projetos | 16,7 ms | 16,8 ms | 16,8 ms |
+| Desktop — footer | 16,8 ms | 16,8 ms | 33,3 ms |
+
+**Leitura:** o P95 permanece próximo de um quadro de 60 Hz nas duas plataformas. No mobile, porém, o P99 do Hero/Stack sobe para 66,6 ms e há picos acima de 100 ms. Projetos e footer permanecem mais estáveis. Isso indica que o principal foco remanescente não é a montagem do carrossel, mas o trecho Hero/Stack no mobile.
+
+### 18.3 Long Tasks, Long Animation Frames e estabilidade
+
+- **Mobile:** mediana de 4 Long Tasks por percurso, maior tarefa mediana de 70 ms; mediana de 5 Long Animation Frames, com P95 e máximo medianos de 105,9 ms.
+- Nos três maiores Long Animation Frames armazenados por execução, os scripts do bundle principal index-*.js concentraram a maior parte dos tempos e do forced style/layout. Também apareceram scripts de ProjetoCarouselMobile, GSAP e Footer. A soma mediana do forced style/layout reportado nos scripts desses três frames foi 102,5 ms.
+- **Limite de atribuição:** esses dados identificam trabalho síncrono do bundle principal e leituras/recalculos de layout na janela dos frames longos, mas não provam que um componente isolado seja a causa. O navegador não fornece uma atribuição completa de cada leitura geométrica aos marcadores React/GSAP.
+- **Desktop:** nenhuma Long Task foi observada nos três percursos; houve uma Long Animation Frame mediana, com máximo mediano de 50 ms.
+- CLS observado: 0 nas três execuções de cada viewport.
+- Não houve erro JavaScript, falha de requisição nem overflow horizontal em nenhum dos seis percursos.
+- **Imagens mobile:** 10 elementos encontrados, 6 carregados e nenhum quebrado. Quatro imagens de cartões fora da área visível continuaram sem src selecionado, comportamento compatível com o carregamento diferido; não foram classificadas como falhas.
+- **Imagens desktop:** 9/9 carregadas, sem falhas.
+- O Swiper mobile inicializou seis slides em 3/3 execuções. No desktop, a versão de layout não usa o Swiper mobile; a ausência dessa instância é esperada.
+
+### 18.4 Revalidação A/B do carrossel no preview
+
+Foi repetido o A/B no mesmo preview, com três execuções por variante, ordem intercalada e condições mobile 390×844, DPR 3, CPU 4×, latência 150 ms e download de 200 KiB/s.
+
+| Métrica (mediana) | swiper/react (Full) | Swiper Core |
+|---|---:|---:|
+| Projetos até carrossel pronto | 1.268,5 ms | 1.221,6 ms |
+| Inicialização do Swiper | 44,3 ms | 23,0 ms |
+| Forced style/layout na montagem | 56,2 ms | 38,9 ms |
+| P95 de frame na janela de montagem | 16,7 ms | 16,8 ms |
+| P99 de frame na janela de montagem | 116,7 ms | 50,1 ms |
+| Frames acima de 20 ms | 1 | 2 |
+| Long Tasks na janela da montagem | 1 | 1 |
+
+A variante Core reduziu a inicialização em aproximadamente 48%, o forced style/layout em aproximadamente 31%, o P99 em aproximadamente 57% e o tempo até o carrossel ficar pronto em aproximadamente 47 ms. O P95 ficou praticamente igual; a contagem de frames acima de 20 ms variou em números absolutos muito pequenos (1 contra 2), e uma Long Task permaneceu em ambas.
+
+**Decisão:** manter Swiper Core como padrão mobile. A comparação atual reforça a decisão da Etapa 17, sem afirmar que o carrossel eliminou todos os picos do percurso completo.
+
+### 18.5 Hipótese remanescente e limites
+
+O código de SeclogsMobile.jsx contém três faixas LogoLoop, cada uma com animação própria por requestAnimationFrame, além de timelines GSAP/ScrollTrigger. As faixas já usam pauseDuringScroll, mas sua contribuição para os picos do Hero/Stack ainda não foi isolada de forma confiável.
+
+Uma tentativa adicional de A/B pausando apenas o movimento das faixas não foi concluída pelo ambiente temporário e, portanto, **não entra nas conclusões**. Não se deve atribuir a causa às LogoLoop, ao GSAP, ao Lenis ou ao próprio React sem novo teste controlado.
+
+A otimização de entrega de imagem estimada pelo PageSpeed em aproximadamente 14,4 KiB para a captura do GTA VI continua sendo uma oportunidade separada. Ela não foi alterada nesta rodada e não explica, por si só, os picos de frame observados durante a rolagem.
+
+### 18.6 Estado e próximos passos
+
+- **Carrossel mobile:** melhoria confirmada por A/B e validação funcional/visual informada pelo usuário em aparelho físico. Core permanece padrão no preview.
+- **Home inteira:** auditoria automatizada concluída, mas a fluidez total ainda não pode ser declarada resolvida. O Hero/Stack mobile é o foco remanescente.
+- **Próxima investigação:** isolar o custo das três LogoLoop e dos ScrollTrigger de SeclogsMobile sem remover a identidade visual; medir antes/depois no mesmo percurso.
+- **Validação física pendente:** repetir o percurso completo no aparelho do usuário após eventual otimização. O teste automatizado em Chromium não substitui essa etapa.
+- **Oportunidade separada:** revisar a imagem GTA VI e o dimensionamento responsivo para endereçar a economia estimada de 14,4 KiB.
+- Nenhum código de aplicação foi alterado nesta rodada de auditoria. Não houve merge, PR ou alteração de main/dev.
