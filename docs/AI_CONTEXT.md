@@ -28,16 +28,21 @@
 
 ## 3. Estado atual versus plano futuro
 
-### Auditoria de fluidez pós-separação — Home (28/11/2026)
+### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
 
-- **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md — etapas 2 a 7 de diagnóstico e etapa 17 de promoção do Swiper Core.
+- **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md — etapas 2 a 7 de diagnóstico, etapa 17 de promoção do Swiper Core e etapa 18 de auditoria integral pós-preloader.
 - **Branch:** feat/auditoria-multirota. Não alterar main/dev; sem merge ou PR sem pedido explícito.
 - **PageSpeed informado em 28/11/2026:** mobile Performance 93, Accessibility 100, Best Practices 100, SEO 100; FCP 1,5 s, LCP 3,2 s, TBT 0 ms, CLS 0, Speed Index 2,5 s. Isso mede carregamento, não fluidez durante rolagem.
 - **Diagnóstico A/B:** o wrapper swiper/react foi associado a custo adicional na montagem. Medianas Full/Core (3 execuções por variante): forced layout 56,1/35,3 ms; P99 116,7/66,5 ms; última imagem até useLayoutEffect 67,0/37,4 ms; GSAP context 14,5/14,2 ms; init Swiper 42,2/20,1 ms. Long Task permaneceu em 1 por janela.
 - **Preservação visual:** os seis cartões, imagens, Coverflow, centralização, gestos, contador, som, GSAP, scrub e ScrollTrigger.refresh() foram mantidos. Callback React Scheduler/MessagePort concentrou a maior parte do forced layout observado; não reduzir animações.
 - **Validação no aparelho:** usuário informou que realizou os testes da variante Core na preview e que o resultado ficou bom. Não há métrica quantitativa independente do aparelho.
 - **Implementação atual:** Swiper Core com init adiado após a oportunidade de pintura é o caminho padrão em src/pages/home/layouts/ProjetoCarouselMobile.jsx. swiper/react permanece somente como variante de auditoria A/B explícita: ?perfAudit=1&perfVariant=full.
-- **Verificações locais após a promoção:** build PASS, lint 0 erros (4 avisos preexistentes), 66/66 testes e diff check PASS. Smoke Playwright sem parâmetro confirmou Core padrão; testes explícitos full/Core mantiveram seis slides, Coverflow e zero erros. Preview Vercel da alteração padrão ainda deve ser confirmado.
+- **Revalidação A/B (30/11/2026):** três execuções por variante, intercaladas. Full/Core: init 44,3/23,0 ms; forced layout 56,2/38,9 ms; P99 na montagem 116,7/50,1 ms; projetos até pronto 1.268,5/1.221,6 ms. Manter Core como padrão mobile.
+- **Auditoria integral mobile/desktop (30/11/2026):** três percursos completos pós-preloader por viewport no preview. Mobile 390×844/DPR3/CPU4×/rede 150 ms e 200 KiB/s: P95 geral 16,8 ms, P99 33,4 ms; Hero/Stack P99 66,6 ms e picos até 116,6 ms; Projetos P99 33,3 ms; footer P99 16,8 ms. Desktop 1440×900 sem throttling: P95 16,8 ms, P99 33,3 ms, sem Long Tasks. Sem CLS, erros JS, falhas de requisição ou overflow horizontal. Seis slides Core em 3/3 percursos mobile.
+- **Estado real:** a montagem do carrossel melhorou; a Home inteira ainda não está declarada resolvida. Os picos do mobile estão concentrados no Hero/Stack. Três LogoLoop e GSAP/ScrollTrigger de SeclogsMobile são candidatos a investigar, não causas comprovadas. O A/B isolando as LogoLoop não foi concluído e não serve como evidência.
+- **Pendências:** isolar custo de LogoLoop/ScrollTrigger e repetir teste físico completo no aparelho; revisar separadamente a economia PageSpeed de aproximadamente 14,4 KiB na imagem do GTA VI. Nenhum código de aplicação, main ou dev foi alterado nesta rodada; sem PR/merge.
+- **Verificações locais após a promoção:** build PASS, lint 0 erros (4 avisos preexistentes), 66/66 testes e diff check PASS. Smoke Playwright sem parâmetro confirmou Core padrão; testes explícitos full/Core mantiveram seis slides, Coverflow e zero erros.
+- **Preview Vercel:** deployment dpl_DHe3EXewzB3MyWazQgcZj3sJWTut ficou READY em https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/, branch feat/auditoria-multirota. Código da aplicação no commit 2ac7cebe; HEAD documental analisado 7b2a703.
 - **Próxima atividade:** monitorar Core no fluxo normal e continuar a validação de performance, SEO, acessibilidade e UI/UX nas quatro rotas. main e dev não foram alteradas.
 
 ### Implementado no código analisado
