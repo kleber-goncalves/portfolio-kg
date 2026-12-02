@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `180de16368e21f9010c90c41f595b6c851078b2f`
-- **Data do commit analisado:** 2026-11-30T15:28:46-03:00
-- **Mensagem do commit:** docs(ai-context): atualizar estado da auditoria Home
+- **Commit de código analisado:** `57adf79e6ce9548c242cdc368279d38d1c368945`
+- **Data do commit analisado:** 2026-11-30T18:29:07Z
+- **Mensagem do commit:** docs(ai-context): atualizar snapshot automaticamente
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `57adf79` | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
+| `083790a` | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `180de16` | 2026-11-30 | docs(ai-context): atualizar estado da auditoria Home |
 | `1db8eec` | 2026-11-30 | docs(perf): registrar auditoria integral da Home |
 | `7b2a703` | 2026-11-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `2ac7ceb` | 2026-11-28 | perf(home): make Swiper Core the mobile default |
 | `d352d62` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `669e02b` | 2026-11-28 | perf(home): decompor fase React e GSAP no carrossel |
-| `a664417` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `6a3b9a6` | 2026-11-28 | perf(home): separar init do Swiper para auditoria |
 
 <!-- END AUTO-GENERATED SECTION -->
