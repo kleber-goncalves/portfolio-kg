@@ -1,6 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { markHomePerformance } from "../../../utils/homePerformanceAudit";
 
-const Projetos = lazy(() => import("../layouts/ProjetosTeste2"));
+const Projetos = lazy(() => {
+    markHomePerformance("projects:module-import-start");
+
+    return import("../layouts/ProjetosTeste2").then((module) => {
+        markHomePerformance("projects:module-import-resolved");
+        return module;
+    });
+});
 
 const PREFETCH_MARGIN = "1000px 0px";
 
@@ -68,6 +76,9 @@ function DeferredProjects({ experienceMode = "full" }) {
                 if (!entries.some((entry) => entry.isIntersecting)) return;
 
                 // Desconecta antes de solicitar o bloco para evitar disparos repetidos.
+                markHomePerformance("projects:intersection", {
+                    rootMargin: PREFETCH_MARGIN,
+                });
                 observer.disconnect();
                 setDeveCarregar(true);
             },
@@ -83,6 +94,7 @@ function DeferredProjects({ experienceMode = "full" }) {
     }, [deveCarregar]);
 
     const handleReady = useCallback(() => {
+        markHomePerformance("projects:section-ready");
         setPronto(true);
     }, []);
 

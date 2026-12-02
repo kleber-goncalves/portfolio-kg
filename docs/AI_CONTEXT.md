@@ -28,6 +28,23 @@
 
 ## 3. Estado atual versus plano futuro
 
+### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
+
+- **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md — etapas 2 a 7 de diagnóstico, etapa 17 de promoção do Swiper Core e etapa 18 de auditoria integral pós-preloader.
+- **Branch:** feat/auditoria-multirota. Não alterar main/dev; sem merge ou PR sem pedido explícito.
+- **PageSpeed informado em 28/11/2026:** mobile Performance 93, Accessibility 100, Best Practices 100, SEO 100; FCP 1,5 s, LCP 3,2 s, TBT 0 ms, CLS 0, Speed Index 2,5 s. Isso mede carregamento, não fluidez durante rolagem.
+- **Diagnóstico A/B:** o wrapper swiper/react foi associado a custo adicional na montagem. Medianas Full/Core (3 execuções por variante): forced layout 56,1/35,3 ms; P99 116,7/66,5 ms; última imagem até useLayoutEffect 67,0/37,4 ms; GSAP context 14,5/14,2 ms; init Swiper 42,2/20,1 ms. Long Task permaneceu em 1 por janela.
+- **Preservação visual:** os seis cartões, imagens, Coverflow, centralização, gestos, contador, som, GSAP, scrub e ScrollTrigger.refresh() foram mantidos. Callback React Scheduler/MessagePort concentrou a maior parte do forced layout observado; não reduzir animações.
+- **Validação no aparelho:** usuário informou que realizou os testes da variante Core na preview e que o resultado ficou bom. Não há métrica quantitativa independente do aparelho.
+- **Implementação atual:** Swiper Core com init adiado após a oportunidade de pintura é o caminho padrão em src/pages/home/layouts/ProjetoCarouselMobile.jsx. swiper/react permanece somente como variante de auditoria A/B explícita: ?perfAudit=1&perfVariant=full.
+- **Revalidação A/B (30/11/2026):** três execuções por variante, intercaladas. Full/Core: init 44,3/23,0 ms; forced layout 56,2/38,9 ms; P99 na montagem 116,7/50,1 ms; projetos até pronto 1.268,5/1.221,6 ms. Manter Core como padrão mobile.
+- **Auditoria integral mobile/desktop (30/11/2026):** três percursos completos pós-preloader por viewport no preview. Mobile 390×844/DPR3/CPU4×/rede 150 ms e 200 KiB/s: P95 geral 16,8 ms, P99 33,4 ms; Hero/Stack P99 66,6 ms e picos até 116,6 ms; Projetos P99 33,3 ms; footer P99 16,8 ms. Desktop 1440×900 sem throttling: P95 16,8 ms, P99 33,3 ms, sem Long Tasks. Sem CLS, erros JS, falhas de requisição ou overflow horizontal. Seis slides Core em 3/3 percursos mobile.
+- **Estado real:** a montagem do carrossel melhorou; a Home inteira ainda não está declarada resolvida. Os picos do mobile estão concentrados no Hero/Stack. Três LogoLoop e GSAP/ScrollTrigger de SeclogsMobile são candidatos a investigar, não causas comprovadas. O A/B isolando as LogoLoop não foi concluído e não serve como evidência.
+- **Pendências:** isolar custo de LogoLoop/ScrollTrigger e repetir teste físico completo no aparelho; revisar separadamente a economia PageSpeed de aproximadamente 14,4 KiB na imagem do GTA VI. Nenhum código de aplicação, main ou dev foi alterado nesta rodada; sem PR/merge.
+- **Verificações locais após a promoção:** build PASS, lint 0 erros (4 avisos preexistentes), 66/66 testes e diff check PASS. Smoke Playwright sem parâmetro confirmou Core padrão; testes explícitos full/Core mantiveram seis slides, Coverflow e zero erros.
+- **Preview Vercel:** deployment dpl_DHe3EXewzB3MyWazQgcZj3sJWTut ficou READY em https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/, branch feat/auditoria-multirota. Código da aplicação no commit 2ac7cebe; HEAD documental analisado 7b2a703.
+- **Próxima atividade:** monitorar Core no fluxo normal e continuar a validação de performance, SEO, acessibilidade e UI/UX nas quatro rotas. main e dev não foram alteradas.
+
 ### Implementado no código analisado
 
 - Hero com apresentações distintas para desktop e mobile.
@@ -382,16 +399,16 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3cca519284b7515df817ed5dfef414a4e91d8cf8`
-- **Data do commit analisado:** 2026-11-25T15:23:21-03:00
-- **Mensagem do commit:** refatorar: simplificar a renderização do componente RouteFallback e otimizar a lógica de transição de rotas
-- **Branch de referência desta execução:** dev
+- **Commit de código analisado:** `180de16368e21f9010c90c41f595b6c851078b2f`
+- **Data do commit analisado:** 2026-11-30T15:28:46-03:00
+- **Mensagem do commit:** docs(ai-context): atualizar estado da auditoria Home
+- **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
 - **Dependências de desenvolvimento:** 12
-- **Workflows encontrados:** 17
-- **Scripts de automação encontrados:** 19
+- **Workflows encontrados:** 18
+- **Scripts de automação encontrados:** 21
 
 ### Scripts npm
 
@@ -451,13 +468,14 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 - `.github/workflows/analyze-js-runtime-coverage.yml` — Analyze Unused JavaScript
 - `.github/workflows/desktop-scroll-performance.yml` — Desktop Scroll Interaction Performance
 - `.github/workflows/lighthouse-experience-modes.yml` — Lighthouse Experience Mode Comparison
-- `.github/workflows/lighthouse-performance.yml` — Lighthouse Performance
+- `.github/workflows/lighthouse-performance.yml` — Lighthouse Performance Route Matrix
 - `.github/workflows/logo-loop-performance.yml` — LogoLoop Visibility Performance
 - `.github/workflows/menu-desktop-reduced.yml` — Menu Desktop Reduced Visibility
 - `.github/workflows/menu-mobile-overlay.yml` — Menu Mobile Overlay And Scroll Lock
 - `.github/workflows/minha-trajetoria-scroll.yml` — Minha Trajetoria Scroll Progress
 - `.github/workflows/mobile-ui-sfx-slider.yml` — Mobile UI Sound Interactions
 - `.github/workflows/optimize-project-images.yml` — Optimize project images
+- `.github/workflows/route-uiux-audit.yml` — Route UI UX Audit
 - `.github/workflows/socials-panel-performance.yml` — Socials Panel First Open Performance
 - `.github/workflows/test-code-splitting.yml` — Deferred Section and Project Code Splitting
 - `.github/workflows/ui-sfx-refresh.yml` — UI Sound Preference and Refresh
@@ -468,10 +486,12 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 - `scripts/analyze-js-bundle.mjs`
 - `scripts/analyze-js-runtime-coverage.mjs`
 - `scripts/audit-accessibility-seo.mjs`
+- `scripts/audit-route-uiux.mjs`
 - `scripts/check-reduced-mode-scroll.mjs`
 - `scripts/generate-seo-routes.mjs`
 - `scripts/lhci-set-experience-mode.cjs`
 - `scripts/measure-desktop-scroll-performance.mjs`
+- `scripts/measure-home-carousel-performance.mjs`
 - `scripts/optimize-project-images.mjs`
 - `scripts/summarize-lighthouse-modes.mjs`
 - `scripts/test-code-splitting.mjs`
@@ -501,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `3cca519` | 2026-11-25 | refatorar: simplificar a renderização do componente RouteFallback e otimizar a lógica de transição de rotas |
-| `1849a8b` | 2026-11-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `b93eab6` | 2026-11-25 | Merge pull request #37 from kleber-goncalves/feat/separacao-paginas |
-| `fe7af1c` | 2026-11-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `b070dd0` | 2026-11-25 | docs(architecture): registrar revisão do PR de integração |
-| `7565c70` | 2026-11-25 | docs(ai-context): atualizar snapshot do pull request |
-| `b95ec3c` | 2026-11-07 | docs(ai-context): atualizar snapshot automaticamente |
-| `cb3d77f` | 2026-11-07 | docs(architecture): registrar validação final da reorganização |
+| `180de16` | 2026-11-30 | docs(ai-context): atualizar estado da auditoria Home |
+| `1db8eec` | 2026-11-30 | docs(perf): registrar auditoria integral da Home |
+| `7b2a703` | 2026-11-29 | docs(ai-context): atualizar snapshot automaticamente |
+| `2ac7ceb` | 2026-11-28 | perf(home): make Swiper Core the mobile default |
+| `d352d62` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
+| `669e02b` | 2026-11-28 | perf(home): decompor fase React e GSAP no carrossel |
+| `a664417` | 2026-11-28 | docs(ai-context): atualizar snapshot automaticamente |
+| `6a3b9a6` | 2026-11-28 | perf(home): separar init do Swiper para auditoria |
 
 <!-- END AUTO-GENERATED SECTION -->
