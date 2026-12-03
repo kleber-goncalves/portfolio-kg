@@ -380,7 +380,7 @@ async function auditProjectInteractions(browser, viewport) {
 
         const filterButtons = page.locator('[aria-label="Filtrar projetos por categoria"] button');
         const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => {
-            const visibleText = button.innerText.replace(/\\s+/g, " ").trim();
+            const visibleText = button.innerText.replace(/\s+/g, " ").trim();
             const accessibleName = (button.getAttribute("aria-label") || "").trim();
             return {
                 visibleText,
