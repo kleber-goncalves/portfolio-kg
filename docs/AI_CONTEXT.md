@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `f6dcce8c68b0cae3f409168e8977532c602e7297`
-- **Data do commit analisado:** 2026-12-03T15:54:46-03:00
-- **Mensagem do commit:** fix(projetos): melhorar contraste e semântica do catálogo
+- **Commit de código analisado:** `e60c31d3b076541107426c7bb31f6bae3693ef03`
+- **Data do commit analisado:** 2026-12-03T15:55:21-03:00
+- **Mensagem do commit:** test(projetos): normalizar texto visível dos filtros
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `e60c31d` | 2026-12-03 | test(projetos): normalizar texto visível dos filtros |
+| `2867e8f` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | `f6dcce8` | 2026-12-03 | fix(projetos): melhorar contraste e semântica do catálogo |
 | `363473b` | 2026-12-02 | docs(ai-context): atualizar snapshot do pull request |
 | `57adf79` | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `083790a` | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `180de16` | 2026-11-30 | docs(ai-context): atualizar estado da auditoria Home |
 | `1db8eec` | 2026-11-30 | docs(perf): registrar auditoria integral da Home |
-| `7b2a703` | 2026-11-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `2ac7ceb` | 2026-11-28 | perf(home): make Swiper Core the mobile default |
 
 <!-- END AUTO-GENERATED SECTION -->
