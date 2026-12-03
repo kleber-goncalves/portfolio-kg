@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `65b8290dc3424860200266e91f3c122876e6b3ff`
-- **Data do commit analisado:** 2026-12-03T16:08:02-03:00
-- **Mensagem do commit:** fix(projetos): usar texto dos filtros como nome acessível
+- **Commit de código analisado:** `eb238cfc6fe0fccf2111d696f20a01750d623deb`
+- **Data do commit analisado:** 2026-12-03T16:08:54-03:00
+- **Mensagem do commit:** test(projetos): validar nome acessível nativo dos filtros
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -521,13 +521,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `eb238cf` | 2026-12-03 | test(projetos): validar nome acessível nativo dos filtros |
+| `16fd09e` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | `65b8290` | 2026-12-03 | fix(projetos): usar texto dos filtros como nome acessível |
 | `47abd85` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | `1254451` | 2026-12-03 | docs(projetos): registrar auditoria e correções do catálogo |
 | `594c098` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | `bf9f6c7` | 2026-12-03 | fix(projetos): alinhar filtros ao texto visível |
 | `eb13164` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| `e60c31d` | 2026-12-03 | test(projetos): normalizar texto visível dos filtros |
-| `2867e8f` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
