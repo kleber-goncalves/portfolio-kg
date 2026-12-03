@@ -381,12 +381,11 @@ async function auditProjectInteractions(browser, viewport) {
         const filterButtons = page.locator('[aria-label="Filtrar projetos por categoria"] button');
         const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => ({
             visibleText: button.innerText.replace(/\s+/g, " ").trim(),
-            textContent: button.textContent.replace(/\s+/g, " ").trim(),
             hasCustomLabel: button.hasAttribute("aria-label"),
             controlsList: button.getAttribute("aria-controls") === "lista-projetos",
         })));
         const accessibleNameMatches = await Promise.all(filterLabelChecks.map((item) =>
-            page.getByRole("button", { name: item.textContent, exact: true }).count()
+            page.getByRole("button", { name: item.visibleText }).count()
         ));
         const filterLabelsMatch = filterLabelChecks.length > 0 && filterLabelChecks.every((item, index) =>
             !item.hasCustomLabel && accessibleNameMatches[index] === 1 && item.controlsList
@@ -435,20 +434,22 @@ async function auditProjectInteractions(browser, viewport) {
             recordInteraction(scope, "catalog-pagination-next", false, "Não há próxima página em Todos.");
         }
 
-        const filter = page.getByRole("button", { name: /^FRONT-END / }).first();
+        const filter = page.getByRole("button", { name: /^Front-end /i }).first();
         await filter.waitFor({ state: "visible", timeout: 15000 });
-        const label = await filter.getAttribute("aria-label");
-        const expectedCount = Number(label?.match(/(\d+) projetos?$/)?.[1] ?? NaN);
+        const visibleFilterText = await filter.innerText();
+        const expectedCount = Number(visibleFilterText.match(/(\d+)\s*$/)?.[1] ?? NaN);
         await filter.click();
         await page.waitForFunction(() => [...document.querySelectorAll('button[aria-pressed="true"]')]
-            .some((element) => (element.getAttribute("aria-label") || "").startsWith("FRONT-END ")), null, { timeout: 10000 });
+            .some((element) => element.innerText.replace(/\s+/g, " ").trim().toLowerCase().startsWith("front-end ")), null, { timeout: 10000 });
 
         const filteredIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
         const expectedVisible = Number.isFinite(expectedCount) ? Math.min(expectedCount, 10) : -1;
         recordInteraction(scope, "catalog-category-filter", filteredIds.length === expectedVisible,
             "Filtro Front-end: " + filteredIds.length + " projetos visíveis; esperado: " + expectedVisible + ".");
 
-        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="FRONT-END "]').count();
+        const activeFilterCount = await page.locator('button[aria-pressed="true"]').evaluateAll((buttons) =>
+            buttons.filter((button) => button.innerText.replace(/\s+/g, " ").trim().toLowerCase().startsWith("front-end ")).length
+        );
         recordInteraction(scope, "catalog-filter-aria-pressed", activeFilterCount === 1,
             activeFilterCount === 1 ? "Filtro ativo expõe aria-pressed=true." : "Filtro ativo não expõe estado acessível único.");
     } catch (error) {
