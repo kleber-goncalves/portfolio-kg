@@ -379,17 +379,18 @@ async function auditProjectInteractions(browser, viewport) {
         await waitForPreloaderToFinish(page, scope);
 
         const filterButtons = page.locator('[aria-label="Filtrar projetos por categoria"] button');
-        const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => {
-            const visibleText = button.innerText.replace(/\s+/g, " ").trim();
-            const accessibleName = (button.getAttribute("aria-label") || "").trim();
-            return {
-                visibleText,
-                accessibleName,
-                matches: accessibleName.startsWith(visibleText),
-                controlsList: button.getAttribute("aria-controls") === "lista-projetos",
-            };
-        }));
-        const filterLabelsMatch = filterLabelChecks.length > 0 && filterLabelChecks.every((item) => item.matches && item.controlsList);
+        const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => ({
+            visibleText: button.innerText.replace(/\s+/g, " ").trim(),
+            textContent: button.textContent.replace(/\s+/g, " ").trim(),
+            hasCustomLabel: button.hasAttribute("aria-label"),
+            controlsList: button.getAttribute("aria-controls") === "lista-projetos",
+        })));
+        const accessibleNameMatches = await Promise.all(filterLabelChecks.map((item) =>
+            page.getByRole("button", { name: item.textContent, exact: true }).count()
+        ));
+        const filterLabelsMatch = filterLabelChecks.length > 0 && filterLabelChecks.every((item, index) =>
+            !item.hasCustomLabel && accessibleNameMatches[index] === 1 && item.controlsList
+        );
         recordInteraction(scope, "catalog-filter-label-name", filterLabelsMatch,
             filterLabelsMatch
                 ? filterLabelChecks.length + " filtros incluem o texto visível no nome acessível e controlam a lista."
