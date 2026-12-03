@@ -83,3 +83,56 @@ Esses dados são referências históricas; não devem ser misturados com mediç�
 ## Escopo de Git
 
 Todo o trabalho desta auditoria deve permanecer em `feat/auditoria-multirota` até revisão e aprovação. Não fazer alterações diretas em `main` ou `dev`.
+
+
+## Etapa 19 — Auditoria e correções da página Projetos (03/12/2026)
+
+### Escopo e arquivos alterados
+
+A análise específica da rota `/projetos` foi realizada na branch `feat/auditoria-multirota`. A linha de base histórica de 25/11/2026 foi preservada, sem sobrescrever medições antigas.
+
+Arquivos de aplicação e auditoria alterados:
+
+- `src/pages/projetos/layouts/ProjetoCatalogo.jsx`
+- `scripts/audit-route-uiux.mjs`
+
+Commits de implementação:
+
+- `f6dcce8` — corrigir contraste durante a entrada dos cards e melhorar semântica do catálogo.
+- `e60c31d` — corrigir a normalização de espaços no teste de rótulos.
+- `bf9f6c7` — alinhar o nome acessível dos filtros exatamente ao texto visível.
+
+A sincronização automática de contexto/documentação criou commits `docs(ai-context)` posteriores. O HEAD da branch deve ser consultado antes de qualquer nova alteração.
+
+### Achados e correções
+
+1. **Contraste durante a animação dos cards:** os cards mobile começavam com opacidade zero, deixando textos e chips temporariamente com contraste insuficiente enquanto entravam na tela. A opacidade inicial do reveal foi alterada para 0,9, tanto no estado inicial do componente quanto no `gsap.set`. O deslocamento vertical e a animação permanecem preservados; não foi removida a identidade visual.
+2. **Nome acessível dos filtros:** os sete filtros possuíam `aria-label` em formato misto, enquanto o rótulo visível estava em maiúsculas e incluía a contagem com dois dígitos. O nome acessível agora usa exatamente o texto visível em maiúsculas, mais o contexto “projetos”, e cada filtro referencia a lista com `aria-controls="lista-projetos"`.
+3. **Anúncio de atualizações:** a região viva foi retirada do contêiner que contém os dez cards. O resumo de resultados passou a ser o único anúncio, com `role="status"`, `aria-live="polite"` e `aria-atomic="true"`.
+4. **Regressão automatizada:** o teste UI/UX verifica a correspondência direta entre o texto do filtro e o nome acessível, o vínculo com a lista e a semântica do resumo. A comparação não ignora mais diferenças de capitalização.
+
+### Validação executada
+
+- `npm test`: **66 testes aprovados em 6 arquivos**.
+- `npm run lint`: **0 erros e 4 avisos** de dependências de hooks em componentes existentes; os avisos não são do catálogo de Projetos.
+- `npm run build`: aprovado; as quatro páginas/rotas SEO e o sitemap foram gerados.
+- UI/UX funcional de Projetos: os sete filtros passam na correspondência de rótulo, a lista não é região viva, a primeira página exibe dez projetos, a paginação altera o conjunto, o filtro Front-end retorna dez itens e o estado ativo expõe `aria-pressed=true`. Essas verificações passaram em desktop 1365×900 e mobile 390×844.
+- Geometria/capturas: desktop 1365×900, mobile 390×844 e mobile compacto 360×800; sem overflow horizontal, com um H1 e um main visíveis, imagens com alt e nenhum controle do catálogo abaixo de 24 px.
+- Na primeira rodada Lighthouse posterior à correção de opacidade (commit `f6dcce8`), as três medições mobile de Projetos marcaram Acessibilidade **100/100** e zero achados de `color-contrast`. Na mesma rodada, ainda foram encontrados sete casos de `label-content-name-mismatch`; isso motivou o ajuste final de capitalização em `bf9f6c7`.
+- A auditoria UI/UX global continua com status de falha por um timeout no teste de recuperação do formulário de **Contato**, em desktop e mobile. Os testes de Projetos passaram; não atribuir essa falha ao catálogo.
+- No momento do registro, as novas etapas Lighthouse de Acessibilidade/SEO e Performance para o commit `bf9f6c7` ainda estão em execução. Não declarar encerrada a validação final dos rótulos até coletar os relatórios dessa rodada.
+
+### Performance: gargalo ainda aberto
+
+No relatório de linha de base, o elemento LCP de `/projetos` é o parágrafo de descrição do cabeçalho (`[data-route-entrance="description"]`). A decomposição observada foi aproximadamente 453 ms de TTFB, zero de atraso/tempo de carregamento do recurso e cerca de 4,29 s de atraso de renderização (aproximadamente 90% do LCP).
+
+Na primeira rodada após as correções, o LCP mobile permaneceu na faixa aproximada de 4,71–4,79 s. A pontuação de Performance variou entre 74 e 75. Essa rodada não basta para concluir que a alteração de acessibilidade causou regressão de performance; os resultados finais do commit `bf9f6c7` devem ser consultados separadamente.
+
+**Próximo experimento:** isolar a animação de entrada da rota `/projetos` em um A/B controlado, mantendo os mesmos viewports, rede, CPU e sequência de navegação. Avaliar `useRouteEntrance` e o momento de liberação do conteúdo, sem alterar globalmente o Preloader ou remover animações antes de obter evidência. O elemento LCP é texto, portanto a investigação prioritária é de renderização, não de compressão de imagens dos cards.
+
+### Preview e integridade de branches
+
+- O build/testes locais de produção do GitHub Actions passaram.
+- A Vercel recusou a criação manual de um novo Preview devido ao limite diário da API (`api-deployments-free-per-day`, recurso limitado por 24 horas). Não há confirmação de um Preview correspondente ao commit final `bf9f6c7`; o Preview anterior pertence a um commit mais antigo e não deve ser apresentado como a versão atual.
+- Nenhum deploy de produção foi feito.
+- `main` e `dev` não foram alteradas. Não houve PR nem merge.
