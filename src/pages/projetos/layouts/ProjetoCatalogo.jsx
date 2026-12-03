@@ -79,7 +79,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
         <motion.button
             type="button"
             aria-pressed={ativa}
-            aria-label={`${categoria} ${quantidadeFormatada} projetos`}
+            aria-label={`${categoria.toUpperCase()} ${quantidadeFormatada} projetos`}
             aria-controls="lista-projetos"
             data-ui-sfx-hover
             onPointerDown={() => playUiSound("press")}

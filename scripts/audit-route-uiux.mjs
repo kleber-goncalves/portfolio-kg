@@ -385,7 +385,7 @@ async function auditProjectInteractions(browser, viewport) {
             return {
                 visibleText,
                 accessibleName,
-                matches: accessibleName.toLocaleLowerCase().startsWith(visibleText.toLocaleLowerCase()),
+                matches: accessibleName.startsWith(visibleText),
                 controlsList: button.getAttribute("aria-controls") === "lista-projetos",
             };
         }));
@@ -434,20 +434,20 @@ async function auditProjectInteractions(browser, viewport) {
             recordInteraction(scope, "catalog-pagination-next", false, "Não há próxima página em Todos.");
         }
 
-        const filter = page.getByRole("button", { name: /^Front-end / }).first();
+        const filter = page.getByRole("button", { name: /^FRONT-END / }).first();
         await filter.waitFor({ state: "visible", timeout: 15000 });
         const label = await filter.getAttribute("aria-label");
         const expectedCount = Number(label?.match(/(\d+) projetos?$/)?.[1] ?? NaN);
         await filter.click();
         await page.waitForFunction(() => [...document.querySelectorAll('button[aria-pressed="true"]')]
-            .some((element) => (element.getAttribute("aria-label") || "").startsWith("Front-end ")), null, { timeout: 10000 });
+            .some((element) => (element.getAttribute("aria-label") || "").startsWith("FRONT-END ")), null, { timeout: 10000 });
 
         const filteredIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
         const expectedVisible = Number.isFinite(expectedCount) ? Math.min(expectedCount, 10) : -1;
         recordInteraction(scope, "catalog-category-filter", filteredIds.length === expectedVisible,
             "Filtro Front-end: " + filteredIds.length + " projetos visíveis; esperado: " + expectedVisible + ".");
 
-        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="Front-end "]').count();
+        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="FRONT-END "]').count();
         recordInteraction(scope, "catalog-filter-aria-pressed", activeFilterCount === 1,
             activeFilterCount === 1 ? "Filtro ativo expõe aria-pressed=true." : "Filtro ativo não expõe estado acessível único.");
     } catch (error) {
