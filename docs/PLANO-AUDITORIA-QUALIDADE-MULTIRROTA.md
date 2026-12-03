@@ -100,27 +100,29 @@ Commits de implementação:
 
 - `f6dcce8` — corrigir contraste durante a entrada dos cards e melhorar semântica do catálogo.
 - `e60c31d` — corrigir a normalização de espaços no teste de rótulos.
-- `bf9f6c7` — alinhar o nome acessível dos filtros exatamente ao texto visível.
+- `bf9f6c7` — tentativa de alinhar o nome acessível dos filtros ao texto visível.
+- `65b8290` — remover o `aria-label` manual para que o nome venha do conteúdo nativo do botão.
+- `eb238cf` — tornar o teste UI/UX capaz de consultar o nome acessível calculado pelo papel do botão.
 
 A sincronização automática de contexto/documentação criou commits `docs(ai-context)` posteriores. O HEAD da branch deve ser consultado antes de qualquer nova alteração.
 
 ### Achados e correções
 
 1. **Contraste durante a animação dos cards:** os cards mobile começavam com opacidade zero, deixando textos e chips temporariamente com contraste insuficiente enquanto entravam na tela. A opacidade inicial do reveal foi alterada para 0,9, tanto no estado inicial do componente quanto no `gsap.set`. O deslocamento vertical e a animação permanecem preservados; não foi removida a identidade visual.
-2. **Nome acessível dos filtros:** os sete filtros possuíam `aria-label` em formato misto, enquanto o rótulo visível estava em maiúsculas e incluía a contagem com dois dígitos. O nome acessível agora usa exatamente o texto visível em maiúsculas, mais o contexto “projetos”, e cada filtro referencia a lista com `aria-controls="lista-projetos"`.
+2. **Nome acessível dos filtros:** o `aria-label` manual foi removido. O nome acessível passa a ser calculado a partir do conteúdo nativo do botão (categoria e contagem formatada), sem sufixo adicional que possa divergir do texto visível. Cada filtro continua referenciando a lista com `aria-controls="lista-projetos"`.
 3. **Anúncio de atualizações:** a região viva foi retirada do contêiner que contém os dez cards. O resumo de resultados passou a ser o único anúncio, com `role="status"`, `aria-live="polite"` e `aria-atomic="true"`.
-4. **Regressão automatizada:** o teste UI/UX verifica a correspondência direta entre o texto do filtro e o nome acessível, o vínculo com a lista e a semântica do resumo. A comparação não ignora mais diferenças de capitalização.
+4. **Regressão automatizada:** o teste UI/UX consulta o nome acessível calculado pelo papel do botão via Playwright `getByRole`, rejeita `aria-label` manual e verifica o vínculo com a lista e a semântica do resumo.
 
 ### Validação executada
 
 - `npm test`: **66 testes aprovados em 6 arquivos**.
 - `npm run lint`: **0 erros e 4 avisos** de dependências de hooks em componentes existentes; os avisos não são do catálogo de Projetos.
 - `npm run build`: aprovado; as quatro páginas/rotas SEO e o sitemap foram gerados.
-- UI/UX funcional de Projetos: os sete filtros passam na correspondência de rótulo, a lista não é região viva, a primeira página exibe dez projetos, a paginação altera o conjunto, o filtro Front-end retorna dez itens e o estado ativo expõe `aria-pressed=true`. Essas verificações passaram em desktop 1365×900 e mobile 390×844.
+- UI/UX funcional de Projetos: na execução anterior, os testes de filtro, paginação, quantidade de itens e estado `aria-pressed` passaram em desktop 1365×900 e mobile 390×844. A checagem final do nome acessível foi refinada após o Lighthouse ainda apontar sete incompatibilidades: a versão atual remove o `aria-label` manual e testa o nome nativo por `getByRole`. A nova execução está identificada pelo workflow `47181763066` e ainda precisa concluir para confirmar a correção final.
 - Geometria/capturas: desktop 1365×900, mobile 390×844 e mobile compacto 360×800; sem overflow horizontal, com um H1 e um main visíveis, imagens com alt e nenhum controle do catálogo abaixo de 24 px.
-- Na primeira rodada Lighthouse posterior à correção de opacidade (commit `f6dcce8`), as três medições mobile de Projetos marcaram Acessibilidade **100/100** e zero achados de `color-contrast`. Na mesma rodada, ainda foram encontrados sete casos de `label-content-name-mismatch`; isso motivou o ajuste final de capitalização em `bf9f6c7`.
+- Na primeira rodada Lighthouse posterior à correção de opacidade (commit `f6dcce8`), as três medições mobile de Projetos marcaram Acessibilidade **100/100** e zero achados de `color-contrast`. Na rodada seguinte, ainda foram encontrados sete casos de `label-content-name-mismatch`. A tentativa de alinhamento por `aria-label` não resolveu o alerta; em `65b8290`, o atributo manual foi removido e a auditoria de Acessibilidade/SEO `47181601228` passou a revalidar o nome acessível nativo.
 - A auditoria UI/UX global continua com status de falha por um timeout no teste de recuperação do formulário de **Contato**, em desktop e mobile. Os testes de Projetos passaram; não atribuir essa falha ao catálogo.
-- No momento do registro, as novas etapas Lighthouse de Acessibilidade/SEO e Performance para o commit `bf9f6c7` ainda estão em execução. Não declarar encerrada a validação final dos rótulos até coletar os relatórios dessa rodada.
+- No momento do registro, os workflows de Acessibilidade/SEO `47181601228` e Performance `47181601280` (aplicação após remoção do `aria-label`) e UI/UX `47181763066` (teste nativo final) ainda estão em execução. Não declarar encerrada a validação final dos rótulos até coletar os relatórios dessas rodadas.
 
 ### Performance: gargalo ainda aberto
 
@@ -136,3 +138,10 @@ Na primeira rodada após as correções, o LCP mobile permaneceu na faixa aproxi
 - A Vercel recusou a criação manual de um novo Preview devido ao limite diário da API (`api-deployments-free-per-day`, recurso limitado por 24 horas). Não há confirmação de um Preview correspondente ao commit final `bf9f6c7`; o Preview anterior pertence a um commit mais antigo e não deve ser apresentado como a versão atual.
 - Nenhum deploy de produção foi feito.
 - `main` e `dev` não foram alteradas. Não houve PR nem merge.
+
+
+### Revisão nativa do nome acessível (03/12/2026)
+
+A última implementação remove o `aria-label` dos filtros. O navegador e as tecnologias assistivas passam a calcular o nome pelo conteúdo real do botão (categoria e contagem). O teste Playwright consulta esse nome via `getByRole`, aceita apenas a correspondência com o rótulo visível e garante que não foi introduzido outro `aria-label` redundante.
+
+A execução automatizada específica desta revisão ainda está em andamento; até sua conclusão, o problema de `label-content-name-mismatch` fica **em revalidação**, não marcado como resolvido.
