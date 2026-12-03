@@ -378,6 +378,38 @@ async function auditProjectInteractions(browser, viewport) {
         await page.locator("main").first().waitFor({ state: "visible", timeout: 25000 });
         await waitForPreloaderToFinish(page, scope);
 
+        const filterButtons = page.locator('[aria-label="Filtrar projetos por categoria"] button');
+        const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => {
+            const visibleText = button.innerText.replace(/\\s+/g, " ").trim();
+            const accessibleName = (button.getAttribute("aria-label") || "").trim();
+            return {
+                visibleText,
+                accessibleName,
+                matches: accessibleName.toLocaleLowerCase().startsWith(visibleText.toLocaleLowerCase()),
+                controlsList: button.getAttribute("aria-controls") === "lista-projetos",
+            };
+        }));
+        const filterLabelsMatch = filterLabelChecks.length > 0 && filterLabelChecks.every((item) => item.matches && item.controlsList);
+        recordInteraction(scope, "catalog-filter-label-name", filterLabelsMatch,
+            filterLabelsMatch
+                ? filterLabelChecks.length + " filtros incluem o texto visível no nome acessível e controlam a lista."
+                : "Um ou mais filtros não correspondem ao rótulo visível ou não apontam para a lista.");
+
+        const liveRegionState = await page.evaluate(() => ({
+            role: document.querySelector("#catalogo-resultado-status")?.getAttribute("role"),
+            live: document.querySelector("#catalogo-resultado-status")?.getAttribute("aria-live"),
+            atomic: document.querySelector("#catalogo-resultado-status")?.getAttribute("aria-atomic"),
+            listLive: document.querySelector("#lista-projetos")?.hasAttribute("aria-live"),
+        }));
+        const liveRegionValid = liveRegionState.role === "status"
+            && liveRegionState.live === "polite"
+            && liveRegionState.atomic === "true"
+            && liveRegionState.listLive === false;
+        recordInteraction(scope, "catalog-result-announcement", liveRegionValid,
+            liveRegionValid
+                ? "Somente o resumo dos resultados é anunciado; a lista não é uma região viva."
+                : "A região de anúncio não está limitada ao resumo dos resultados.");
+
         const rows = page.locator("[data-project-id]");
         await rows.first().waitFor({ state: "visible", timeout: 20000 });
         const initialIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
@@ -402,20 +434,20 @@ async function auditProjectInteractions(browser, viewport) {
             recordInteraction(scope, "catalog-pagination-next", false, "Não há próxima página em Todos.");
         }
 
-        const filter = page.getByRole("button", { name: /^Front-end,/ }).first();
+        const filter = page.getByRole("button", { name: /^Front-end / }).first();
         await filter.waitFor({ state: "visible", timeout: 15000 });
         const label = await filter.getAttribute("aria-label");
         const expectedCount = Number(label?.match(/(\d+) projetos?$/)?.[1] ?? NaN);
         await filter.click();
         await page.waitForFunction(() => [...document.querySelectorAll('button[aria-pressed="true"]')]
-            .some((element) => (element.getAttribute("aria-label") || "").startsWith("Front-end,")), null, { timeout: 10000 });
+            .some((element) => (element.getAttribute("aria-label") || "").startsWith("Front-end ")), null, { timeout: 10000 });
 
         const filteredIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
         const expectedVisible = Number.isFinite(expectedCount) ? Math.min(expectedCount, 10) : -1;
         recordInteraction(scope, "catalog-category-filter", filteredIds.length === expectedVisible,
             "Filtro Front-end: " + filteredIds.length + " projetos visíveis; esperado: " + expectedVisible + ".");
 
-        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="Front-end,"]').count();
+        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="Front-end "]').count();
         recordInteraction(scope, "catalog-filter-aria-pressed", activeFilterCount === 1,
             activeFilterCount === 1 ? "Filtro ativo expõe aria-pressed=true." : "Filtro ativo não expõe estado acessível único.");
     } catch (error) {

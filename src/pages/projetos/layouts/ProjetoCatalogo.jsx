@@ -16,6 +16,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
     const [isFocused, setIsFocused] = useState(false);
     const isInteractive = (!isMobileLayout && isHovered) || isFocused;
     const isHighlighted = ativa || isInteractive;
+    const quantidadeFormatada = quantidade.toString().padStart(2, "0");
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -78,7 +79,8 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
         <motion.button
             type="button"
             aria-pressed={ativa}
-            aria-label={`${categoria}, ${quantidade} projetos`}
+            aria-label={`${categoria} ${quantidadeFormatada} projetos`}
+            aria-controls="lista-projetos"
             data-ui-sfx-hover
             onPointerDown={() => playUiSound("press")}
             onClick={(event) => {
@@ -208,7 +210,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
                         color: isHighlighted ? "#0D0D0D" : "#8B8B8B",
                     }}
                 >
-                    {quantidade.toString().padStart(2, "0")}
+                    {quantidadeFormatada}
                 </span>
             </motion.span>
         </motion.button>
@@ -234,7 +236,7 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
             className="w-full"
             style={
                 useScrollReveal
-                    ? { opacity: 0, transform: "translateY(75px)" }
+                    ? { opacity: 0.9, transform: "translateY(75px)" }
                     : undefined
             }
         >
@@ -386,7 +388,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 context = gsap.context(() => {
                     animatedCards.forEach((card) => {
                         gsap.set(card, {
-                            opacity: 0,
+                            opacity: 0.9,
                             y: 75,
                         });
 
@@ -521,7 +523,13 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         <section ref={sectionRef} className="mx-auto w-full b-md:max-w-[1500px] px-5 pb-16 b-md:px-10 b-md:pb-24">
             {/* FILTROS DO CATÁLOGO */}
             <div data-route-entrance="content" className="mb-8 border-b border-graphite pb-6">
-                <p className="mb-4 text-xs uppercase tracking-[0.18em] text-steel">
+                <p
+                    id="catalogo-resultado-status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className="mb-4 text-xs uppercase tracking-[0.18em] text-steel"
+                >
                     {primeiroProjetoVisivel}–{ultimoProjetoVisivel} de {projetosFiltrados.length} projetos
                 </p>
 
@@ -548,7 +556,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             </div>
 
             {/* LISTA — MESMA LINGUAGEM VISUAL DO PROJETODESKTOP EM REDUCED */}
-            <div ref={projectsListRef} className="flex w-full flex-col scroll-mt-6" aria-live="polite">
+            <div id="lista-projetos" ref={projectsListRef} className="flex w-full flex-col scroll-mt-6">
                 {projetosVisiveis.map((projeto) => {
                     const isCursorHovered = projetoSobCursor === projeto.id;
 
