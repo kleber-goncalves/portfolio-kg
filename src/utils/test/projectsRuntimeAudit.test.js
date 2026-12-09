@@ -16,6 +16,19 @@ describe("projectsRuntimeAudit", () => {
     it("mantém a navegação normal sem parâmetro ou com valor diferente", () => {
         expect(isProjectsRuntimeAuditEnabled("/projetos", "")).toBe(false);
         expect(isProjectsRuntimeAuditEnabled("/projetos", "?auditProjectsRuntime=0")).toBe(false);
+        expect(isProjectsRuntimeAuditEnabled("/projetos", "?auditProjectsRuntime=true")).toBe(false);
         expect(isProjectsRuntimeAuditEnabled("/projetos", "?auditProjectsPreloader=off")).toBe(false);
+    });
+
+    it("aceita parâmetros adicionais sem ampliar o escopo do diagnóstico", () => {
+        expect(isProjectsRuntimeAuditEnabled(
+            "/projetos",
+            "?auditProjectsRuntime=1&source=preview",
+        )).toBe(true);
+
+        expect(isProjectsRuntimeAuditEnabled(
+            "/projetos-extra",
+            "?auditProjectsRuntime=1&source=preview",
+        )).toBe(false);
     });
 });
