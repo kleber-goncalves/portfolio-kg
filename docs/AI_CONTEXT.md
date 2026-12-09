@@ -357,7 +357,7 @@ Links dos runs usados naquela auditoria:
 
 ## 14. Estado recente, problemas e oportunidades (09/12/2026)
 
-A referência atual é a branch `feat/auditoria-multirota`, HEAD documental `c23016e516ab12cd8183c31781313861f7b8e7f3`. O commit funcional mais recente analisado para a mudança do header de Contato é `54c3362d2ace0cdc8386037bab9642fd2efabf48`. Resultados antigos permanecem como histórico; para o estado atual, priorize os workflows indicados nesta seção e o documento `docs/PLANO-MELHORIAS-FUTURAS.md`.
+Os resultados foram obtidos na branch `feat/auditoria-multirota`. A validação responsiva do header foi executada no commit `54c3362d2ace0cdc8386037bab9642fd2efabf48`; os relatórios de performance e acessibilidade foram gerados no commit de implementação `b79c68ad9f72ced0e21ac4efe12a5520f9150d45`. O snapshot documental usado naquele ponto estava no commit `c23016e516ab12cd8183c31781313861f7b8e7f3`. Os commits posteriores desta atualização alteram apenas documentação. Resultados antigos permanecem como histórico; para o estado atual, priorize os workflows indicados nesta seção e o documento `docs/PLANO-MELHORIAS-FUTURAS.md`.
 
 ### Implementações recentes confirmadas
 
