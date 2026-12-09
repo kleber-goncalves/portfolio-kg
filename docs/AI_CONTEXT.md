@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `b79c68ad9f72ced0e21ac4efe12a5520f9150d45`
-- **Data do commit analisado:** 2026-12-09T15:44:58-03:00
-- **Mensagem do commit:** feat(contact): use custom responsive contact hero
+- **Commit de código analisado:** `54c3362d2ace0cdc8386037bab9642fd2efabf48`
+- **Data do commit analisado:** 2026-12-09T15:45:18-03:00
+- **Mensagem do commit:** test(contact): verify responsive hero portrait layout
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `54c3362` | 2026-12-09 | test(contact): verify responsive hero portrait layout |
+| `38a0a31` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `b79c68a` | 2026-12-09 | feat(contact): use custom responsive contact hero |
 | `e4b8729` | 2026-12-09 | feat(contact): add responsive contact page hero |
 | `6cac6fa` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `0085d5b` | 2026-12-09 | fix(a11y): improve contact field index contrast |
 | `f12e6c1` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `075e2d9` | 2026-12-09 | perf(images): preload Sobre hero across viewports |
-| `b3777b1` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `7064dbf` | 2026-12-09 | feat(perf): instrument runtime of Sobre page |
 
 <!-- END AUTO-GENERATED SECTION -->
