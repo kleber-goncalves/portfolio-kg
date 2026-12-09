@@ -185,7 +185,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             <input type="hidden" name="origem" value="KLEBER DEV — página de contato" />
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     01
                                 </span>
                                 <div className="min-w-0">
@@ -205,7 +205,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     02
                                 </span>
                                 <div className="min-w-0">
@@ -225,7 +225,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     03
                                 </span>
                                 <div className="min-w-0">
@@ -245,7 +245,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     04
                                 </span>
                                 <div className="min-w-0">
