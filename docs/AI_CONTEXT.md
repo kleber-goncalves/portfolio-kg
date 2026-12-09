@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0b4fa42ab5915fa9876bee261a296ffb45b758e3`
-- **Data do commit analisado:** 2026-12-09T14:43:29-03:00
-- **Mensagem do commit:** chore(perf): remover eventos duplicados do diagnóstico
+- **Commit de código analisado:** `6c3273aa5eaa85706fd18cc2cf0bd37d7a6ef827`
+- **Data do commit analisado:** 2026-12-09T14:43:35-03:00
+- **Mensagem do commit:** fix(perf): alinhar dependências dos eventos de transição
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6c3273a` | 2026-12-09 | fix(perf): alinhar dependências dos eventos de transição |
+| `ac94507` | 2026-12-09 | fix(perf): estabilizar referência de tempo de render |
 | `0b4fa42` | 2026-12-09 | chore(perf): remover eventos duplicados do diagnóstico |
 | `77ca35e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5b80971` | 2026-12-09 | perf: carregar coletor de diagnóstico apenas sob demanda |
 | `4989d6d` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `02245ad` | 2026-12-09 | test(perf): separar coletor de auditoria sob demanda |
 | `de502f5` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `f72ca50` | 2026-12-09 | test(perf): instrumentar transições entre rotas |
-| `95360d9` | 2026-12-09 | test(perf): instrumentar etapas do Preloader global |
 
 <!-- END AUTO-GENERATED SECTION -->
