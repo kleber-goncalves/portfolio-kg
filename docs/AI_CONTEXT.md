@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0112b44cda552f6fdf27eff85214895d41989643`
-- **Data do commit analisado:** 2026-12-09T14:49:48-03:00
-- **Mensagem do commit:** fix(perf): medir catálogo após commit React
+- **Commit de código analisado:** `f425108d1140b4770a3f3b590480dbc8c0f8da95`
+- **Data do commit analisado:** 2026-12-09T14:50:53-03:00
+- **Mensagem do commit:** docs(perf): registrar validação do coletor mobile
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `f425108` | 2026-12-09 | docs(perf): registrar validação do coletor mobile |
+| `c0ae382` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `0112b44` | 2026-12-09 | fix(perf): medir catálogo após commit React |
 | `5c4d75f` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `b8bea11` | 2026-12-09 | fix(perf): registrar suporte aos observers de paint e LCP |
 | `592f529` | 2026-12-09 | test(perf): registrar paint e candidatos LCP no diagnóstico |
 | `2f624fb` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `d49d39d` | 2026-12-09 | fix(perf): declarar referência de tempo do catálogo |
-| `6ec4645` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `7a4922b` | 2026-12-09 | test(perf): ampliar cobertura do parâmetro de auditoria |
 
 <!-- END AUTO-GENERATED SECTION -->
