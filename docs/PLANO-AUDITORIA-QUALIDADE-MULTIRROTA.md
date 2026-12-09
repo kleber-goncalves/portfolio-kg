@@ -228,3 +228,73 @@ Em seguida, testar separadamente o fluxo inicial de `Suspense`/lazy route e o mo
 - Acessibilidade/SEO `48355166605`: zero erros estáticos de SEO. Axe sem grupos de violações em `/projetos` desktop/mobile, incluindo menu aberto. As violações restantes são `color-contrast` nos quatro elementos do formulário em `/contato`.
 - Preview Vercel da branch `feat/auditoria-multirota`: READY no commit de documentação `4415b840`; URL: `https://portfolio-j1kqux3sc-kleber-goncalves-s-projects.vercel.app`.
 - Nenhuma alteração foi feita em `main` ou `dev`; nenhum PR, merge ou deploy de produção foi realizado.
+
+
+## Etapa 22 — Instrumentação de runtime da montagem do catálogo e do Preloader (09/12/2026)
+
+### Objetivo e escopo
+
+Foi adicionada uma instrumentação temporária e opt-in à branch `feat/auditoria-multirota` para medir o engasgo percebido durante a montagem da lista no mobile e observar o Preloader global na entrada direta em Projetos. O modo normal da aplicação não inicia o coletor nem seus observers.
+
+Ativação exclusivamente em `/projetos`:
+
+`?auditProjectsRuntime=1`
+
+O coletor completo é importado dinamicamente apenas quando o parâmetro está ativo. A coleta automática termina após aproximadamente 20 segundos e publica o resultado em `window.__PROJECTS_RUNTIME_AUDIT__`, além de registrar um resumo no console.
+
+### Eventos e métricas registrados
+
+- Timing de navegação do documento: responseStart/responseEnd, DOM interactive, DOMContentLoaded e loadEventEnd.
+- Início e resolução do import lazy do chunk de Projetos.
+- Commit do componente `Projetos`, chamada de `onRouteReady` e commit dos cards do catálogo.
+- Quantidade de projetos em memória, categorias disponíveis, página/categoria ativa e número de cards efetivamente montados.
+- Início/fim das importações de GSAP/ScrollTrigger usadas pelo reveal mobile.
+- Quantidade de timelines/cards e gatilhos associados à seção de Projetos.
+- Duração síncrona de `ScrollTrigger.refresh()` inicial e do refresh após atualização de filtro/página.
+- Início/fim das importações globais de Lenis/GSAP/ScrollTrigger e inicialização do Lenis/ticker.
+- Início, logo pronto, saída e remoção do Preloader global.
+- Montagem, prontidão, início de saída e conclusão do `RouteTransitionPreloader` em navegações SPA.
+- Long tasks via PerformanceObserver, quando suportado.
+- Amostras de intervalos entre requestAnimationFrame, gaps superiores a 32 ms e 50 ms, maior intervalo, média e p95.
+- Contagem de eventos de scroll e recursos JavaScript same-origin mais demorados.
+
+A instrumentação de frames e long tasks só fica ativa na janela diagnóstica. O arquivo do coletor é separado do bridge leve e não é carregado na navegação normal.
+
+### Interpretação e limitações
+
+- Esta etapa instrumenta; não altera a quantidade de cards, paginação, animações, Preloader ou motor de scroll.
+- O resultado dos 20 segundos é uma amostra da sessão e depende das interações realizadas durante o período. Para medir a primeira rolagem, o usuário precisa rolar a lista durante a coleta.
+- O registro do Preloader é feito na entrada direta em Projetos; o mesmo componente global é compartilhado pelas rotas, mas a execução desta etapa ainda não representa uma matriz de medições físicas de todas as páginas.
+- O contador de frames é um indicador aproximado baseado em requestAnimationFrame, não uma medição de FPS de hardware nem um rastreamento completo de frames compostos pela GPU.
+- O tempo medido em torno de `ScrollTrigger.refresh()` é o tempo síncrono da chamada; trabalho posterior agendado pelo navegador pode não estar integralmente dentro dessa duração.
+- O coletor dinâmico adiciona uma pequena carga somente ao modo diagnóstico; seus próprios recursos são listados no relatório para tornar esse custo visível.
+
+### Arquivos alterados/adicionados
+
+- `src/utils/projectsRuntimeAudit.js`: bridge opt-in e carregamento dinâmico do coletor.
+- `src/utils/projectsRuntimeAuditCollector.js`: coleta de timings, long tasks, frames, scroll e recursos.
+- `src/utils/test/projectsRuntimeAudit.test.js`: testes de ativação isolada por rota/parâmetro.
+- `src/App.jsx`: import lazy de Projetos e marcos de prontidão/transição.
+- `src/pages/projetos/Projetos.jsx`: marcos de commit e chamada `onRouteReady`.
+- `src/pages/projetos/layouts/ProjetoCatalogo.jsx`: commit de cards, inicialização GSAP, contagem de triggers e duração dos refreshes.
+- `src/components/Preloader.jsx`: etapas do Preloader global.
+- `src/components/RouteTransitionPreloader.jsx`: fases do overlay de transição SPA.
+- `src/components/SmoothScroll.jsx`: importação/inicialização do Lenis e ticker GSAP.
+
+### Validação parcial
+
+- O primeiro build do commit `6c3273a` falhou por um escape incorreto de expressão regular no bridge do coletor. O erro foi localizado pelo log do workflow `48365144671`; a revisão foi corrigida com normalização por `endsWith()/slice()` e inspeção de `URL.pathname`.
+- No workflow `48365375487`, o build de produção foi **aprovado** após a correção; a etapa Lighthouse foi cancelada durante a execução por uma atualização posterior da branch. Não considerar essa execução como matriz Lighthouse concluída.
+- Os workflows Unit Tests, Acessibilidade/SEO e UI/UX da revisão mais recente ainda precisam ser conferidos antes de declarar a instrumentação validada integralmente.
+- O Preview Vercel do commit `c3d22e9` foi criado em estado `QUEUED` na última consulta; ainda não havia URL validada em estado READY para teste físico.
+- Nenhuma alteração funcional de otimização foi feita. `main` e `dev` permanecem intocadas; não houve PR, merge ou deploy de produção.
+
+### Próxima coleta
+
+1. Quando o Preview correspondente ao commit instrumentado estiver `READY`, abrir `/projetos?auditProjectsRuntime=1`.
+2. Durante os primeiros 20 segundos, deixar a lista inicial montar e fazer a primeira rolagem.
+3. Exportar `window.__PROJECTS_RUNTIME_AUDIT__` do console do Chrome.
+4. Comparar a sequência e duração dos eventos, long tasks e gaps de frames, distinguindo a preparação do Preloader, o chunk da rota e a criação dos gatilhos.
+5. Repetir no Samsung Galaxy A14 4G. Depois, realizar medição específica do Preloader compartilhado nas demais rotas mobile.
+6. Só então escolher uma alteração de performance e repetir a matriz automatizada.
+
