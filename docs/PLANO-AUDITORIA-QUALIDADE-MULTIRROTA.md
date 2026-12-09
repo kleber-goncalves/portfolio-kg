@@ -145,3 +145,86 @@ Na primeira rodada após as correções, o LCP mobile permaneceu na faixa aproxi
 A última implementação remove o `aria-label` dos filtros. O navegador e as tecnologias assistivas passam a calcular o nome pelo conteúdo real do botão (categoria e contagem). O teste Playwright consulta esse nome via `getByRole`, aceita apenas a correspondência com o rótulo visível e garante que não foi introduzido outro `aria-label` redundante.
 
 A execução automatizada específica desta revisão ainda está em andamento; até sua conclusão, o problema de `label-content-name-mismatch` fica **em revalidação**, não marcado como resolvido.
+
+
+## Etapa 20 — Experimentos A/B de entrada e Preloader na página Projetos (09/12/2026)
+
+### Objetivo
+
+Investigar o LCP persistentemente alto da rota `/projetos`, cujo elemento candidato é o parágrafo de descrição do cabeçalho (`[data-route-entrance="description"]`). A linha de base de 03/12 indicava LCP mobile e desktop próximo de 4,74 s, com aproximadamente 90% do LCP classificado como atraso de renderização.
+
+Foram executados dois experimentos separados. Nenhuma alteração foi aplicada ao comportamento padrão da experiência; as variantes dependem de parâmetros explícitos de auditoria e são restritas à rota `/projetos`.
+
+### A/B 1 — animação GSAP da descrição
+
+- Commit de implementação: `21ceb3d` — `test(perf): isolar animação do LCP em Projetos`.
+- Variante normal: animações completas.
+- Variante estática: apenas o parágrafo de descrição fica fora do timeline GSAP; preloader, título, demais movimentos e conteúdo continuam iguais.
+- Coleta: três pares intercalados por viewport; mobile e desktop. Artefatos do workflow `48353420745`.
+- Parâmetro diagnóstico: `?auditProjectsDescription=static`.
+
+**Resultado:** não houve ganho de LCP consistente. A diferença mediana pareada (estático menos normal) foi aproximadamente 0 ms no mobile e -19 ms no desktop, variações pequenas diante de LCP próximo de 4,7–4,8 s. O atraso de renderização permaneceu elevado.
+
+**Decisão:** manter a animação da descrição. O teste não sustenta removê-la nem encurtá-la como estratégia de otimização do LCP.
+
+### A/B 2 — Preloader global
+
+- Commits de implementação e correção do teste: `e388161` e `72aeac9`.
+- Variante normal: Preloader atual, sem alteração.
+- Variante sem Preloader: o componente retorna antes de iniciar o preparo, bloquear o `body` ou renderizar o overlay; a lógica de entrada GSAP da rota continua ativa.
+- A condição só é ativada em `/projetos` com `?auditProjectsPreloader=off`; demais rotas e acessos normais mantêm o Preloader.
+- Coleta: três pares intercalados por viewport; mobile e desktop. Workflow independente `48355158732`, concluído com sucesso.
+- A normalização de `/projetos/` foi corrigida em `72aeac9` antes de aceitar a execução final. A primeira execução no commit `e388161` foi descartada por esse defeito no teste de caminho.
+
+#### Medições — mobile
+
+| Métrica | Preloader normal (mediana) | Sem Preloader (mediana) | Diferença mediana pareada (off − normal) |
+|---|---:|---:|---:|
+| LCP | 4.745,9 ms | 4.737,0 ms | ~0 ms |
+| FCP | 3.298,5 ms | 2.603,8 ms | -393 ms |
+| TBT | 30,5 ms | 43,0 ms | +13 ms |
+| Atraso de renderização do LCP | 656,4 ms | 666,5 ms | +23 ms |
+
+O FCP foi antecipado na variante sem Preloader, mas o LCP praticamente não se moveu. O TBT mediano ficou ligeiramente maior sem Preloader, e um dos três testes off registrou TBT de 238 ms; isso reforça que a diferença do FCP não deve ser convertida automaticamente em conclusão sobre fluidez.
+
+#### Medições — desktop
+
+| Métrica | Preloader normal (mediana) | Sem Preloader (mediana) | Diferença mediana pareada (off − normal) |
+|---|---:|---:|---:|
+| LCP | 4.758,0 ms | 4.738,6 ms | -19 ms |
+| FCP | 3.294,8 ms | 2.909,9 ms | -385 ms |
+| TBT | 41,5 ms | 38,0 ms | -8 ms |
+| Atraso de renderização do LCP | 654,4 ms | 652,0 ms | -2 ms |
+
+Um único par desktop apresentou um outlier na variante sem Preloader: LCP de 6.672 ms, FCP de 6.372 ms, TBT de 0 ms e atraso de renderização de 6.218 ms. O relatório não registrou aviso de execução. Os outros dois testes off tiveram LCP de 4.739 ms e 4.737 ms. A causa do outlier não foi identificada; ele foi preservado no registro e não foi descartado silenciosamente. A mediana pareada continua indicando apenas ~19 ms de diferença, insuficiente para sustentar ganho real de LCP.
+
+**Decisão:** não remover nem alterar o Preloader global com base nesta auditoria. A variante sem Preloader antecipa o FCP em aproximadamente 0,39 s nos dois viewports, mas não resolve o LCP; é um trade-off distinto e não prova que o Preloader seja responsável pelo atraso do maior conteúdo.
+
+### Interpretação conjunta
+
+Os dois experimentos reduziram, um por vez, as duas causas inicialmente suspeitas — animação do parágrafo e Preloader — sem produzir melhora material do LCP. Em todas as variantes, o elemento LCP continuou sendo o parágrafo de descrição do cabeçalho.
+
+A evidência aponta agora para a fase de disponibilização/montagem inicial do conteúdo da rota, e não para a animação GSAP desse parágrafo nem exclusivamente para o overlay de carregamento. Isso ainda é uma direção de investigação, não uma causa-raiz comprovada.
+
+### Próximo experimento recomendado
+
+Instrumentar a rota `/projetos` para registrar, com `performance.mark/measure`:
+
+1. início da navegação e resposta do documento;
+2. início/fim do carregamento e avaliação do chunk da rota;
+3. primeiro commit/montagem do componente `Projetos`;
+4. execução de `onRouteReady("/projetos")`;
+5. início/fim da saída do `RouteTransitionPreloader`, quando aplicável;
+6. primeiro paint e evento LCP, incluindo o elemento candidato.
+
+Em seguida, testar separadamente o fluxo inicial de `Suspense`/lazy route e o momento de liberação do conteúdo, sem remover animações. Evitar modificar `Preloader`, `RouteTransitionPreloader` e `useRouteEntrance` simultaneamente, pois isso impediria atribuir qualquer ganho a uma causa específica.
+
+### Validação e integridade do repositório
+
+- Workflow Unit Tests `48355158520`: sucesso — **74 testes em 8 arquivos**, lint com zero erros e quatro avisos anteriores de dependências de hooks, build aprovado.
+- Lighthouse Performance Route Matrix `48355158923`: **sucesso** em todas as rotas no commit `72aeac9`, atendendo aos gates configurados.
+- A/B Preloader `48355158732`: **sucesso**, com artefatos mobile e desktop publicados.
+- UI/UX `48355158811`: falha apenas nos timeouts de recuperação do formulário de Contato em desktop e mobile. Os testes específicos de Projetos (sete filtros, nome acessível, região de status, paginação e estado ativo) passaram.
+- Acessibilidade/SEO `48355166605`: zero erros estáticos de SEO. Axe sem grupos de violações em `/projetos` desktop/mobile, incluindo menu aberto. As violações restantes são `color-contrast` nos quatro elementos do formulário em `/contato`.
+- Preview Vercel da branch `feat/auditoria-multirota`: READY no commit de documentação `4415b840`; URL: `https://portfolio-j1kqux3sc-kleber-goncalves-s-projects.vercel.app`.
+- Nenhuma alteração foi feita em `main` ou `dev`; nenhum PR, merge ou deploy de produção foi realizado.
