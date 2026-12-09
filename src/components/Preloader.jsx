@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import imageMetadata from "../generated/imageMetadata.json";
 import { markHomePerformance } from "../utils/homePerformanceAudit";
 import { shouldSkipProjectsPreloaderForAudit } from "../utils/preloaderAudit";
+import { markProjectsRuntimeAudit } from "../utils/projectsRuntimeAudit";
 
 const TOTAL_STEPS = 4;
 const MIN_DISPLAY_TIME = 3000;
@@ -55,6 +56,11 @@ function Preloader() {
         const startedAt = performance.now();
         let visualStartedAt = startedAt;
 
+        markProjectsRuntimeAudit("global-preloader:started", {
+            mobile: isMobileExperience,
+            minimumDisplayTimeMs: isMobileExperience ? MOBILE_MIN_DISPLAY_TIME : MIN_DISPLAY_TIME,
+        });
+
         const completeStep = () => {
             if (cancelled) return;
             setProgress((value) => Math.min(value + 1, TOTAL_STEPS));
@@ -65,8 +71,13 @@ function Preloader() {
 
         const prepareSite = async () => {
             markHomePerformance("preloader:prepare-start");
+            const logoLoadStartedAt = performance.now();
             setCurrentLabel("Carregando sua identidade visual");
-            await loadImage("/logo-completa-bra.svg");
+            const logoLoaded = await loadImage("/logo-completa-bra.svg");
+            markProjectsRuntimeAudit("global-preloader:logo-ready", {
+                loaded: logoLoaded,
+                durationMs: Math.round((performance.now() - logoLoadStartedAt) * 100) / 100,
+            });
 
             if (cancelled) return;
 
@@ -134,6 +145,10 @@ function Preloader() {
                     durationMs: isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION,
                     mobile: isMobileExperience,
                 });
+                markProjectsRuntimeAudit("global-preloader:exit-start", {
+                    durationMs: isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION,
+                    totalElapsedMs: Math.round((performance.now() - startedAt) * 100) / 100,
+                });
                 setPhase("leaving");
                 await wait(isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION);
             }
@@ -141,6 +156,9 @@ function Preloader() {
             if (!cancelled) {
                 document.body.style.overflow = previousOverflow;
                 markHomePerformance("preloader:hidden");
+                markProjectsRuntimeAudit("global-preloader:hidden", {
+                    totalElapsedMs: Math.round((performance.now() - startedAt) * 100) / 100,
+                });
                 setVisible(false);
             }
         };
