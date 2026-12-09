@@ -6,7 +6,7 @@ const PROJECTS_PRELOADER_AUDIT_PARAM = "auditProjectsPreloader";
  * The normal route and all other pages retain the regular loading experience.
  */
 export function shouldSkipProjectsPreloaderForAudit(pathname, search = "") {
-    const normalizedPath = pathname.replace(/\\/+$/, "") || "/";
+    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
 
     if (normalizedPath !== PROJECTS_ROUTE) return false;
 
