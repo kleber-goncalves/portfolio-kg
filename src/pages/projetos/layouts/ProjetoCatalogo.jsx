@@ -258,6 +258,9 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
 }
 
 function ProjetoCatalogo({ experienceMode = "full" }) {
+    const renderStartedAtRef = useRef(performance.now());
+    renderStartedAtRef.current = performance.now();
+
     const [categoriaAtiva, setCategoriaAtiva] = useState("Todos");
     const [currentPage, setCurrentPage] = useState(1);
     const [hoveredPaginationControl, setHoveredPaginationControl] = useState(null);
