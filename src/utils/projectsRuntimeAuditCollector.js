@@ -9,7 +9,9 @@ function round(value) {
 }
 
 export function isProjectsRuntimeAuditEnabled(pathname, search = "") {
-    const normalizedPath = pathname.replace(/\\/+$/, "") || "/";
+    const normalizedPath = pathname.endsWith("/") && pathname.length > 1
+        ? pathname.slice(0, -1)
+        : pathname;
 
     if (normalizedPath !== PROJECTS_ROUTE) return false;
 
@@ -57,7 +59,8 @@ function collectScriptResources() {
         .getEntriesByType("resource")
         .filter((entry) => {
             try {
-                return new URL(entry.name).origin === origin && /\\.js(?:\\?|$)/i.test(entry.name);
+                const resourceUrl = new URL(entry.name);
+                return resourceUrl.origin === origin && resourceUrl.pathname.toLowerCase().endsWith(".js");
             } catch {
                 return false;
             }
