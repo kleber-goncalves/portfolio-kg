@@ -399,8 +399,8 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `9ec804ac21398f60fb29eaaf058667c7ffac5fff`
-- **Data do commit analisado:** 2026-12-09T14:44:42-03:00
+- **Commit de código analisado:** `5865eb225f76e74a214072098ff7b87019549a30`
+- **Data do commit analisado:** 2026-12-09T14:44:45-03:00
 - **Mensagem do commit:** fix(perf): corrigir normalização de rota no diagnóstico
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
@@ -523,6 +523,7 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `5865eb2` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
 | `9ec804a` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
 | `bf5aff8` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `f1893e2` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
@@ -530,6 +531,5 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 | `ac94507` | 2026-12-09 | fix(perf): estabilizar referência de tempo de render |
 | `0b4fa42` | 2026-12-09 | chore(perf): remover eventos duplicados do diagnóstico |
 | `77ca35e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `5b80971` | 2026-12-09 | perf: carregar coletor de diagnóstico apenas sob demanda |
 
 <!-- END AUTO-GENERATED SECTION -->
