@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `051689a6d7a15fb5c64ae5c227de7006678e08c0`
-- **Data do commit analisado:** 2026-12-09T14:46:19-03:00
-- **Mensagem do commit:** docs(perf): registrar instrumentação de runtime em Projetos
+- **Commit de código analisado:** `7a4922b7e31995df4be59c5485ed0d606aedd619`
+- **Data do commit analisado:** 2026-12-09T14:46:47-03:00
+- **Mensagem do commit:** test(perf): ampliar cobertura do parâmetro de auditoria
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `7a4922b` | 2026-12-09 | test(perf): ampliar cobertura do parâmetro de auditoria |
+| `eaab487` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `051689a` | 2026-12-09 | docs(perf): registrar instrumentação de runtime em Projetos |
 | `7c67bb0` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `c3d22e9` | 2026-12-09 | fix(perf): encerrar eventos após coleta de runtime |
 | `16285d4` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `b6f2f56` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5865eb2` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
-| `9ec804a` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
-| `bf5aff8` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
