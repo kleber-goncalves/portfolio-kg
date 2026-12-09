@@ -12,7 +12,7 @@ import { getExperienceMode } from "./utils/experienceMode";
 import useRouteSeo from "./hooks/useRouteSeo";
 import { scrollToTarget } from "./utils/lenisControl";
 import { attachUiSfxHoverListeners } from "./utils/uiSfx";
-import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit, startProjectsRuntimeAudit } from "./utils/projectsRuntimeAudit";
+import { markProjectsRuntimeAudit, startProjectsRuntimeAudit } from "./utils/projectsRuntimeAudit";
 import { NAVIGATION_ITEMS } from "./data/navigation";
 
 const MenuDesktop = lazy(() => import("./components/MenuDesktop"));
@@ -107,7 +107,6 @@ function App() {
         if (routeEntranceStartedRef.current === id) return;
 
         routeEntranceStartedRef.current = id;
-        markProjectsRuntimeAudit("route-transition:exit-start", { transitionId: id });
         setRouteTransition((current) => (current?.id === id ? { ...current, entranceStarted: true } : current));
         setRouteEntranceKey((current) => current + 1);
     }, []);
@@ -115,7 +114,6 @@ function App() {
     const handleRouteTransitionComplete = useCallback((id) => {
         if (routeTransitionSequence.current !== id) return;
 
-        markProjectsRuntimeAudit("route-transition:complete", { transitionId: id });
         setRouteTransition((current) => (current?.id === id ? null : current));
     }, []);
 
