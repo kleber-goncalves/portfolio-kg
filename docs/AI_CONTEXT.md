@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `02245adb7a64c908f33babe3f537d78f859c70e5`
-- **Data do commit analisado:** 2026-12-09T14:42:54-03:00
-- **Mensagem do commit:** test(perf): separar coletor de auditoria sob demanda
+- **Commit de código analisado:** `5b809715aee6ec127b2ff27e76b5ecf45368b156`
+- **Data do commit analisado:** 2026-12-09T14:43:07-03:00
+- **Mensagem do commit:** perf: carregar coletor de diagnóstico apenas sob demanda
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `5b80971` | 2026-12-09 | perf: carregar coletor de diagnóstico apenas sob demanda |
+| `4989d6d` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `02245ad` | 2026-12-09 | test(perf): separar coletor de auditoria sob demanda |
 | `de502f5` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `f72ca50` | 2026-12-09 | test(perf): instrumentar transições entre rotas |
 | `95360d9` | 2026-12-09 | test(perf): instrumentar etapas do Preloader global |
 | `b51f104` | 2026-12-09 | test(perf): medir inicialização global do Lenis |
 | `babb74e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `60c1e3b` | 2026-12-09 | test(perf): instrumentar montagem e ScrollTrigger do catálogo |
-| `3f07fdb` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
