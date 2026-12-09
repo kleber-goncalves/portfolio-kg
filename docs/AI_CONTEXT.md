@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `e3881616823a3262ec1a879d63b9c4cd07fa8a1a`
-- **Data do commit analisado:** 2026-12-09T13:54:57-03:00
-- **Mensagem do commit:** test(perf): isolar o Preloader global no LCP de Projetos
+- **Commit de código analisado:** `72aeac9d87cd3565a2be95994c316490cddd1d55`
+- **Data do commit analisado:** 2026-12-09T13:55:25-03:00
+- **Mensagem do commit:** fix(test): normalizar barra final da rota Projetos
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `72aeac9` | 2026-12-09 | fix(test): normalizar barra final da rota Projetos |
+| `b685e03` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `e388161` | 2026-12-09 | test(perf): isolar o Preloader global no LCP de Projetos |
 | `44a1e76` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `21ceb3d` | 2026-12-09 | ci(perf): isolar A/B do LCP de Projetos |
 | `41c5368` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dc09f8b` | 2026-12-09 | test(perf): isolar animação do LCP em Projetos |
 | `5e841d0` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| `a5cd84a` | 2026-12-03 | docs(projetos): documentar nome acessível nativo dos filtros |
-| `231a9d7` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
