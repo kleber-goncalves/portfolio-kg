@@ -24,7 +24,7 @@
 - **Propósito:** portfólio pessoal para apresentar a identidade profissional, competências, diferenciais, formação, trajetória, tecnologias e projetos web.
 - **Público principal:** recrutadores, equipes técnicas, clientes potenciais e desenvolvedores que queiram avaliar os trabalhos.
 - **Direção:** experiência visual própria, interações cuidadas, responsividade, acessibilidade, SEO técnico e investigação contínua de desempenho. O site não deve ser tratado como um template genérico.
-- **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre` e `/contato`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos já oferece um catálogo independente com filtros e paginação; Contato oferece formulário Basin com validação nativa, envio assíncrono, estados de sucesso/erro e links alternativos para GitHub e LinkedIn. O usuário confirmou em 29/10/2026 que a configuração inicial do Basin está concluída e que o envio de teste funcionou.
+- **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre` e `/contato`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos oferece catálogo independente com filtros e paginação. Contato possui header específico (`src/pages/contato/layouts/ContatoHero.jsx`) com retrato otimizado e composição responsiva: no desktop, título à esquerda e imagem circular à direita; no mobile, imagem à esquerda e título à direita. O formulário usa Basin, validação nativa e Zod, estados de sucesso/erro e links alternativos. A configuração inicial do Basin e o envio de teste foram confirmados em 29/10/2026.
 
 ## 3. Estado atual versus plano futuro
 
@@ -355,31 +355,75 @@ Links dos runs usados naquela auditoria:
 - Acessibilidade/SEO: https://github.com/kleber-goncalves/portfolio-kg/actions/runs/39655100252
 - Desktop scroll: https://github.com/kleber-goncalves/portfolio-kg/actions/runs/39655100079
 
-## 14. Problemas e oportunidades conhecidos
+## 14. Estado recente, problemas e oportunidades (09/12/2026)
 
-Trate estes pontos como itens para verificar, não como autorização para fazer mudanças amplas sem testes:
+A referência atual é a branch \`feat/auditoria-multirota\`, HEAD documental \`c23016e516ab12cd8183c31781313861f7b8e7f3\`. O commit funcional mais recente analisado para a mudança do header de Contato é \`54c3362d2ace0cdc8386037bab9642fd2efabf48\`. Resultados antigos permanecem como histórico; para o estado atual, priorize os workflows indicados nesta seção e o documento \`docs/PLANO-MELHORIAS-FUTURAS.md\`.
 
-1. **LCP desktop:** em uma auditoria de laboratório, LCP aproximou-se de 8 s. Investigar priorização da imagem e caminho de renderização do Hero antes de mexer no visual.
-2. **Acessibilidade semântica:** na auditoria mais recente, as verificações semânticas registraram nomes acessíveis para botões/links, navegação rotulada e ausência de `div` simulando botões; a validação manual com teclado e leitor de tela continua pendente. A falha atual do Axe está descrita separadamente no item de contraste.
-3. **Bundle:** avaliar imports de GSAP/ScrollTrigger e módulos grandes; medir o ganho antes de refatorar.
-4. **SEO por rota:** títulos, descriptions, canonical, Open Graph/Twitter, JSON-LD `WebPage` e sitemap por rota já estão implementados e são verificados pelo workflow. O conteúdo React do corpo ainda não é pré-renderizado. Além disso, o wildcard em `src/App.jsx` redireciona caminhos desconhecidos para `/`; avaliar uma página 404 com comportamento apropriado e testar deep links na Vercel.
-5. **MenuDesktop em reload de rotas internas — corrigido e coberto por regressão:** a inicialização do `IntersectionObserver` agora aguarda o cabeçalho real de `InteriorPageLayout` por callback ref. O workflow [Menu Desktop Reduced Visibility — run 42406728373](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/42406728373) passou no commit de código `faace481`; cobriu Full → Reduced, reload da Home no meio do conteúdo e reload direto com scroll restaurado em `/projetos`, `/sobre` e `/contato`. Consulte a seção de navegação para a implementação. A validação automatizada não substitui teste manual em dispositivos físicos.
-6. **Cobertura de testes unitários:** Vitest/jsdom está configurado e o `package.json` declara `npm test`, `npm run test:watch` e `npm run test:coverage`. Evite manter uma contagem fixa de casos neste documento, pois a suíte evolui; use o resultado do run correspondente ao commit ou execute a cobertura para obter números atuais. A expansão de testes para `uiSfx.js` (estado de áudio, desbloqueio, preferências, volume e limpeza) e `useResponsive.js` (breakpoints, orientação, touch e listeners) continua sendo uma oportunidade.
-7. **Contraste na página Contato — pendente:** a auditoria [Accessibility and SEO Audit — run 42406728425](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/42406728425), executada no commit de código `faace481`, passou pelo Lighthouse mobile e desktop, mas falhou na etapa Axe com três grupos de violação ligados a `color-contrast`. Os números dos campos do formulário foram medidos com contraste 3,33:1 (`#656565` sobre `#0D0D0D`, texto de 14px), abaixo do mínimo 4,5:1 apontado pela ferramenta. A alteração visual não foi feita neste trabalho; revisar a classe de cor preservando a direção visual.
-8. **Segurança de dependências:** avaliar auditoria das dependências e boas práticas de permissões de Actions, sem presumir que exista uma vulnerabilidade concreta.
-9. **Nomes de arquivos:** nomes como `HeroTeste2.jsx` e `ProjetosTeste2.jsx` podem merecer uma renomeação planejada se forem componentes consolidados; atualizar imports e validar build/testes.
-10. **Documentação de porta:** `vite.config.js` declara a porta 3000 e `strictPort: true`; confirmar a documentação antes de depender de uma porta específica.
+### Implementações recentes confirmadas
 
-## 15. Prioridades sugeridas
+- **Header da página Contato:** implementado em \`src/pages/contato/layouts/ContatoHero.jsx\`; reutiliza \`OptimizedImage\` com variantes WebP do retrato de Sobre, dimensões \`clamp(4.5em, 6.5vw, 8em)\`, recorte circular e alt descritivo. Desktop: título à esquerda e retrato à direita. Mobile: retrato à esquerda e título à direita. O cenário \`contact-hero-responsive-layout\` passou no desktop 1365×900 e mobile 390×844 no run UI/UX \`48377658598\`.
+- **Contraste do formulário:** corrigido no commit \`0085d5b44579c10bf91f23a92732d407ec558e60\`, removendo a opacidade dos quatro marcadores. A auditoria Axe mais recente (run \`48377583987\`) não encontrou violações. O achado de 3,33:1 citado em registros históricos foi resolvido; não o tratar como pendência atual.
+- **SEO por rota:** metadados, canonical, Open Graph/Twitter, JSON-LD e sitemap permanecem aprovados. O aviso atual de SEO é que o conteúdo do corpo React depende de JavaScript e não está integralmente pré-renderizado no HTML inicial.
 
-1. Resolver e revalidar o LCP desktop com relatórios comparáveis.
-2. Corrigir o contraste dos números do formulário de Contato e reexecutar a auditoria Axe; manter a validação manual de teclado/leitor de tela como tarefa separada.
-3. Executar `npm run test:coverage`, registrar a cobertura inicial e ampliar os testes unitários de `uiSfx.js` e `useResponsive.js` com mocks controlados; depois, cobrir outras lacunas reais reveladas pela cobertura.
-4. Revisar manualmente os repositórios menores no catálogo de Projetos para confirmar descrições, status e links de demonstração quando houver pouca documentação pública. Manter a fonte de dados da página `/projetos` independente dos seis destaques da Home.
-5. Monitorar a entrega e a pasta Spam do Basin após a configuração e o teste já confirmados; considerar novas proteções somente se houver spam recorrente ou falsos positivos.
-6. Refinar conteúdo e layout de Sobre, validando as seções diferidas e o footer.
-7. Fazer validação manual de teclado, leitor de tela e foco após navegação; confirmar deep links, canonical e os HTMLs gerados nas quatro rotas na Vercel.
-8. Avaliar SSG/SSR do corpo React e uma página 404 para caminhos desconhecidos; os metadados estáticos por rota e o sitemap já estão implementados.
+### Evidências de validação mais recentes
+
+| Verificação | Run / commit | Resultado |
+|---|---|---|
+| Unit Tests, ESLint e build | [48377658511](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658511), commit \`54c3362\` | **Sucesso** |
+| Acessibilidade e SEO | [48377583987](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583987), commit \`b79c68a\` | **Sucesso**; Axe sem violações |
+| UI/UX e geometria | [48377658598](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658598), commit \`54c3362\` | **Falha** no reenvio do formulário; header responsivo passou |
+| Lighthouse multirrota | [48377584810](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377584810), commit \`b79c68a\` | **Falha** nos gates desktop de Home e Sobre |
+| Cobertura de JavaScript | [48377583896](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583896), commit \`b79c68a\` | **Sucesso**; cobertura disponível para análise, não para remoção automática de código |
+
+Preview READY associado ao HEAD documental: [https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/](https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/). Ele é um Preview da branch, não produção.
+
+### Performance — matriz mais recente
+
+Três execuções por rota e viewport; valores abaixo são medianas observadas nos artefatos. Gate desktop: 60/100.
+
+| Rota | Mobile Performance / LCP | Desktop Performance / LCP |
+|---|---:|---:|
+| \`/\` | 84 / 4,064 s | 59 / 7,799 s |
+| \`/projetos\` | 75 / 4,765 s | 60 / 4,754 s |
+| \`/sobre\` | 70 / 7,370 s | 59 / 7,443 s |
+| \`/contato\` | 88 / 3,383 s | 62 / 3,980 s |
+
+- **Home desktop:** LCP é o retrato principal \`/_optimized/hero/euNv-original.webp\`; Lighthouse marcou a requisição como não descobrível no HTML inicial. O HTML ainda faz preload de \`kleber-goncalves-320.webp\`, diferente da imagem identificada como LCP. Em uma execução representativa: 6% TTFB, 35% atraso de início da requisição, 1% transferência e 57% atraso de renderização. Investigar correspondência de preload/srcSet e, separadamente, renderização.
+- **Sobre desktop e mobile:** LCP é o retrato \`euNvEnvt-640.webp\`; a auditoria ainda marcou a requisição como não descobrível no documento inicial, apesar do preload responsivo já presente no HTML gerado. Em uma execução desktop representativa, aproximadamente 6% TTFB, 27% atraso de requisição, menos de 1% transferência e 67% atraso de renderização. Verificar a correspondência real entre preload, \`srcSet\`, \`sizes\` e \`currentSrc\`.
+- **Projetos:** LCP é o parágrafo de descrição do cabeçalho, com cerca de 90% de atraso de renderização em uma execução desktop. Investigar montagem lazy, prontidão, transição e entrada sem remover animações sem evidência.
+- **Contato:** mediana 62 desktop e 88 mobile. O diagnóstico de descoberta do recurso LCP foi aprovado nas amostras.
+
+### UI/UX e acessibilidade
+
+- A auditoria UI/UX percorreu 12 combinações de carregamento direto (quatro rotas × desktop 1365×900, mobile 390×844 e mobile compacto 360×800), oito navegações SPA e 28 checagens funcionais. Nos 12 cenários diretos houve um \`main\` e um H1 visíveis, nenhuma imagem sem \`alt\` e nenhuma largura de documento maior que o viewport.
+- Duas checagens funcionais falharam: \`form-interaction-execution\`, desktop e mobile. A automação completa o sucesso simulado e, ao tentar preencher novamente os campos, expira aguardando o botão habilitado após até 10 segundos. A causa-raiz ainda não está determinada; não aumentar apenas o timeout. Investigar estados, valores, validade nativa e sincronização Playwright/React.
+- A checagem nova do header do Contato passou em ambos os viewports de interação: retrato à direita do H1 no desktop e à esquerda no mobile, dimensões \`clamp()\`, círculo e texto alternativo.
+- A auditoria Axe mais recente não encontrou violações nos estados examinados. Alguns nós aparecem como \`incomplete\` (por exemplo, candidatos a contraste/ARIA); isso não equivale a violação confirmada e merece revisão manual.
+- A medição geométrica registrou um botão/controle desktop de menu com 0×0 na Home. O cenário não reprovou por isso; conferir se o elemento invisível permanece fora da ordem de foco.
+- A validação manual por teclado/leitor de tela e a execução física no Samsung Galaxy A14 4G permanecem pendentes.
+
+### Cobertura JavaScript e manutenção
+
+- A cobertura de runtime registra código não executado em caminhos específicos. Pacotes como GSAP/ScrollTrigger, Motion, DotLottie e Lenis aparecem entre os grupos a investigar. Cobertura incompleta não prova código morto; mapear os imports e estados antes de reduzir dependências.
+- O relatório estimou aproximadamente 240,7 KiB gzip de JavaScript carregado na primeira tela de Contato. Confirmar a composição e o potencial de divisão por rota antes de propor mudanças.
+- O aviso estático de SEO é a dependência do JavaScript para renderizar o corpo React. Avaliar SSG/pré-renderização com análise de custo-benefício; metadados estáticos já estão implementados.
+- O wildcard de \`src/App.jsx\` redireciona caminhos desconhecidos para Home. Uma página 404 e o status HTTP efetivo na Vercel continuam como oportunidade.
+- Segurança preventiva de dependências e revisão de permissões de GitHub Actions permanecem planejadas; não foi comprovada vulnerabilidade específica nesta auditoria.
+
+## 15. Prioridades de continuidade
+
+O backlog detalhado e os critérios de conclusão estão em **[\`docs/PLANO-MELHORIAS-FUTURAS.md\`](PLANO-MELHORIAS-FUTURAS.md)**.
+
+Ordem técnica recomendada:
+1. Diagnosticar a recuperação do formulário de Contato e validar envio, falha e nova tentativa em desktop/mobile.
+2. Corrigir a descoberta e o atraso de renderização do LCP da Home desktop; comparar medianas e preservar a animação.
+3. Investigar o preload e o LCP de Sobre, incluindo mobile.
+4. Investigar o LCP do parágrafo do cabeçalho de Projetos.
+5. Mapear e reduzir JavaScript inicial por rota somente quando houver economia medida.
+6. Executar validação manual no Samsung Galaxy A14 4G e revisar acessibilidade por teclado/leitor de tela.
+7. Avançar para estudos de caso, currículo PDF, 404 e melhorias preventivas de segurança conforme o roadmap.
+
+Não repetir correções já concluídas: contraste dos marcadores e header responsivo de Contato.
 
 ## 16. Regras para registrar futuras alterações neste contexto
 
