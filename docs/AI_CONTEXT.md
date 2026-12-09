@@ -443,9 +443,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3c69c24a0f40cf792d6e51ebc25c416b93617eb3`
-- **Data do commit analisado:** 2026-12-09T16:05:39-03:00
-- **Mensagem do commit:** docs: fixar referencia dos relatorios de auditoria
+- **Commit de código analisado:** `454f1cabd85386a9ea158a58f3d715ada1567606`
+- **Data do commit analisado:** 2026-12-09T16:05:43-03:00
+- **Mensagem do commit:** docs: esclarecer preview de referencia da auditoria
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -567,6 +567,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `454f1ca` | 2026-12-09 | docs: esclarecer preview de referencia da auditoria |
 | `3c69c24` | 2026-12-09 | docs: fixar referencia dos relatorios de auditoria |
 | `4da2896` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `76976dd` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
@@ -574,6 +575,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `b0373f3` | 2026-12-09 | docs: normalizar formatacao Markdown |
 | `22af2c6` | 2026-12-09 | docs: normalizar formatacao Markdown |
 | `e62f5f4` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `0ca685d` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
