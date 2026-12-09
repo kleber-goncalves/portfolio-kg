@@ -58,7 +58,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
             body.style.overflow = previousBodyOverflow;
             startSmoothScroll();
         };
-    }, [transitionId]);
+    }, [transitionId, transitionPathname]);
 
     useEffect(() => {
         if (!transitionReady) return undefined;
@@ -82,7 +82,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         }, Math.max(0, minimumTime - elapsed));
 
         return () => window.clearTimeout(timeoutId);
-    }, [transitionId, transitionReady, onExitStart]);
+    }, [transitionId, transitionPathname, transitionReady, onExitStart]);
 
     useEffect(() => {
         if (!transitionId || phase !== "leaving") return undefined;
@@ -97,7 +97,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         }, prefersReducedMotion() ? 0 : EXIT_DURATION);
 
         return () => window.clearTimeout(timeoutId);
-    }, [transitionId, phase, onComplete]);
+    }, [transitionId, transitionPathname, phase, onComplete]);
 
     if (!transition) return null;
 
