@@ -298,3 +298,17 @@ A instrumentação de frames e long tasks só fica ativa na janela diagnóstica.
 5. Repetir no Samsung Galaxy A14 4G. Depois, realizar medição específica do Preloader compartilhado nas demais rotas mobile.
 6. Só então escolher uma alteração de performance e repetir a matriz automatizada.
 
+
+
+### Complemento da coleta e validação após revisão do lint (09/12/2026)
+
+O coletor foi ampliado para observar também `paint` e `largest-contentful-paint`, mantendo os candidatos LCP (instante, renderTime, loadTime, tamanho e identificação do elemento) e os tempos de first-paint/first-contentful-paint no objeto `window.__PROJECTS_RUNTIME_AUDIT__`.
+
+A medição de commit do catálogo foi ajustada para ler `performance.now()` dentro do `useLayoutEffect`, depois do commit do React. Não se mede nem se altera `ref.current` durante o render, respeitando as regras de pureza do React.
+
+- Workflow Unit Tests `48366405538`: **sucesso** — 78 testes em 9 arquivos; ESLint com zero erros e quatro avisos preexistentes em componentes fora da instrumentação; build de produção concluído.
+- O Preview correspondente ao commit `0112b44cda552f6fdf27eff85214895d41989643` está **READY**: `https://portfolio-8wbgjf5lt-kleber-goncalves-s-projects.vercel.app`.
+- A rota de diagnóstico `/projetos?auditProjectsRuntime=1` respondeu **HTTP 200** no Preview.
+- Workflows Performance `48366405659`, Acessibilidade/SEO `48366405710`, UI/UX `48366405600` e análise de JavaScript `48366405840` ainda estavam em execução no momento desta atualização. Não os declarar concluídos até consultar seus resultados finais.
+- A coleta no Samsung Galaxy A14 4G permanece pendente; Lighthouse mobile não substitui a medição física.
+
