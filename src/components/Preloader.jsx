@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import imageMetadata from "../generated/imageMetadata.json";
 import { markHomePerformance } from "../utils/homePerformanceAudit";
+import { shouldSkipProjectsPreloaderForAudit } from "../utils/preloaderAudit";
 
 const TOTAL_STEPS = 4;
 const MIN_DISPLAY_TIME = 3000;
@@ -34,6 +35,10 @@ function prefersReducedMotion() {
 }
 
 function Preloader() {
+    const skipProjectsPreloaderForAudit = shouldSkipProjectsPreloaderForAudit(
+        window.location.pathname,
+        window.location.search,
+    );
     const isMobileExperience = window.matchMedia?.("(max-width: 767px), (hover: none), (pointer: coarse)")?.matches ?? false;
     const [progress, setProgress] = useState(0);
     const [logoReady, setLogoReady] = useState(false);
@@ -42,6 +47,10 @@ function Preloader() {
     const [visible, setVisible] = useState(true);
 
     useEffect(() => {
+        // Diagnóstico restrito à rota Projetos: não bloqueia o body nem inicia
+        // o carregamento/animação do Preloader nessa variante.
+        if (skipProjectsPreloaderForAudit) return undefined;
+
         let cancelled = false;
         const startedAt = performance.now();
         let visualStartedAt = startedAt;
@@ -145,9 +154,9 @@ function Preloader() {
             cancelled = true;
             document.body.style.overflow = previousOverflow;
         };
-    }, [isMobileExperience]);
+    }, [isMobileExperience, skipProjectsPreloaderForAudit]);
 
-    if (!visible) return null;
+    if (!visible || skipProjectsPreloaderForAudit) return null;
 
     const percentage = Math.round((progress / TOTAL_STEPS) * 100);
 
