@@ -64,7 +64,7 @@
 
 ## Visão geral
 
-**KLEBER DEV** é meu portfólio pessoal de desenvolvimento web. O projeto reúne, em uma experiência de página única, os trabalhos que desenvolvi, as tecnologias com as quais estudo e construo soluções, meus diferenciais e minha trajetória de formação.
+**KLEBER DEV** é meu portfólio pessoal de desenvolvimento web. O projeto reúne, em uma aplicação web multipágina, os trabalhos que desenvolvi, as tecnologias com as quais estudo e construo soluções, meus diferenciais e minha trajetória de formação.
 
 O portfólio também funciona como um projeto técnico por si só: além do conteúdo, exploro arquitetura de componentes, interfaces responsivas, animações orientadas por scroll, carregamento sob demanda, otimização de imagens, acessibilidade e mecanismos de SEO.
 
@@ -86,13 +86,13 @@ O portfólio também serve como laboratório de aprendizado. Nele, consigo testa
 
 ## Contexto técnico para IAs
 
-O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto do projeto para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA: propósito, arquitetura atual, decisões técnicas, funcionalidades, testes, resultados observados, problemas conhecidos e próximos passos.
+O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto técnico para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA. O [Plano de melhorias futuras](docs/PLANO-MELHORIAS-FUTURAS.md) organiza o backlog técnico e de produto, com prioridades, evidências e critérios de conclusão.
 
 O workflow [AI Context — Synchronize](.github/workflows/ai-context.yml) atualiza automaticamente o snapshot verificável — commit de referência, scripts npm, dependências declaradas, inventário de workflows/scripts e histórico recente — quando há commits e pull requests no mesmo repositório. A documentação narrativa deve continuar sendo revisada quando uma mudança alterar regras, arquitetura, decisões ou comportamentos; a automação não presume que consegue entender semanticamente toda alteração de código.
 
 ## Experiência e conteúdo
 
-A navegação é organizada como uma página única com seções interligadas por âncoras. O menu apresenta os principais destinos:
+A aplicação organiza a navegação em rotas próprias para Home, Projetos, Sobre e Contato. A Home mantém seções interligadas por âncoras; as páginas internas apresentam seus conteúdos em layouts específicos. O menu oferece acesso aos principais destinos:
 
 | Seção                         | Propósito                                                                     |
 | ----------------------------- | ----------------------------------------------------------------------------- |
@@ -359,7 +359,7 @@ npm ci
 npm run dev
 ```
 
-O Vite mostrará no terminal o endereço local de desenvolvimento. Por padrão, a aplicação utiliza a porta <code>5173</code>; se essa porta já estiver ocupada, o servidor poderá apresentar um erro porque <code>strictPort</code> está habilitado.
+O Vite mostrará no terminal o endereço local de desenvolvimento. A configuração atual utiliza a porta <code>3000</code> com <code>strictPort: true</code>; se a porta estiver ocupada, o servidor encerra com erro em vez de escolher outra porta.
 
 ### Build de produção
 

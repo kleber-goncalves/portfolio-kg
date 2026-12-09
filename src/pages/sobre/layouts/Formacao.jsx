@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { markSobreRuntimeAudit } from "../../../utils/sobreRuntimeAudit";
 import MinhaTrajetoria from "../components/MinhaTrajetoria";
 import { eventosTrajetoria } from "../data/eventosTrajetoria";
 import "../styles/formationCard.css";
@@ -24,6 +25,8 @@ function Formacao({ experienceMode = "full" }) {
     */
 
     useLayoutEffect(() => {
+        const setupStartedAt = performance.now();
+        markSobreRuntimeAudit("sobre-section:formacao:animation-setup-start");
         const ctx = gsap.context(() => {
             const formationCard = formationCardRef.current;
 
@@ -137,6 +140,16 @@ function Formacao({ experienceMode = "full" }) {
                 });
             });
         }, sectionRef);
+
+        const sectionTriggerCount = ScrollTrigger.getAll().filter(
+            (trigger) => trigger.trigger && sectionRef.current?.contains(trigger.trigger),
+        ).length;
+        markSobreRuntimeAudit("sobre-section:formacao:animation-setup-end", {
+            durationMs: Math.round((performance.now() - setupStartedAt) * 100) / 100,
+            entryCardCount: formationCardRef.current?.querySelectorAll("[data-formation-entry]").length ?? 0,
+            sectionTriggerCount,
+            globalTriggerCount: ScrollTrigger.getAll().length,
+        });
 
         return () => ctx.revert();
     }, []);

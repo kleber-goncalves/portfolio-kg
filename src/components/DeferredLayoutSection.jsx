@@ -1,31 +1,48 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { isSobreRuntimeAuditEnabled, markSobreRuntimeAudit, measureSobreRuntimeAudit } from "../utils/sobreRuntimeAudit";
 
 const PREFETCH_MARGIN = "1200px 0px";
+
+function lazySobreSection(section, importer) {
+    return lazy(() => {
+        if (typeof window === "undefined" || !isSobreRuntimeAuditEnabled(window.location.pathname, window.location.search)) {
+            return importer();
+        }
+        const startedAt = performance.now();
+        markSobreRuntimeAudit(`sobre-section:${section}:chunk-import-start`);
+        return importer().then((module) => {
+            markSobreRuntimeAudit(`sobre-section:${section}:chunk-import-end`, {
+                durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
+            });
+            return module;
+        });
+    });
+}
 
 const SECTION_CONFIG = {
     competencia: {
         id: "competencias",
         title: "// COMPETÊNCIAS",
         minHeight: "min-h-[1300px] b-md:min-h-[1000px]",
-        Component: lazy(() => import("../pages/sobre/layouts/Competencia")),
+        Component: lazySobreSection("competencia", () => import("../pages/sobre/layouts/Competencia")),
     },
     diferenciais: {
         id: "diferenciais",
         title: "// DIFERENCIAIS",
         minHeight: "min-h-[1000px] b-md:min-h-[850px]",
-        Component: lazy(() => import("../pages/sobre/layouts/DiferenciaisTeste")),
+        Component: lazySobreSection("diferenciais", () => import("../pages/sobre/layouts/DiferenciaisTeste")),
     },
     formacao: {
         id: "formacao",
         title: "// FORMAÇÃO",
         minHeight: "min-h-[1800px] b-md:min-h-[1500px]",
-        Component: lazy(() => import("../pages/sobre/layouts/Formacao")),
+        Component: lazySobreSection("formacao", () => import("../pages/sobre/layouts/Formacao")),
     },
     footer: {
         id: "footer",
         title: "// FIM",
         minHeight: "min-h-[520px] b-md:min-h-[560px]",
-        Component: lazy(() => import("../layouts/Footer")),
+        Component: lazySobreSection("footer", () => import("../layouts/Footer")),
     },
 };
 
@@ -47,8 +64,9 @@ function SectionPlaceholder({ title }) {
 }
 
 // Este componente só confirma prontidão depois que a seção lazy realmente montou.
-function LoadedSection({ Component, onReady, ...props }) {
+function LoadedSection({ Component, onReady, section, ...props }) {
     useLayoutEffect(() => {
+        markSobreRuntimeAudit("sobre-section:component-committed", { section });
         let cancelled = false;
         let firstFrame = 0;
         let secondFrame = 0;
@@ -61,7 +79,21 @@ function LoadedSection({ Component, onReady, ...props }) {
                         if (cancelled) return;
 
                         // Recalcula os gatilhos depois que a seção altera a altura do documento.
-                        ScrollTrigger.refresh(true);
+                        const sectionElement = document.querySelector(`[data-deferred-section="${section}"]`);
+                        const before = ScrollTrigger.getAll();
+                        const localBefore = before.filter((trigger) => trigger.trigger && sectionElement?.contains(trigger.trigger)).length;
+                        measureSobreRuntimeAudit(
+                            `sobre-section:${section}:scrolltrigger-refresh`,
+                            () => ScrollTrigger.refresh(true),
+                            { localTriggerCountBefore: localBefore, globalTriggerCountBefore: before.length },
+                        );
+                        const after = ScrollTrigger.getAll();
+                        const localAfter = after.filter((trigger) => trigger.trigger && sectionElement?.contains(trigger.trigger)).length;
+                        markSobreRuntimeAudit("sobre-section:ready", {
+                            section,
+                            sectionTriggerCount: localAfter,
+                            globalTriggerCount: after.length,
+                        });
                     } catch (error) {
                         if (!cancelled) {
                             console.error("Não foi possível atualizar os ScrollTriggers após carregar a seção.", error);
@@ -80,7 +112,7 @@ function LoadedSection({ Component, onReady, ...props }) {
             window.cancelAnimationFrame(firstFrame);
             window.cancelAnimationFrame(secondFrame);
         };
-    }, [onReady]);
+    }, [onReady, section]);
 
     return <Component {...props} />;
 }
@@ -99,7 +131,13 @@ function DeferredLayoutSection({ section, experienceMode = "full" }) {
 
         const observer = new IntersectionObserver(
             (entries) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
+                const entry = entries.find((item) => item.isIntersecting);
+                if (!entry) return;
+                markSobreRuntimeAudit("sobre-section:intersection-hit", {
+                    section,
+                    intersectionRatio: Math.round(entry.intersectionRatio * 1000) / 1000,
+                    rootMargin: PREFETCH_MARGIN,
+                });
                 observer.disconnect();
                 setShouldLoad(true);
             },
@@ -111,7 +149,14 @@ function DeferredLayoutSection({ section, experienceMode = "full" }) {
 
         observer.observe(container);
         return () => observer.disconnect();
-    }, [shouldLoad]);
+    }, [section, shouldLoad]);
+
+    useEffect(() => {
+        if (shouldLoad) markSobreRuntimeAudit("sobre-section:load-enabled", {
+            section,
+            observerSupported: "IntersectionObserver" in window,
+        });
+    }, [section, shouldLoad]);
 
     const handleReady = useCallback(() => {
         setIsReady(true);
@@ -136,6 +181,7 @@ function DeferredLayoutSection({ section, experienceMode = "full" }) {
                     <LoadedSection
                         Component={Component}
                         onReady={handleReady}
+                        section={section}
                         experienceMode={experienceMode}
                     />
                 </Suspense>

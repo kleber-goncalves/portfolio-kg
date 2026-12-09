@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { markSobreRuntimeAudit } from "../../../utils/sobreRuntimeAudit";
 
 import Card1 from "../components/Card1-teste";
 
@@ -50,6 +51,8 @@ function Competencia({ experienceMode = "full" }) {
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
+        const setupStartedAt = performance.now();
+        markSobreRuntimeAudit("sobre-section:competencia:animation-setup-start");
 
         if (!section) return;
 
@@ -216,6 +219,16 @@ function Competencia({ experienceMode = "full" }) {
                 ease: "power3.out",
             });
         }, sectionRef);
+
+        const sectionTriggerCount = ScrollTrigger.getAll().filter(
+            (trigger) => trigger.trigger && section.contains(trigger.trigger),
+        ).length;
+        markSobreRuntimeAudit("sobre-section:competencia:animation-setup-end", {
+            durationMs: Math.round((performance.now() - setupStartedAt) * 100) / 100,
+            cardCount: section.querySelectorAll("[data-competencia-card]").length,
+            sectionTriggerCount,
+            globalTriggerCount: ScrollTrigger.getAll().length,
+        });
 
         return () => ctx.revert();
     }, []);

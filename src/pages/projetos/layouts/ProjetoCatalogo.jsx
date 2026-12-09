@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
@@ -8,6 +8,7 @@ import { tecnologias } from "../../../data/tecnologias";
 import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkHover";
 import { scrollToTarget } from "../../../utils/lenisControl";
 import useResponsive from "../../../hooks/useResponsive";
+import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit } from "../../../utils/projectsRuntimeAudit";
 
 const PROJECTS_PAGE_SIZE = 10;
 
@@ -16,6 +17,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
     const [isFocused, setIsFocused] = useState(false);
     const isInteractive = (!isMobileLayout && isHovered) || isFocused;
     const isHighlighted = ativa || isInteractive;
+    const quantidadeFormatada = quantidade.toString().padStart(2, "0");
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -78,7 +80,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
         <motion.button
             type="button"
             aria-pressed={ativa}
-            aria-label={`${categoria}, ${quantidade} projetos`}
+            aria-controls="lista-projetos"
             data-ui-sfx-hover
             onPointerDown={() => playUiSound("press")}
             onClick={(event) => {
@@ -208,7 +210,7 @@ function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobile
                         color: isHighlighted ? "#0D0D0D" : "#8B8B8B",
                     }}
                 >
-                    {quantidade.toString().padStart(2, "0")}
+                    {quantidadeFormatada}
                 </span>
             </motion.span>
         </motion.button>
@@ -234,7 +236,7 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
             className="w-full"
             style={
                 useScrollReveal
-                    ? { opacity: 0, transform: "translateY(75px)" }
+                    ? { opacity: 0.9, transform: "translateY(75px)" }
                     : undefined
             }
         >
@@ -367,10 +369,20 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
         const initializeMobileReveal = async () => {
             try {
+                const importStartedAt = performance.now();
+                const projectCardCount = section.querySelectorAll("[data-project-scroll-reveal]").length;
+                markProjectsRuntimeAudit("projects-mobile-reveal:imports-start", {
+                    projectCardCount,
+                });
+
                 const [gsapModule, scrollTriggerModule] = await Promise.all([
                     import("gsap"),
                     import("gsap/ScrollTrigger"),
                 ]);
+
+                markProjectsRuntimeAudit("projects-mobile-reveal:imports-end", {
+                    durationMs: Math.round((performance.now() - importStartedAt) * 100) / 100,
+                });
 
                 if (cancelled) return;
 
@@ -383,10 +395,15 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     section.querySelectorAll("[data-project-scroll-reveal]"),
                 );
 
+                const triggerSetupStartedAt = performance.now();
+                markProjectsRuntimeAudit("projects-mobile-reveal:trigger-creation-start", {
+                    projectCardCount: animatedCards.length,
+                });
+
                 context = gsap.context(() => {
                     animatedCards.forEach((card) => {
                         gsap.set(card, {
-                            opacity: 0,
+                            opacity: 0.9,
                             y: 75,
                         });
 
@@ -409,7 +426,20 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     });
                 }, section);
 
-                ScrollTrigger.refresh();
+                const sectionTriggerCount = ScrollTrigger.getAll().filter(
+                    (trigger) => trigger.trigger && section.contains(trigger.trigger),
+                ).length;
+                markProjectsRuntimeAudit("projects-mobile-reveal:trigger-creation-end", {
+                    durationMs: Math.round((performance.now() - triggerSetupStartedAt) * 100) / 100,
+                    projectCardCount: animatedCards.length,
+                    sectionTriggerCount,
+                });
+
+                measureProjectsRuntimeAudit(
+                    "projects-mobile-reveal:initial-refresh",
+                    () => ScrollTrigger.refresh(),
+                    { projectCardCount: animatedCards.length, sectionTriggerCount },
+                );
             } catch (error) {
                 if (!cancelled) {
                     context?.revert();
@@ -461,6 +491,21 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         projetosFiltrados.length,
     );
 
+    useLayoutEffect(() => {
+        const list = projectsListRef.current;
+        const mountedCards = list?.querySelectorAll("[data-project-id]").length ?? 0;
+
+        markProjectsRuntimeAudit("projects-catalog:committed", {
+            commitTimestampMs: Math.round(performance.now() * 100) / 100,
+            totalProjectsInMemory: projetosCatalogo.length,
+            totalCategories: CATEGORIAS_PROJETOS.length,
+            currentCategory: categoriaAtiva,
+            currentPage,
+            mountedCards,
+            expectedPageSize: PROJECTS_PAGE_SIZE,
+        });
+    }, [categoriaAtiva, currentPage, projetosVisiveis.length]);
+
     const pageChangeSequenceRef = useRef(0);
 
     const handlePageChange = (page) => {
@@ -495,10 +540,23 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         firstFrame = window.requestAnimationFrame(() => {
             secondFrame = window.requestAnimationFrame(async () => {
                 try {
+                    const importStartedAt = performance.now();
+                    markProjectsRuntimeAudit("projects-catalog:refresh-import-start", {
+                        category: categoriaAtiva,
+                        page: currentPage,
+                    });
+
                     const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+                    markProjectsRuntimeAudit("projects-catalog:refresh-import-end", {
+                        durationMs: Math.round((performance.now() - importStartedAt) * 100) / 100,
+                    });
                     if (cancelled) return;
 
-                    ScrollTrigger.refresh(true);
+                    measureProjectsRuntimeAudit(
+                        "projects-catalog:state-change-refresh",
+                        () => ScrollTrigger.refresh(true),
+                        { category: categoriaAtiva, page: currentPage },
+                    );
                 } catch (error) {
                     if (!cancelled) {
                         console.error(
@@ -521,7 +579,13 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         <section ref={sectionRef} className="mx-auto w-full b-md:max-w-[1500px] px-5 pb-16 b-md:px-10 b-md:pb-24">
             {/* FILTROS DO CATÁLOGO */}
             <div data-route-entrance="content" className="mb-8 border-b border-graphite pb-6">
-                <p className="mb-4 text-xs uppercase tracking-[0.18em] text-steel">
+                <p
+                    id="catalogo-resultado-status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className="mb-4 text-xs uppercase tracking-[0.18em] text-steel"
+                >
                     {primeiroProjetoVisivel}–{ultimoProjetoVisivel} de {projetosFiltrados.length} projetos
                 </p>
 
@@ -548,7 +612,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             </div>
 
             {/* LISTA — MESMA LINGUAGEM VISUAL DO PROJETODESKTOP EM REDUCED */}
-            <div ref={projectsListRef} className="flex w-full flex-col scroll-mt-6" aria-live="polite">
+            <div id="lista-projetos" ref={projectsListRef} className="flex w-full flex-col scroll-mt-6">
                 {projetosVisiveis.map((projeto) => {
                     const isCursorHovered = projetoSobCursor === projeto.id;
 

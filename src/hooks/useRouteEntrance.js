@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { isProjectsDescriptionStaticAudit } from "../utils/routeEntranceAudit.js";
 
 const ENTRANCE_SELECTORS = {
     header: '[data-route-entrance="header"]',
@@ -28,10 +29,16 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
         const isAfterRouteTransition = previousEntranceKeyRef.current !== entranceKey;
         previousEntranceKeyRef.current = entranceKey;
 
+        const keepProjectsDescriptionStatic = isProjectsDescriptionStaticAudit(
+            window.location.pathname,
+            window.location.search,
+        );
         const targets = Object.fromEntries(
             Object.entries(ENTRANCE_SELECTORS).map(([name, selector]) => [
                 name,
-                Array.from(container.querySelectorAll(selector)),
+                name === "description" && keepProjectsDescriptionStatic
+                    ? []
+                    : Array.from(container.querySelectorAll(selector)),
             ]),
         );
         const allTargets = Object.values(targets).flat();

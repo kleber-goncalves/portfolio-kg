@@ -378,6 +378,38 @@ async function auditProjectInteractions(browser, viewport) {
         await page.locator("main").first().waitFor({ state: "visible", timeout: 25000 });
         await waitForPreloaderToFinish(page, scope);
 
+        const filterButtons = page.locator('[aria-label="Filtrar projetos por categoria"] button');
+        const filterLabelChecks = await filterButtons.evaluateAll((buttons) => buttons.map((button) => ({
+            visibleText: button.innerText.replace(/\s+/g, " ").trim(),
+            hasCustomLabel: button.hasAttribute("aria-label"),
+            controlsList: button.getAttribute("aria-controls") === "lista-projetos",
+        })));
+        const accessibleNameMatches = await Promise.all(filterLabelChecks.map((item) =>
+            page.getByRole("button", { name: item.visibleText }).count()
+        ));
+        const filterLabelsMatch = filterLabelChecks.length > 0 && filterLabelChecks.every((item, index) =>
+            !item.hasCustomLabel && accessibleNameMatches[index] === 1 && item.controlsList
+        );
+        recordInteraction(scope, "catalog-filter-label-name", filterLabelsMatch,
+            filterLabelsMatch
+                ? filterLabelChecks.length + " filtros incluem o texto visível no nome acessível e controlam a lista."
+                : "Um ou mais filtros não correspondem ao rótulo visível ou não apontam para a lista.");
+
+        const liveRegionState = await page.evaluate(() => ({
+            role: document.querySelector("#catalogo-resultado-status")?.getAttribute("role"),
+            live: document.querySelector("#catalogo-resultado-status")?.getAttribute("aria-live"),
+            atomic: document.querySelector("#catalogo-resultado-status")?.getAttribute("aria-atomic"),
+            listLive: document.querySelector("#lista-projetos")?.hasAttribute("aria-live"),
+        }));
+        const liveRegionValid = liveRegionState.role === "status"
+            && liveRegionState.live === "polite"
+            && liveRegionState.atomic === "true"
+            && liveRegionState.listLive === false;
+        recordInteraction(scope, "catalog-result-announcement", liveRegionValid,
+            liveRegionValid
+                ? "Somente o resumo dos resultados é anunciado; a lista não é uma região viva."
+                : "A região de anúncio não está limitada ao resumo dos resultados.");
+
         const rows = page.locator("[data-project-id]");
         await rows.first().waitFor({ state: "visible", timeout: 20000 });
         const initialIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
@@ -402,20 +434,22 @@ async function auditProjectInteractions(browser, viewport) {
             recordInteraction(scope, "catalog-pagination-next", false, "Não há próxima página em Todos.");
         }
 
-        const filter = page.getByRole("button", { name: /^Front-end,/ }).first();
+        const filter = page.getByRole("button", { name: /^Front-end /i }).first();
         await filter.waitFor({ state: "visible", timeout: 15000 });
-        const label = await filter.getAttribute("aria-label");
-        const expectedCount = Number(label?.match(/(\d+) projetos?$/)?.[1] ?? NaN);
+        const visibleFilterText = await filter.innerText();
+        const expectedCount = Number(visibleFilterText.match(/(\d+)\s*$/)?.[1] ?? NaN);
         await filter.click();
         await page.waitForFunction(() => [...document.querySelectorAll('button[aria-pressed="true"]')]
-            .some((element) => (element.getAttribute("aria-label") || "").startsWith("Front-end,")), null, { timeout: 10000 });
+            .some((element) => element.innerText.replace(/\s+/g, " ").trim().toLowerCase().startsWith("front-end ")), null, { timeout: 10000 });
 
         const filteredIds = await rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-project-id")));
         const expectedVisible = Number.isFinite(expectedCount) ? Math.min(expectedCount, 10) : -1;
         recordInteraction(scope, "catalog-category-filter", filteredIds.length === expectedVisible,
             "Filtro Front-end: " + filteredIds.length + " projetos visíveis; esperado: " + expectedVisible + ".");
 
-        const activeFilterCount = await page.locator('button[aria-pressed="true"][aria-label^="Front-end,"]').count();
+        const activeFilterCount = await page.locator('button[aria-pressed="true"]').evaluateAll((buttons) =>
+            buttons.filter((button) => button.innerText.replace(/\s+/g, " ").trim().toLowerCase().startsWith("front-end ")).length
+        );
         recordInteraction(scope, "catalog-filter-aria-pressed", activeFilterCount === 1,
             activeFilterCount === 1 ? "Filtro ativo expõe aria-pressed=true." : "Filtro ativo não expõe estado acessível único.");
     } catch (error) {
@@ -461,6 +495,45 @@ async function auditContactForm(browser, viewport) {
         await page.goto(new URL("/contato", BASE_URL).href, { waitUntil: "domcontentloaded", timeout: 60000 });
         await page.locator('form input[name="nome"]').waitFor({ state: "visible", timeout: 25000 });
         await waitForPreloaderToFinish(page, scope);
+
+        const heroLayout = await page.evaluate(() => {
+            const title = document.querySelector("#contato-hero-title");
+            const portrait = document.querySelector("#contato-hero-portrait");
+
+            if (!title || !portrait) return null;
+
+            const titleRect = title.getBoundingClientRect();
+            const portraitRect = portrait.getBoundingClientRect();
+            const portraitStyle = getComputedStyle(portrait);
+            const image = portrait.querySelector("img");
+            const expectedSize = Math.min(128, Math.max(72, window.innerWidth * 0.065));
+
+            return {
+                portraitSide: portraitRect.left + portraitRect.width / 2
+                    < titleRect.left + titleRect.width / 2 ? "left" : "right",
+                width: portraitRect.width,
+                height: portraitRect.height,
+                expectedSize,
+                isCircular: portraitStyle.borderTopLeftRadius !== "0px"
+                    && portraitStyle.borderTopLeftRadius === portraitStyle.borderTopRightRadius
+                    && portraitStyle.borderTopLeftRadius === portraitStyle.borderBottomLeftRadius,
+                imageAlt: image?.getAttribute("alt") ?? "",
+            };
+        });
+
+        const expectedPortraitSide = viewport.mobile ? "left" : "right";
+        const portraitSizeMatches = heroLayout
+            && Math.abs(heroLayout.width - heroLayout.expectedSize) < 1
+            && Math.abs(heroLayout.height - heroLayout.expectedSize) < 1;
+        const heroLayoutValid = Boolean(heroLayout)
+            && heroLayout.portraitSide === expectedPortraitSide
+            && portraitSizeMatches
+            && heroLayout.isCircular
+            && heroLayout.imageAlt.trim().length > 0;
+        recordInteraction(scope, "contact-hero-responsive-layout", heroLayoutValid,
+            heroLayoutValid
+                ? "Foto circular à " + expectedPortraitSide + " do título, com dimensões clamp() corretas e texto alternativo."
+                : "Header não corresponde ao layout esperado (" + expectedPortraitSide + "): " + JSON.stringify(heroLayout));
 
         const form = page.locator("form").first();
         const name = form.locator('input[name="nome"]');

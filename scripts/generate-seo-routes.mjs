@@ -103,14 +103,15 @@ function createRouteHtml(baseHtml, route, page, config) {
         );
     }
 
-    // A imagem do Hero de Sobre é descoberta antes do JavaScript em layouts mobile.
+    // O retrato do Hero de Sobre é candidato a LCP em todos os layouts.
+    // O preload usa os mesmos breakpoints de sizes do OptimizedImage para evitar
+    // baixar uma variante diferente da que o elemento <img> selecionaria.
     if (route === "/sobre") {
         const aboutHeroPreload = [
             '<link rel="preload" as="image"',
             ' href="/_optimized/hero/euNvEnvt-640.webp"',
             ' imagesrcset="/_optimized/hero/euNvEnvt-320.webp 320w, /_optimized/hero/euNvEnvt-640.webp 640w, /_optimized/hero/euNvEnvt-960.webp 960w, /_optimized/hero/euNvEnvt-original.webp 1120w"',
-            ' imagesizes="350px"',
-            ' media="(max-width: 767px), (hover: none) and (pointer: coarse), (orientation: landscape) and (max-height: 600px)"',
+            ' imagesizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, 350px"',
             ' fetchpriority="high" />',
         ].join("");
         html = html.replace("</head>", `    ${aboutHeroPreload}\n    </head>`);

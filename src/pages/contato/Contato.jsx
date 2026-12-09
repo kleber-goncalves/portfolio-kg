@@ -5,6 +5,7 @@ import {
     CheckCircle2,
 } from "lucide-react";
 import InteriorPageLayout from "../../layouts/InteriorPageLayout";
+import ContatoHero from "./layouts/ContatoHero";
 import MagneticSubmitButton from "./components/MagneticSubmitButton";
 import MagneticExternalLink from "../../components/MagneticExternalLink";
 import {
@@ -17,6 +18,9 @@ import {
     isValidBasinFormEndpoint,
     submitContactForm,
 } from "./utils/contactSubmission.js";
+
+const CONTACT_PAGE_TITLE = "Vamos conversar.";
+const CONTACT_PAGE_DESCRIPTION = "Tem uma oportunidade, uma ideia de projeto ou quer conversar sobre desenvolvimento? Entre em contato.";
 
 const CONTACT_LINKS = [
     {
@@ -170,7 +174,19 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
     };
 
     return (
-        <InteriorPageLayout title="Vamos conversar." description="Tem uma oportunidade, uma ideia de projeto ou quer conversar sobre desenvolvimento? Entre em contato." entranceKey={entranceKey} isRouteTransitioning={isRouteTransitioning} onRouteNavigationElementChange={onRouteNavigationElementChange}>
+        <InteriorPageLayout
+            title={CONTACT_PAGE_TITLE}
+            description={CONTACT_PAGE_DESCRIPTION}
+            entranceKey={entranceKey}
+            isRouteTransitioning={isRouteTransitioning}
+            onRouteNavigationElementChange={onRouteNavigationElementChange}
+            heroContent={
+                <ContatoHero
+                    title={CONTACT_PAGE_TITLE}
+                    description={CONTACT_PAGE_DESCRIPTION}
+                />
+            }
+        >
             <section className="mx-auto w-full b-md:max-w-[1500px]  px-5 pb-16 b-md:px-10 b-md:pb-24">
                 <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
                     <div className="min-w-0 max-w-4xl">
@@ -185,7 +201,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             <input type="hidden" name="origem" value="KLEBER DEV — página de contato" />
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     01
                                 </span>
                                 <div className="min-w-0">
@@ -205,7 +221,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     02
                                 </span>
                                 <div className="min-w-0">
@@ -225,7 +241,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     03
                                 </span>
                                 <div className="min-w-0">
@@ -245,7 +261,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                             </div>
 
                             <div className="contact-form-field group grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-graphite py-6 transition-colors duration-500 hover:border-bronze/50 focus-within:border-bronze b-md:grid-cols-[2.5rem_minmax(0,1fr)] b-md:gap-6 b-md:py-8">
-                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel/70 transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
+                                <span aria-hidden="true" className="pt-1 font-bebas text-sm tracking-[0.2em] text-steel transition-colors duration-500 group-hover:text-bronze group-focus-within:text-bronze b-md:pt-1.5">
                                     04
                                 </span>
                                 <div className="min-w-0">
