@@ -392,6 +392,6 @@ Três execuções por rota e viewport. Valores medianos observados nos artefatos
 
 ### Integridade do trabalho
 
-- Preview Vercel READY associado ao HEAD documental `c23016e`: [portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app](https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/).
+- Preview Vercel READY utilizado como referência da auditoria, no commit documental `c23016e` anterior a estas atualizações: [portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app](https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/). É um Preview da branch, não produção.
 - Todas as mudanças desta etapa de documentação permanecem na branch `feat/auditoria-multirota`.
 - `main` e `dev` não foram alteradas; não houve PR, merge nem deploy de produção.
