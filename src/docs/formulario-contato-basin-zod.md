@@ -2,7 +2,9 @@
 
 > Documentação técnica do formulário da página Contato do KLEBER DEV.
 >
-> Última revisão: 07/11/2026.
+> Última revisão: 09/12/2026.
+
+> **Estado da validação automatizada (09/12/2026):** o workflow Route UI/UX Audit [run 48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170) aprovou validação de campos, habilitação inicial do botão, sucesso simulado e header responsivo. O reenvio após sucesso simulado falhou em desktop e mobile por timeout ao aguardar o botão habilitado. A causa-raiz ainda não foi confirmada. Os testes automatizados não realizam envio real ao Basin. Consulte a Etapa 25 da auditoria multirrota antes de considerar o retry validado.
 
 ## 1. Objetivo
 

@@ -1,12 +1,12 @@
 # Plano de reorganização da arquitetura por página
 
 > **Tipo:** plano operacional de refatoração e documento de continuidade entre conversas/assistentes.  
-> **Estado atual:** CONCLUÍDA em 07/11/2026 — Etapas 0 a 7 finalizadas. A validação passou em testes, lint, build e code splitting; a auditoria Axe permanece com a pendência de contraste preexistente no formulário /contato. O erro ScrollTrigger.refresh() em /projetos continua como investigação técnica independente.
+> **Estado atual:** CONCLUÍDA. Etapas 0 a 7 finalizadas em 07/11/2026; header responsivo de Contato e correção de contraste vieram depois. O conjunto multipágina foi integrado em `dev` pelo PR #39 e em produção (`main`) pelo PR #40, em 09/12/2026. Verificar novamente qualquer ocorrência antiga de ScrollTrigger antes de tratá-la como ativa.
 > **Commit de implementação da Etapa 5 (07/11/2026):** `955108a5939e76b957be88fff1d97d27c6f0c1bc` (`refactor(layout): mover Footer compartilhado para layouts`). Unit Tests #243 e Code Splitting #45 passaram.
-> **Última análise estrutural:** 07/11/2026.  
-> **Repositório:** \`kleber-goncalves/portfolio-kg\`.  
-> **Branch exclusiva de trabalho:** \`feat/separacao-paginas\`.  
-> **Commit-base analisado:** \`a76466a2d14c7e26e0ad699f2cfc5131c906e0ae\`.
+> **Última análise estrutural original:** 07/11/2026.
+> **Repositório:** `kleber-goncalves/portfolio-kg`.
+> **Branch original de trabalho:** `feat/separacao-paginas` (histórica; não usar como branch ativa).
+> **Commit-base da análise original:** `a76466a2d14c7e26e0ad699f2cfc5131c906e0ae`.
 > **HEAD validado após a conclusão da Etapa 1 (07/11/2026):** dfe832b958b5306ba1d2dc70b054e2840ddcc278.
 > **HEAD validado após a conclusão da Etapa 2 (07/11/2026):** 780af1acb653f7714622a6683cba6dc2cc3d0b1d.
 > **HEAD validado no Preflight da Etapa 3 (07/11/2026):** f650ff2865ca7a64c9c9b6f2e19296ee2212c8be.
@@ -657,7 +657,7 @@ Marcar somente após a conclusão real de cada etapa:
 - [x] Etapa 5 — Footer compartilhado movido e sem duplicação (07/11/2026; Unit Tests #243 e Code Splitting #45 aprovados; chunk adiado e instância única verificados em mobile/desktop).
 - [x] Etapa 6 — Scripts, workflows, README e AI_CONTEXT consolidados (07/11/2026; busca final em 158 arquivos textuais, caminhos obsoletos do README corrigidos e `src/layout/` ausente da árvore).
 - [x] Etapa 7 — Testes, lint, build, Actions e smoke tests revisados (07/11/2026; Unit Tests #245 e Code Splitting #45 aprovados; Axe #211 com pendência de contraste preexistente documentada).
-- [x] Relatório final entregue ao usuário; PR #37 aberto como Draft após autorização expressa em 25/11/2026; nenhum merge realizado.
+- [x] Relatório final entregue; PR #37 foi aberto como Draft em 25/11/2026. Esse estado foi superado pelos PRs #39 e #40, ambos merged em 09/12/2026.
 
 **Última etapa concluída:** Etapa 7 — Validação final e relatório.  
 **Etapa em andamento:** nenhuma; a reorganização arquitetural está concluída.  
@@ -677,12 +677,12 @@ O próximo assistente deve:
 8. Não abrir PR, não fazer merge e não alterar \`main\` ou \`dev\` sem solicitação expressa do usuário.
 
 **Mensagem de retomada sugerida:**  
-“Retome a reorganização da arquitetura por página no repositório kleber-goncalves/portfolio-kg, branch feat/separacao-paginas. Leia integralmente docs/AI_CONTEXT.md e docs/PLANO-REORGANIZACAO-ARQUITETURA-POR-PAGINA.md, confira o HEAD atual e considere a reorganização por página concluída (Etapas 0 a 7). Trate apenas novas solicitações ou pendências técnicas separadas. Não refaça as etapas anteriores, não altere main/dev e não abra PR ou faça merge sem autorização.”
+“Continue o repositório kleber-goncalves/portfolio-kg a partir do estado atual do GitHub. Leia `docs/AI_CONTEXT.md` como fonte principal, confirme HEAD e workflows atuais e não retome as Etapas 0 a 7: a reorganização por página foi concluída e integrada por PR #39 em `dev` e PR #40 em `main`. Use `dev` para novas alterações de código por padrão; altere `main` diretamente somente quando houver autorização explícita.”
 
 
 ## 13. Revisão do Pull Request #37 — 25/11/2026
 
-**Estado atual:** PR [#37 — feat(portfolio): consolidar evolução multipágina e reorganização arquitetural](https://github.com/kleber-goncalves/portfolio-kg/pull/37), aberto como **Draft** de \`feat/separacao-paginas\` para \`dev\`, após autorização do usuário. Nenhum merge foi realizado.
+**Registro histórico em 25/11/2026:** PR [#37 — feat(portfolio): consolidar evolução multipágina e reorganização arquitetural](https://github.com/kleber-goncalves/portfolio-kg/pull/37) foi aberto como **Draft** de `feat/separacao-paginas` para `dev`. Esse estado foi superado pelas integrações posteriores PR #39 (feature → dev) e PR #40 (dev → main), ambas merged em 09/12/2026.
 
 ### Comparação e ancestralidade
 
@@ -712,9 +712,9 @@ O PR não é somente uma movimentação estrutural. O conjunto acumulado contém
 - Accessibility and SEO #211 — run \`42423029115\`: Lighthouse mobile/desktop aprovado; Axe com contraste 3,33:1 em textos de \`/contato\`, abaixo de 4,5:1.
 - Não havia reviews nem threads de revisão registrados no PR durante esta auditoria.
 
-### Observações que precisam permanecer visíveis
+### Observações históricas daquela revisão (25/11/2026), não estado atual automático
 
-- O contraste baixo em \`/contato\` está documentado como pendência.
+- **Contraste do Contato:** era uma pendência histórica; foi corrigida posteriormente e a auditoria pós-merge de 09/12/2026 não encontrou grupos de violações Axe.
 - O erro conhecido de \`ScrollTrigger.refresh()\` em \`/projetos\` continua sendo uma pendência independente.
 - \`RouteFallback\` em \`src/App.jsx\` expõe \`role="status"\` e \`aria-label\`, mas não possui mensagem visível de carregamento; melhoria pequena de UX/acessibilidade ainda recomendada.
 - Não houve validação manual em dispositivos físicos. O status Vercel verde não substitui a inspeção manual do preview em todas as rotas.
@@ -722,3 +722,15 @@ O PR não é somente uma movimentação estrutural. O conjunto acumulado contém
 ### Condição para avançar
 
 Manter o PR em Draft até que o run #248 seja liberado/executado e o escopo completo seja aprovado conscientemente. Depois, revisar as quatro rotas no preview e decidir separadamente sobre a correção de contraste e a mensagem de fallback. **Não fazer merge sem uma autorização expressa posterior.**
+
+
+## 14. Fechamento após integração na produção (09/12/2026)
+
+- A reorganização arquitetural das quatro páginas permanece concluída; não reexecutar as Etapas 0–7.
+- PR [#39](https://github.com/kleber-goncalves/portfolio-kg/pull/39) integrou a evolução da branch de auditoria em `dev`.
+- PR [#40](https://github.com/kleber-goncalves/portfolio-kg/pull/40) integrou `dev` em `main`, merge commit `bd53540afefe5987ce655413d89ea446ca1245bd`.
+- Na verificação, `dev` (`f2c8e4f`) e `main` (`bd53540`) compartilhavam a árvore Git `bca2e3481fdf9dca3bb284815545e3aba59cda7b`.
+- Produção Vercel: deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK`, READY, branch `main`, URL https://portfolio-7qq3910i0-kleber-goncalves-s-projects.vercel.app/.
+- A correção de contraste do Contato está implementada e a auditoria Axe pós-merge não encontrou grupos de violações; retry após sucesso simulado ainda falha no teste automatizado em desktop/mobile.
+- Sobre permanece abaixo do gate de 60/100 na mediana desktop mais recente. Consulte a Etapa 25 de `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md`.
+- Os detalhes de PR #37 acima são registros históricos de 25/11/2026, não o estado atual de integração.

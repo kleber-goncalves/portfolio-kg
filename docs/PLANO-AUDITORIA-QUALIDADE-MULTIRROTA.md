@@ -395,3 +395,62 @@ Três execuções por rota e viewport. Valores medianos observados nos artefatos
 - Preview Vercel READY utilizado como referência da auditoria, no commit documental `c23016e` anterior a estas atualizações: [portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app](https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/). É um Preview da branch, não produção.
 - Todas as mudanças desta etapa de documentação permanecem na branch `feat/auditoria-multirota`.
 - `main` e `dev` não foram alteradas; não houve PR, merge nem deploy de produção.
+
+
+## Etapa 25 — Integração na main e auditorias pós-merge (09/12/2026)
+
+### Integração e publicação
+
+- **PR #39:** [feat: atualizar portfólio e consolidar auditoria multirrota](https://github.com/kleber-goncalves/portfolio-kg/pull/39), integração da feature em `dev`, merged em 09/12/2026; merge commit `bc47c462a02ad174c3fa25f26a1fc6aa50dd365e`.
+- **PR #40:** [release: integrar dev em main](https://github.com/kleber-goncalves/portfolio-kg/pull/40), integração de `dev` em `main`, merged em 09/12/2026; merge commit `bd53540afefe5987ce655413d89ea446ca1245bd`.
+- Na verificação de release, `dev` estava em `f2c8e4fd480605fbc3ce577afef1d784d3616996`, `main` em `bd53540afefe5987ce655413d89ea446ca1245bd`; ambas compartilhavam a árvore `bca2e3481fdf9dca3bb284815545e3aba59cda7b`.
+- **Produção Vercel:** deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK`, READY, branch `main`, SHA `bd53540afefe5987ce655413d89ea446ca1245bd`. URL: https://portfolio-7qq3910i0-kleber-goncalves-s-projects.vercel.app/.
+
+### Checks executados sobre o código promovido
+
+Os workflows abaixo executaram no commit funcional `bc47c462...`, incorporado pelo PR #40 com a mesma árvore de aplicação. Não confundir essa revisão de código com commits documentais de sincronização/merge posteriores.
+
+| Verificação | Run | Resultado |
+|---|---|---|
+| Unit Tests | [48382980288](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980288) | Sucesso. |
+| Acessibilidade e SEO | [48382980148](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980148) | Sucesso; 81 checks aprovados, 1 aviso e nenhum grupo de violação Axe. |
+| Lighthouse Performance Route Matrix | [48382980257](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980257) | Sucesso; medianas abaixo. |
+| Route UI/UX Audit | [48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170) | Falha limitada ao retry do formulário após sucesso simulado, desktop e mobile. |
+| Analyze JavaScript Bundle | [48382980217](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980217) | Sucesso. |
+| Analyze Unused JavaScript | [48382980185](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980185) | Sucesso; relatório disponível. |
+| Optimize project images | [48382980276](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980276) | Sucesso. |
+| Deferred Section and Project Code Splitting | [48382980364](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980364) | Sucesso. |
+
+### Performance — Lighthouse
+
+Três execuções por rota e viewport; medianas nos artifacts do run `48382980257`.
+
+| Rota | Mobile Performance | Mobile LCP | Desktop Performance | Desktop LCP |
+|---|---:|---:|---:|---:|
+| `/` | 81 | 4,326 s | 60 | 7,791 s |
+| `/projetos` | 79 | 4,739 s | 61 | 4,739 s |
+| `/sobre` | 73 | 7,381 s | 59 | 7,441 s |
+| `/contato` | 85 | 3,665 s | 67 | 3,383 s |
+
+O workflow terminou com sucesso, mas a mediana desktop de Sobre foi 59. Os LCPs de Home e Sobre continuam altos; analisar cada rota individualmente.
+
+### Acessibilidade e SEO
+
+- Axe: zero grupos de violações nos estados examinados nas quatro rotas e estados de menu analisados.
+- O relatório estático registrou 81 verificações aprovadas e um aviso. O corpo React continua dependente de JavaScript no HTML inicial; considerar pré-renderização/SSG como investigação.
+- Houve um aviso de ausência de botão visível chamado “Abrir menu” em um viewport; revisar manualmente visibilidade e ordem de foco.
+- A revisão manual com teclado/leitor de tela e o teste físico em aparelho continuam necessários.
+
+### UI/UX — falha conhecida do formulário
+
+No run `48382980170`, o header responsivo do Contato passou: desktop com retrato circular à direita do título e mobile com retrato à esquerda. A validação dos campos e habilitação inicial do botão também passaram.
+
+Duas checagens `form-interaction-execution` falharam após o envio de sucesso simulado, quando a automação tentou preencher o formulário novamente. O `page.waitForFunction` expirou após 10 segundos aguardando o botão habilitado, em desktop e mobile. **A causa-raiz não está confirmada**; pode envolver reset do formulário, estado React ou sincronização da automação. Não resolver apenas elevando o timeout. Os testes usam respostas simuladas e não fizeram envio real ao Basin.
+
+### Pendências
+
+1. Investigar o retry do formulário com diagnóstico de valores, validade nativa, estado do botão e quantidade de POSTs simulados.
+2. Continuar a otimização do LCP de Home e Sobre, preservando identidade visual e comparando medianas.
+3. Investigar o LCP do parágrafo de descrição de Projetos sem remover animações sem evidência.
+4. Concluir teste físico no Samsung Galaxy A14 4G e inspeção manual de acessibilidade.
+5. Não inferir código morto somente por cobertura incompleta nem declarar fluidez integral da Home resolvida apenas pelo workflow.

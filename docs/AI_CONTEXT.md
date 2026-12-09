@@ -2,6 +2,18 @@
 
 > Documento de continuidade do projeto. Leia este arquivo antes de propor mudanças, especialmente em um chat novo. Ele registra a intenção do produto, a arquitetura conhecida, as decisões em vigor, os testes, os problemas identificados e as próximas etapas. O snapshot automatizado no fim é gerado pelo GitHub Actions.
 
+
+## Estado atual da release — 09/12/2026
+
+- **Produção (`main`):** merge commit `bd53540afefe5987ce655413d89ea446ca1245bd`, PR [#40](https://github.com/kleber-goncalves/portfolio-kg/pull/40).
+- **Desenvolvimento (`dev`):** na verificação anterior, `f2c8e4fd480605fbc3ce577afef1d784d3616996`. Após o merge documental direto nesta `main`, confirme novamente os HEADs; as branches podem divergir por novos commits.
+- **Integração:** PR [#39](https://github.com/kleber-goncalves/portfolio-kg/pull/39) integrou a feature de auditoria em `dev`; PR #40 promoveu `dev` para `main`. Ambos estão merged; branches de feature citadas nos registros são históricas.
+- **Produção Vercel:** deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK`, **READY**, branch `main`, SHA `bd53540afefe5987ce655413d89ea446ca1245bd`. URL: https://portfolio-7qq3910i0-kleber-goncalves-s-projects.vercel.app/. Domínio canônico: https://kleber-goncalves-dev.vercel.app/.
+- **Fluxo de trabalho:** usar `dev` para novas alterações de código por padrão. Alterações diretas em `main` exigem autorização explícita.
+- **Evidências pós-merge:** Unit Tests `48382980288` passou; Accessibility/SEO `48382980148` passou; Lighthouse multirrota `48382980257` concluiu com sucesso; bundle, runtime coverage, otimização de imagens e code splitting passaram. Route UI/UX `48382980170` falhou nas duas checagens de retry do formulário após sucesso simulado, em desktop e mobile. Consulte a Etapa 25 da auditoria multirrota.
+- **Revisão testada:** os workflows pós-merge foram executados no commit funcional `bc47c462a02ad174c3fa25f26a1fc6aa50dd365e`, incorporado por PR #40; commits documentais de sincronização e release mantiveram a árvore da aplicação validada. Verifique o SHA atual antes de atribuir novos resultados.
+
+
 ## 1. Instruções para a IA que assumir o projeto
 
 1. Leia este documento por inteiro antes de editar o código.
@@ -31,7 +43,7 @@
 ### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
 
 - **Plano operacional:** docs/PLANO-AUDITORIA-FLUIDEZ-HOME.md — etapas 2 a 7 de diagnóstico, etapa 17 de promoção do Swiper Core e etapa 18 de auditoria integral pós-preloader.
-- **Branch:** feat/auditoria-multirota. Não alterar main/dev; sem merge ou PR sem pedido explícito.
+- **Branch da investigação original:** `feat/auditoria-multirota` (registro histórico; integrada em `dev` pelo PR #39 e promovida a `main` pelo PR #40). Não tratar essa branch como referência ativa.
 - **PageSpeed informado em 28/11/2026:** mobile Performance 93, Accessibility 100, Best Practices 100, SEO 100; FCP 1,5 s, LCP 3,2 s, TBT 0 ms, CLS 0, Speed Index 2,5 s. Isso mede carregamento, não fluidez durante rolagem.
 - **Diagnóstico A/B:** o wrapper swiper/react foi associado a custo adicional na montagem. Medianas Full/Core (3 execuções por variante): forced layout 56,1/35,3 ms; P99 116,7/66,5 ms; última imagem até useLayoutEffect 67,0/37,4 ms; GSAP context 14,5/14,2 ms; init Swiper 42,2/20,1 ms. Long Task permaneceu em 1 por janela.
 - **Preservação visual:** os seis cartões, imagens, Coverflow, centralização, gestos, contador, som, GSAP, scrub e ScrollTrigger.refresh() foram mantidos. Callback React Scheduler/MessagePort concentrou a maior parte do forced layout observado; não reduzir animações.
@@ -40,10 +52,10 @@
 - **Revalidação A/B (30/11/2026):** três execuções por variante, intercaladas. Full/Core: init 44,3/23,0 ms; forced layout 56,2/38,9 ms; P99 na montagem 116,7/50,1 ms; projetos até pronto 1.268,5/1.221,6 ms. Manter Core como padrão mobile.
 - **Auditoria integral mobile/desktop (30/11/2026):** três percursos completos pós-preloader por viewport no preview. Mobile 390×844/DPR3/CPU4×/rede 150 ms e 200 KiB/s: P95 geral 16,8 ms, P99 33,4 ms; Hero/Stack P99 66,6 ms e picos até 116,6 ms; Projetos P99 33,3 ms; footer P99 16,8 ms. Desktop 1440×900 sem throttling: P95 16,8 ms, P99 33,3 ms, sem Long Tasks. Sem CLS, erros JS, falhas de requisição ou overflow horizontal. Seis slides Core em 3/3 percursos mobile.
 - **Estado real:** a montagem do carrossel melhorou; a Home inteira ainda não está declarada resolvida. Os picos do mobile estão concentrados no Hero/Stack. Três LogoLoop e GSAP/ScrollTrigger de SeclogsMobile são candidatos a investigar, não causas comprovadas. O A/B isolando as LogoLoop não foi concluído e não serve como evidência.
-- **Pendências:** isolar custo de LogoLoop/ScrollTrigger e repetir teste físico completo no aparelho; revisar separadamente a economia PageSpeed de aproximadamente 14,4 KiB na imagem do GTA VI. Nenhum código de aplicação, main ou dev foi alterado nesta rodada; sem PR/merge.
+- **Pendências registradas naquela auditoria:** isolar custo de LogoLoop/ScrollTrigger, repetir teste físico completo e revisar a economia estimada na imagem GTA VI. A informação de que não houve merge refere-se à data original da coleta; posteriormente a implementação foi integrada pelos PRs #39 e #40.
 - **Verificações locais após a promoção:** build PASS, lint 0 erros (4 avisos preexistentes), 66/66 testes e diff check PASS. Smoke Playwright sem parâmetro confirmou Core padrão; testes explícitos full/Core mantiveram seis slides, Coverflow e zero erros.
-- **Preview Vercel:** deployment dpl_DHe3EXewzB3MyWazQgcZj3sJWTut ficou READY em https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/, branch feat/auditoria-multirota. Código da aplicação no commit 2ac7cebe; HEAD documental analisado 7b2a703.
-- **Próxima atividade:** monitorar Core no fluxo normal e continuar a validação de performance, SEO, acessibilidade e UI/UX nas quatro rotas. main e dev não foram alteradas.
+- **Preview histórico:** deployment `dpl_DHe3EXewzB3MyWazQgcZj3sJWTut` ficou READY na branch de feature; não é o deployment de produção atual.
+- **Integração posterior:** PRs #39 e #40 foram merged em 09/12/2026. Consulte o bloco “Estado atual da release” e a Etapa 25 da auditoria multirrota.
 
 ### Implementado no código analisado
 
@@ -64,7 +76,7 @@
 ### Plano de continuidade — reorganização da arquitetura por página
 
 - **Documento operacional obrigatório:** `docs/PLANO-REORGANIZACAO-ARQUITETURA-POR-PAGINA.md`. Ele registra objetivo, estrutura-alvo, mapa de arquivos, dependências, workflows, scripts, validações e checklist.
-- **Estado atual (07/11/2026):** Reorganização arquitetural das Etapas 0 a 7 concluída, com ressalva de acessibilidade já conhecida no formulário `/contato`. O Footer está em `src/layouts/Footer.jsx`, movido no commit `955108a5939e76b957be88fff1d97d27c6f0c1bc`; a consolidação confirmou `src/layout/` ausente da árvore Git. A validação final está registrada no plano.
+- **Estado da etapa (07/11/2026):** Reorganização arquitetural das Etapas 0 a 7 concluída; a ressalva histórica de contraste do formulário `/contato` foi corrigida em 09/12/2026. O Footer está em `src/layouts/Footer.jsx`, movido no commit `955108a5939e76b957be88fff1d97d27c6f0c1bc`; a consolidação confirmou `src/layout/` ausente da árvore Git. A validação final está registrada no plano.
 - **Home:** organizada em `src/pages/home/`; 21 arquivos de código/dados/estilos e seis imagens originais movidos. Otimizador, imports lazy e workflows atualizados. Unit Tests #230, Code Splitting #42 e workflows específicos aprovados.
 - **Validação final — Unit Tests #245:** run `42423797890` concluiu com 66 testes em seis arquivos, ESLint com zero erros (cinco avisos de hooks já existentes) e build de produção concluído. AI Context — Synchronize #244 (run `42423797770`) também passou.
 - **Validação de carregamento — Code Splitting #45:** run `42422769208` passou em mobile (390×844) e desktop (1365×900). Em ambos, o chunk `Footer-` ficou fora do carregamento inicial e foi carregado ao aproximar-se do rodapé. O teste também confirma uma única tag `<footer>` na Home e em `/sobre`.
@@ -83,7 +95,7 @@
 - **Pendência de acessibilidade:** o run #207 falhou globalmente por três grupos Axe de `color-contrast` em `/contato`: quatro textos auxiliares `#656565` sobre `#0D0D0D` (3,33:1, abaixo de 4,5:1). Essa falha já existia no baseline e não pertence à movimentação de Projetos. Não alterar o formulário como parte de uma simples movimentação estrutural; manter eventual correção separada.
 - **Pendência técnica independente:** o Menu Desktop #54 passou, mas o log ainda registra durante reload de `/projetos` um `TypeError` em `ScrollTrigger.refresh()` (“Cannot read properties of undefined (reading 'restart')”). O erro já era conhecido antes da movimentação. Não atribuir ao move sem evidência; registrar e investigar em trabalho próprio.
 - **Próxima atividade:** iniciar a Etapa 7 — Validação final e relatório. Consultar os resultados mais recentes de GitHub Actions, confirmar testes, lint e build, revisar a auditoria de acessibilidade/SEO e executar smoke tests nas quatro rotas. Preservar como pendências separadas o contraste do formulário e o erro ScrollTrigger em Projetos.
-- **Limites:** trabalhar somente em `feat/separacao-paginas`; manter `main` e `dev` intactas; não abrir PR/merge sem autorização; preservar comportamento e não remover arquivos sem busca global de referências.
+- **Limites da etapa histórica:** a refatoração foi executada em `feat/separacao-paginas`, concluída e posteriormente integrada por PR #39 em `dev` e PR #40 em `main`. Não repetir as Etapas 0–7; preserve comportamento e não remova arquivos sem busca global de referências.
 
 ### Implementação inicial da separação de páginas
 
@@ -176,7 +188,7 @@ Estrutura identificada no repositório:
 - `src/utils/experienceMode.js`: leitura e persistência do modo Full/Reduced.
 - `src/pages/contato/utils/contactSchema.js`: schema Zod do formulário de contato. `validateContactField()` valida campos individuais no `onBlur`, e `validateContactForm()` valida o conjunto completo antes do envio, compartilhando as mesmas regras e normalizando valores com `trim()`.
 - `src/pages/contato/utils/contactSubmission.js`: validação do formato do endpoint Basin e envio HTTP isolado, com tratamento de respostas rejeitadas e erros de rede.
-- `src/utils/test/`: testes unitários de utilitários e teste de integração do componente Contato com Vitest/jsdom e `fetch` simulado, incluindo validação no blur, feedback de botão habilitado/desabilitado conforme o schema, mensagens acessíveis e correção dos campos. Esses testes não substituem um envio real ao Basin.
+- `src/utils/test/`: testes de utilitários compartilhados. Os testes específicos do formulário e do componente Contato ficam em `src/pages/contato/__tests__/`. A integração usa Vitest/jsdom e `fetch` simulado; esses testes não substituem um envio real ao Basin.
 - `src/utils/uiSfx.js` e `src/utils/uiSfxEvents.js`: integração central dos efeitos sonoros e eventos.
 - `src/utils/lenisControl.js`: controles auxiliares de rolagem.
 - `src/data/`: dados de trajetória e tecnologias/stack.
@@ -410,6 +422,30 @@ Três execuções por rota e viewport; valores abaixo são medianas observadas n
 - O wildcard de `src/App.jsx` redireciona caminhos desconhecidos para Home. Uma página 404 e o status HTTP efetivo na Vercel continuam como oportunidade.
 - Segurança preventiva de dependências e revisão de permissões de GitHub Actions permanecem planejadas; não foi comprovada vulnerabilidade específica nesta auditoria.
 
+### Promoção à produção e verificações pós-merge — 09/12/2026
+
+PR #39 integrou a branch de auditoria em `dev`; PR #40 integrou `dev` em `main`. O deployment de produção da revisão `bd53540afefe5987ce655413d89ea446ca1245bd` foi confirmado READY na Vercel.
+
+| Verificação | Run | Resultado |
+|---|---|---|
+| Unit Tests | [48382980288](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980288) | Sucesso. |
+| Acessibilidade e SEO | [48382980148](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980148) | Sucesso; 81 verificações aprovadas, 1 aviso e nenhum grupo de violação Axe. |
+| Lighthouse multirrota | [48382980257](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980257) | Sucesso; Sobre permaneceu abaixo de 60/100 no desktop. |
+| UI/UX multirrota | [48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170) | Falha nas checagens de retry após sucesso simulado, desktop e mobile; causa não confirmada. |
+
+Medições Lighthouse: três execuções por rota/viewport; medianas dos artifacts do run `48382980257`.
+
+| Rota | Mobile Performance / LCP | Desktop Performance / LCP |
+|---|---:|---:|
+| `/` | 81 / 4,326 s | 60 / 7,791 s |
+| `/projetos` | 79 / 4,739 s | 61 / 4,739 s |
+| `/sobre` | 73 / 7,381 s | 59 / 7,441 s |
+| `/contato` | 85 / 3,665 s | 67 / 3,383 s |
+
+A auditoria Axe não encontrou grupos de violações. Permaneceram avisos de revisão: o corpo React ainda depende de JavaScript no HTML inicial e houve um viewport sem botão visível com nome acessível “Abrir menu”. A auditoria automatizada não substitui teste físico, navegação por teclado e leitor de tela.
+
+**Pendências atuais:** investigar retry após sucesso no formulário; continuar otimizando LCP da Home e Sobre (mediana desktop de Sobre 59); acompanhar LCP de Projetos; concluir inspeção manual no Samsung Galaxy A14 4G e revisão de acessibilidade.
+
 ## 15. Prioridades de continuidade
 
 O backlog detalhado e os critérios de conclusão estão em **[`docs/PLANO-MELHORIAS-FUTURAS.md`](PLANO-MELHORIAS-FUTURAS.md)**.
@@ -446,7 +482,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - **Commit de código analisado:** `e9a7660ca223fd615dfa66b302d524c71ff195cc`
 - **Data do commit analisado:** 2026-12-09T16:34:43-03:00
 - **Mensagem do commit:** docs: atualizar README e planos de continuidade
-- **Branch de referência desta execução:** main
+- **Branch de referência desta execução:** main (estado capturado pelo gerador; HEAD pode avançar após a atualização narrativa).
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16

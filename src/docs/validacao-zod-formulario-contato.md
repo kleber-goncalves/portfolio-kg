@@ -2,7 +2,7 @@
 
 > Documentação do schema, das funções de validação e dos testes automatizados do Zod no KLEBER DEV.
 >
-> Última revisão: 29/10/2026.
+> Revisão documental: 09/12/2026. As contagens e runs de outubro citados abaixo são evidências históricas.
 
 ## 1. Objetivo
 
@@ -198,7 +198,7 @@ A cobertura pode ajudar a identificar caminhos que ainda não foram exercitados,
 
 ## 8. Resultado de referência e manutenção
 
-A execução CI verificada antes desta documentação, no commit `3612246`, terminou com **64 testes passando em seis arquivos**, ESLint sem erros (com cinco avisos preexistentes) e build de produção concluído. Referência: [Unit Tests — GitHub Actions run 40923705338](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/40923705338). A branch executará novamente os checks após as alterações documentais; consulte a execução mais recente antes de declarar um novo resultado.
+A execução CI daquele momento, no commit `3612246`, terminou com **64 testes passando em seis arquivos**, ESLint sem erros (com cinco avisos preexistentes) e build de produção concluído. Esse resultado é histórico, não a contagem atual. Referência: [Unit Tests — GitHub Actions run 40923705338](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/40923705338). Na release promovida em 09/12/2026, o workflow [Unit Tests — run 48382980288](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980288) terminou com sucesso. A sequência de retry após sucesso simulado continua com falha na auditoria UI/UX [run 48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170); causa-raiz não confirmada. Para o estado completo, consulte `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md`, Etapa 25.
 
 Ao alterar o schema:
 

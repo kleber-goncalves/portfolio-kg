@@ -5,6 +5,8 @@
 **Escopo:** `/`, `/projetos`, `/sobre`, `/contato`  
 **Ambientes:** Lighthouse mobile e desktop; auditorias estáticas; Axe; Playwright.
 
+> **Nota de atualidade:** este arquivo é uma linha de base histórica capturada em 25/11/2026. Os números não representam a produção atual. Para a matriz pós-merge, consulte a Etapa 25 de [PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md](PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md) e o run [48382980257](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980257). O fato de `main` e `dev` estarem intactas ao fim daquela etapa foi superado pelos PRs #39 e #40, ambos merged em 09/12/2026.
+
 > Este documento registra resultados medidos antes de qualquer alteração nos componentes da aplicação. Resultados de laboratório não devem ser confundidos com dados de campo.
 
 ## 1. Performance — Lighthouse
