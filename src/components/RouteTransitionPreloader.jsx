@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { startSmoothScroll, stopSmoothScroll } from "../utils/lenisControl";
+import { markProjectsRuntimeAudit } from "../utils/projectsRuntimeAudit";
 
 // Um pouco mais de tempo para perceber a transição sem impor uma espera longa.
 const MIN_VISIBLE_TIME = 600;
@@ -39,6 +40,10 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         if (!transitionId) return undefined;
 
         startedAtRef.current = performance.now();
+        markProjectsRuntimeAudit("route-transition:overlay-mounted", {
+            transitionId,
+            pathname: transitionPathname,
+        });
         const html = document.documentElement;
         const body = document.body;
         const previousHtmlOverflow = html.style.overflow;
@@ -58,9 +63,20 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
     useEffect(() => {
         if (!transitionReady) return undefined;
 
+        markProjectsRuntimeAudit("route-transition:route-ready", {
+            transitionId,
+            pathname: transitionPathname,
+            elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,
+        });
+
         const minimumTime = prefersReducedMotion() ? 80 : MIN_VISIBLE_TIME;
         const elapsed = performance.now() - startedAtRef.current;
         const timeoutId = window.setTimeout(() => {
+            markProjectsRuntimeAudit("route-transition:exit-start", {
+                transitionId,
+                pathname: transitionPathname,
+                elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,
+            });
             onExitStart?.(transitionId);
             setPhase("leaving");
         }, Math.max(0, minimumTime - elapsed));
@@ -71,10 +87,14 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
     useEffect(() => {
         if (!transitionId || phase !== "leaving") return undefined;
 
-        const timeoutId = window.setTimeout(
-            () => onComplete(transitionId),
-            prefersReducedMotion() ? 0 : EXIT_DURATION,
-        );
+        const timeoutId = window.setTimeout(() => {
+            markProjectsRuntimeAudit("route-transition:complete", {
+                transitionId,
+                pathname: transitionPathname,
+                elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,
+            });
+            onComplete(transitionId);
+        }, prefersReducedMotion() ? 0 : EXIT_DURATION);
 
         return () => window.clearTimeout(timeoutId);
     }, [transitionId, phase, onComplete]);
