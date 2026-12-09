@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5865eb225f76e74a214072098ff7b87019549a30`
-- **Data do commit analisado:** 2026-12-09T14:44:45-03:00
-- **Mensagem do commit:** fix(perf): corrigir normalização de rota no diagnóstico
+- **Commit de código analisado:** `c3d22e9a0fb17dc0af78e0a00a59210c527698bd`
+- **Data do commit analisado:** 2026-12-09T14:45:16-03:00
+- **Mensagem do commit:** fix(perf): encerrar eventos após coleta de runtime
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c3d22e9` | 2026-12-09 | fix(perf): encerrar eventos após coleta de runtime |
+| `16285d4` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
+| `b6f2f56` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5865eb2` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
 | `9ec804a` | 2026-12-09 | fix(perf): corrigir normalização de rota no diagnóstico |
 | `bf5aff8` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `f1893e2` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `6c3273a` | 2026-12-09 | fix(perf): alinhar dependências dos eventos de transição |
-| `ac94507` | 2026-12-09 | fix(perf): estabilizar referência de tempo de render |
-| `0b4fa42` | 2026-12-09 | chore(perf): remover eventos duplicados do diagnóstico |
-| `77ca35e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
