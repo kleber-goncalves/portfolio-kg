@@ -1,9 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { markProjectsRuntimeAudit } from "../../utils/projectsRuntimeAudit";
 import InteriorPageLayout from "../../layouts/InteriorPageLayout";
 import ProjetoCatalogo from "./layouts/ProjetoCatalogo";
 
 function Projetos({ experienceMode = "full", entranceKey = 0, isRouteTransitioning = false, onRouteReady, onRouteNavigationElementChange }) {
+    useLayoutEffect(() => {
+        markProjectsRuntimeAudit("projects-route:component-committed");
+    }, []);
+
     useEffect(() => {
+        markProjectsRuntimeAudit("projects-route:onRouteReady-called");
         onRouteReady?.("/projetos");
     }, [onRouteReady]);
 
