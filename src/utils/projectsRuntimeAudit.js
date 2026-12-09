@@ -16,6 +16,7 @@ export function isProjectsRuntimeAuditEnabled(pathname, search = "") {
 function isRuntimeAuditActive() {
     return typeof window !== "undefined"
         && typeof performance !== "undefined"
+        && !window.__PROJECTS_RUNTIME_AUDIT__?.finished
         && isProjectsRuntimeAuditEnabled(window.location.pathname, window.location.search);
 }
 
