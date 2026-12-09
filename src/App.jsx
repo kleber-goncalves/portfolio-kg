@@ -12,6 +12,7 @@ import { getExperienceMode } from "./utils/experienceMode";
 import useRouteSeo from "./hooks/useRouteSeo";
 import { scrollToTarget } from "./utils/lenisControl";
 import { attachUiSfxHoverListeners } from "./utils/uiSfx";
+import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit, startProjectsRuntimeAudit } from "./utils/projectsRuntimeAudit";
 import { NAVIGATION_ITEMS } from "./data/navigation";
 
 const MenuDesktop = lazy(() => import("./components/MenuDesktop"));
@@ -19,7 +20,17 @@ const MenuDesktop = lazy(() => import("./components/MenuDesktop"));
 // As páginas são carregadas sob demanda para não enviar todo o conteúdo
 // de rotas secundárias no primeiro carregamento da Home.
 const Home = lazy(() => import("./pages/home/Home"));
-const Projetos = lazy(() => import("./pages/projetos/Projetos"));
+const Projetos = lazy(() => {
+    const startedAt = performance.now();
+    markProjectsRuntimeAudit("projects-route:chunk-import-start");
+
+    return import("./pages/projetos/Projetos").then((module) => {
+        markProjectsRuntimeAudit("projects-route:chunk-import-end", {
+            durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
+        });
+        return module;
+    });
+});
 const Sobre = lazy(() => import("./pages/sobre/Sobre"));
 const Contato = lazy(() => import("./pages/contato/Contato"));
 
@@ -46,6 +57,15 @@ function App() {
     const location = useLocation();
     const { pathname } = location;
     useRouteSeo(pathname);
+
+    useEffect(() => {
+        if (pathname !== "/projetos") return;
+
+        startProjectsRuntimeAudit({
+            pathname,
+            navigationType: performance.getEntriesByType("navigation")[0]?.type ?? "unknown",
+        });
+    }, [pathname]);
     const [routeTransition, setRouteTransition] = useState(null);
     const [routeEntranceKey, setRouteEntranceKey] = useState(0);
     const [lastRenderedRoutePathname, setLastRenderedRoutePathname] = useState(pathname);
@@ -69,6 +89,10 @@ function App() {
     }, [pathname]);
 
     const handleRouteReady = useCallback((pathname) => {
+        if (pathname === "/projetos") {
+            markProjectsRuntimeAudit("projects-route:ready-callback");
+        }
+
         setRouteTransition((current) => {
             if (!current || current.pathname !== pathname || current.ready) {
                 return current;
@@ -83,6 +107,7 @@ function App() {
         if (routeEntranceStartedRef.current === id) return;
 
         routeEntranceStartedRef.current = id;
+        markProjectsRuntimeAudit("route-transition:exit-start", { transitionId: id });
         setRouteTransition((current) => (current?.id === id ? { ...current, entranceStarted: true } : current));
         setRouteEntranceKey((current) => current + 1);
     }, []);
@@ -90,6 +115,7 @@ function App() {
     const handleRouteTransitionComplete = useCallback((id) => {
         if (routeTransitionSequence.current !== id) return;
 
+        markProjectsRuntimeAudit("route-transition:complete", { transitionId: id });
         setRouteTransition((current) => (current?.id === id ? null : current));
     }, []);
 
