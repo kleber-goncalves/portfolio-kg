@@ -1,5 +1,7 @@
 # PROMPT DE CONTEXTO — KLEBER DEV / PORTFOLIO-KG
 
+> **AVISO — CONTEXTO HISTÓRICO / NÃO É A FONTE DE VERDADE ATUAL.** Este prompt antecede a consolidação multipágina e contém referências antigas a branches, pastas e validações. Para continuar o projeto, consulte primeiro `docs/AI_CONTEXT.md`, o README e os arquivos reais no GitHub. O repositório usa atualmente as rotas `/`, `/projetos`, `/sobre` e `/contato`; PR #39 integrou a evolução em `dev` e PR #40 promoveu para `main` em 09/12/2026. A produção está no commit `bd53540`, deployment Vercel READY. Use `dev` como branch padrão para código novo; altere `main` diretamente somente mediante autorização expressa.
+
 > **Instrução para o novo chat:** leia este documento inteiro e use-o como contexto inicial de trabalho. Continue o projeto a partir do estado real do GitHub, sem presumir que hashes, branches, workflows ou arquivos permaneçam iguais. Este documento foi revisado em **07 de novembro de 2026**. Os registros de branch e workflows datados de outubro são históricos; `docs/AI_CONTEXT.md` e o estado vivo do GitHub são as referências técnicas prioritárias. Antes de editar código, confira novamente o repositório e os resultados mais recentes do GitHub Actions.
 
 ---
@@ -39,7 +41,7 @@ A proposta não é simplesmente listar tecnologias. A interface deve mostrar com
 
 ### Conteúdo e estrutura
 
-É uma aplicação de página única com seções ligadas por navegação/âncoras. Entre os componentes e áreas importantes estão:
+É uma aplicação React multipágina, com React Router e quatro rotas: `/` (Home), `/projetos` (catálogo), `/sobre` (trajetória e competências) e `/contato` (formulário Basin/Zod). A Home ainda possui navegação por seções/âncoras. Confirme a arquitetura real em `src/App.jsx` e `src/pages/`. Entre os componentes e áreas importantes estão:
 
 - **Hero desktop/mobile:** identidade de abertura, texto, elementos visuais e transição para a página.
 - **Tecnologias e ferramentas:** representação visual do ecossistema técnico.
@@ -368,7 +370,7 @@ Durante o teste Menu Desktop, o console também registrou um erro não investiga
 
 ### Imagens de projetos e Hero
 
-- As imagens dos projetos em `src/assets/projetos/` receberam tratamento com o componente `OptimizedImage` e workflow/script de otimização.
+- Os assets exclusivos da Home estão atualmente em `src/pages/home/assets/projetos/`; imagens otimizadas são publicadas em `public/_optimized/` e referenciadas por `OptimizedImage`. A referência a `src/assets/projetos/` era da organização anterior.
 - Existe `scripts/optimize-project-images.mjs`, workflow `.github/workflows/optimize-project-images.yml`, metadata `src/generated/imageMetadata.json` e geração de variantes em `public/_optimized/`.
 - O tratamento foi aplicado a imagens de cards/componentes de projetos e recursos do Hero, incluindo `/logo.svg` para desktop, avatar do GitHub para mobile e `/euNv.png` conforme a implementação anterior.
 - O workflow de imagens tem permissão de escrita e pode criar commits de recursos gerados; confira a branch alvo e as diferenças antes de permitir ou repetir uma execução.

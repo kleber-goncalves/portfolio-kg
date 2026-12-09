@@ -3,11 +3,13 @@
 > **Status:** AUDITORIA INTEGRAL EXECUTADA — Swiper Core confirmado por A/B; Hero/Stack mobile permanece em investigação
 > **Data de registro:** 30/11/2026
 > **Repositório:** kleber-goncalves/portfolio-kg
-> **Branch de trabalho:** feat/auditoria-multirota
+> **Branch original da auditoria:** `feat/auditoria-multirota` (histórica; integrada em `dev` pelo PR #39 e em `main` pelo PR #40).
 > **Commit-base verificado para esta rodada:** 7b2a70355c7e9872ad7d79c1dd4a4e3bd7bfeff4
 > **Rota sob análise:** /
 > **Preview de referência:** https://portfolio-9y9zx2p0u-kleber-goncalves-s-projects.vercel.app/
 > **Escopo desta rodada:** percurso integral da Home após a saída do preloader, mobile e desktop, com recorte por Hero/Stack, Projetos e footer.
+
+> **Estado de integração (09/12/2026):** a implementação desta auditoria está na produção. PR #39 integrou a branch de auditoria em `dev`; PR #40 integrou `dev` em `main`. O deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK` está READY no commit `bd53540`. Este plano conserva as medições e limitações originais.
 
 ## 1. Objetivo
 
@@ -19,8 +21,8 @@ O objetivo não é simplesmente reduzir o tempo até o primeiro conteúdo aparec
 
 ## 2. Regras e limites
 
-1. Trabalhar somente em feat/auditoria-multirota.
-2. Não alterar main nem dev, não fazer merge e não abrir PR sem solicitação expressa.
+1. A investigação original foi realizada em `feat/auditoria-multirota`, branch agora histórica e integrada na produção.
+2. Para novas mudanças de código, use `dev` por padrão; alteração direta em `main` exige autorização explícita.
 3. Preservar identidade visual, conteúdo, interação, animações e comportamento responsivo sempre que possível.
 4. Não reduzir indiscriminadamente a duração das animações GSAP. Duração, quantidade de trabalho por quadro e custo de layout são fatores diferentes.
 5. Não atribuir a lentidão ao Lenis, ao GSAP, ao preloader ou ao aparelho sem uma medição que sustente essa conclusão.
@@ -763,4 +765,4 @@ A otimização de entrega de imagem estimada pelo PageSpeed em aproximadamente 1
 - **Próxima investigação:** isolar o custo das três LogoLoop e dos ScrollTrigger de SeclogsMobile sem remover a identidade visual; medir antes/depois no mesmo percurso.
 - **Validação física pendente:** repetir o percurso completo no aparelho do usuário após eventual otimização. O teste automatizado em Chromium não substitui essa etapa.
 - **Oportunidade separada:** revisar a imagem GTA VI e o dimensionamento responsivo para endereçar a economia estimada de 14,4 KiB.
-- Nenhum código de aplicação foi alterado nesta rodada de auditoria. Não houve merge, PR ou alteração de main/dev.
+- Na data desta rodada (30/11/2026), esta etapa era somente uma auditoria e ainda não havia merge. Posteriormente, a implementação foi integrada por PR #39 e publicada na `main` pelo PR #40; consulte a Etapa 25 da auditoria multirrota.

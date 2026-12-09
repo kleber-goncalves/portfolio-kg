@@ -1,14 +1,15 @@
 # Plano de melhorias futuras — KLEBER DEV
 
 **Atualizado em:** 09/12/2026  
-**Branch de referência:** `feat/auditoria-multirota`  
+**Branch de referência da release:** `main` (produção em `bd53540`).  
+**Branch recomendada para novas implementações:** `dev`, salvo instrução explícita diferente.  
 **Estado:** backlog técnico e de produto — as propostas abaixo não estão implementadas, salvo quando identificadas como concluídas.
 
 Este documento transforma os achados da auditoria multirrota e as oportunidades de produto em um plano de trabalho. Ele não autoriza mudanças em lote: cada item deve ser investigado, implementado isoladamente e validado antes de avançar.
 
 ## 1. Regras para trabalhar neste backlog
 
-1. Confirmar o HEAD e a branch antes de cada etapa. Manter o trabalho em `feat/auditoria-multirota`; não alterar `main` ou `dev`, nem abrir PR ou fazer merge sem autorização.
+1. Confirmar HEAD e branch antes de cada etapa. Usar `dev` para novas implementações por padrão. `main` é produção e só deve ser alterada diretamente quando o usuário autorizar de forma explícita; integrações normais seguem por PR.
 2. Distinguir evidência de hipótese. Um relatório de laboratório orienta a investigação, mas não comprova sozinho a causa-raiz.
 3. Não remover animações, dependências ou recursos apenas porque aparecem como não executados em um percurso de cobertura. Primeiro verificar referências, estados não percorridos e impacto real.
 4. Preservar a identidade visual e os comportamentos existentes. Evitar otimizações que apenas transfiram custo ou prejudiquem acessibilidade, fluidez ou UX.
@@ -16,43 +17,46 @@ Este documento transforma os achados da auditoria multirrota e as oportunidades 
 6. Separar resultados de Chromium/Lighthouse de testes manuais em dispositivos físicos.
 7. Atualizar `docs/AI_CONTEXT.md` e `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md` quando a evidência ou o estado de uma tarefa mudar.
 
-## 2. Estado conhecido na auditoria de 09/12/2026
+## 2. Estado conhecido na auditoria pós-merge de 09/12/2026
+
+O código promovido foi auditado no commit funcional `bc47c462...`, incorporado na release da `main` pelo PR #40. A implantação correspondente ao merge commit `bd53540` foi confirmada READY na Vercel.
 
 ### Performance Lighthouse
 
-Três execuções por rota e viewport. Valores abaixo são medianas observadas nos artefatos da execução; o gate configurado é 60/100.
+Três execuções por rota e viewport; medianas dos artifacts do run [Lighthouse Performance Route Matrix 48382980257](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980257). O gate desktop é 60/100.
 
 | Rota | Mobile: Performance / LCP | Desktop: Performance / LCP | Situação desktop |
 |---|---:|---:|---|
-| Home `/` | 84 / 4,064 s | 59 / 7,799 s | Abaixo do gate |
-| Projetos `/projetos` | 75 / 4,765 s | 60 / 4,754 s | No limite |
-| Sobre `/sobre` | 70 / 7,370 s | 59 / 7,443 s | Abaixo do gate |
-| Contato `/contato` | 88 / 3,383 s | 62 / 3,980 s | Acima do gate |
+| Home `/` | 81 / 4,326 s | 60 / 7,791 s | Atinge o gate; LCP ainda alto |
+| Projetos `/projetos` | 79 / 4,739 s | 61 / 4,739 s | Acima do gate; LCP continua sendo oportunidade |
+| Sobre `/sobre` | 73 / 7,381 s | 59 / 7,441 s | Abaixo do gate |
+| Contato `/contato` | 85 / 3,665 s | 67 / 3,383 s | Acima do gate |
 
-Os resultados variam entre execuções. As medianas devem ser usadas para comparar mudanças; não se deve escolher apenas a melhor execução.
-
-### Principais elementos LCP e evidências
-
-- **Home desktop:** o LCP é o retrato principal, servido como `/_optimized/hero/euNv-original.webp`. O relatório não considera a requisição descoberta no HTML inicial. Em uma execução representativa, a distribuição foi aproximadamente 6% TTFB, 35% atraso de início da requisição, 1% transferência e 57% atraso de renderização. O `index.html` contém um preload de outra variante/nome de imagem (`kleber-goncalves-320.webp`), portanto é necessário alinhar a descoberta antecipada ao recurso efetivamente escolhido pelo `srcSet`.
-- **Sobre:** o LCP é o retrato `/_optimized/hero/euNvEnvt-640.webp`. Apesar do preload responsivo incluído no HTML gerado, o Lighthouse ainda marcou a requisição como não descoberta no documento inicial. Uma execução representativa atribuiu aproximadamente 6% ao TTFB, 27% ao atraso da requisição, menos de 1% à transferência e 67% ao atraso de renderização. A correspondência entre preload, `srcSet`, `sizes` e URL selecionada precisa ser verificada, sem presumir a causa.
-- **Projetos:** o LCP é o parágrafo de descrição do cabeçalho (`[data-route-entrance="description"]`), não uma imagem. Uma execução desktop atribuiu cerca de 90% do LCP ao atraso de renderização. Investigar a sequência lazy route/Suspense, prontidão do conteúdo e animação de entrada antes de mexer no texto ou remover GSAP.
-- **Contato:** performance mediana 88 mobile e 62 desktop; LCP mediano de 3,383 s e 3,980 s, respectivamente. A requisição LCP foi considerada descoberta no documento inicial. Manter como referência e evitar regressão ao alterar o header.
+Os resultados são medianas de laboratório, não dados de campo nem garantia de experiência física.
 
 ### Qualidade funcional, acessibilidade e SEO
 
-- O workflow UI/UX percorreu 12 combinações de rota/viewport, oito navegações SPA e 28 checagens funcionais. As 12 verificações diretas confirmaram um `main` e um H1 visíveis, nenhuma imagem sem `alt` e nenhuma largura de documento maior que o viewport. Duas checagens funcionais falharam no fluxo de nova tentativa do formulário, uma no desktop e outra no mobile.
-- O novo header de Contato passou no teste responsivo: desktop com o retrato à direita do título; mobile com o retrato à esquerda; imagem circular, dimensões esperadas e texto alternativo.
-- A auditoria Axe mais recente não encontrou violações nas rotas e estados examinados. Há itens classificados como `incomplete` (candidatos a revisão manual), que não devem ser reportados como violações confirmadas.
-- A auditoria estática de SEO aprovou os metadados por rota, canonical, Open Graph, Twitter Cards, JSON-LD e sitemap. Permanece um aviso: o conteúdo do corpo React depende de JavaScript e não está integralmente pré-renderizado no HTML inicial.
-- A análise de cobertura mostra JavaScript não executado em percursos específicos, inclusive módulos de GSAP, Motion, DotLottie e Lenis. Isso é pista de investigação, não prova de código morto. O relatório estimou cerca de 240,7 KiB gzip de JavaScript carregado na primeira tela de Contato; confirmar a composição e a economia potencial antes de alterar imports.
-- O teste geométrico registrou um controle de menu desktop com dimensão 0×0 na medição da Home. Não reprovou o cenário, mas merece conferência para garantir que controles invisíveis não permaneçam no foco do teclado.
+- [Unit Tests — run 48382980288](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980288): sucesso.
+- [Accessibility and SEO — run 48382980148](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980148): sucesso; 81 checks aprovados, 1 aviso e zero grupos de violações Axe nos estados examinados. O relatório aponta o corpo React dependente de JavaScript no HTML inicial e um viewport sem botão visível chamado “Abrir menu”; investigar manualmente.
+- [Route UI/UX Audit — run 48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170): falha nas checagens de retry do formulário em desktop/mobile depois de sucesso simulado. Teste do header, validação dos campos e habilitação inicial passou. Causa-raiz não determinada.
+- [Analyze JavaScript Bundle — run 48382980217](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980217), [Runtime Coverage — run 48382980185](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980185), [Optimize Images — run 48382980276](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980276) e [Code Splitting — run 48382980364](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980364): sucesso.
+- A auditoria Axe não encontrou violações nos estados examinados; isso não substitui revisão manual por teclado, leitor de tela e teste físico.
+- A automação não enviou mensagem real ao Basin. A sequência de retry que falhou utiliza respostas simuladas.
+- A validação física completa no Samsung Galaxy A14 4G permanece pendente.
+
+### Principais elementos LCP e evidências atuais
+
+- **Home desktop:** LCP mediano 7,791 s. O retrato principal continua sendo o elemento LCP; corrigir a descoberta inicial e investigar o atraso de renderização.
+- **Sobre:** LCP mediano 7,441 s, performance desktop 59. Continua prioridade por combinar LCP alto e score abaixo do gate.
+- **Projetos:** LCP mediano 4,739 s; o elemento LCP observado anteriormente era o parágrafo de descrição do cabeçalho. Revalidar o elemento no artifact antes de atribuir a causa.
+- **Contato:** LCP mediano 3,665 s mobile e 3,383 s desktop; manter como referência.
 
 ## 3. Prioridade P0 — confiabilidade e gates de performance
 
 ### P0.1 — Recuperação do formulário após uma tentativa
 
 **Estado:** investigação pendente.  
-**Evidência:** no run [Route UI UX Audit 48377658598](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658598), validação de nome/e-mail, habilitação do botão, resposta de sucesso simulada e layout do header passaram. A sequência falhou ao preencher novamente o formulário após o sucesso: o teste aguardou até 10 segundos pelo botão habilitado e expirou no desktop e no mobile.
+**Evidência:** no run [Route UI UX Audit 48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170), validação de nome/e-mail, habilitação do botão, resposta de sucesso simulada e layout do header passaram. A sequência falhou ao preencher novamente o formulário após o sucesso: o teste aguardou até 10 segundos pelo botão habilitado e expirou no desktop e no mobile.
 
 **Arquivos para investigar:**
 - `src/pages/contato/Contato.jsx`
@@ -73,7 +77,7 @@ Os resultados variam entre execuções. As medianas devem ser usadas para compar
 ### P0.2 — Descoberta e renderização do LCP da Home no desktop
 
 **Estado:** pendente.  
-**Evidência:** mediana desktop 59/100, LCP 7,799 s; a requisição do retrato LCP não foi considerada descoberta no HTML inicial.
+**Evidência:** mediana desktop 60/100, LCP 7,791 s; a requisição do retrato LCP não foi considerada descoberta no HTML inicial.
 
 **Plano:**
 1. Inspecionar o HTML produzido pelo build e identificar o preload efetivo.
@@ -87,7 +91,7 @@ Os resultados variam entre execuções. As medianas devem ser usadas para compar
 ### P0.3 — Descoberta e renderização do LCP da página Sobre
 
 **Estado:** pendente.  
-**Evidência:** mediana desktop 59/100 e LCP 7,443 s; o retrato `euNvEnvt-640.webp` ainda foi classificado como não descobrível no HTML inicial, embora exista um preload responsivo.
+**Evidência:** mediana desktop 59/100 e LCP 7,441 s; o retrato `euNvEnvt-640.webp` ainda foi classificado como não descobrível no HTML inicial, embora exista um preload responsivo.
 
 **Plano:**
 1. Conferir o HTML da rota gerado em `dist/sobre/index.html`.
@@ -103,7 +107,7 @@ Os resultados variam entre execuções. As medianas devem ser usadas para compar
 ### P1.1 — Investigar o LCP do cabeçalho de Projetos
 
 **Estado:** oportunidade de otimização, sem falha de gate desktop na última matriz.  
-**Evidência:** LCP mediano desktop de 4,754 s; o elemento é o parágrafo de descrição, com cerca de 90% de atraso de renderização em uma execução representativa.
+**Evidência:** LCP mediano desktop de 4,739 s; o elemento é o parágrafo de descrição, com cerca de 90% de atraso de renderização em uma execução representativa.
 
 Investigar import lazy, commit React, `onRouteReady`, `RouteTransitionPreloader` e `useRouteEntrance` com marcas de performance. Fazer uma mudança por hipótese e repetir a matriz. Não remover a animação apenas por ser candidata.
 
@@ -132,7 +136,7 @@ Registrar versão do navegador, viewport, modo de experiência, comportamento vi
 
 ### P1.4 — Revisão manual de acessibilidade
 
-**Estado:** Axe automatizado sem violações na execução mais recente; revisão manual pendente.  
+**Estado:** Axe automatizado sem grupos de violações na execução mais recente (run 48382980148); houve um aviso sobre controle “Abrir menu” em um viewport e a revisão manual permanece pendente.  
 **Plano:** testar sequência de Tab/Shift+Tab, skip link, foco após SPA navigation, foco ao fechar menu, mensagens do formulário, nomes e estados dos controles e preferência de movimento reduzido. Revisar os candidatos Axe `incomplete` (contraste e ARIA) sem classificá-los antecipadamente como falhas. Investigar também o controle de menu desktop medido com 0×0 na Home e confirmar que não é focável quando invisível.
 
 **Critério:** percurso completo operável por teclado, foco previsível e anúncios compreensíveis por tecnologia assistiva; candidatos manuais resolvidos ou documentados com justificativa.
@@ -203,6 +207,13 @@ Uma tarefa só deve ser marcada como **concluída** quando:
 
 Não reimplementar esses itens sem nova evidência de regressão.
 
-## 8. Governança do backlog
+## 8. Estado de integração e produção
+
+- PR #39 integrou a branch de auditoria em `dev`; PR #40 promoveu `dev` para `main`. Ambos estão merged.
+- Produção Vercel: deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK`, READY, commit `bd53540afefe5987ce655413d89ea446ca1245bd`.
+- URL: https://portfolio-7qq3910i0-kleber-goncalves-s-projects.vercel.app/
+- O backlog continua ativo; a integração não significa que todos os itens P0/P1 estejam resolvidos.
+
+## 9. Governança do backlog
 
 Atualize o estado de cada item para **planejado**, **em investigação**, **implementado**, **validado**, **bloqueado** ou **descartado**. Ao finalizar um item, registre commit, run de validação, métricas, preview e limitações. Não acumule alterações de várias prioridades em um único commit sem uma razão técnica clara.

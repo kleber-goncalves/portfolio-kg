@@ -150,38 +150,47 @@ No mobile, o projeto pode utilizar componentes diferentes — como o carrossel d
 
 ## Arquitetura da aplicação
 
-O projeto utiliza React com Vite e JavaScript/JSX. A aplicação é organizada por responsabilidades: entrada da aplicação, componentes reutilizáveis, layouts de seção, dados, hooks, estilos, utilitários e recursos estáticos.
+O projeto utiliza React 19, Vite 8, JavaScript/JSX e React Router. A aplicação é multipágina: cada rota tem uma entrada própria, seus módulos e limites de carregamento. Componentes globais e layouts compartilhados continuam centralizados para evitar duplicação.
 
 ```mermaid
 flowchart TD
-    A["index.html<br/>Metadados e ponto de entrada"] --> B["src/main.jsx"]
-    B --> C["src/App.jsx"]
-    C --> D["HeroSectionTransition"]
-    C --> E["DeferredLayoutSection"]
-    C --> F["DeferredProjects"]
-    D --> G["Hero desktop / mobile"]
-    D --> H["Tecnologias e navegação"]
-    E --> I["Competências"]
-    E --> J["Diferenciais"]
-    E --> K["Formação e trajetória"]
-    F --> L["Projetos desktop"]
-    F --> M["Carrossel de projetos mobile"]
-    C --> N["Rodapé"]
+    A["index.html"] --> B["src/main.jsx"]
+    B --> C["BrowserRouter / src/App.jsx"]
+    C --> G["Camada global: preloaders, Lenis, cursor e SEO"]
+    C --> H["Rotas carregadas sob demanda"]
+    H --> R1["/ — pages/home/Home.jsx"]
+    H --> R2["/projetos — pages/projetos/Projetos.jsx"]
+    H --> R3["/sobre — pages/sobre/Sobre.jsx"]
+    H --> R4["/contato — pages/contato/Contato.jsx"]
+    R1 --> P1["Hero, Stack e projetos em destaque"]
+    R2 --> P2["Catálogo, filtros e paginação"]
+    R3 --> P3["Hero editorial, competências e trajetória"]
+    R4 --> P4["Hero responsivo e formulário Basin/Zod"]
+    R2 --> S["InteriorPageLayout / Footer compartilhados"]
+    R3 --> S
+    R4 --> S
 ```
 
-### Responsabilidades principais
+### Rotas e responsabilidades
 
-- <code>src/main.jsx</code>: inicializa a aplicação React e o roteamento utilizado pela interface.
-- <code>src/App.jsx</code>: compõe a página principal e conecta as seções.
-- <code>src/pages/home/layouts/HeroSectionTransition.jsx</code>: coordena o Hero, a navegação e a transição para a área de tecnologias.
-- <code>src/components/DeferredLayoutSection.jsx</code>: carrega seções secundárias de forma adiada.
-- <code>src/pages/home/components/DeferredProjects.jsx</code>: coordena o carregamento da seção de projetos.
-- <code>src/layouts/</code>: reúne layouts compartilhados. <code>InteriorPageLayout.jsx</code> padroniza as rotas internas, enquanto <code>Footer.jsx</code> fornece o rodapé único e é carregado sob demanda por <code>DeferredLayoutSection.jsx</code>.
-- <code>src/pages/</code>: reúne as entradas das rotas e os módulos específicos de cada página, organizados em diretórios próprios.
-- <code>src/components/</code>: concentra componentes reutilizáveis, efeitos e experiências de interação.
-- <code>src/data/</code>: mantém dados estruturados de tecnologias e eventos da trajetória.
-- <code>src/hooks/useResponsive.js</code>: centraliza a leitura de características responsivas.
-- <code>src/utils/experienceMode.js</code>: consulta e persiste a preferência entre Full e Reduced.
+| Rota | Entrada da página | Conteúdo principal |
+|---|---|---|
+| `/` | `src/pages/home/Home.jsx` | Hero/Stack, projetos em destaque e footer compartilhado. |
+| `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo independente, filtros por categoria e paginação. |
+| `/sobre` | `src/pages/sobre/Sobre.jsx` | Hero editorial, competências, diferenciais, formação e trajetória. |
+| `/contato` | `src/pages/contato/Contato.jsx` | Hero próprio e responsivo, formulário Basin/Zod e links alternativos. |
+
+### Responsabilidades compartilhadas
+
+- `src/App.jsx`: declara as quatro rotas com React Router, importa cada página com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
+- `src/components/`: componentes reutilizáveis, menus, preloaders, imagens otimizadas, navegação e efeitos.
+- `src/layouts/InteriorPageLayout.jsx`: estrutura compartilhada das páginas internas.
+- `src/layouts/Footer.jsx`: instância compartilhada do rodapé, carregada sob demanda.
+- `src/components/DeferredLayoutSection.jsx`: carrega seções e o footer de forma adiada.
+- `src/pages/`: módulos locais de Home, Projetos, Sobre e Contato, incluindo layouts, componentes, dados, estilos, assets e testes quando pertencem a uma página.
+- `src/data/`, `src/hooks/` e `src/utils/`: configuração e lógica reutilizadas por mais de uma área.
+
+A regra é manter junto da página aquilo que é exclusivo dela e deixar nos diretórios globais somente o que é realmente compartilhado.
 
 ## Performance e carregamento
 
@@ -254,24 +263,22 @@ Esses recursos são uma base de trabalho, não uma declaração de conformidade 
 
 ## SEO e compartilhamento
 
-Os metadados globais ficam em <code>index.html</code>, enquanto os arquivos públicos de rastreamento ficam em <code>public/</code>.
+A configuração de SEO por rota fica em `src/data/seoRoutes.json`. O hook `src/hooks/useRouteSeo.js` mantém metadados sincronizados durante a navegação SPA, e `scripts/generate-seo-routes.mjs` é executado pelo build para gerar arquivos HTML das rotas com metadados específicos e atualizar o sitemap em `dist/sitemap.xml`.
 
-| Recurso                                  | Implementação                                                                                                                  |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Idioma do documento**                  | <code>lang="pt-BR"</code>.                                                                                                     |
-| **Título e descrição**                   | Título do portfólio e descrição voltada a projetos, competências e trajetória.                                                 |
-| **URL canônica**                         | <code>https://kleber-goncalves-dev.vercel.app/</code>.                                                                         |
-| **Robots**                               | Diretiva <code>index,follow</code> e arquivo <code>public/robots.txt</code>.                                                   |
-| **Sitemap**                              | <code>public/sitemap.xml</code>, que atualmente lista a página principal.                                                      |
-| **Open Graph**                           | Metadados para título, descrição, site, idioma e imagem de compartilhamento.                                                   |
-| **Twitter Cards**                        | Cartão de compartilhamento com imagem ampla e descrição.                                                                       |
-| **Dados estruturados**                   | JSON-LD com informações do tipo <code>Person</code> e <code>WebSite</code>.                                                    |
-| **Imagem de preview e compartilhamento** | <code>public/preview.png</code> é usada no README e nos metadados Open Graph/Twitter para representar visualmente o portfólio. |
-| **Auditoria**                            | Workflow específico de SEO e acessibilidade com verificações Lighthouse para desktop e mobile.                                 |
+| Recurso | Implementação |
+|---|---|
+| **Idioma** | `pt-BR`. |
+| **Título e descrição** | Valores próprios para Home, Projetos, Sobre e Contato. |
+| **URL canônica** | Domínio em `src/data/seoRoutes.json`: `https://kleber-goncalves-dev.vercel.app/`. |
+| **Robots** | Diretiva `index,follow` e arquivo `public/robots.txt`. |
+| **Sitemap** | Gerado no build com as quatro rotas: `/`, `/projetos`, `/sobre` e `/contato`. |
+| **Open Graph / Twitter Cards** | Título, descrição, URL canônica e imagem adequados à rota. |
+| **Dados estruturados** | Dados globais de pessoa/site e JSON-LD `WebPage` específico da rota. |
+| **Auditoria** | Workflow de acessibilidade/SEO com Lighthouse, verificações estáticas e Axe/Playwright. |
 
-Como se trata de um portfólio de página única, o sitemap atual lista apenas a página inicial. Caso o domínio público seja alterado, a URL canônica, os metadados de compartilhamento, o arquivo <code>robots.txt</code> e o sitemap devem ser revisados juntos.
+**Limite conhecido:** a geração de HTML por rota melhora os metadados disponíveis no documento inicial, mas o conteúdo principal da interface continua sendo montado pelo React no cliente. A auditoria mais recente registrou esse ponto como aviso para avaliar pré-renderização/SSG. SEO técnico não garante indexação, posicionamento ou exibição de todos os dados estruturados.
 
-SEO técnico ajuda os mecanismos de busca a interpretar a página, mas não garante indexação, posicionamento ou exibição de todos os dados estruturados.
+Se o domínio canônico mudar, atualize em conjunto `src/data/seoRoutes.json`, `index.html`, `public/robots.txt`, o sitemap gerado e os destinos de compartilhamento.
 
 ## Stack tecnológico
 
@@ -313,34 +320,39 @@ Os projetos e respectivos destinos podem evoluir. Para informações atualizadas
 
 ```text
 portfolio-kg/
-├── .github/
-│   └── workflows/             # Auditorias e testes automatizados
+├── .github/workflows/             # Testes, auditorias, análise e sincronização de contexto
+├── docs/                          # Contexto técnico, auditorias, planos e relatórios
 ├── public/
-│   ├── _optimized/             # Variantes de imagens geradas
-│   ├── preview.png             # Imagem de preview do projeto
-│   ├── logo.svg
-│   ├── favicon.ico
+│   ├── _optimized/                # Variantes responsivas geradas
+│   ├── preview.png
 │   ├── robots.txt
-│   └── sitemap.xml
-├── scripts/                    # Análises e verificações usadas no CI
+│   └── sitemap.xml                # Cópia versionada; build gera sitemap atualizado em dist/
+├── scripts/                       # Auditorias, geração de SEO e automação
 ├── src/
-│   ├── assets/projetos/        # Imagens originais dos projetos
-│   ├── components/             # Componentes reutilizáveis
-│   ├── data/                   # Dados de tecnologias e trajetória
-│   ├── docs/                   # Documentação técnica interna
-│   ├── generated/              # Metadados gerados para imagens
-│   ├── hooks/                  # Hooks compartilhados, incluindo responsividade
-│   ├── layout/                 # Seções principais do portfólio
-│   ├── styles/                 # Estilos específicos de componentes
-│   ├── utils/                  # UI SFX, preferências e utilitários
+│   ├── components/                # Componentes compartilhados
+│   ├── data/                      # Navegação e configuração de SEO
+│   ├── docs/                      # Guias técnicos complementares
+│   ├── generated/                 # Metadados gerados para imagens
+│   ├── hooks/                     # Hooks compartilhados
+│   ├── layouts/                   # Layouts internos e Footer compartilhado
+│   ├── pages/
+│   │   ├── home/                  # Componentes, layouts, dados, estilos e assets da Home
+│   │   ├── projetos/              # Catálogo, dados e layouts de Projetos
+│   │   ├── sobre/                 # Hero, trajetória, componentes e estilos de Sobre
+│   │   └── contato/               # Página, Hero, formulário, utils e __tests__
+│   ├── styles/                    # Estilos globais/compartilhados
+│   ├── utils/
+│   │   └── test/                  # Testes unitários de utilitários compartilhados
 │   ├── App.jsx
 │   ├── App.css
 │   └── main.jsx
-├── index.html                  # Metadados SEO e entrada do app
+├── index.html
 ├── package.json
 ├── vite.config.js
 └── README.md
 ```
+
+A organização completa de cada página está em `src/pages/<pagina>/`. Testes específicos de Contato ficam em `src/pages/contato/__tests__/`; testes de utilitários compartilhados permanecem em `src/utils/test/`.
 
 ## Executar localmente
 
@@ -383,33 +395,32 @@ Os testes unitários usam Vitest e podem ser executados localmente com <code>npm
 
 ## Qualidade e GitHub Actions
 
-A automação de qualidade está em <code>.github/workflows/</code>. Ela combina build de produção, auditorias em navegador e verificações específicas dos componentes mais interativos.
+A automação em `.github/workflows/` combina build de produção, testes unitários, auditorias por rota, medições de performance e verificações de interações específicas. A tabela lista os workflows atualmente versionados.
 
-| Workflow                                                                                   | O que verifica                                                                  |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml)                     | Build e análise Lighthouse em um preview da Vercel.                             |
-| [Lighthouse Experience Modes](.github/workflows/lighthouse-experience-modes.yml)           | Comparação de resultados entre os modos Full e Reduced.                         |
-| [Accessibility and SEO Audit](.github/workflows/accessibility-seo.yml)                     | Build de produção, Lighthouse mobile/desktop e verificações Axe com Playwright. |
-| [Desktop Scroll Interaction Performance](.github/workflows/desktop-scroll-performance.yml) | Medição de interação durante a rolagem desktop nos modos de experiência.        |
-| [Deferred Section and Project Code Splitting](.github/workflows/test-code-splitting.yml)   | Verificação do carregamento de módulos e seções para desktop e mobile.          |
-| [Analyze JavaScript Bundle](.github/workflows/analyze-js-performance.yml)                  | Análise do bundle JavaScript.                                                   |
-| [Analyze JavaScript Runtime Coverage](.github/workflows/analyze-js-runtime-coverage.yml)   | Inspeção de cobertura de JavaScript em execução.                                |
-| [Optimize project images](.github/workflows/optimize-project-images.yml)                   | Geração das variantes WebP e atualização de metadados de imagem.                |
+| Workflow | O que verifica |
+|---|---|
+| [Unit Tests](.github/workflows/unit-tests.yml) | Vitest, ESLint e build de produção. |
+| [AI Context — Synchronize](.github/workflows/ai-context.yml) | Atualiza o snapshot técnico em `docs/AI_CONTEXT.md`. |
+| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas quatro rotas, mobile e desktop. |
+| [Lighthouse Experience Modes](.github/workflows/lighthouse-experience-modes.yml) | Compara Full e Reduced. |
+| [Accessibility and SEO Audit](.github/workflows/accessibility-seo.yml) | SEO estático, Lighthouse e Axe/Playwright. |
+| [Route UI/UX Audit](.github/workflows/route-uiux-audit.yml) | Navegação direta/SPA, responsividade, geometria e fluxos funcionais. |
+| [Analyze JavaScript Bundle](.github/workflows/analyze-js-performance.yml) | Tamanho e composição dos chunks JavaScript. |
+| [Analyze JavaScript Runtime Coverage](.github/workflows/analyze-js-runtime-coverage.yml) | Código executado nos percursos automatizados; cobertura não prova que código não percorrido esteja morto. |
+| [Deferred Section and Project Code Splitting](.github/workflows/test-code-splitting.yml) | Carregamento sob demanda de seções, páginas e módulos. |
+| [Desktop Scroll Interaction Performance](.github/workflows/desktop-scroll-performance.yml) | Métricas de frames e tarefas durante interação/rolagem desktop. |
+| [Optimize project images](.github/workflows/optimize-project-images.yml) | Geração de variantes WebP e metadados. |
+| [Projects LCP A/B](.github/workflows/projects-lcp-ab.yml) | Experimentos controlados sobre o LCP da rota Projetos. |
+| [Projects Preloader A/B](.github/workflows/projects-preloader-ab.yml) | Compara condições do Preloader na rota Projetos. |
+| [LogoLoop Visibility Performance](.github/workflows/logo-loop-performance.yml) | Loops de logos com visibilidade e mudança de aba. |
+| [Menu Desktop Reduced](.github/workflows/menu-desktop-reduced.yml) | Menu desktop ao alternar/recarregar Reduced. |
+| [Menu Mobile Overlay](.github/workflows/menu-mobile-overlay.yml) | Overlay, scroll lock e interação do menu mobile. |
+| [Minha Trajetória Scroll Progress](.github/workflows/minha-trajetoria-scroll.yml) | Progresso da seção Minha Trajetória. |
+| [Mobile UI SFX Slider](.github/workflows/mobile-ui-sfx-slider.yml) | Slider de volume e efeitos sonoros mobile. |
+| [Socials Panel First Open Performance](.github/workflows/socials-panel-performance.yml) | Primeira abertura e aberturas seguintes do painel Socials. |
+| [UI SFX Preference and Refresh](.github/workflows/ui-sfx-refresh.yml) | Persistência e sincronização das preferências de áudio. |
 
-Há também workflows e scripts voltados a interações específicas, incluindo a visibilidade do MenuDesktop em Reduced após troca de modo e reload da Home e das rotas internas, menu mobile, loop de logos, painel de redes sociais e scroll da trajetória.
-
-### Fluxo resumido de validação
-
-```mermaid
-flowchart LR
-    A["Alteração no código"] --> B["GitHub Actions"]
-    B --> C["Instalação e build"]
-    C --> D["Testes e auditorias"]
-    D --> E["Relatórios e artifacts"]
-    E --> F["Revisar resultados antes de concluir"]
-```
-
-Os resultados dependem da execução mais recente e das condições de cada workflow. Consulte [Actions](https://github.com/kleber-goncalves/portfolio-kg/actions) para ver o status real, abrir logs e consultar relatórios armazenados como artifacts.
+Um workflow verde não significa que todas as rotas, dispositivos físicos ou condições de rede foram validados. Consulte [Actions](https://github.com/kleber-goncalves/portfolio-kg/actions), confira o SHA/branch do run e abra seus artifacts antes de usar métricas como evidência.
 
 ## Autoria e contato
 

@@ -1,5 +1,7 @@
 # Checklist de Performance e Desempenho — KLEBER DEV
 
+> **Nota de contexto:** checklist geral criado antes da auditoria multipágina atual. As caixas não foram atualizadas como registro de execução e não representam o estado presente das tarefas. Consulte `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md` e `docs/PLANO-MELHORIAS-FUTURAS.md` para evidências, prioridades e pendências atuais. A prioridade vigente inclui retry do formulário e LCP de Home/Sobre; resultados laboratoriais não substituem teste físico.
+
 > **Objetivo:** melhorar o desempenho do portfólio sem mexer, por enquanto, em SEO ou acessibilidade. Os logs de `console` serão removidos ao final do projeto; durante o desenvolvimento, mantenha-os quando forem úteis para depuração.
 
 ## 1. Diagnóstico e linha de base
