@@ -95,8 +95,51 @@ function startCollectors(audit) {
             observer.observe({ type: "longtask", buffered: true });
             audit.observers.push(observer);
             audit.longTaskObserverAvailable = true;
+            audit.entryTypeSupport.longtask = true;
         } catch {
             audit.longTaskObserverAvailable = false;
+            audit.entryTypeSupport.longtask = false;
+        }
+    }
+
+    for (const entryType of ["paint", "largest-contentful-paint"]) {
+        try {
+            const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (entryType === "paint") {
+                        audit.paint[entry.name] = {
+                            startTimeMs: round(entry.startTime),
+                            relativeToAuditMs: round(entry.startTime - audit.startedAt),
+                        };
+                        continue;
+                    }
+
+                    const element = entry.element;
+                    const className = typeof element?.className === "string"
+                        ? element.className
+                        : "";
+
+                    audit.lcpCandidates.push({
+                        startTimeMs: round(entry.startTime),
+                        relativeToAuditMs: round(entry.startTime - audit.startedAt),
+                        renderTimeMs: round(entry.renderTime ?? 0),
+                        loadTimeMs: round(entry.loadTime ?? 0),
+                        size: entry.size ?? null,
+                        elementTag: element?.tagName?.toLowerCase() ?? null,
+                        elementId: element?.id ?? null,
+                        elementClass: className.slice(0, 120),
+                    });
+
+                    if (audit.lcpCandidates.length > 10) {
+                        audit.lcpCandidates.shift();
+                    }
+                }
+            });
+
+            observer.observe({ type: entryType, buffered: true });
+            audit.observers.push(observer);
+        } catch {
+            audit.entryTypeSupport[entryType] = false;
         }
     }
 
@@ -167,6 +210,13 @@ function getOrCreateAudit() {
         navigation: collectNavigationTiming(),
         events: [],
         longTasks: [],
+        paint: {},
+        lcpCandidates: [],
+        entryTypeSupport: {
+            paint: null,
+            "largest-contentful-paint": null,
+            longtask: null,
+        },
         longTaskObserverAvailable: null,
         observers: [],
         cleanups: [],
