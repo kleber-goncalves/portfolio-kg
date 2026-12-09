@@ -137,6 +137,7 @@ function startCollectors(audit) {
             });
 
             observer.observe({ type: entryType, buffered: true });
+            audit.entryTypeSupport[entryType] = true;
             audit.observers.push(observer);
         } catch {
             audit.entryTypeSupport[entryType] = false;
