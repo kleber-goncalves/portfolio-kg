@@ -496,7 +496,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         const mountedCards = list?.querySelectorAll("[data-project-id]").length ?? 0;
 
         markProjectsRuntimeAudit("projects-catalog:committed", {
-            renderToCommitMs: Math.round((performance.now() - renderStartedAt) * 100) / 100,
+            renderToCommitMs: Math.round((performance.now() - renderStartedAtRef.current) * 100) / 100,
             totalProjectsInMemory: projetosCatalogo.length,
             totalCategories: CATEGORIAS_PROJETOS.length,
             currentCategory: categoriaAtiva,
