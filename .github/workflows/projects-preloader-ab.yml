@@ -1,0 +1,75 @@
+name: Projects Preloader LCP A/B
+
+on:
+  push:
+    branches:
+      - feat/auditoria-multirota
+    paths:
+      - "src/components/Preloader.jsx"
+      - "src/utils/preloaderAudit.js"
+      - "lighthouserc-projects-preloader-ab-*.json"
+      - ".github/workflows/projects-preloader-ab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-preloader-lcp-ab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  projects-preloader-ab:
+    name: A/B — global Preloader on Projects
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production assets
+        run: npm run build
+
+      - name: Start local production preview
+        shell: bash
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/projects-preloader-preview.log 2>&1 &
+          echo $! > /tmp/projects-preloader-preview.pid
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/projetos --output /dev/null; then
+              echo "Projects production preview is responding."
+              exit 0
+            fi
+            echo "Attempt $attempt/30: waiting for preview."
+            sleep 2
+          done
+
+          cat /tmp/projects-preloader-preview.log
+          exit 1
+
+      - name: Lighthouse A/B — mobile (three paired measurements)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc-projects-preloader-ab-mobile.json
+          artifactName: projects-preloader-lcp-ab-mobile
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+
+      - name: Lighthouse A/B — desktop (three paired measurements)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc-projects-preloader-ab-desktop.json
+          artifactName: projects-preloader-lcp-ab-desktop
+          uploadArtifacts: true
+          temporaryPublicStorage: false

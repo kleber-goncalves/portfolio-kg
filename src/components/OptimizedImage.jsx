@@ -1,5 +1,6 @@
 import { useState } from "react";
 import imageMetadata from "../generated/imageMetadata.json";
+import { markHomePerformance } from "../utils/homePerformanceAudit";
 
 /**
  * Imagem reutilizável com dimensões reservadas, carregamento configurável,
@@ -48,8 +49,14 @@ export function OptimizedImage({
     imageRef,
     onLoad,
     onError,
+    trackLoadState = true,
+    auditLabel,
     ...props
 }) {
+    if (auditLabel === "project-card") {
+        markHomePerformance("optimized-image:project-card:render-start");
+    }
+
     const metadata = resolveImageMetadata(src);
     const resolvedSrc = srcSet ? src : metadata?.src ?? src;
     const resolvedSrcSet = srcSet ?? metadata?.srcSet;
@@ -67,11 +74,20 @@ export function OptimizedImage({
             : undefined);
 
     const handleLoad = (event) => {
-        setLoadedSrc(resolvedSrc);
+        if (trackLoadState) {
+            setLoadedSrc(resolvedSrc);
+
+            if (auditLabel) {
+                markHomePerformance(`optimized-image:${auditLabel}:load-state-update`);
+            }
+        } else if (auditLabel) {
+            markHomePerformance(`optimized-image:${auditLabel}:load-state-skipped`);
+        }
+
         onLoad?.(event);
     };
 
-    return (
+    const imageElement = (
         <div
             className={["relative overflow-hidden", wrapperClassName].filter(Boolean).join(" ")}
             style={resolvedAspectRatio ? { aspectRatio: resolvedAspectRatio } : undefined}
@@ -116,6 +132,12 @@ export function OptimizedImage({
             />
         </div>
     );
+
+    if (auditLabel === "project-card") {
+        markHomePerformance("optimized-image:project-card:render-complete");
+    }
+
+    return imageElement;
 }
 
 export default OptimizedImage;
