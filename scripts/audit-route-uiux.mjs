@@ -496,6 +496,45 @@ async function auditContactForm(browser, viewport) {
         await page.locator('form input[name="nome"]').waitFor({ state: "visible", timeout: 25000 });
         await waitForPreloaderToFinish(page, scope);
 
+        const heroLayout = await page.evaluate(() => {
+            const title = document.querySelector("#contato-hero-title");
+            const portrait = document.querySelector("#contato-hero-portrait");
+
+            if (!title || !portrait) return null;
+
+            const titleRect = title.getBoundingClientRect();
+            const portraitRect = portrait.getBoundingClientRect();
+            const portraitStyle = getComputedStyle(portrait);
+            const image = portrait.querySelector("img");
+            const expectedSize = Math.min(128, Math.max(72, window.innerWidth * 0.065));
+
+            return {
+                portraitSide: portraitRect.left + portraitRect.width / 2
+                    < titleRect.left + titleRect.width / 2 ? "left" : "right",
+                width: portraitRect.width,
+                height: portraitRect.height,
+                expectedSize,
+                isCircular: portraitStyle.borderTopLeftRadius !== "0px"
+                    && portraitStyle.borderTopLeftRadius === portraitStyle.borderTopRightRadius
+                    && portraitStyle.borderTopLeftRadius === portraitStyle.borderBottomLeftRadius,
+                imageAlt: image?.getAttribute("alt") ?? "",
+            };
+        });
+
+        const expectedPortraitSide = viewport.mobile ? "left" : "right";
+        const portraitSizeMatches = heroLayout
+            && Math.abs(heroLayout.width - heroLayout.expectedSize) < 1
+            && Math.abs(heroLayout.height - heroLayout.expectedSize) < 1;
+        const heroLayoutValid = Boolean(heroLayout)
+            && heroLayout.portraitSide === expectedPortraitSide
+            && portraitSizeMatches
+            && heroLayout.isCircular
+            && heroLayout.imageAlt.trim().length > 0;
+        recordInteraction(scope, "contact-hero-responsive-layout", heroLayoutValid,
+            heroLayoutValid
+                ? "Foto circular à " + expectedPortraitSide + " do título, com dimensões clamp() corretas e texto alternativo."
+                : "Header não corresponde ao layout esperado (" + expectedPortraitSide + "): " + JSON.stringify(heroLayout));
+
         const form = page.locator("form").first();
         const name = form.locator('input[name="nome"]');
         const email = form.locator('input[name="email"]');
