@@ -509,7 +509,7 @@ A separação entre o commit/layout React e o Swiper.init() foi testada na Etapa
 
 **Próxima ação:** monitorar a versão Core no uso real e repetir as medições de fluidez e as verificações globais das quatro rotas após a alteração. Se surgir regressão, comparar novamente com a variante full sem reverter preventivamente os efeitos visuais.
 
-main e dev continuam fora do escopo. Não houve merge nem PR.
+**Registro histórico da etapa (28/11/2026):** naquele momento, `main` e `dev` estavam fora do escopo e ainda não havia merge ou PR. Posteriormente, a auditoria foi integrada por PR #39 em `dev` e promovida à produção por PR #40 em `main` (09/12/2026).
 
 ## 15. Execução da Etapa 6 — separar commit React e inicialização do Swiper (28/11/2026)
 

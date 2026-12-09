@@ -630,7 +630,7 @@ Depois validar os workflows aplicáveis e, quando disponíveis, os cenários de 
 
 **Limites dos smoke tests:** os workflows usaram o build de produção local (`vite preview`) e Chromium. O Code Splitting percorreu Home e Sobre em mobile/desktop e confirmou o carregamento tardio e a presença de exatamente um `<footer>` em cada rota. A auditoria percorreu as quatro rotas. Não foi realizada inspeção física/manual em dispositivos nem validação de deploy pela URL pública da Vercel.
 
-**Conclusão da reorganização (07/11/2026):** as mudanças arquiteturais estão concluídas e os checks de testes, lint, build e carregamento diferido passaram. Naquela data, nenhum PR ou merge havia sido criado; `main` e `dev` permaneceram intactas. **Atualização de integração (25/11/2026):** após autorização expressa do usuário, foi aberto o PR [#37](https://github.com/kleber-goncalves/portfolio-kg/pull/37) em estado Draft, com destino `dev`. Nenhum merge foi realizado.
+**Conclusão da reorganização (07/11/2026):** as mudanças arquiteturais foram concluídas e os checks daquele estágio passaram. Naquela data, ainda não havia PR ou merge. **Registro intermediário (25/11/2026):** foi aberto o PR [#37](https://github.com/kleber-goncalves/portfolio-kg/pull/37) em estado Draft, com destino `dev`. **Estado posterior (09/12/2026):** o PR #39 integrou a evolução em `dev` e o PR #40 promoveu `dev` para `main`; ambos foram merged. O histórico detalhado acima não deve ser interpretado como estado atual.
 
 ---
 ## 10. Baseline conhecido de validações
