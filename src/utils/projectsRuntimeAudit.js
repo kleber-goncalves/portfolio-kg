@@ -1,12 +1,7 @@
 const PROJECTS_ROUTE = "/projetos";
 const AUDIT_PARAM = "auditProjectsRuntime";
-const AUDIT_DURATION_MS = 20000;
-const FRAME_GAP_WARNING_MS = 32;
-const FRAME_GAP_SEVERE_MS = 50;
 
-function round(value) {
-    return Math.round(value * 100) / 100;
-}
+let collectorPromise = null;
 
 export function isProjectsRuntimeAuditEnabled(pathname, search = "") {
     const normalizedPath = pathname.replace(/\\/+$/, "") || "/";
@@ -16,270 +11,76 @@ export function isProjectsRuntimeAuditEnabled(pathname, search = "") {
     return new URLSearchParams(search).get(AUDIT_PARAM) === "1";
 }
 
-function appendEvent(audit, name, detail = {}) {
+function isRuntimeAuditActive() {
+    return typeof window !== "undefined"
+        && typeof performance !== "undefined"
+        && isProjectsRuntimeAuditEnabled(window.location.pathname, window.location.search);
+}
+
+function loadCollector() {
+    if (!collectorPromise) {
+        collectorPromise = import("./projectsRuntimeAuditCollector.js");
+    }
+
+    return collectorPromise;
+}
+
+export function markProjectsRuntimeAudit(name, detail = {}) {
+    if (!isRuntimeAuditActive()) return null;
+
+    const pending = window.__PROJECTS_RUNTIME_AUDIT_PENDING__
+        ?? (window.__PROJECTS_RUNTIME_AUDIT_PENDING__ = []);
+
     const event = {
         name,
-        atMs: round(performance.now() - audit.startedAt),
         detail,
+        occurredAt: performance.now(),
     };
 
-    audit.events.push(event);
+    pending.push(event);
 
-    try {
-        performance.mark(`projects-runtime:${name}`);
-    } catch {
-        // A falha de Performance API não deve interferir na navegação.
-    }
+    void loadCollector()
+        .then((collector) => collector.flushProjectsRuntimeAuditEvents())
+        .catch((error) => {
+            console.warn("[Projects runtime audit] Não foi possível carregar o coletor.", error);
+        });
 
     return event;
 }
 
-function collectNavigationTiming() {
-    const navigation = performance.getEntriesByType("navigation")[0];
-
-    if (!navigation) return null;
-
-    return {
-        type: navigation.type,
-        responseStart: round(navigation.responseStart),
-        responseEnd: round(navigation.responseEnd),
-        domInteractive: round(navigation.domInteractive),
-        domContentLoaded: round(navigation.domContentLoadedEventEnd),
-        loadEventEnd: round(navigation.loadEventEnd),
-        duration: round(navigation.duration),
-    };
-}
-
-function collectScriptResources() {
-    const origin = window.location.origin;
-
-    return performance
-        .getEntriesByType("resource")
-        .filter((entry) => {
-            try {
-                return new URL(entry.name).origin === origin && /\\.js(?:\\?|$)/i.test(entry.name);
-            } catch {
-                return false;
-            }
-        })
-        .map((entry) => ({
-            url: entry.name.replace(origin, ""),
-            durationMs: round(entry.duration),
-            transferSize: entry.transferSize ?? null,
-            decodedBodySize: entry.decodedBodySize ?? null,
-        }))
-        .sort((a, b) => b.durationMs - a.durationMs)
-        .slice(0, 20);
-}
-
-function startCollectors(audit) {
-    if ("PerformanceObserver" in window) {
-        try {
-            const observer = new PerformanceObserver((list) => {
-                for (const entry of list.getEntries()) {
-                    audit.longTasks.push({
-                        startAtMs: round(entry.startTime - audit.startedAt),
-                        durationMs: round(entry.duration),
-                        name: entry.name,
-                    });
-                }
-
-                if (audit.longTasks.length > 100) {
-                    audit.longTasks.splice(0, audit.longTasks.length - 100);
-                }
-            });
-
-            observer.observe({ type: "longtask", buffered: true });
-            audit.observers.push(observer);
-            audit.longTaskObserverAvailable = true;
-        } catch {
-            audit.longTaskObserverAvailable = false;
-        }
-    }
-
-    const handleScroll = () => {
-        audit.scroll.eventCount += 1;
-
-        if (audit.scroll.firstEventAtMs === null) {
-            audit.scroll.firstEventAtMs = round(performance.now() - audit.startedAt);
-        }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    audit.cleanups.push(() => window.removeEventListener("scroll", handleScroll));
-
-    let previousFrameAt = null;
-
-    const sampleFrame = (timestamp) => {
-        if (audit.finished) return;
-
-        if (previousFrameAt !== null) {
-            const interval = timestamp - previousFrameAt;
-            const frames = audit.frames;
-
-            frames.sampleCount += 1;
-            frames.totalIntervalMs += interval;
-            frames.maxIntervalMs = Math.max(frames.maxIntervalMs, interval);
-
-            if (interval > FRAME_GAP_WARNING_MS) frames.gapsOver32ms += 1;
-            if (interval > FRAME_GAP_SEVERE_MS) frames.gapsOver50ms += 1;
-
-            if (frames.intervalsMs.length < 600) {
-                frames.intervalsMs.push(round(interval));
-            }
-        }
-
-        previousFrameAt = timestamp;
-
-        if (timestamp - audit.startedAt < AUDIT_DURATION_MS) {
-            audit.frameRequestId = window.requestAnimationFrame(sampleFrame);
-        }
-    };
-
-    audit.frameRequestId = window.requestAnimationFrame(sampleFrame);
-
-    audit.finishTimeoutId = window.setTimeout(() => {
-        finishProjectsRuntimeAudit();
-    }, AUDIT_DURATION_MS + 100);
-}
-
-function getOrCreateAudit() {
-    if (typeof window === "undefined" || typeof performance === "undefined") return null;
-
-    if (!isProjectsRuntimeAuditEnabled(window.location.pathname, window.location.search)) {
-        return null;
-    }
-
-    if (window.__PROJECTS_RUNTIME_AUDIT__) {
-        return window.__PROJECTS_RUNTIME_AUDIT__;
-    }
-
-    const audit = {
-        enabled: true,
-        route: PROJECTS_ROUTE,
-        startedAt: performance.now(),
-        startedAtIso: new Date().toISOString(),
-        navigation: collectNavigationTiming(),
-        events: [],
-        longTasks: [],
-        longTaskObserverAvailable: null,
-        observers: [],
-        cleanups: [],
-        frameRequestId: null,
-        finishTimeoutId: null,
-        finished: false,
-        frames: {
-            sampleCount: 0,
-            totalIntervalMs: 0,
-            maxIntervalMs: 0,
-            gapsOver32ms: 0,
-            gapsOver50ms: 0,
-            intervalsMs: [],
-        },
-        scroll: {
-            eventCount: 0,
-            firstEventAtMs: null,
-        },
-    };
-
-    window.__PROJECTS_RUNTIME_AUDIT__ = audit;
-    appendEvent(audit, "runtime-audit:started", {
-        readyState: document.readyState,
-        viewport: {
-            width: window.innerWidth,
-            height: window.innerHeight,
-            devicePixelRatio: window.devicePixelRatio,
-        },
-        navigation: audit.navigation,
-    });
-    startCollectors(audit);
-
-    return audit;
-}
-
 export function startProjectsRuntimeAudit(detail = {}) {
-    const audit = getOrCreateAudit();
-    if (!audit) return null;
-
-    appendEvent(audit, "app:runtime-audit-mounted", detail);
-    return audit;
-}
-
-export function markProjectsRuntimeAudit(name, detail = {}) {
-    const audit = getOrCreateAudit();
-    if (!audit || audit.finished) return null;
-
-    return appendEvent(audit, name, detail);
+    return markProjectsRuntimeAudit("app:runtime-audit-mounted", detail);
 }
 
 export function measureProjectsRuntimeAudit(name, callback, detail = {}) {
-    const audit = getOrCreateAudit();
-    if (!audit || audit.finished) return callback();
+    if (!isRuntimeAuditActive()) return callback();
 
     const startedAt = performance.now();
-    appendEvent(audit, `${name}:start`, detail);
+    markProjectsRuntimeAudit(`${name}:start`, detail);
 
     try {
         const result = callback();
-        appendEvent(audit, `${name}:end`, {
+
+        markProjectsRuntimeAudit(`${name}:end`, {
             ...detail,
-            durationMs: round(performance.now() - startedAt),
+            durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
         });
+
         return result;
     } catch (error) {
-        appendEvent(audit, `${name}:error`, {
+        markProjectsRuntimeAudit(`${name}:error`, {
             ...detail,
-            durationMs: round(performance.now() - startedAt),
+            durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
             message: error instanceof Error ? error.message : String(error),
         });
         throw error;
     }
 }
 
-export function finishProjectsRuntimeAudit() {
-    const audit = typeof window !== "undefined"
-        ? window.__PROJECTS_RUNTIME_AUDIT__
-        : null;
+export async function finishProjectsRuntimeAudit() {
+    if (!isRuntimeAuditActive()) return null;
 
-    if (!audit || audit.finished) return audit;
-
-    audit.finished = true;
-    audit.finishedAtMs = round(performance.now() - audit.startedAt);
-    audit.frames.averageIntervalMs = audit.frames.sampleCount
-        ? round(audit.frames.totalIntervalMs / audit.frames.sampleCount)
-        : null;
-    audit.frames.intervalsMs.sort((a, b) => a - b);
-    audit.frames.p95IntervalMs = audit.frames.intervalsMs.length
-        ? audit.frames.intervalsMs[Math.min(
-            audit.frames.intervalsMs.length - 1,
-            Math.ceil(audit.frames.intervalsMs.length * 0.95) - 1,
-        )]
-        : null;
-    delete audit.frames.intervalsMs;
-    audit.resources = collectScriptResources();
-
-    for (const observer of audit.observers) observer.disconnect();
-    for (const cleanup of audit.cleanups) cleanup();
-
-    if (audit.frameRequestId !== null) {
-        window.cancelAnimationFrame(audit.frameRequestId);
-    }
-    if (audit.finishTimeoutId !== null) {
-        window.clearTimeout(audit.finishTimeoutId);
-    }
-
-    appendEvent(audit, "runtime-audit:finished", {
-        durationMs: audit.finishedAtMs,
-        longTaskCount: audit.longTasks.length,
-        frameGapsOver32ms: audit.frames.gapsOver32ms,
-        frameGapsOver50ms: audit.frames.gapsOver50ms,
-        scrollEventCount: audit.scroll.eventCount,
-    });
-
-    console.info(
-        "[Projects runtime audit] Diagnóstico concluído. Consulte window.__PROJECTS_RUNTIME_AUDIT__.",
-        audit,
-    );
-
-    return audit;
+    const collector = await loadCollector();
+    collector.flushProjectsRuntimeAuditEvents();
+    return collector.finishProjectsRuntimeAudit();
 }
