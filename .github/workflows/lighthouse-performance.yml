@@ -83,3 +83,19 @@ jobs:
           artifactName: lighthouse-performance-desktop
           uploadArtifacts: true
           temporaryPublicStorage: false
+
+      - name: Lighthouse A/B — Projects LCP description (mobile)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc-projects-entrance-ab-mobile.json
+          artifactName: lighthouse-projects-entrance-ab-mobile
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+
+      - name: Lighthouse A/B — Projects LCP description (desktop)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc-projects-entrance-ab-desktop.json
+          artifactName: lighthouse-projects-entrance-ab-desktop
+          uploadArtifacts: true
+          temporaryPublicStorage: false

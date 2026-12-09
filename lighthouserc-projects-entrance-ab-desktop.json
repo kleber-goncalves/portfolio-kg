@@ -1,0 +1,24 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:4173/projetos?auditPair=1&auditProjectsDescription=static",
+        "http://127.0.0.1:4173/projetos?auditPair=1",
+        "http://127.0.0.1:4173/projetos?auditPair=2",
+        "http://127.0.0.1:4173/projetos?auditPair=2&auditProjectsDescription=static",
+        "http://127.0.0.1:4173/projetos?auditPair=3&auditProjectsDescription=static",
+        "http://127.0.0.1:4173/projetos?auditPair=3"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "formFactor": "desktop",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1365,
+          "height": 900,
+          "deviceScaleFactor": 1
+        }
+      }
+    }
+  }
+}
