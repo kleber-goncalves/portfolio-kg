@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
@@ -8,6 +8,7 @@ import { tecnologias } from "../../../data/tecnologias";
 import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkHover";
 import { scrollToTarget } from "../../../utils/lenisControl";
 import useResponsive from "../../../hooks/useResponsive";
+import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit } from "../../../utils/projectsRuntimeAudit";
 
 const PROJECTS_PAGE_SIZE = 10;
 
@@ -368,10 +369,20 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
         const initializeMobileReveal = async () => {
             try {
+                const importStartedAt = performance.now();
+                const projectCardCount = section.querySelectorAll("[data-project-scroll-reveal]").length;
+                markProjectsRuntimeAudit("projects-mobile-reveal:imports-start", {
+                    projectCardCount,
+                });
+
                 const [gsapModule, scrollTriggerModule] = await Promise.all([
                     import("gsap"),
                     import("gsap/ScrollTrigger"),
                 ]);
+
+                markProjectsRuntimeAudit("projects-mobile-reveal:imports-end", {
+                    durationMs: Math.round((performance.now() - importStartedAt) * 100) / 100,
+                });
 
                 if (cancelled) return;
 
@@ -383,6 +394,11 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 animatedCards = Array.from(
                     section.querySelectorAll("[data-project-scroll-reveal]"),
                 );
+
+                const triggerSetupStartedAt = performance.now();
+                markProjectsRuntimeAudit("projects-mobile-reveal:trigger-creation-start", {
+                    projectCardCount: animatedCards.length,
+                });
 
                 context = gsap.context(() => {
                     animatedCards.forEach((card) => {
@@ -410,7 +426,20 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     });
                 }, section);
 
-                ScrollTrigger.refresh();
+                const sectionTriggerCount = ScrollTrigger.getAll().filter(
+                    (trigger) => trigger.trigger && section.contains(trigger.trigger),
+                ).length;
+                markProjectsRuntimeAudit("projects-mobile-reveal:trigger-creation-end", {
+                    durationMs: Math.round((performance.now() - triggerSetupStartedAt) * 100) / 100,
+                    projectCardCount: animatedCards.length,
+                    sectionTriggerCount,
+                });
+
+                measureProjectsRuntimeAudit(
+                    "projects-mobile-reveal:initial-refresh",
+                    () => ScrollTrigger.refresh(),
+                    { projectCardCount: animatedCards.length, sectionTriggerCount },
+                );
             } catch (error) {
                 if (!cancelled) {
                     context?.revert();
@@ -462,6 +491,21 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         projetosFiltrados.length,
     );
 
+    useLayoutEffect(() => {
+        const list = projectsListRef.current;
+        const mountedCards = list?.querySelectorAll("[data-project-id]").length ?? 0;
+
+        markProjectsRuntimeAudit("projects-catalog:committed", {
+            renderToCommitMs: Math.round((performance.now() - renderStartedAt) * 100) / 100,
+            totalProjectsInMemory: projetosCatalogo.length,
+            totalCategories: CATEGORIAS_PROJETOS.length,
+            currentCategory: categoriaAtiva,
+            currentPage,
+            mountedCards,
+            expectedPageSize: PROJECTS_PAGE_SIZE,
+        });
+    }, [categoriaAtiva, currentPage, projetosVisiveis.length]);
+
     const pageChangeSequenceRef = useRef(0);
 
     const handlePageChange = (page) => {
@@ -496,10 +540,23 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         firstFrame = window.requestAnimationFrame(() => {
             secondFrame = window.requestAnimationFrame(async () => {
                 try {
+                    const importStartedAt = performance.now();
+                    markProjectsRuntimeAudit("projects-catalog:refresh-import-start", {
+                        category: categoriaAtiva,
+                        page: currentPage,
+                    });
+
                     const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+                    markProjectsRuntimeAudit("projects-catalog:refresh-import-end", {
+                        durationMs: Math.round((performance.now() - importStartedAt) * 100) / 100,
+                    });
                     if (cancelled) return;
 
-                    ScrollTrigger.refresh(true);
+                    measureProjectsRuntimeAudit(
+                        "projects-catalog:state-change-refresh",
+                        () => ScrollTrigger.refresh(true),
+                        { category: categoriaAtiva, page: currentPage },
+                    );
                 } catch (error) {
                     if (!cancelled) {
                         console.error(
