@@ -443,9 +443,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `61abcb8b6410222175af53abaa92ce88262dac2c`
-- **Data do commit analisado:** 2026-12-09T16:04:02-03:00
-- **Mensagem do commit:** docs: adicionar roadmap de melhorias futuras
+- **Commit de código analisado:** `ac3a6aeb2dea0644cf4f8505f19362924ea89b07`
+- **Data do commit analisado:** 2026-12-09T16:04:13-03:00
+- **Mensagem do commit:** docs: alinhar README ao app multipagina e porta Vite
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -567,13 +567,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ac3a6ae` | 2026-12-09 | docs: alinhar README ao app multipagina e porta Vite |
+| `ed2e38e` | 2026-12-09 | docs: registrar revalidacao multirrota de dezembro |
+| `123c4a9` | 2026-12-09 | docs: atualizar contexto e pendências da auditoria multirrota |
 | `61abcb8` | 2026-12-09 | docs: adicionar roadmap de melhorias futuras |
 | `c23016e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `54c3362` | 2026-12-09 | test(contact): verify responsive hero portrait layout |
 | `38a0a31` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `b79c68a` | 2026-12-09 | feat(contact): use custom responsive contact hero |
-| `e4b8729` | 2026-12-09 | feat(contact): add responsive contact page hero |
-| `6cac6fa` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `0085d5b` | 2026-12-09 | fix(a11y): improve contact field index contrast |
 
 <!-- END AUTO-GENERATED SECTION -->
