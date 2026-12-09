@@ -443,9 +443,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `bd53540afefe5987ce655413d89ea446ca1245bd`
-- **Data do commit analisado:** 2026-12-09T16:16:18-03:00
-- **Mensagem do commit:** release: integrar dev em main (#40)
+- **Commit de código analisado:** `e9a7660ca223fd615dfa66b302d524c71ff195cc`
+- **Data do commit analisado:** 2026-12-09T16:34:43-03:00
+- **Mensagem do commit:** docs: atualizar README e planos de continuidade
 - **Branch de referência desta execução:** main
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -567,13 +567,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
+| `c0d11e7` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `bd53540` | 2026-12-09 | release: integrar dev em main (#40) |
 | `f2c8e4f` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `bc47c46` | 2026-12-09 | Merge pull request #39 from kleber-goncalves/feat/auditoria-multirota |
 | `3f12b4b` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `a7ba6f7` | 2026-12-09 | merge: sincronizar dev antes da integração multirrota |
 | `53887e5` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `899c5ba` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `454f1ca` | 2026-12-09 | docs: esclarecer preview de referencia da auditoria |
 
 <!-- END AUTO-GENERATED SECTION -->
