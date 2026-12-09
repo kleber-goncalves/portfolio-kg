@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `075e2d9380bcefbb278f3c447f8f81d057b05cb6`
-- **Data do commit analisado:** 2026-12-09T15:24:59-03:00
-- **Mensagem do commit:** perf(images): preload Sobre hero across viewports
+- **Commit de código analisado:** `0085d5b44579c10bf91f23a92732d407ec558e60`
+- **Data do commit analisado:** 2026-12-09T15:29:24-03:00
+- **Mensagem do commit:** fix(a11y): improve contact field index contrast
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0085d5b` | 2026-12-09 | fix(a11y): improve contact field index contrast |
+| `f12e6c1` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `075e2d9` | 2026-12-09 | perf(images): preload Sobre hero across viewports |
 | `b3777b1` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `7064dbf` | 2026-12-09 | feat(perf): instrument runtime of Sobre page |
 | `94acce6` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `f425108` | 2026-12-09 | docs(perf): registrar validação do coletor mobile |
 | `c0ae382` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `0112b44` | 2026-12-09 | fix(perf): medir catálogo após commit React |
-| `5c4d75f` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
