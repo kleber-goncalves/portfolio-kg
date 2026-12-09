@@ -258,9 +258,6 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
 }
 
 function ProjetoCatalogo({ experienceMode = "full" }) {
-    const renderStartedAtRef = useRef(performance.now());
-    renderStartedAtRef.current = performance.now();
-
     const [categoriaAtiva, setCategoriaAtiva] = useState("Todos");
     const [currentPage, setCurrentPage] = useState(1);
     const [hoveredPaginationControl, setHoveredPaginationControl] = useState(null);
@@ -499,7 +496,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
         const mountedCards = list?.querySelectorAll("[data-project-id]").length ?? 0;
 
         markProjectsRuntimeAudit("projects-catalog:committed", {
-            renderToCommitMs: Math.round((performance.now() - renderStartedAtRef.current) * 100) / 100,
+            commitTimestampMs: Math.round(performance.now() * 100) / 100,
             totalProjectsInMemory: projetosCatalogo.length,
             totalCategories: CATEGORIAS_PROJETOS.length,
             currentCategory: categoriaAtiva,
