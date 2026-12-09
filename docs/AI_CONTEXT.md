@@ -357,23 +357,23 @@ Links dos runs usados naquela auditoria:
 
 ## 14. Estado recente, problemas e oportunidades (09/12/2026)
 
-A referência atual é a branch \`feat/auditoria-multirota\`, HEAD documental \`c23016e516ab12cd8183c31781313861f7b8e7f3\`. O commit funcional mais recente analisado para a mudança do header de Contato é \`54c3362d2ace0cdc8386037bab9642fd2efabf48\`. Resultados antigos permanecem como histórico; para o estado atual, priorize os workflows indicados nesta seção e o documento \`docs/PLANO-MELHORIAS-FUTURAS.md\`.
+A referência atual é a branch `feat/auditoria-multirota`, HEAD documental `c23016e516ab12cd8183c31781313861f7b8e7f3`. O commit funcional mais recente analisado para a mudança do header de Contato é `54c3362d2ace0cdc8386037bab9642fd2efabf48`. Resultados antigos permanecem como histórico; para o estado atual, priorize os workflows indicados nesta seção e o documento `docs/PLANO-MELHORIAS-FUTURAS.md`.
 
 ### Implementações recentes confirmadas
 
-- **Header da página Contato:** implementado em \`src/pages/contato/layouts/ContatoHero.jsx\`; reutiliza \`OptimizedImage\` com variantes WebP do retrato de Sobre, dimensões \`clamp(4.5em, 6.5vw, 8em)\`, recorte circular e alt descritivo. Desktop: título à esquerda e retrato à direita. Mobile: retrato à esquerda e título à direita. O cenário \`contact-hero-responsive-layout\` passou no desktop 1365×900 e mobile 390×844 no run UI/UX \`48377658598\`.
-- **Contraste do formulário:** corrigido no commit \`0085d5b44579c10bf91f23a92732d407ec558e60\`, removendo a opacidade dos quatro marcadores. A auditoria Axe mais recente (run \`48377583987\`) não encontrou violações. O achado de 3,33:1 citado em registros históricos foi resolvido; não o tratar como pendência atual.
+- **Header da página Contato:** implementado em `src/pages/contato/layouts/ContatoHero.jsx`; reutiliza `OptimizedImage` com variantes WebP do retrato de Sobre, dimensões `clamp(4.5em, 6.5vw, 8em)`, recorte circular e alt descritivo. Desktop: título à esquerda e retrato à direita. Mobile: retrato à esquerda e título à direita. O cenário `contact-hero-responsive-layout` passou no desktop 1365×900 e mobile 390×844 no run UI/UX `48377658598`.
+- **Contraste do formulário:** corrigido no commit `0085d5b44579c10bf91f23a92732d407ec558e60`, removendo a opacidade dos quatro marcadores. A auditoria Axe mais recente (run `48377583987`) não encontrou violações. O achado de 3,33:1 citado em registros históricos foi resolvido; não o tratar como pendência atual.
 - **SEO por rota:** metadados, canonical, Open Graph/Twitter, JSON-LD e sitemap permanecem aprovados. O aviso atual de SEO é que o conteúdo do corpo React depende de JavaScript e não está integralmente pré-renderizado no HTML inicial.
 
 ### Evidências de validação mais recentes
 
 | Verificação | Run / commit | Resultado |
 |---|---|---|
-| Unit Tests, ESLint e build | [48377658511](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658511), commit \`54c3362\` | **Sucesso** |
-| Acessibilidade e SEO | [48377583987](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583987), commit \`b79c68a\` | **Sucesso**; Axe sem violações |
-| UI/UX e geometria | [48377658598](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658598), commit \`54c3362\` | **Falha** no reenvio do formulário; header responsivo passou |
-| Lighthouse multirrota | [48377584810](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377584810), commit \`b79c68a\` | **Falha** nos gates desktop de Home e Sobre |
-| Cobertura de JavaScript | [48377583896](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583896), commit \`b79c68a\` | **Sucesso**; cobertura disponível para análise, não para remoção automática de código |
+| Unit Tests, ESLint e build | [48377658511](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658511), commit `54c3362` | **Sucesso** |
+| Acessibilidade e SEO | [48377583987](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583987), commit `b79c68a` | **Sucesso**; Axe sem violações |
+| UI/UX e geometria | [48377658598](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377658598), commit `54c3362` | **Falha** no reenvio do formulário; header responsivo passou |
+| Lighthouse multirrota | [48377584810](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377584810), commit `b79c68a` | **Falha** nos gates desktop de Home e Sobre |
+| Cobertura de JavaScript | [48377583896](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48377583896), commit `b79c68a` | **Sucesso**; cobertura disponível para análise, não para remoção automática de código |
 
 Preview READY associado ao HEAD documental: [https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/](https://portfolio-cqskxnnuy-kleber-goncalves-s-projects.vercel.app/). Ele é um Preview da branch, não produção.
 
@@ -383,22 +383,22 @@ Três execuções por rota e viewport; valores abaixo são medianas observadas n
 
 | Rota | Mobile Performance / LCP | Desktop Performance / LCP |
 |---|---:|---:|
-| \`/\` | 84 / 4,064 s | 59 / 7,799 s |
-| \`/projetos\` | 75 / 4,765 s | 60 / 4,754 s |
-| \`/sobre\` | 70 / 7,370 s | 59 / 7,443 s |
-| \`/contato\` | 88 / 3,383 s | 62 / 3,980 s |
+| `/` | 84 / 4,064 s | 59 / 7,799 s |
+| `/projetos` | 75 / 4,765 s | 60 / 4,754 s |
+| `/sobre` | 70 / 7,370 s | 59 / 7,443 s |
+| `/contato` | 88 / 3,383 s | 62 / 3,980 s |
 
-- **Home desktop:** LCP é o retrato principal \`/_optimized/hero/euNv-original.webp\`; Lighthouse marcou a requisição como não descobrível no HTML inicial. O HTML ainda faz preload de \`kleber-goncalves-320.webp\`, diferente da imagem identificada como LCP. Em uma execução representativa: 6% TTFB, 35% atraso de início da requisição, 1% transferência e 57% atraso de renderização. Investigar correspondência de preload/srcSet e, separadamente, renderização.
-- **Sobre desktop e mobile:** LCP é o retrato \`euNvEnvt-640.webp\`; a auditoria ainda marcou a requisição como não descobrível no documento inicial, apesar do preload responsivo já presente no HTML gerado. Em uma execução desktop representativa, aproximadamente 6% TTFB, 27% atraso de requisição, menos de 1% transferência e 67% atraso de renderização. Verificar a correspondência real entre preload, \`srcSet\`, \`sizes\` e \`currentSrc\`.
+- **Home desktop:** LCP é o retrato principal `/_optimized/hero/euNv-original.webp`; Lighthouse marcou a requisição como não descobrível no HTML inicial. O HTML ainda faz preload de `kleber-goncalves-320.webp`, diferente da imagem identificada como LCP. Em uma execução representativa: 6% TTFB, 35% atraso de início da requisição, 1% transferência e 57% atraso de renderização. Investigar correspondência de preload/srcSet e, separadamente, renderização.
+- **Sobre desktop e mobile:** LCP é o retrato `euNvEnvt-640.webp`; a auditoria ainda marcou a requisição como não descobrível no documento inicial, apesar do preload responsivo já presente no HTML gerado. Em uma execução desktop representativa, aproximadamente 6% TTFB, 27% atraso de requisição, menos de 1% transferência e 67% atraso de renderização. Verificar a correspondência real entre preload, `srcSet`, `sizes` e `currentSrc`.
 - **Projetos:** LCP é o parágrafo de descrição do cabeçalho, com cerca de 90% de atraso de renderização em uma execução desktop. Investigar montagem lazy, prontidão, transição e entrada sem remover animações sem evidência.
 - **Contato:** mediana 62 desktop e 88 mobile. O diagnóstico de descoberta do recurso LCP foi aprovado nas amostras.
 
 ### UI/UX e acessibilidade
 
-- A auditoria UI/UX percorreu 12 combinações de carregamento direto (quatro rotas × desktop 1365×900, mobile 390×844 e mobile compacto 360×800), oito navegações SPA e 28 checagens funcionais. Nos 12 cenários diretos houve um \`main\` e um H1 visíveis, nenhuma imagem sem \`alt\` e nenhuma largura de documento maior que o viewport.
-- Duas checagens funcionais falharam: \`form-interaction-execution\`, desktop e mobile. A automação completa o sucesso simulado e, ao tentar preencher novamente os campos, expira aguardando o botão habilitado após até 10 segundos. A causa-raiz ainda não está determinada; não aumentar apenas o timeout. Investigar estados, valores, validade nativa e sincronização Playwright/React.
-- A checagem nova do header do Contato passou em ambos os viewports de interação: retrato à direita do H1 no desktop e à esquerda no mobile, dimensões \`clamp()\`, círculo e texto alternativo.
-- A auditoria Axe mais recente não encontrou violações nos estados examinados. Alguns nós aparecem como \`incomplete\` (por exemplo, candidatos a contraste/ARIA); isso não equivale a violação confirmada e merece revisão manual.
+- A auditoria UI/UX percorreu 12 combinações de carregamento direto (quatro rotas × desktop 1365×900, mobile 390×844 e mobile compacto 360×800), oito navegações SPA e 28 checagens funcionais. Nos 12 cenários diretos houve um `main` e um H1 visíveis, nenhuma imagem sem `alt` e nenhuma largura de documento maior que o viewport.
+- Duas checagens funcionais falharam: `form-interaction-execution`, desktop e mobile. A automação completa o sucesso simulado e, ao tentar preencher novamente os campos, expira aguardando o botão habilitado após até 10 segundos. A causa-raiz ainda não está determinada; não aumentar apenas o timeout. Investigar estados, valores, validade nativa e sincronização Playwright/React.
+- A checagem nova do header do Contato passou em ambos os viewports de interação: retrato à direita do H1 no desktop e à esquerda no mobile, dimensões `clamp()`, círculo e texto alternativo.
+- A auditoria Axe mais recente não encontrou violações nos estados examinados. Alguns nós aparecem como `incomplete` (por exemplo, candidatos a contraste/ARIA); isso não equivale a violação confirmada e merece revisão manual.
 - A medição geométrica registrou um botão/controle desktop de menu com 0×0 na Home. O cenário não reprovou por isso; conferir se o elemento invisível permanece fora da ordem de foco.
 - A validação manual por teclado/leitor de tela e a execução física no Samsung Galaxy A14 4G permanecem pendentes.
 
@@ -407,12 +407,12 @@ Três execuções por rota e viewport; valores abaixo são medianas observadas n
 - A cobertura de runtime registra código não executado em caminhos específicos. Pacotes como GSAP/ScrollTrigger, Motion, DotLottie e Lenis aparecem entre os grupos a investigar. Cobertura incompleta não prova código morto; mapear os imports e estados antes de reduzir dependências.
 - O relatório estimou aproximadamente 240,7 KiB gzip de JavaScript carregado na primeira tela de Contato. Confirmar a composição e o potencial de divisão por rota antes de propor mudanças.
 - O aviso estático de SEO é a dependência do JavaScript para renderizar o corpo React. Avaliar SSG/pré-renderização com análise de custo-benefício; metadados estáticos já estão implementados.
-- O wildcard de \`src/App.jsx\` redireciona caminhos desconhecidos para Home. Uma página 404 e o status HTTP efetivo na Vercel continuam como oportunidade.
+- O wildcard de `src/App.jsx` redireciona caminhos desconhecidos para Home. Uma página 404 e o status HTTP efetivo na Vercel continuam como oportunidade.
 - Segurança preventiva de dependências e revisão de permissões de GitHub Actions permanecem planejadas; não foi comprovada vulnerabilidade específica nesta auditoria.
 
 ## 15. Prioridades de continuidade
 
-O backlog detalhado e os critérios de conclusão estão em **[\`docs/PLANO-MELHORIAS-FUTURAS.md\`](PLANO-MELHORIAS-FUTURAS.md)**.
+O backlog detalhado e os critérios de conclusão estão em **[`docs/PLANO-MELHORIAS-FUTURAS.md`](PLANO-MELHORIAS-FUTURAS.md)**.
 
 Ordem técnica recomendada:
 1. Diagnosticar a recuperação do formulário de Contato e validar envio, falha e nova tentativa em desktop/mobile.
