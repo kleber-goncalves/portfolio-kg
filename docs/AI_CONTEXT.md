@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `72aeac9d87cd3565a2be95994c316490cddd1d55`
-- **Data do commit analisado:** 2026-12-09T13:55:25-03:00
-- **Mensagem do commit:** fix(test): normalizar barra final da rota Projetos
+- **Commit de código analisado:** `ebe64ddf32efe074400e88ef013efba88d538d2e`
+- **Data do commit analisado:** 2026-12-09T14:09:58-03:00
+- **Mensagem do commit:** docs(perf): registrar A/B de entrada e Preloader em Projetos
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,13 +523,13 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ebe64dd` | 2026-12-09 | docs(perf): registrar A/B de entrada e Preloader em Projetos |
+| `4415b84` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `72aeac9` | 2026-12-09 | fix(test): normalizar barra final da rota Projetos |
 | `b685e03` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `e388161` | 2026-12-09 | test(perf): isolar o Preloader global no LCP de Projetos |
 | `44a1e76` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `21ceb3d` | 2026-12-09 | ci(perf): isolar A/B do LCP de Projetos |
 | `41c5368` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `dc09f8b` | 2026-12-09 | test(perf): isolar animação do LCP em Projetos |
-| `5e841d0` | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
