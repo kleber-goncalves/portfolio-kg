@@ -3,6 +3,7 @@ import imageMetadata from "../generated/imageMetadata.json";
 import { markHomePerformance } from "../utils/homePerformanceAudit";
 import { shouldSkipProjectsPreloaderForAudit } from "../utils/preloaderAudit";
 import { markProjectsRuntimeAudit } from "../utils/projectsRuntimeAudit";
+import { markSobreRuntimeAudit } from "../utils/sobreRuntimeAudit";
 
 const TOTAL_STEPS = 4;
 const MIN_DISPLAY_TIME = 3000;
@@ -35,6 +36,11 @@ function prefersReducedMotion() {
     return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 }
 
+function markRouteRuntimeAudit(name, detail) {
+    markProjectsRuntimeAudit(name, detail);
+    markSobreRuntimeAudit(name, detail);
+}
+
 function Preloader() {
     const skipProjectsPreloaderForAudit = shouldSkipProjectsPreloaderForAudit(
         window.location.pathname,
@@ -56,7 +62,7 @@ function Preloader() {
         const startedAt = performance.now();
         let visualStartedAt = startedAt;
 
-        markProjectsRuntimeAudit("global-preloader:started", {
+        markRouteRuntimeAudit("global-preloader:started", {
             mobile: isMobileExperience,
             minimumDisplayTimeMs: isMobileExperience ? MOBILE_MIN_DISPLAY_TIME : MIN_DISPLAY_TIME,
         });
@@ -74,7 +80,7 @@ function Preloader() {
             const logoLoadStartedAt = performance.now();
             setCurrentLabel("Carregando sua identidade visual");
             const logoLoaded = await loadImage("/logo-completa-bra.svg");
-            markProjectsRuntimeAudit("global-preloader:logo-ready", {
+            markRouteRuntimeAudit("global-preloader:logo-ready", {
                 loaded: logoLoaded,
                 durationMs: Math.round((performance.now() - logoLoadStartedAt) * 100) / 100,
             });
@@ -145,7 +151,7 @@ function Preloader() {
                     durationMs: isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION,
                     mobile: isMobileExperience,
                 });
-                markProjectsRuntimeAudit("global-preloader:exit-start", {
+                markRouteRuntimeAudit("global-preloader:exit-start", {
                     durationMs: isMobileExperience ? MOBILE_EXIT_DURATION : EXIT_DURATION,
                     totalElapsedMs: Math.round((performance.now() - startedAt) * 100) / 100,
                 });
@@ -156,7 +162,7 @@ function Preloader() {
             if (!cancelled) {
                 document.body.style.overflow = previousOverflow;
                 markHomePerformance("preloader:hidden");
-                markProjectsRuntimeAudit("global-preloader:hidden", {
+                markRouteRuntimeAudit("global-preloader:hidden", {
                     totalElapsedMs: Math.round((performance.now() - startedAt) * 100) / 100,
                 });
                 setVisible(false);

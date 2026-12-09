@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { markSobreRuntimeAudit, measureSobreRuntimeAudit } from "../../../utils/sobreRuntimeAudit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -241,10 +242,13 @@ export default function MinhaTrajetoria({
     ============================================================
     */
 
-    const updateLineHeights = () => {
-        updateDesktopLineHeight();
-        updateMobileLineHeight();
-    };
+    const updateLineHeights = () => measureSobreRuntimeAudit(
+        "sobre-trajectory:line-geometry-update",
+        () => {
+            updateDesktopLineHeight();
+            updateMobileLineHeight();
+        },
+    );
 
     /*
     ============================================================
@@ -253,6 +257,8 @@ export default function MinhaTrajetoria({
     */
 
     useLayoutEffect(() => {
+        const setupStartedAt = performance.now();
+        markSobreRuntimeAudit("sobre-trajectory:animation-setup-start", { eventCount: eventos.length });
         const ctx = gsap.context(() => {
             const line = lineRef.current;
 
@@ -553,9 +559,24 @@ export default function MinhaTrajetoria({
             ====================================================
             */
 
+            const sectionTriggerCount = ScrollTrigger.getAll().filter(
+                (trigger) => trigger.trigger && sectionRef.current?.contains(trigger.trigger),
+            ).length;
+            markSobreRuntimeAudit("sobre-trajectory:animation-setup-end", {
+                durationMs: Math.round((performance.now() - setupStartedAt) * 100) / 100,
+                eventCount: eventos.length,
+                desktopEventNodes: desktopEvents.length,
+                mobileEventNodes: mobileEvents.length,
+                desktopDotNodes: desktopDots.length,
+                mobileDotNodes: mobileDots.length,
+                sectionTriggerCount,
+                globalTriggerCount: ScrollTrigger.getAll().length,
+            });
             const initialRefreshFrame = requestAnimationFrame(() => {
-                updateLineHeights();
-                ScrollTrigger.refresh();
+                measureSobreRuntimeAudit("sobre-trajectory:initial-refresh", () => {
+                    updateLineHeights();
+                    ScrollTrigger.refresh();
+                }, { sectionTriggerCount });
             });
 
             /*
@@ -565,8 +586,14 @@ export default function MinhaTrajetoria({
             */
 
             const handleResize = () => {
-                updateLineHeights();
-                ScrollTrigger.refresh();
+                measureSobreRuntimeAudit("sobre-trajectory:resize-refresh", () => {
+                    updateLineHeights();
+                    ScrollTrigger.refresh();
+                }, {
+                    viewportWidth: window.innerWidth,
+                    viewportHeight: window.innerHeight,
+                    triggerCount: ScrollTrigger.getAll().length,
+                });
             };
 
             window.addEventListener(

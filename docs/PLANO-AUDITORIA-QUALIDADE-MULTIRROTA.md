@@ -312,3 +312,18 @@ A medição de commit do catálogo foi ajustada para ler `performance.now()` den
 - Workflows Performance `48366405659`, Acessibilidade/SEO `48366405710`, UI/UX `48366405600` e análise de JavaScript `48366405840` ainda estavam em execução no momento desta atualização. Não os declarar concluídos até consultar seus resultados finais.
 - A coleta no Samsung Galaxy A14 4G permanece pendente; Lighthouse mobile não substitui a medição física.
 
+
+
+### Etapa 23 — Instrumentação de runtime da página Sobre (09/12/2026)
+
+Foi adicionado um diagnóstico opt-in para `/sobre?auditSobreRuntime=1`. A bridge e o coletor são carregados dinamicamente somente quando essa rota é aberta com o parâmetro explícito.
+
+A coleta registra:
+- carregamento do chunk da rota e dos chunks das seções adiadas;
+- interseção, montagem, atualização de ScrollTrigger e prontidão das seções;
+- imagem do Hero: `currentSrc`, `srcSet`, `sizes`, dimensões naturais e Resource Timing;
+- configuração de animações e contagem de ScrollTriggers por seção e no documento;
+- nós desktop/mobile da linha do tempo, tempo dos cálculos geométricos e dos refreshes inicial/de redimensionamento;
+- Navigation Timing, paint/FCP, candidatos LCP, long tasks, layout shifts, recursos same-origin, scroll e intervalos de requestAnimationFrame durante 20 segundos.
+
+A instrumentação não altera valores de animação, breakpoints ou estratégia de carregamento. A referência normal é a mesma rota sem o parâmetro. O relatório fica em `window.__SOBRE_RUNTIME_AUDIT__` e pode ser finalizado automaticamente após 20 segundos ou manualmente com `window.__finishSobreRuntimeAudit__()`.

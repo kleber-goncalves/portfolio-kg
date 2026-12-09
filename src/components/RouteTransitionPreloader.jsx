@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { startSmoothScroll, stopSmoothScroll } from "../utils/lenisControl";
 import { markProjectsRuntimeAudit } from "../utils/projectsRuntimeAudit";
+import { markSobreRuntimeAudit } from "../utils/sobreRuntimeAudit";
 
 // Um pouco mais de tempo para perceber a transição sem impor uma espera longa.
 const MIN_VISIBLE_TIME = 600;
@@ -29,6 +30,11 @@ function prefersReducedMotion() {
     return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
+function markRouteRuntimeAudit(name, detail) {
+    markProjectsRuntimeAudit(name, detail);
+    markSobreRuntimeAudit(name, detail);
+}
+
 function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
     const [phase, setPhase] = useState("visible");
     const startedAtRef = useRef(0);
@@ -40,7 +46,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         if (!transitionId) return undefined;
 
         startedAtRef.current = performance.now();
-        markProjectsRuntimeAudit("route-transition:overlay-mounted", {
+        markRouteRuntimeAudit("route-transition:overlay-mounted", {
             transitionId,
             pathname: transitionPathname,
         });
@@ -63,7 +69,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
     useEffect(() => {
         if (!transitionReady) return undefined;
 
-        markProjectsRuntimeAudit("route-transition:route-ready", {
+        markRouteRuntimeAudit("route-transition:route-ready", {
             transitionId,
             pathname: transitionPathname,
             elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,
@@ -72,7 +78,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         const minimumTime = prefersReducedMotion() ? 80 : MIN_VISIBLE_TIME;
         const elapsed = performance.now() - startedAtRef.current;
         const timeoutId = window.setTimeout(() => {
-            markProjectsRuntimeAudit("route-transition:exit-start", {
+            markRouteRuntimeAudit("route-transition:exit-start", {
                 transitionId,
                 pathname: transitionPathname,
                 elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,
@@ -88,7 +94,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
         if (!transitionId || phase !== "leaving") return undefined;
 
         const timeoutId = window.setTimeout(() => {
-            markProjectsRuntimeAudit("route-transition:complete", {
+            markRouteRuntimeAudit("route-transition:complete", {
                 transitionId,
                 pathname: transitionPathname,
                 elapsedSinceOverlayMs: Math.round((performance.now() - startedAtRef.current) * 100) / 100,

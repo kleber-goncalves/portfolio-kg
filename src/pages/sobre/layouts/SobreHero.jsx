@@ -1,17 +1,50 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 import GlobeIcon from "../../../components/GlobeIcon";
 import OptimizedImage from "../../../components/OptimizedImage";
+import { isSobreRuntimeAuditEnabled, markSobreRuntimeAudit } from "../../../utils/sobreRuntimeAudit";
 import "../styles/sobreHeroPortrait.css";
 
 function SobreHero({ experienceMode = "full", onRouteReady }) {
     const portraitRef = useRef(null);
     const portraitImageRef = useRef(null);
-    const handlePortraitReady = useCallback(() => {
+    const handlePortraitReady = useCallback((event) => {
+        if (typeof window !== "undefined" && isSobreRuntimeAuditEnabled(window.location.pathname, window.location.search)) {
+            const image = portraitImageRef.current;
+            const currentSrc = image?.currentSrc || image?.src || "";
+            const resource = currentSrc ? performance.getEntriesByName(currentSrc).at(-1) : null;
+            markSobreRuntimeAudit("sobre-hero:portrait-ready", {
+                eventType: event?.type ?? "complete-check",
+                srcAttribute: image?.getAttribute("src") ?? null,
+                currentSrc,
+                sizesAttribute: image?.getAttribute("sizes") ?? null,
+                srcSetAttribute: image?.getAttribute("srcset") ?? null,
+                complete: image?.complete ?? false,
+                naturalWidth: image?.naturalWidth ?? 0,
+                naturalHeight: image?.naturalHeight ?? 0,
+                resourceTiming: resource ? {
+                    startTimeMs: Math.round(resource.startTime * 100) / 100,
+                    durationMs: Math.round(resource.duration * 100) / 100,
+                    transferSize: resource.transferSize ?? null,
+                    decodedBodySize: resource.decodedBodySize ?? null,
+                    responseEndMs: Math.round(resource.responseEnd * 100) / 100,
+                } : null,
+            });
+        }
         onRouteReady?.("/sobre");
     }, [onRouteReady]);
     const isReducedExperience = experienceMode === "reduced";
+
+    useLayoutEffect(() => {
+        const image = portraitImageRef.current;
+        markSobreRuntimeAudit("sobre-hero:committed", {
+            srcAttribute: image?.getAttribute("src") ?? null,
+            currentSrc: image?.currentSrc ?? null,
+            complete: image?.complete ?? false,
+            viewportWidth: window.innerWidth,
+        });
+    }, []);
 
     useEffect(() => {
         // Imagens em cache podem terminar de carregar antes do primeiro efeito.

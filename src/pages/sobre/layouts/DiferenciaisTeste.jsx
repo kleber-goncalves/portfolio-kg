@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { markSobreRuntimeAudit } from "../../../utils/sobreRuntimeAudit";
 
 import Card2 from "../components/card2";
 
@@ -47,6 +48,8 @@ function Diferenciais({ experienceMode = "full" }) {
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
+        const setupStartedAt = performance.now();
+        markSobreRuntimeAudit("sobre-section:diferenciais:animation-setup-start");
 
         if (!section) return;
 
@@ -193,6 +196,16 @@ function Diferenciais({ experienceMode = "full" }) {
                 ease: "power3.out",
             });
         }, section);
+
+        const sectionTriggerCount = ScrollTrigger.getAll().filter(
+            (trigger) => trigger.trigger && section.contains(trigger.trigger),
+        ).length;
+        markSobreRuntimeAudit("sobre-section:diferenciais:animation-setup-end", {
+            durationMs: Math.round((performance.now() - setupStartedAt) * 100) / 100,
+            cardCount: section.querySelectorAll("[data-diferencial-card]").length,
+            sectionTriggerCount,
+            globalTriggerCount: ScrollTrigger.getAll().length,
+        });
 
         return () => ctx.revert();
     }, []);
