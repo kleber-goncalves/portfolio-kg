@@ -4,7 +4,9 @@ const AUDIT_PARAM = "auditProjectsRuntime";
 let collectorPromise = null;
 
 export function isProjectsRuntimeAuditEnabled(pathname, search = "") {
-    const normalizedPath = pathname.replace(/\\/+$/, "") || "/";
+    const normalizedPath = pathname.endsWith("/") && pathname.length > 1
+        ? pathname.slice(0, -1)
+        : pathname;
 
     if (normalizedPath !== PROJECTS_ROUTE) return false;
 
