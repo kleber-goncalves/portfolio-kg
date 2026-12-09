@@ -399,9 +399,9 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `79c6dcc55009400a45ad1feadc3929772ff2b95a`
-- **Data do commit analisado:** 2026-12-09T14:41:05-03:00
-- **Mensagem do commit:** test(perf): instrumentar carregamento lazy de Projetos
+- **Commit de código analisado:** `6aefbad445c46a248a77d16bea9434b908d7b68d`
+- **Data do commit analisado:** 2026-12-09T14:41:13-03:00
+- **Mensagem do commit:** test(perf): medir montagem da rota Projetos
 - **Branch de referência desta execução:** feat/auditoria-multirota
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -523,6 +523,7 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6aefbad` | 2026-12-09 | test(perf): medir montagem da rota Projetos |
 | `79c6dcc` | 2026-12-09 | test(perf): instrumentar carregamento lazy de Projetos |
 | `2c73eba` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `0c44276` | 2026-12-09 | test(perf): cobrir ativação isolada da auditoria de Projetos |
@@ -530,6 +531,5 @@ Trate estes pontos como itens para verificar, não como autorização para fazer
 | `423001e` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `ebe64dd` | 2026-12-09 | docs(perf): registrar A/B de entrada e Preloader em Projetos |
 | `4415b84` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `72aeac9` | 2026-12-09 | fix(test): normalizar barra final da rota Projetos |
 
 <!-- END AUTO-GENERATED SECTION -->
