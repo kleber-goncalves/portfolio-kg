@@ -54,7 +54,7 @@ function GlassFolderCards({
                                                     style={{
                                                         "--gf-slot": slot,
                                                         "--gf-level": nivel,
-                                                        "--gf-order": index + 1,
+                                                        "--gf-order": quantidade - index,
                                                     }}
                                                     tabIndex={aberta ? 0 : -1}
                                                     aria-label={"Ver detalhes de " + file.name}
