@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `aebee52d2f779462dae4402f525165a391a1b161`
-- **Data do commit analisado:** 2026-12-21T18:20:15-03:00
-- **Mensagem do commit:** feat(curriculo): direcionar abertura das folhas para a direita
+- **Commit de código analisado:** `83db06113017cbb36258dd302ab503c9a9f23348`
+- **Data do commit analisado:** 2026-12-21T18:20:23-03:00
+- **Mensagem do commit:** docs(curriculo): registrar abertura das folhas para a direita
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `83db061` | 2026-12-21 | docs(curriculo): registrar abertura das folhas para a direita |
 | `aebee52` | 2026-12-21 | feat(curriculo): direcionar abertura das folhas para a direita |
 | `3f184cc` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `96c3ce0` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `d0ba39a` | 2026-12-21 | feat(curriculo): elevar folha ao passar o mouse |
 | `c928081` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `47439cb` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `4ace8d5` | 2026-12-21 | docs(curriculo): detalhar ordem e identificacao das folhas |
 
 <!-- END AUTO-GENERATED SECTION -->
