@@ -3,7 +3,16 @@ name: Unit Tests
 on:
   workflow_dispatch:
 
-  push: {}
+  push:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.js"
+      - "index.html"
+      - ".github/workflows/unit-tests.yml"
 
   pull_request:
     branches:
