@@ -358,6 +358,11 @@
 }
 
 /* O foco de teclado também antecipa a abertura, sem expor os arquivos à interação. */
+.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__shadow {
+    transform: scaleX(1.04) translateY(2px);
+    opacity: 0.82;
+}
+
 .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__face {
     transform: perspective(760px) rotateX(-12deg);
     background:
@@ -462,16 +467,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* Mantém o estado visual escolhido, mas remove a animação entre estados. */
     .glass-folder-card__shadow,
     .glass-folder-card__file,
     .glass-folder-card__face {
         transition: none !important;
-    }
-
-    .glass-folder-card[data-open="true"] .glass-folder-card__face,
-    .glass-folder-card[data-open="true"] .glass-folder-card__file,
-    .glass-folder-card[data-open="true"] .glass-folder-card__file:hover,
-    .glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible {
-        transform: none;
+        transition-delay: 0ms !important;
     }
 }
