@@ -490,9 +490,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `31623a50d4a9d715cff5ef4a557432d3520b27be`
-- **Data do commit analisado:** 2026-12-21T16:41:07-03:00
-- **Mensagem do commit:** feat(curriculo): preparar ações e prévia dos documentos PDF
+- **Commit de código analisado:** `14d1145a77dc8bbc27c30f85b96378cffb4665a2`
+- **Data do commit analisado:** 2026-12-21T16:51:45-03:00
+- **Mensagem do commit:** Refactor code structure for improved readability and maintainability
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -614,13 +614,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `14d1145` | 2026-12-21 | Refactor code structure for improved readability and maintainability |
+| `ebeba43` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `31623a5` | 2026-12-21 | feat(curriculo): preparar ações e prévia dos documentos PDF |
 | `d54dded` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `e1a3ebc` | 2026-12-21 | test(curriculo): incluir rota nas auditorias e code splitting |
 | `63ae80e` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `6318691` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `3388905` | 2026-12-21 | feat(curriculo): configurar metadados SEO da rota |
-| `01dc268` | 2026-12-21 | feat(curriculo): adicionar Currículo aos menus |
-| `e1c4183` | 2026-12-21 | feat(curriculo): registrar rota com carregamento sob demanda |
 
 <!-- END AUTO-GENERATED SECTION -->
