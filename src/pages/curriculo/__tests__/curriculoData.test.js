@@ -70,7 +70,7 @@ describe("dados da página Currículo", () => {
             ...formacaoBackEnd.modulos.map((modulo) => modulo.arquivo),
             ...cursosComplementares,
             ...projetosPraticos,
-        ];
+        ].map((item) => item.arquivo ?? item);
 
         expect(curriculoPdf.url).toBe("");
         expect(certificadoTeste.arquivo.url).toBe(
