@@ -12,11 +12,14 @@ O currículo profissional em PDF fica em um bloco separado no início da página
 ## Como a interface funciona
 
 1. A pasta fechada mostra a categoria, a quantidade de documentos e o status.
-2. Ao abrir uma pasta, as folhas dos documentos se elevam e se espalham em leque.
-3. Cada folha corresponde a um documento. Quando existe previewUrl, a imagem real do certificado é usada na folha; sem imagem, aparece um placeholder identificado, sem inventar o conteúdo do certificado.
-4. Ao clicar em uma folha, abre-se um modal com a prévia acima do título e da descrição, os metadados, o código de validação e observações disponíveis.
-5. No modal, **Abrir PDF** abre o original em outra aba e **Baixar PDF** baixa o arquivo. Quando o PDF ainda não tem URL configurada, a interface informa que ele está pendente e não cria links fictícios.
-6. Somente uma pasta fica aberta por vez. O modal é independente e pode ser fechado com o botão de fechar, clicando fora ou pressionando Escape.
+2. Em dispositivos com mouse, passar o ponteiro sobre a pasta antecipa a abertura e revela parcialmente as folhas; essa prévia não libera a seleção dos documentos.
+3. Ao clicar na pasta (ou tocar nela em dispositivos móveis), a abertura se completa e as folhas sobem em leque.
+4. A ordem das folhas é preservada em todas as interações: o hover não altera o z-index nem a posição de profundidade de um documento. O destaque usa borda, contorno e sombra, sem trazer uma folha para a frente das demais.
+5. A altura de cada folha acompanha sua posição na lista: os documentos posteriores sobem progressivamente mais. Assim, em uma pasta com vários documentos, o arquivo 4 aparece acima do arquivo 3, e assim sucessivamente.
+6. Cada folha corresponde a um documento. Quando existe previewUrl, a imagem real do certificado é usada na folha; sem imagem, aparece um placeholder identificado, sem inventar o conteúdo do certificado.
+7. Ao clicar em uma folha, abre-se um modal com a prévia acima do título e da descrição, os metadados, o código de validação e observações disponíveis.
+8. No modal, **Abrir PDF** abre o original em outra aba e **Baixar PDF** baixa o arquivo. Quando o PDF ainda não tem URL configurada, a interface informa que ele está pendente e não cria links fictícios.
+9. Somente uma pasta fica aberta por vez. O modal é independente e pode ser fechado com o botão de fechar, clicando fora ou pressionando Escape.
 
 O componente reutilizável da pasta fica em src/components/ui/glass-folder-cards.jsx e seu CSS em src/components/ui/glass-folder-cards.css. O modal reutilizável, baseado no elemento nativo dialog e estilizado no padrão dos componentes de UI do projeto, fica em src/components/ui/dialog.jsx e src/components/ui/dialog.css. A implementação usa React JSX, Tailwind e lucide-react já presentes no projeto; não exige TypeScript, CLI do shadcn ou novas dependências.
 
