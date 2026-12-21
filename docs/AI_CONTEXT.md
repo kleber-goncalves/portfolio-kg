@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5e66a9c230e39ed614f4bd86161e11621c075263`
-- **Data do commit analisado:** 2026-12-21T18:09:40-03:00
-- **Mensagem do commit:** fix(curriculo): manter primeira folha na frente da pilha
+- **Commit de código analisado:** `e2525ed2535b84cfb7aec0063c6b52ad75259581`
+- **Data do commit analisado:** 2026-12-21T18:09:49-03:00
+- **Mensagem do commit:** feat(curriculo): elevar progressivamente as folhas e exibir titulo no topo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `e2525ed` | 2026-12-21 | feat(curriculo): elevar progressivamente as folhas e exibir titulo no topo |
 | `5e66a9c` | 2026-12-21 | fix(curriculo): manter primeira folha na frente da pilha |
 | `6be38e9` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `4f6c9d7` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `f31d4d2` | 2026-12-21 | fix(curriculo): preservar ordem visual no hover das folhas |
 | `42eedde` | 2026-12-21 | fix(curriculo): ordenar elevacao das folhas pelo indice |
 | `4f36afe` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `ed32092` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
