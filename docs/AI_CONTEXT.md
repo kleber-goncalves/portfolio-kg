@@ -491,9 +491,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `1446f205f9cc33eeb3e72caee12ca3d259cc2aa5`
-- **Data do commit analisado:** 2026-12-21T17:14:34-03:00
-- **Mensagem do commit:** Refactor code structure for improved readability and maintainability
+- **Commit de código analisado:** `88b21a07e01003d3ec8f0c8fe0d3578ab2a4a0a9`
+- **Data do commit analisado:** 2026-12-21T17:25:24-03:00
+- **Mensagem do commit:** feat(curriculo): organizar documentos em pastas interativas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -615,13 +615,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `88b21a0` | 2026-12-21 | feat(curriculo): organizar documentos em pastas interativas |
+| `2c91190` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `1446f20` | 2026-12-21 | Refactor code structure for improved readability and maintainability |
 | `1ffb1c7` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `bcbd401` | 2026-12-21 | ci: evitar testes em commits somente documentais |
 | `6ac7945` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `1dc79f5` | 2026-12-21 | docs(curriculo): alinhar exemplo ao nome do PDF de teste |
 | `c96fcac` | 2026-12-21 | refactor(curriculo): simplificar fallback de imagem WebP |
-| `a61b19a` | 2026-12-21 | test(curriculo): ajustar coleção de documentos configuráveis |
-| `582c880` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
