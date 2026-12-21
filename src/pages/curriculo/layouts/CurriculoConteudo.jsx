@@ -82,6 +82,12 @@ function CurriculoConteudo() {
             </nav>
 
             <section id="formacao-frontend" aria-labelledby="formacao-frontend-title" className="scroll-mt-24">
+                <div className="mb-6 max-w-3xl">
+                    <DocumentoPreview
+                        arquivo={formacaoFrontEnd.arquivo}
+                        titulo="Certificado geral da formação Front-end — 108 horas"
+                    />
+                </div>
                 <div className="mb-6 flex flex-col gap-3 b-md:flex-row b-md:items-end b-md:justify-between">
                     <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">Formação concluída</p>
@@ -175,6 +181,9 @@ function CurriculoConteudo() {
 
                 {projetosPraticos.map((projeto) => (
                     <article key={projeto.id} className="rounded-xl border border-graphite bg-carbon p-5 b-md:p-7">
+                        <div className="mb-5 max-w-3xl">
+                            <DocumentoPreview arquivo={projeto.arquivo} titulo={projeto.titulo} />
+                        </div>
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div className="max-w-3xl">
                                 <h3 className="font-space text-lg font-semibold text-ivory b-md:text-xl">{projeto.titulo}</h3>
