@@ -1,3 +1,6 @@
+import DocumentoPdfAcoes from "./DocumentoPdfAcoes";
+import DocumentoPreview from "./DocumentoPreview";
+
 function formatarData(data) {
     if (!data) return null;
 
@@ -5,13 +8,13 @@ function formatarData(data) {
     return new Intl.DateTimeFormat("pt-BR").format(new Date(ano, mes - 1, dia));
 }
 
-import DocumentoPdfAcoes from "./DocumentoPdfAcoes";
-
 function DocumentoCard({ documento, instituicao }) {
     const nomeInstituicao = documento.instituicao ?? instituicao;
 
     return (
         <article className="flex h-full flex-col gap-3 rounded-xl border border-graphite bg-carbon/70 p-4">
+            <DocumentoPreview arquivo={documento.arquivo} titulo={documento.titulo} />
+
             <div className="flex flex-wrap items-start justify-between gap-2">
                 <h3 className="max-w-xl font-space text-base font-semibold leading-snug text-ivory">
                     {documento.titulo}
