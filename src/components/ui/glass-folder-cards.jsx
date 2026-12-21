@@ -119,7 +119,7 @@ function GlassFolderCards({
                         <p className="glass-folder-card__hint">
                             {aberta
                                 ? "Selecione uma folha para ver os detalhes do documento."
-                                : "Abra a pasta para visualizar os certificados."}
+                                : "Passe o mouse para espiar; clique ou toque para abrir a pasta."}
                         </p>
                     </article>
                 );
