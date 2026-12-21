@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5b466050a75d797ebdcb5ed833127edb34b3d714`
-- **Data do commit analisado:** 2026-12-21T17:39:26-03:00
-- **Mensagem do commit:** feat(curriculo): mostrar certificados em pastas com modal
+- **Commit de código analisado:** `740985641cd38d6f45839607434ec68b21677038`
+- **Data do commit analisado:** 2026-12-21T17:40:36-03:00
+- **Mensagem do commit:** fix(curriculo): remover folhas fechadas da ordem de foco
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `7409856` | 2026-12-21 | fix(curriculo): remover folhas fechadas da ordem de foco |
+| `0049dcd` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `5b46605` | 2026-12-21 | feat(curriculo): mostrar certificados em pastas com modal |
 | `4344d6c` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `54710be` | 2026-12-21 | fix(curriculo): manter prévias acima do conteúdo |
 | `e25ca08` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `88b21a0` | 2026-12-21 | feat(curriculo): organizar documentos em pastas interativas |
 | `2c91190` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `1446f20` | 2026-12-21 | Refactor code structure for improved readability and maintainability |
-| `1ffb1c7` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
