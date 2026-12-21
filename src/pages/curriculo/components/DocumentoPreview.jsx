@@ -6,9 +6,12 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
     const previewUrl = getPdfPreviewUrl(arquivo);
     const [urlComErro, setUrlComErro] = useState("");
 
-    if (!pdfUrl) return null;
+    if (!pdfUrl && !previewUrl) return null;
 
     const mostrarImagem = Boolean(previewUrl) && urlComErro !== previewUrl;
+    const legenda = mostrarImagem
+        ? (pdfUrl ? "Prévia em imagem · documento completo em PDF" : "Prévia do documento · PDF ainda não cadastrado")
+        : (pdfUrl ? "Documento original disponível em PDF" : "Prévia do documento ainda não disponível");
 
     return (
         <figure
@@ -40,13 +43,13 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
                             Prévia do documento
                         </span>
                         <span className="max-w-sm text-xs leading-5 text-steel">
-                            A imagem de prévia será exibida aqui quando estiver disponível.
+                            Adicione a imagem em previewUrl para exibir a prévia deste documento.
                         </span>
                     </div>
                 )}
             </div>
             <figcaption className="px-3 py-2 text-[11px] text-steel">
-                {mostrarImagem ? "Prévia em imagem · documento completo em PDF" : "Documento original disponível em PDF"}
+                {legenda}
             </figcaption>
         </figure>
     );

@@ -59,15 +59,19 @@
 
 ### Implementado no código analisado
 
-### Página Currículo — PDF original e prévias WebP
+### Página Currículo — pastas de certificados e modal de documentos
 
 - **Rota:** `/curriculo`, carregada sob demanda e integrada à navegação e aos metadados por rota.
-- **Dados:** `src/pages/curriculo/data/curriculoData.js`. Cada objeto `arquivo` contém `url` (PDF), `previewUrl` (imagem WebP) e `nomeArquivo` (download). O currículo e os demais documentos continuam configuráveis sem editar JSX.
-- **Armazenamento:** use `public/documentos/`; caminhos públicos começam por `/documentos/`, nunca por `/public/documentos/`. `getPdfUrl()` rejeita explicitamente o prefixo incorreto, além de esquemas inseguros. `getPdfPreviewUrl()` aceita caminhos locais públicos e HTTPS.
-- **Prévia dos cards:** `DocumentoPreview.jsx` renderiza uma imagem WebP antes do título e da descrição, com `loading="lazy"`, `decoding="async"` e proporção de aproximadamente 1,414:1. A ausência/falha da imagem gera placeholder, sem iframe ou requisição a um caminho presumido.
-- **Ações:** `DocumentoPdfAcoes.jsx` oferece somente abrir PDF em nova aba e baixar PDF. Não incorpora visualizador PDF na página.
-- **Documento de teste:** o certificado da atividade 2 de Introdução ao Desenvolvimento Web (código `CERT-MMKZ4B93-25280`) está versionado em `public/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf`; o caminho público configurado em dados é `/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf`. O campo `previewUrl` permanece vazio até a imagem WebP correspondente ser adicionada.
-- **Compatibilidade:** o atributo `download` é confiável para arquivos da própria origem. URLs externas podem ignorá-lo conforme as políticas do navegador/servidor.
+- **Dados:** `src/pages/curriculo/data/curriculoData.js` permanece como fonte original dos documentos. `src/pages/curriculo/data/curriculoSecoes.js` organiza os dados em quatro pastas: Front-end (7 folhas), Back-end (2), Projetos práticos (1) e Formação complementar (2). Total: 12 documentos.
+- **Mapeamento para a UI:** `src/pages/curriculo/utils/prepararPastasCurriculo.js` transforma os documentos em folhas visuais sem alterar os objetos originais; cada folha preserva sua referência ao documento, metadados e `previewUrl`.
+- **Componente de pastas:** `src/components/ui/glass-folder-cards.jsx` e `glass-folder-cards.css`. As folhas dos documentos aparecem dentro da pasta e se elevam/distribuem em leque quando ela abre. Todas as folhas são renderizadas; não há limite fixo de quatro arquivos. Uma folha usa a imagem real configurada em `previewUrl`; quando essa imagem não existe, é exibido um placeholder identificável, sem gerar ou inventar conteúdo de certificado.
+- **Modal:** `src/components/ui/dialog.jsx` e `dialog.css` fornecem um componente reutilizável no padrão de organização de `components/ui`. Usa o elemento nativo `dialog` para camada modal e gestão de foco/tecla Escape, com botão de fechar e fechamento pelo backdrop. A prévia fica acima do título e da descrição do documento.
+- **Compatibilidade do projeto:** implementação em React JSX, Tailwind e `lucide-react` já existentes. Não migrar para TypeScript, não instalar CLI shadcn ou dependências só para este componente. A alternativa local mantém os componentes reutilizáveis em `src/components/ui/`.
+- **Ações PDF:** `DocumentoPdfAcoes.jsx` oferece abrir o arquivo original em nova aba e baixar. Quando `arquivo.url` está vazio, a interface informa que o PDF ainda será disponibilizado e não cria links fictícios.
+- **Prévia principal e documentos:** `DocumentoPreview.jsx` aceita a imagem mesmo se o caminho do PDF ainda não estiver configurado. As imagens usam `loading="lazy"`, `decoding="async"` e proporção de aproximadamente 1,414:1.
+- **Documento de teste:** a atividade 2 de Introdução ao Desenvolvimento Web (código `CERT-MMKZ4B93-25280`) possui PDF e prévia PNG versionados em `public/documentos/certificados/frontend/`; os caminhos públicos configurados em `curriculoData.js` começam por `/documentos/`. As demais prévias e URLs de PDF continuam configuráveis por documento.
+- **Armazenamento:** use `public/documentos/`; caminhos públicos começam por `/documentos/`, nunca por `/public/documentos/`. `getPdfUrl()` e `getPdfPreviewUrl()` aceitam caminhos locais públicos e HTTPS, rejeitando prefixos incorretos e esquemas inseguros.
+- **Compatibilidade:** o atributo `download` é mais confiável para arquivos da própria origem. URLs externas podem ignorá-lo conforme políticas do navegador/servidor.
 - **Privacidade:** publicar somente documentos revisados e adequados para acesso público. Não incluir CPF, endereço residencial completo, assinatura pessoal ou dados desnecessários.
 - **Guia operacional:** `docs/CURRICULO-PDFS.md`.
 
@@ -469,7 +473,7 @@ Ordem técnica recomendada:
 4. Investigar o LCP do parágrafo do cabeçalho de Projetos.
 5. Mapear e reduzir JavaScript inicial por rota somente quando houver economia medida.
 6. Executar validação manual no Samsung Galaxy A14 4G e revisar acessibilidade por teclado/leitor de tela.
-7. Publicar os PDFs do currículo e certificados, preenchendo os campos `arquivo.url` em `src/pages/curriculo/data/curriculoData.js`; a interface de abertura, download e prévia já está preparada. Manter 404 e melhorias preventivas de segurança no roadmap.
+7. Publicar os PDFs e as imagens de prévia restantes do currículo/certificados, preenchendo `arquivo.url` e `arquivo.previewUrl` em `src/pages/curriculo/data/curriculoData.js`; a interface de pastas, modal, abertura e download já está preparada. Manter 404 e melhorias preventivas de segurança no roadmap.
 
 Não repetir correções já concluídas: contraste dos marcadores e header responsivo de Contato.
 
