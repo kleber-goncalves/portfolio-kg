@@ -40,7 +40,7 @@ function GlassFolderCards({
                                         const slot = quantidade <= 1
                                             ? 0
                                             : (index / (quantidade - 1)) * 2 - 1;
-                                        const depth = quantidade - index - 1;
+                                        const nivel = index;
 
                                         return (
                                             <div
@@ -53,7 +53,7 @@ function GlassFolderCards({
                                                     className="glass-folder-card__file"
                                                     style={{
                                                         "--gf-slot": slot,
-                                                        "--gf-depth": depth,
+                                                        "--gf-level": nivel,
                                                         "--gf-order": index + 1,
                                                     }}
                                                     tabIndex={aberta ? 0 : -1}
