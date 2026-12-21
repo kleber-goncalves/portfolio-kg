@@ -59,15 +59,16 @@
 
 ### Implementado no código analisado
 
-### Página Currículo — documentos PDF configuráveis
+### Página Currículo — PDF original e prévias WebP
 
 - **Rota:** `/curriculo`, carregada sob demanda e integrada à navegação e aos metadados por rota.
-- **Dados:** `src/pages/curriculo/data/curriculoData.js`. Cada documento mantém `arquivo.url` vazio até que o PDF exista e `arquivo.nomeArquivo` predefinido para o nome sugerido no download. Para publicar um PDF, basta preencher `url` com o caminho público ou uma URL HTTPS.
-- **Armazenamento sugerido:** `public/documentos/`. Na aplicação, o caminho começa por `/documentos/` — nunca inclua `public` no endereço.
-- **Ações:** abrir em nova aba, baixar e pré-visualizar. O iframe só é montado depois que a pessoa solicita a prévia; não há carregamento de PDFs no acesso inicial.
-- **Compatibilidade:** o atributo `download` é confiável para arquivos da própria origem. URLs externas podem ignorá-lo conforme as políticas do navegador/servidor; servidores externos também podem bloquear a incorporação em iframe.
-- **Privacidade:** publicar somente documentos revisados e adequados para acesso público. Não incluir CPF, endereço residencial completo, assinatura ou dados desnecessários.
-- **Estado desta implementação:** estrutura e controles preparados; nenhum PDF foi adicionado ao repositório nem publicado nesta etapa.
+- **Dados:** `src/pages/curriculo/data/curriculoData.js`. Cada objeto `arquivo` contém `url` (PDF), `previewUrl` (imagem WebP) e `nomeArquivo` (download). O currículo e os demais documentos continuam configuráveis sem editar JSX.
+- **Armazenamento:** use `public/documentos/`; caminhos públicos começam por `/documentos/`, nunca por `/public/documentos/`. `getPdfUrl()` rejeita explicitamente o prefixo incorreto, além de esquemas inseguros. `getPdfPreviewUrl()` aceita caminhos locais públicos e HTTPS.
+- **Prévia dos cards:** `DocumentoPreview.jsx` renderiza uma imagem WebP antes do título e da descrição, com `loading="lazy"`, `decoding="async"` e proporção de aproximadamente 1,414:1. A ausência/falha da imagem gera placeholder, sem iframe ou requisição a um caminho presumido.
+- **Ações:** `DocumentoPdfAcoes.jsx` oferece somente abrir PDF em nova aba e baixar PDF. Não incorpora visualizador PDF na página.
+- **Documento de teste:** o certificado da atividade 2 de Introdução ao Desenvolvimento Web (código `CERT-MMKZ4B93-25280`) está versionado em `public/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf`; o caminho público configurado em dados é `/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf`. O campo `previewUrl` permanece vazio até a imagem WebP correspondente ser adicionada.
+- **Compatibilidade:** o atributo `download` é confiável para arquivos da própria origem. URLs externas podem ignorá-lo conforme as políticas do navegador/servidor.
+- **Privacidade:** publicar somente documentos revisados e adequados para acesso público. Não incluir CPF, endereço residencial completo, assinatura pessoal ou dados desnecessários.
 - **Guia operacional:** `docs/CURRICULO-PDFS.md`.
 
 - Hero com apresentações distintas para desktop e mobile.
