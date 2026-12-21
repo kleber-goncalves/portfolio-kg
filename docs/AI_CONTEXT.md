@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `9a3c1dc0840bf156fb75b86329981c748c91cd9c`
-- **Data do commit analisado:** 2026-12-21T17:56:18-03:00
-- **Mensagem do commit:** fix(curriculo): respeitar movimento reduzido nas pastas
+- **Commit de código analisado:** `42eeddecc8830dbbbc001c77f9dcf4a010e2ccbb`
+- **Data do commit analisado:** 2026-12-21T18:07:22-03:00
+- **Mensagem do commit:** fix(curriculo): ordenar elevacao das folhas pelo indice
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `42eedde` | 2026-12-21 | fix(curriculo): ordenar elevacao das folhas pelo indice |
+| `4f36afe` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
+| `ed32092` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `9a3c1dc` | 2026-12-21 | fix(curriculo): respeitar movimento reduzido nas pastas |
 | `36c1db9` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `7f57ad7` | 2026-12-21 | feat(curriculo): orientar pre-visualizacao das pastas |
 | `498495a` | 2026-12-21 | feat(curriculo): adicionar pre-abertura por hover e elevar documentos |
 | `588440d` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `48fe952` | 2026-12-21 | fix(curriculo): mostrar placeholder no modal sem prévia |
-| `58c9486` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `7409856` | 2026-12-21 | fix(curriculo): remover folhas fechadas da ordem de foco |
 
 <!-- END AUTO-GENERATED SECTION -->
