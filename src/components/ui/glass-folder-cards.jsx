@@ -37,9 +37,10 @@ function GlassFolderCards({
                                     inert={!aberta}
                                 >
                                     {folder.files.map((file, index) => {
+                                        // A abertura começa no centro e progride para a direita.
                                         const slot = quantidade <= 1
                                             ? 0
-                                            : (index / (quantidade - 1)) * 2 - 1;
+                                            : index / (quantidade - 1);
                                         const nivel = index;
 
                                         return (
