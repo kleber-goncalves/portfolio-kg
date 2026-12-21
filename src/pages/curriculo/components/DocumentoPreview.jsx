@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getPdfPreviewUrl, getPdfUrl } from "../utils/pdfDocument";
 
 function DocumentoPreview({ arquivo, titulo, className = "" }) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
-    const [imagemIndisponivel, setImagemIndisponivel] = useState(false);
-
-    useEffect(() => {
-        setImagemIndisponivel(false);
-    }, [previewUrl]);
+    const [urlComErro, setUrlComErro] = useState("");
 
     if (!pdfUrl) return null;
 
-    const mostrarImagem = Boolean(previewUrl) && !imagemIndisponivel;
+    const mostrarImagem = Boolean(previewUrl) && urlComErro !== previewUrl;
 
     return (
         <figure
@@ -29,7 +25,7 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-contain"
-                        onError={() => setImagemIndisponivel(true)}
+                        onError={() => setUrlComErro(previewUrl)}
                     />
                 ) : (
                     <div
