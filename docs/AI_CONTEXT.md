@@ -490,9 +490,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `30ad283ae95b28b680300b77bb590f4ba8e4af83`
-- **Data do commit analisado:** 2026-12-21T17:04:10-03:00
-- **Mensagem do commit:** fix(curriculo): validar caminhos públicos dos documentos
+- **Commit de código analisado:** `c14a6d47f0dfa9d48716c2dbad25fa94808dea42`
+- **Data do commit analisado:** 2026-12-21T17:05:16-03:00
+- **Mensagem do commit:** test(curriculo): validar URLs e prévias WebP
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -614,13 +614,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `30ad283` | 2026-12-21 | fix(curriculo): validar caminhos públicos dos documentos |
-| `c103d50` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `14d1145` | 2026-12-21 | Refactor code structure for improved readability and maintainability |
-| `ebeba43` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `31623a5` | 2026-12-21 | feat(curriculo): preparar ações e prévia dos documentos PDF |
-| `d54dded` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `e1a3ebc` | 2026-12-21 | test(curriculo): incluir rota nas auditorias e code splitting |
-| `63ae80e` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
+| `c14a6d4` | 2026-12-21 | test(curriculo): validar URLs e prévias WebP |
+| `78b2e01` | 2026-12-21 | test(curriculo): reconhecer certificado de teste configurado |
+| `69ecca8` | 2026-12-21 | feat(curriculo): incluir prévia WebP no currículo principal |
+| `5e0d50d` | 2026-12-21 | fix(curriculo): corrigir caminho do certificado e reservar prévia |
+| `3b10811` | 2026-12-21 | feat(curriculo): criar componente de prévia WebP |
+| `31b24cd` | 2026-12-21 | feat(curriculo): posicionar prévia acima do conteúdo dos cards |
+| `657b536` | 2026-12-21 | refactor(curriculo): manter ações de PDF separadas da prévia |
+| `b77544d` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
