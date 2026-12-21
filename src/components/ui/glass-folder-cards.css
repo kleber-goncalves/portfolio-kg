@@ -410,10 +410,16 @@
 .glass-folder-card[data-open="true"] .glass-folder-card__file:hover,
 .glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible {
     /*
-     * Não alterar z-index nem transform aqui:
-     * cada folha mantém sua profundidade e sua posição vertical originais.
-     * O destaque é feito apenas pela borda, sombra e identificação.
+     * A folha sobe ao receber hover/foco, mas conserva o z-index.
+     * Assim, ela se destaca sem ultrapassar os documentos que estão à frente.
      */
+    transform:
+        translate3d(
+            calc(-50% + var(--gf-slot) * 22%),
+            calc(-85% - var(--gf-level) * 8.5%),
+            0
+        )
+        rotate(calc(var(--gf-slot) * 7deg));
     border-color: #d8c2aa;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.95),
