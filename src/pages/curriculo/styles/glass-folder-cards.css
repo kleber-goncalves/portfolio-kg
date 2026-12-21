@@ -306,9 +306,9 @@
 }
 
 .glass-folder-card__detail {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     margin-top: 1rem;
     border: 1px solid rgba(196, 154, 120, 0.3);
     border-radius: 0.9rem;
@@ -317,7 +317,9 @@
 }
 
 .glass-folder-card__detail-preview {
-    min-width: 0;
+    width: 100%;
+    max-width: 38rem;
+    margin-inline: auto;
 }
 
 .glass-folder-card__preview {
@@ -326,6 +328,7 @@
 
 .glass-folder-card__detail-copy {
     display: flex;
+    width: 100%;
     min-width: 0;
     flex-direction: column;
     align-items: flex-start;
@@ -391,14 +394,6 @@
 @media (max-width: 720px) {
     .glass-folder-grid {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .glass-folder-card__detail {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .glass-folder-card__detail-preview {
-        max-width: 38rem;
     }
 }
 

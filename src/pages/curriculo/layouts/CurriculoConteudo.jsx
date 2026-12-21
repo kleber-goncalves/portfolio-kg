@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
+import DocumentoPreview from "../components/DocumentoPreview";
 import GlassFolderCard from "../components/GlassFolderCard";
 import { curriculoPdf } from "../data/curriculoData";
 import { secoesCurriculo } from "../data/curriculoSecoes";
@@ -24,33 +25,41 @@ function CurriculoConteudo() {
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
             <section aria-labelledby="curriculo-pdf-title">
-                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-4 b-md:flex-row b-md:items-center b-md:justify-between b-md:gap-6 b-md:p-6">
-                    <div className="flex min-w-0 items-start gap-4">
-                        <span
-                            aria-hidden="true"
-                            className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-champagne/40 bg-champagne/10 font-space text-sm font-bold text-champagne"
-                        >
-                            PDF
-                        </span>
-                        <div className="min-w-0">
-                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                                Documento principal
-                            </p>
-                            <h2 id="curriculo-pdf-title" className="mt-1 font-space text-lg font-semibold text-ivory b-md:text-xl">
-                                Currículo profissional
-                            </h2>
-                            <p className="mt-1 max-w-2xl text-sm leading-6 text-steel">
-                                Arquivo completo para consulta e compartilhamento. Os certificados e comprovantes estão organizados nas pastas abaixo.
-                            </p>
-                        </div>
-                    </div>
+                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-4 b-md:p-6">
+                    <DocumentoPreview
+                        arquivo={curriculoPdf}
+                        titulo="Currículo profissional"
+                        className="max-w-2xl"
+                    />
 
-                    <div className="b-md:min-w-[17rem]">
-                        <DocumentoPdfAcoes
-                            arquivo={curriculoPdf}
-                            titulo="Currículo profissional"
-                            mostrarMensagemQuandoIndisponivel
-                        />
+                    <div className="flex flex-col gap-4 b-md:flex-row b-md:items-center b-md:justify-between b-md:gap-6">
+                        <div className="flex min-w-0 items-start gap-4">
+                            <span
+                                aria-hidden="true"
+                                className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-champagne/40 bg-champagne/10 font-space text-sm font-bold text-champagne"
+                            >
+                                PDF
+                            </span>
+                            <div className="min-w-0">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
+                                    Documento principal
+                                </p>
+                                <h2 id="curriculo-pdf-title" className="mt-1 font-space text-lg font-semibold text-ivory b-md:text-xl">
+                                    Currículo profissional
+                                </h2>
+                                <p className="mt-1 max-w-2xl text-sm leading-6 text-steel">
+                                    Arquivo completo para consulta e compartilhamento. Os certificados e comprovantes estão organizados nas pastas abaixo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="b-md:min-w-[17rem]">
+                            <DocumentoPdfAcoes
+                                arquivo={curriculoPdf}
+                                titulo="Currículo profissional"
+                                mostrarMensagemQuandoIndisponivel
+                            />
+                        </div>
                     </div>
                 </article>
             </section>

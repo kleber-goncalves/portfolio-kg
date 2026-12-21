@@ -7,13 +7,13 @@ A página /curriculo usa quatro pastas interativas para reduzir a quantidade de 
 - **Projetos práticos:** comprovante do projeto Salve Vet.
 - **Formação complementar:** dois cursos adicionais.
 
-O currículo profissional em PDF permanece separado, em um bloco compacto no início da página.
+O currículo profissional em PDF permanece separado, em um bloco compacto no início da página. Quando seu campo previewUrl estiver configurado junto com url, a prévia será exibida acima do título e da descrição, preservando essa ordem também em telas menores.
 
 ## Como a interface funciona
 
 1. A pasta fechada mostra somente a área, a quantidade de documentos e o status.
 2. Ao abrir uma pasta, a lista completa de documentos fica disponível. Somente uma pasta permanece aberta por vez.
-3. Ao selecionar um documento, a página exibe seus detalhes e, quando configurada, a imagem de prévia.
+3. Ao selecionar um documento, a imagem de prévia aparece acima do título e da descrição, quando configurada; os metadados e as ações ficam logo abaixo.
 4. Os controles **Abrir PDF** e **Baixar PDF** atuam sobre o arquivo original. A imagem de prévia não substitui o PDF.
 5. Documentos sem arquivo publicado continuam listados, mas mostram o estado de PDF pendente e não exibem ações indisponíveis.
 
@@ -80,7 +80,7 @@ Não substitua o PDF pela imagem: o PDF é sempre a fonte original para consulta
 
 - **Abrir PDF:** abre o documento original em uma nova aba.
 - **Baixar PDF:** usa o atributo download; o comportamento é mais confiável para arquivos da própria origem. URLs externas podem ignorar esse atributo conforme as políticas do navegador e os cabeçalhos do servidor.
-- **Prévia:** aparece no painel do documento selecionado quando previewUrl estiver configurado. As imagens usam carregamento tardio e decodificação assíncrona.
+- **Prévia:** aparece acima do título e da descrição no painel do documento selecionado, quando previewUrl estiver configurado. As imagens usam carregamento tardio e decodificação assíncrona.
 - **Acessibilidade:** as pastas são botões com estado aria-expanded e aria-controls. Os documentos são botões selecionáveis com aria-pressed; os painéis fechados usam o atributo hidden, mantendo seus controles fora da navegação por teclado.
 - **Movimento reduzido:** as transições são desativadas quando o sistema solicita prefers-reduced-motion.
 
