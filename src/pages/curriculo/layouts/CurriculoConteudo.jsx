@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import DocumentoCard from "../components/DocumentoCard";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
+import DocumentoPreview from "../components/DocumentoPreview";
 import {
     cursosComplementares,
     curriculoPdf,
@@ -18,22 +19,27 @@ function CurriculoConteudo() {
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-14 px-5 pb-20 b-md:gap-20 b-md:px-10 b-md:pb-28">
             <section aria-labelledby="curriculo-pdf-title">
-                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-5 b-md:flex-row b-md:items-center b-md:justify-between b-md:p-7">
-                    <div className="max-w-2xl">
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">Documento principal</p>
-                        <h2 id="curriculo-pdf-title" className="mt-2 font-space text-xl font-semibold text-ivory b-md:text-2xl">
-                            Currículo profissional em PDF
-                        </h2>
-                        <p className="mt-2 text-sm leading-6 text-steel">
-                            Versão para consulta e compartilhamento, além do conteúdo detalhado desta página.
-                        </p>
+                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-5 b-md:p-7">
+                    <div className="w-full max-w-3xl">
+                        <DocumentoPreview arquivo={curriculoPdf} titulo="Currículo profissional" />
                     </div>
-                    <div className="w-full b-md:w-auto b-md:min-w-[18rem]">
-                        <DocumentoPdfAcoes
-                            arquivo={curriculoPdf}
-                            titulo="Currículo profissional"
-                            mostrarMensagemQuandoIndisponivel
-                        />
+                    <div className="flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
+                        <div className="max-w-2xl">
+                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">Documento principal</p>
+                            <h2 id="curriculo-pdf-title" className="mt-2 font-space text-xl font-semibold text-ivory b-md:text-2xl">
+                                Currículo profissional em PDF
+                            </h2>
+                            <p className="mt-2 text-sm leading-6 text-steel">
+                                Versão para consulta e compartilhamento, além do conteúdo detalhado desta página.
+                            </p>
+                        </div>
+                        <div className="w-full b-md:w-auto b-md:min-w-[18rem]">
+                            <DocumentoPdfAcoes
+                                arquivo={curriculoPdf}
+                                titulo="Currículo profissional"
+                                mostrarMensagemQuandoIndisponivel
+                            />
+                        </div>
                     </div>
                 </article>
             </section>
