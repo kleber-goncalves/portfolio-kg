@@ -307,7 +307,7 @@ async function auditSpaNavigation(browser, mobile) {
         await waitForRoute(page, "/");
         validateMetadata("/", await readRouteMetadata(page), label);
 
-        for (const route of ["/projetos", "/sobre", "/contato", "/"]) {
+        for (const route of ["/projetos", "/sobre", "/curriculo", "/contato", "/"]) {
             await navigateToRoute(page, route, mobile);
         }
     } catch (error) {

@@ -8,6 +8,7 @@ on:
       - feat/responsividadeFull
       - feat/separacao-paginas
       - feat/auditoria-multirota
+      - feat/pagina-curriculo
     paths:
       - "src/**"
       - "public/**"

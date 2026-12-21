@@ -5,6 +5,7 @@
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/projetos",
         "http://127.0.0.1:4173/sobre",
+        "http://127.0.0.1:4173/curriculo",
         "http://127.0.0.1:4173/contato"
       ],
       "numberOfRuns": 3,

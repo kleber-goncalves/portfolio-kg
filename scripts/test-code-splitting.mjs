@@ -65,6 +65,11 @@ async function testViewport({ width, height, mobile }) {
             "A seção Formação não deve ser transferida na primeira tela.",
         );
         assert.equal(
+            hasChunk(initialScripts, "Curriculo-"),
+            false,
+            "A página Currículo não deve ser transferida na primeira tela da Home.",
+        );
+        assert.equal(
             hasChunk(initialScripts, "Footer-"),
             false,
             "O Footer não deve ser transferido na primeira tela.",
@@ -219,8 +224,33 @@ async function testViewport({ width, height, mobile }) {
             "A página Sobre deve renderizar uma única instância do Footer.",
         );
 
-        const relevantErrors = [...errors, ...aboutErrors].filter((message) =>
-            /tecnologias is not defined|Failed to fetch dynamically imported module|ProjetoDesktop|ProjetoCarouselMobile|SeclogsMobile|DeferredLayoutSection|ScrollTrigger/i.test(message)
+        // A rota Currículo deve ser carregada sob demanda, sem entrar no bundle inicial da Home.
+        const curriculoPage = await context.newPage();
+        const { scripts: curriculoScripts, errors: curriculoErrors } = makeRecorder(curriculoPage);
+
+        await curriculoPage.goto(new URL("/curriculo", baseUrl).toString(), {
+            waitUntil: "domcontentloaded",
+            timeout: 60000,
+        });
+        await curriculoPage.getByRole("heading", {
+            name: "Currículo e Certificações",
+            exact: true,
+        }).waitFor({ state: "visible", timeout: 60000 });
+        await curriculoPage.waitForFunction(
+            () => performance.getEntriesByType("resource").some((entry) =>
+                new URL(entry.name).pathname.split("/").pop()?.startsWith("Curriculo-")
+            ),
+            null,
+            { timeout: 60000 },
+        );
+        assert.equal(
+            hasChunk(curriculoScripts, "Curriculo-"),
+            true,
+            "A rota Currículo deve carregar seu próprio chunk ao ser acessada.",
+        );
+
+        const relevantErrors = [...errors, ...aboutErrors, ...curriculoErrors].filter((message) =>
+            /tecnologias is not defined|Failed to fetch dynamically imported module|ProjetoDesktop|ProjetoCarouselMobile|SeclogsMobile|Curriculo|DeferredLayoutSection|ScrollTrigger/i.test(message)
         );
         assert.deepEqual(
             relevantErrors,
