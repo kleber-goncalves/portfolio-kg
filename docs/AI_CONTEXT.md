@@ -479,10 +479,10 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5a6a42ee43173d493b4a85d513260a080d71075d`
-- **Data do commit analisado:** 2026-12-09T16:36:33-03:00
-- **Mensagem do commit:** docs: sinalizar registros históricos pós-integração
-- **Branch de referência desta execução:** main
+- **Commit de código analisado:** `736b04932686eb06ebb50fac792b7ac585fa154b`
+- **Data do commit analisado:** 2026-12-09T19:36:47Z
+- **Mensagem do commit:** docs(ai-context): atualizar snapshot automaticamente
+- **Branch de referência desta execução:** dev
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
@@ -603,6 +603,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `736b049` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5a6a42e` | 2026-12-09 | docs: sinalizar registros históricos pós-integração |
 | `8c70d36` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dd464a4` | 2026-12-09 | docs: registrar validações pós-merge e atualizar contexto técnico |
@@ -610,6 +611,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
 | `c0d11e7` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `bd53540` | 2026-12-09 | release: integrar dev em main (#40) |
-| `f2c8e4f` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
