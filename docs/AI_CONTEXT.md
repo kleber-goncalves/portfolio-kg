@@ -491,9 +491,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c4ad671be6c27c446a4617f2d3a50065dc62f0d0`
-- **Data do commit analisado:** 2026-12-21T17:05:29-03:00
-- **Mensagem do commit:** docs(curriculo): documentar prévias WebP dos documentos
+- **Commit de código analisado:** `2cc966d8fee6c48df1d35fb2932ea5b2d66092b7`
+- **Data do commit analisado:** 2026-12-21T17:06:06-03:00
+- **Mensagem do commit:** fix(curriculo): aceitar caminhos locais de prévias WebP
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -615,13 +615,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `2cc966d` | 2026-12-21 | fix(curriculo): aceitar caminhos locais de prévias WebP |
+| `760abdf` | 2026-12-21 | feat(curriculo): aplicar prévia em todos os documentos em destaque |
+| `38d656a` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
+| `d3ff14b` | 2026-12-21 | docs(ai-context): registrar prévias WebP do currículo |
+| `710c845` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `c4ad671` | 2026-12-21 | docs(curriculo): documentar prévias WebP dos documentos |
 | `c14a6d4` | 2026-12-21 | test(curriculo): validar URLs e prévias WebP |
 | `78b2e01` | 2026-12-21 | test(curriculo): reconhecer certificado de teste configurado |
-| `69ecca8` | 2026-12-21 | feat(curriculo): incluir prévia WebP no currículo principal |
-| `5e0d50d` | 2026-12-21 | fix(curriculo): corrigir caminho do certificado e reservar prévia |
-| `3b10811` | 2026-12-21 | feat(curriculo): criar componente de prévia WebP |
-| `31b24cd` | 2026-12-21 | feat(curriculo): posicionar prévia acima do conteúdo dos cards |
-| `657b536` | 2026-12-21 | refactor(curriculo): manter ações de PDF separadas da prévia |
 
 <!-- END AUTO-GENERATED SECTION -->
