@@ -329,6 +329,53 @@
     pointer-events: none;
 }
 
+/* Prévia de abertura: revela as folhas sem liberar a seleção dos documentos. */
+@media (hover: hover) and (pointer: fine) {
+    .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__shadow {
+        transform: scaleX(1.04) translateY(2px);
+        opacity: 0.82;
+    }
+
+    .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__face {
+        transform: perspective(760px) rotateX(-12deg);
+        background:
+            linear-gradient(145deg, rgba(216, 194, 170, 0.34), rgba(82, 59, 43, 0.68) 54%, rgba(18, 16, 14, 0.78)),
+            rgba(26, 23, 20, 0.34);
+    }
+
+    .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__file {
+        transform:
+            translate3d(
+                calc(-50% + var(--gf-slot) * 13%),
+                calc(-42% - var(--gf-depth) * 4.3%),
+                0
+            )
+            rotate(calc(var(--gf-slot) * 5deg));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* O foco de teclado também antecipa a abertura, sem expor os arquivos à interação. */
+.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__face {
+    transform: perspective(760px) rotateX(-12deg);
+    background:
+        linear-gradient(145deg, rgba(216, 194, 170, 0.34), rgba(82, 59, 43, 0.68) 54%, rgba(18, 16, 14, 0.78)),
+        rgba(26, 23, 20, 0.34);
+}
+
+.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__file {
+    transform:
+        translate3d(
+            calc(-50% + var(--gf-slot) * 13%),
+            calc(-42% - var(--gf-depth) * 4.3%),
+            0
+        )
+        rotate(calc(var(--gf-slot) * 5deg));
+}
+
+/* Abertura completa acionada pelo clique ou toque. */
 .glass-folder-card[data-open="true"] .glass-folder-card__shadow {
     transform: scaleX(1.08) translateY(4px);
     opacity: 0.75;
@@ -345,8 +392,8 @@
     pointer-events: auto;
     transform:
         translate3d(
-            calc(-50% + var(--gf-slot) * 18%),
-            calc(-58% - var(--gf-depth) * 3.3%),
+            calc(-50% + var(--gf-slot) * 22%),
+            calc(-78% - var(--gf-depth) * 6.5%),
             0
         )
         rotate(calc(var(--gf-slot) * 7deg));
@@ -360,8 +407,8 @@
     z-index: 30;
     transform:
         translate3d(
-            calc(-50% + var(--gf-slot) * 18%),
-            calc(-68% - var(--gf-depth) * 3.3%),
+            calc(-50% + var(--gf-slot) * 22%),
+            calc(-86% - var(--gf-depth) * 6.5%),
             0
         )
         rotate(calc(var(--gf-slot) * 5deg))
