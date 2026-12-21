@@ -5,6 +5,8 @@ function formatarData(data) {
     return new Intl.DateTimeFormat("pt-BR").format(new Date(ano, mes - 1, dia));
 }
 
+import DocumentoPdfAcoes from "./DocumentoPdfAcoes";
+
 function DocumentoCard({ documento, instituicao }) {
     const nomeInstituicao = documento.instituicao ?? instituicao;
 
@@ -37,17 +39,7 @@ function DocumentoCard({ documento, instituicao }) {
                 </p>
             )}
 
-            {documento.arquivo && (
-                <a
-                    href={documento.arquivo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-champagne/50 px-4 py-2 text-sm font-medium text-champagne transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
-                >
-                    Abrir certificado (PDF)
-                    <span aria-hidden="true">↗</span>
-                </a>
-            )}
+            <DocumentoPdfAcoes arquivo={documento.arquivo} titulo={documento.titulo} />
         </article>
     );
 }

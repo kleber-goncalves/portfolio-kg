@@ -8,6 +8,10 @@ export const formacaoFrontEnd = {
     codigoValidacao: "CERT-1778690275459-HHCJ",
     descricao: "Formação completa em desenvolvimento Front-end, com foco na criação de interfaces interativas e responsivas, usabilidade, performance e acessibilidade.",
     observacao: "Os módulos abaixo fazem parte da formação de 108 horas. Suas cargas horárias individuais não devem ser somadas novamente ao total da formação.",
+    arquivo: {
+        url: "",
+        nomeArquivo: "Certificado-Desenvolvedor-Front-End-108h.pdf",
+    },
     // Ordem didática informada pelo titular; as datas individuais permanecem as impressas nos certificados.
     modulos: [
         {
@@ -16,6 +20,10 @@ export const formacaoFrontEnd = {
             dataConclusao: "2024-12-31",
             cargaHoraria: 10,
             descricao: "Atividade introdutória com criação de uma página de captura de leads para um produto digital.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-Introducao-Web-Atividade-1-2024.pdf",
+            },
         },
         {
             id: "introducao-web-2025",
@@ -24,6 +32,10 @@ export const formacaoFrontEnd = {
             cargaHoraria: 13,
             codigoValidacao: "CERT-MMKZ4B93-25280",
             descricao: "Segunda atividade introdutória, também voltada à criação de uma página de captura de leads para um produto digital.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-Introducao-Web-Atividade-2-2025.pdf",
+            },
         },
         {
             id: "html-css",
@@ -32,6 +44,10 @@ export const formacaoFrontEnd = {
             cargaHoraria: 10,
             codigoValidacao: "CERT-MMKZ4B8N-13488",
             descricao: "CSS responsivo, Flexbox, Grid, Media Queries e conversão de protótipos em aplicações web responsivas.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-HTML-CSS.pdf",
+            },
         },
         {
             id: "javascript",
@@ -40,6 +56,10 @@ export const formacaoFrontEnd = {
             cargaHoraria: 9,
             codigoValidacao: "CERT-MMKZ4B8F-7021",
             descricao: "Lógica de programação, manipulação do DOM, programação assíncrona, Promises e async/await, com atividade prática de gerenciamento de tarefas.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-JavaScript.pdf",
+            },
         },
         {
             id: "react",
@@ -48,6 +68,10 @@ export const formacaoFrontEnd = {
             cargaHoraria: 10,
             codigoValidacao: "CERT-MMKZ4B8G-7774",
             descricao: "Conclusão de matéria focada em React.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-React.pdf",
+            },
         },
         {
             id: "react-typescript",
@@ -56,6 +80,10 @@ export const formacaoFrontEnd = {
             cargaHoraria: 12,
             codigoValidacao: "CERT-MMKZ4B8E-5930",
             descricao: "Desenvolvimento de uma interface utilizando React e TypeScript.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-React-TypeScript.pdf",
+            },
         },
     ],
 };
@@ -74,6 +102,10 @@ export const formacaoBackEnd = {
             cargaHoraria: 14,
             codigoValidacao: "CERT-1779995076395-FOW1",
             descricao: "Conclusão de matéria focada em Fundamentos de Node.js.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-Fundamentos-NodeJS.pdf",
+            },
         },
         {
             id: "api-express",
@@ -82,6 +114,10 @@ export const formacaoBackEnd = {
             cargaHoraria: 16,
             codigoValidacao: "CERT-1783363523823-NT3R",
             descricao: "Desenvolvimento de APIs, estruturação da lógica, implementação de rotas e interfaces de comunicação entre sistemas.",
+            arquivo: {
+                url: "",
+                nomeArquivo: "Certificado-API-ExpressJS.pdf",
+            },
         },
     ],
 };
@@ -95,6 +131,10 @@ export const cursosComplementares = [
         cargaHoraria: 4,
         codigoValidacao: "CERT-MMKZ4B9B-33533",
         descricao: "Estruturação de aplicações escaláveis, boas práticas de arquitetura e organização de código.",
+        arquivo: {
+            url: "",
+            nomeArquivo: "Certificado-Principios-Arquitetura-Software.pdf",
+        },
     },
     {
         id: "acelerador-carreiras",
@@ -104,6 +144,10 @@ export const cursosComplementares = [
         cargaHoraria: 3,
         codigoValidacao: "CERT-MMKZ4B8E-5786",
         descricao: "Atividade preparatória para aumento de performance.",
+        arquivo: {
+            url: "",
+            nomeArquivo: "Certificado-Acelerador-de-Carreiras-II.pdf",
+        },
     },
 ];
 
@@ -116,8 +160,15 @@ export const projetosPraticos = [
         cargaHoraria: 62,
         descricao: "Projeto prático de desenvolvimento de um site para serviços veterinários, realizado em parceria com a Salve Vet.",
         observacao: "O documento comprova a conclusão do projeto em parceria. Ele não representa, por si só, vínculo empregatício.",
+        arquivo: {
+            url: "",
+            nomeArquivo: "Comprovante-Projeto-Salve-Vet.pdf",
+        },
     },
 ];
 
-// O arquivo PDF do currículo será associado aqui quando for fornecido.
-export const curriculoPdf = null;
+// Preencha somente "url" quando o arquivo estiver disponível em public/documentos/.
+export const curriculoPdf = {
+    url: "",
+    nomeArquivo: "Curriculo-Kleber-Goncalves.pdf",
+};

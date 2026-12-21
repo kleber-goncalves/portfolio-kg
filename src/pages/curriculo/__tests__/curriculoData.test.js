@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     cursosComplementares,
+    curriculoPdf,
     formacaoBackEnd,
     formacaoFrontEnd,
     projetosPraticos,
@@ -11,6 +12,7 @@ describe("dados da página Currículo", () => {
         expect(formacaoFrontEnd.status).toBe("concluida");
         expect(formacaoFrontEnd.cargaHoraria).toBe(108);
         expect(formacaoFrontEnd.modulos).toHaveLength(6);
+        expect(formacaoFrontEnd.arquivo.nomeArquivo).toBe("Certificado-Desenvolvedor-Front-End-108h.pdf");
     });
 
     it("mantém as duas atividades de Introdução ao Desenvolvimento Web separadas", () => {
@@ -53,5 +55,21 @@ describe("dados da página Currículo", () => {
         expect(projetosPraticos).toHaveLength(1);
         expect(projetosPraticos[0].id).toBe("salve-vet");
         expect(projetosPraticos[0].cargaHoraria).toBe(62);
+        expect(projetosPraticos[0].arquivo.nomeArquivo).toBe("Comprovante-Projeto-Salve-Vet.pdf");
+    });
+
+    it("mantém os endereços vazios até que os PDFs sejam publicados", () => {
+        const documentos = [
+            curriculoPdf,
+            formacaoFrontEnd.arquivo,
+            ...formacaoFrontEnd.modulos.map((modulo) => modulo.arquivo),
+            ...formacaoBackEnd.modulos.map((modulo) => modulo.arquivo),
+            ...cursosComplementares,
+            ...projetosPraticos,
+        ].map((item) => item.arquivo ?? item);
+
+        expect(curriculoPdf.url).toBe("");
+        expect(documentos.every((documento) => documento?.url === "")).toBe(true);
+        expect(documentos.every((documento) => documento?.nomeArquivo?.endsWith(".pdf"))).toBe(true);
     });
 });

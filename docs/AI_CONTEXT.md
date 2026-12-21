@@ -19,7 +19,7 @@
 1. Leia este documento por inteiro antes de editar o código.
 2. Confirme o estado atual na branch e no commit do repositório. A seção automatizada indica a revisão usada pelo processo de sincronização; commits posteriores podem existir.
 3. Trate o código atual como fonte de verdade para o comportamento implementado. Este documento ajuda a entender contexto, mas pode estar desatualizado entre atualizações.
-4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As quatro rotas existem. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
+4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As cinco rotas existem. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
 5. Preserve a identidade visual, o uso de JavaScript/JSX e os comportamentos do portfólio. Não introduza TypeScript sem solicitação explícita.
 6. Faça mudanças pequenas e coesas. Antes de refatorar GSAP, ScrollTrigger, Lenis, carregamento diferido ou UI SFX, estude os fluxos atuais e os testes associados.
 7. Não declare testes aprovados sem executar ou consultar as evidências correspondentes. Diferencie testes automatizados em Chromium de validação em dispositivos físicos.
@@ -36,7 +36,7 @@
 - **Propósito:** portfólio pessoal para apresentar a identidade profissional, competências, diferenciais, formação, trajetória, tecnologias e projetos web.
 - **Público principal:** recrutadores, equipes técnicas, clientes potenciais e desenvolvedores que queiram avaliar os trabalhos.
 - **Direção:** experiência visual própria, interações cuidadas, responsividade, acessibilidade, SEO técnico e investigação contínua de desempenho. O site não deve ser tratado como um template genérico.
-- **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre` e `/contato`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos oferece catálogo independente com filtros e paginação. Contato possui header específico (`src/pages/contato/layouts/ContatoHero.jsx`) com retrato otimizado e composição responsiva: no desktop, título à esquerda e imagem circular à direita; no mobile, imagem à esquerda e título à direita. O formulário usa Basin, validação nativa e Zod, estados de sucesso/erro e links alternativos. A configuração inicial do Basin e o envio de teste foram confirmados em 29/10/2026.
+- **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre`, `/contato` e `/curriculo`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos oferece catálogo independente com filtros e paginação. Contato possui header específico (`src/pages/contato/layouts/ContatoHero.jsx`) com retrato otimizado e composição responsiva: no desktop, título à esquerda e imagem circular à direita; no mobile, imagem à esquerda e título à direita. O formulário usa Basin, validação nativa e Zod, estados de sucesso/erro e links alternativos. A configuração inicial do Basin e o envio de teste foram confirmados em 29/10/2026.
 
 ## 3. Estado atual versus plano futuro
 
@@ -58,6 +58,17 @@
 - **Integração posterior:** PRs #39 e #40 foram merged em 09/12/2026. Consulte o bloco “Estado atual da release” e a Etapa 25 da auditoria multirrota.
 
 ### Implementado no código analisado
+
+### Página Currículo — documentos PDF configuráveis
+
+- **Rota:** `/curriculo`, carregada sob demanda e integrada à navegação e aos metadados por rota.
+- **Dados:** `src/pages/curriculo/data/curriculoData.js`. Cada documento mantém `arquivo.url` vazio até que o PDF exista e `arquivo.nomeArquivo` predefinido para o nome sugerido no download. Para publicar um PDF, basta preencher `url` com o caminho público ou uma URL HTTPS.
+- **Armazenamento sugerido:** `public/documentos/`. Na aplicação, o caminho começa por `/documentos/` — nunca inclua `public` no endereço.
+- **Ações:** abrir em nova aba, baixar e pré-visualizar. O iframe só é montado depois que a pessoa solicita a prévia; não há carregamento de PDFs no acesso inicial.
+- **Compatibilidade:** o atributo `download` é confiável para arquivos da própria origem. URLs externas podem ignorá-lo conforme as políticas do navegador/servidor; servidores externos também podem bloquear a incorporação em iframe.
+- **Privacidade:** publicar somente documentos revisados e adequados para acesso público. Não incluir CPF, endereço residencial completo, assinatura ou dados desnecessários.
+- **Estado desta implementação:** estrutura e controles preparados; nenhum PDF foi adicionado ao repositório nem publicado nesta etapa.
+- **Guia operacional:** `docs/CURRICULO-PDFS.md`.
 
 - Hero com apresentações distintas para desktop e mobile.
 - Seção de tecnologias/stack, incluindo composições desktop e mobile.
@@ -457,7 +468,7 @@ Ordem técnica recomendada:
 4. Investigar o LCP do parágrafo do cabeçalho de Projetos.
 5. Mapear e reduzir JavaScript inicial por rota somente quando houver economia medida.
 6. Executar validação manual no Samsung Galaxy A14 4G e revisar acessibilidade por teclado/leitor de tela.
-7. Avançar para estudos de caso, currículo PDF, 404 e melhorias preventivas de segurança conforme o roadmap.
+7. Publicar os PDFs do currículo e certificados, preenchendo os campos `arquivo.url` em `src/pages/curriculo/data/curriculoData.js`; a interface de abertura, download e prévia já está preparada. Manter 404 e melhorias preventivas de segurança no roadmap.
 
 Não repetir correções já concluídas: contraste dos marcadores e header responsivo de Contato.
 

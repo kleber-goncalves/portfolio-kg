@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import DocumentoCard from "../components/DocumentoCard";
+import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import {
     cursosComplementares,
+    curriculoPdf,
     formacaoBackEnd,
     formacaoFrontEnd,
     projetosPraticos,
@@ -15,6 +17,27 @@ function formatarData(data) {
 function CurriculoConteudo() {
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-14 px-5 pb-20 b-md:gap-20 b-md:px-10 b-md:pb-28">
+            <section aria-labelledby="curriculo-pdf-title">
+                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-5 b-md:flex-row b-md:items-center b-md:justify-between b-md:p-7">
+                    <div className="max-w-2xl">
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">Documento principal</p>
+                        <h2 id="curriculo-pdf-title" className="mt-2 font-space text-xl font-semibold text-ivory b-md:text-2xl">
+                            Currículo profissional em PDF
+                        </h2>
+                        <p className="mt-2 text-sm leading-6 text-steel">
+                            Versão para consulta e compartilhamento, além do conteúdo detalhado desta página.
+                        </p>
+                    </div>
+                    <div className="w-full b-md:w-auto b-md:min-w-[18rem]">
+                        <DocumentoPdfAcoes
+                            arquivo={curriculoPdf}
+                            titulo="Currículo profissional"
+                            mostrarMensagemQuandoIndisponivel
+                        />
+                    </div>
+                </article>
+            </section>
+
             <section aria-label="Resumo das formações" className="grid gap-3 sm:grid-cols-2">
                 <article className="rounded-xl border border-graphite bg-carbon p-5 b-md:p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-steel">Formação Front-end</p>
@@ -71,6 +94,13 @@ function CurriculoConteudo() {
                     <span className="text-ivory/80">Código do certificado geral: </span>
                     <code>{formacaoFrontEnd.codigoValidacao}</code>
                 </p>
+
+                <div className="mt-4">
+                    <DocumentoPdfAcoes
+                        arquivo={formacaoFrontEnd.arquivo}
+                        titulo="Certificado geral da formação Front-end — 108 horas"
+                    />
+                </div>
 
                 <div className="mt-6 rounded-xl border border-graphite bg-carbon/50 p-4 b-md:p-5">
                     <details>
@@ -145,6 +175,12 @@ function CurriculoConteudo() {
                                 <p className="mt-2 text-sm text-champagne">{projeto.organizacao}</p>
                                 <p className="mt-4 text-sm leading-7 text-steel">{projeto.descricao}</p>
                                 <p className="mt-3 text-xs leading-5 text-steel">{projeto.observacao}</p>
+                                <div className="mt-4">
+                                    <DocumentoPdfAcoes
+                                        arquivo={projeto.arquivo}
+                                        titulo={projeto.titulo}
+                                    />
+                                </div>
                             </div>
                             <div className="shrink-0 rounded-lg border border-graphite px-4 py-3">
                                 <p className="font-space text-2xl font-semibold text-ivory">{projeto.cargaHoraria}h</p>
