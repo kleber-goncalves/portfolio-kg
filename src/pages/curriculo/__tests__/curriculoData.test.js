@@ -58,18 +58,26 @@ describe("dados da página Currículo", () => {
         expect(projetosPraticos[0].arquivo.nomeArquivo).toBe("Comprovante-Projeto-Salve-Vet.pdf");
     });
 
-    it("mantém os endereços vazios até que os PDFs sejam publicados", () => {
-        const documentos = [
+    it("mantém os documentos configuráveis e reconhece o PDF adicionado para teste", () => {
+        const certificadoTeste = formacaoFrontEnd.modulos.find(
+            (modulo) => modulo.id === "introducao-web-2025",
+        );
+
+        const documentosAindaSemPdf = [
             curriculoPdf,
             formacaoFrontEnd.arquivo,
-            ...formacaoFrontEnd.modulos.map((modulo) => modulo.arquivo),
+            ...formacaoFrontEnd.modulos.filter((modulo) => modulo.id !== "introducao-web-2025").map((modulo) => modulo.arquivo),
             ...formacaoBackEnd.modulos.map((modulo) => modulo.arquivo),
             ...cursosComplementares,
             ...projetosPraticos,
-        ].map((item) => item.arquivo ?? item);
+        ];
 
         expect(curriculoPdf.url).toBe("");
-        expect(documentos.every((documento) => documento?.url === "")).toBe(true);
-        expect(documentos.every((documento) => documento?.nomeArquivo?.endsWith(".pdf"))).toBe(true);
+        expect(certificadoTeste.arquivo.url).toBe(
+            "/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf",
+        );
+        expect(certificadoTeste.arquivo.previewUrl).toBe("");
+        expect(documentosAindaSemPdf.every((documento) => documento?.url === "")).toBe(true);
+        expect(documentosAindaSemPdf.every((documento) => documento?.nomeArquivo?.endsWith(".pdf"))).toBe(true);
     });
 });
