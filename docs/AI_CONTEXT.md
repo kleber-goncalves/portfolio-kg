@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `d0ba39a4c01180d8ea21db63b7f5be17378b5158`
-- **Data do commit analisado:** 2026-12-21T18:13:21-03:00
-- **Mensagem do commit:** feat(curriculo): elevar folha ao passar o mouse
+- **Commit de código analisado:** `1b6e43ca4d9b72c1b4a6906e81ca8a7712eb3055`
+- **Data do commit analisado:** 2026-12-21T18:13:27-03:00
+- **Mensagem do commit:** docs(curriculo): registrar elevacao individual no hover
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `1b6e43c` | 2026-12-21 | docs(curriculo): registrar elevacao individual no hover |
 | `d0ba39a` | 2026-12-21 | feat(curriculo): elevar folha ao passar o mouse |
 | `c928081` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `47439cb` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `6328410` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `e2525ed` | 2026-12-21 | feat(curriculo): elevar progressivamente as folhas e exibir titulo no topo |
 | `5e66a9c` | 2026-12-21 | fix(curriculo): manter primeira folha na frente da pilha |
-| `6be38e9` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
