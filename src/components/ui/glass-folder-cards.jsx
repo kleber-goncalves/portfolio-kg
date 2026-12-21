@@ -34,6 +34,7 @@ function GlassFolderCards({
                                     role="list"
                                     aria-label={"Certificados e documentos de " + folder.label}
                                     aria-hidden={!aberta}
+                                    inert={!aberta}
                                 >
                                     {folder.files.map((file, index) => {
                                         const slot = quantidade <= 1
