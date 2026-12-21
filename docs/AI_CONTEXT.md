@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `498495ab539667274d1442d4a19a87fedf037f3d`
-- **Data do commit analisado:** 2026-12-21T17:55:47-03:00
-- **Mensagem do commit:** feat(curriculo): adicionar pre-abertura por hover e elevar documentos
+- **Commit de código analisado:** `7f57ad7caddaaf1cbfcee198c32937ea91c5a669`
+- **Data do commit analisado:** 2026-12-21T17:55:53-03:00
+- **Mensagem do commit:** feat(curriculo): orientar pre-visualizacao das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `7f57ad7` | 2026-12-21 | feat(curriculo): orientar pre-visualizacao das pastas |
 | `498495a` | 2026-12-21 | feat(curriculo): adicionar pre-abertura por hover e elevar documentos |
 | `588440d` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `48fe952` | 2026-12-21 | fix(curriculo): mostrar placeholder no modal sem prévia |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `7409856` | 2026-12-21 | fix(curriculo): remover folhas fechadas da ordem de foco |
 | `0049dcd` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `5b46605` | 2026-12-21 | feat(curriculo): mostrar certificados em pastas com modal |
-| `4344d6c` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
