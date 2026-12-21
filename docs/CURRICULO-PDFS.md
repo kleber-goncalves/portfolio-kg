@@ -14,8 +14,9 @@ O currículo profissional em PDF fica em um bloco separado no início da página
 1. A pasta fechada mostra a categoria, a quantidade de documentos e o status.
 2. Em dispositivos com mouse, passar o ponteiro sobre a pasta antecipa a abertura e revela parcialmente as folhas; essa prévia não libera a seleção dos documentos.
 3. Ao clicar na pasta (ou tocar nela em dispositivos móveis), a abertura se completa e as folhas sobem em leque.
-4. A ordem das folhas é preservada em todas as interações: o hover não altera o z-index nem a posição de profundidade de um documento. O destaque usa borda, contorno e sombra, sem trazer uma folha para a frente das demais.
-5. A altura de cada folha acompanha sua posição na lista: os documentos posteriores sobem progressivamente mais. Assim, em uma pasta com vários documentos, o arquivo 4 aparece acima do arquivo 3, e assim sucessivamente.
+4. A ordem das folhas é preservada em todas as interações: o primeiro documento permanece na frente e os seguintes ficam atrás, conforme a ordem da lista. O hover não altera o z-index nem a posição de profundidade de um documento.
+5. A altura de cada folha acompanha sua posição na lista: os documentos posteriores sobem progressivamente mais (8,5% da altura da própria folha por posição). Assim, em uma pasta com vários documentos, o arquivo 4 aparece acima do arquivo 3, e assim sucessivamente.
+6. Ao passar o mouse ou focar uma folha, o destaque usa borda, contorno e sombra, sem alterar a escala ou trazer a folha para a frente. O rótulo do documento aparece na região superior da folha para identificar o certificado mesmo quando parte dela fica coberta.
 6. Cada folha corresponde a um documento. Quando existe previewUrl, a imagem real do certificado é usada na folha; sem imagem, aparece um placeholder identificado, sem inventar o conteúdo do certificado.
 7. Ao clicar em uma folha, abre-se um modal com a prévia acima do título e da descrição, os metadados, o código de validação e observações disponíveis.
 8. No modal, **Abrir PDF** abre o original em outra aba e **Baixar PDF** baixa o arquivo. Quando o PDF ainda não tem URL configurada, a interface informa que ele está pendente e não cria links fictícios.
