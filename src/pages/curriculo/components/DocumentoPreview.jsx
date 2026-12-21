@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { getPdfPreviewUrl, getPdfUrl } from "../utils/pdfDocument";
 
-function DocumentoPreview({ arquivo, titulo, className = "" }) {
+function DocumentoPreview({ arquivo, titulo, className = "", mostrarQuandoIndisponivel = false }) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
     const [urlComErro, setUrlComErro] = useState("");
 
-    if (!pdfUrl && !previewUrl) return null;
+    if (!pdfUrl && !previewUrl && !mostrarQuandoIndisponivel) return null;
 
     const mostrarImagem = Boolean(previewUrl) && urlComErro !== previewUrl;
     const legenda = mostrarImagem

@@ -121,6 +121,7 @@ function CurriculoConteudo() {
                             arquivo={documentoSelecionado.arquivo}
                             titulo={documentoSelecionado.titulo}
                             className="mx-auto w-full max-w-3xl"
+                            mostrarQuandoIndisponivel
                         />
 
                         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
