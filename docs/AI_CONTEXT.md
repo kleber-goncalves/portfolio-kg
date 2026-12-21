@@ -479,9 +479,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `f031258877a3ad5262f94f4f02be442eb4672deb`
-- **Data do commit analisado:** 2026-12-21T19:12:47Z
-- **Mensagem do commit:** docs(ai-context): atualizar snapshot automaticamente
+- **Commit de código analisado:** `3d35b105ceac2ae2ea2393815180cc6abf3c6143`
+- **Data do commit analisado:** 2026-12-21T16:17:53-03:00
+- **Mensagem do commit:** feat(curriculo): adicionar dados de formação e documentos
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -603,13 +603,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `3d35b10` | 2026-12-21 | feat(curriculo): adicionar dados de formação e documentos |
+| `c27cb19` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `f031258` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `736b049` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5a6a42e` | 2026-12-09 | docs: sinalizar registros históricos pós-integração |
 | `8c70d36` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dd464a4` | 2026-12-09 | docs: registrar validações pós-merge e atualizar contexto técnico |
 | `90c4a1b` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
-| `c0d11e7` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
