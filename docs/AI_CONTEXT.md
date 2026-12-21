@@ -491,9 +491,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `1dc79f52786bcd1c8bc3eabab51c57a555b577be`
-- **Data do commit analisado:** 2026-12-21T17:07:16-03:00
-- **Mensagem do commit:** docs(curriculo): alinhar exemplo ao nome do PDF de teste
+- **Commit de código analisado:** `bcbd4012a35f04565cb917a984692a23a5678ff4`
+- **Data do commit analisado:** 2026-12-21T17:07:40-03:00
+- **Mensagem do commit:** ci: evitar testes em commits somente documentais
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -615,13 +615,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `bcbd401` | 2026-12-21 | ci: evitar testes em commits somente documentais |
+| `6ac7945` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `1dc79f5` | 2026-12-21 | docs(curriculo): alinhar exemplo ao nome do PDF de teste |
 | `c96fcac` | 2026-12-21 | refactor(curriculo): simplificar fallback de imagem WebP |
 | `a61b19a` | 2026-12-21 | test(curriculo): ajustar coleção de documentos configuráveis |
 | `582c880` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `2cc966d` | 2026-12-21 | fix(curriculo): aceitar caminhos locais de prévias WebP |
 | `760abdf` | 2026-12-21 | feat(curriculo): aplicar prévia em todos os documentos em destaque |
-| `38d656a` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `d3ff14b` | 2026-12-21 | docs(ai-context): registrar prévias WebP do currículo |
 
 <!-- END AUTO-GENERATED SECTION -->
