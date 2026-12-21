@@ -26,6 +26,11 @@
       "title": "Contato | Kleber Dev",
       "description": "Entre em contato com Kleber Gonçalves para conversar sobre oportunidades, colaboração e projetos de desenvolvimento web. Acesse GitHub e LinkedIn.",
       "socialImageAlt": "Prévia visual do portfólio de Kleber Gonçalves."
+    },
+    "/curriculo": {
+      "title": "Currículo e Certificações | Kleber Dev",
+      "description": "Conheça a formação em Front-end, os módulos de Back-end em andamento, cursos complementares e projetos práticos de Kleber Gonçalves.",
+      "socialImageAlt": "Currículo, certificações e trajetória profissional de Kleber Gonçalves."
     }
   }
 }
