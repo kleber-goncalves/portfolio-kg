@@ -12,7 +12,7 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
 
     return (
         <figure
-            className={`w-full overflow-hidden rounded-xl border border-graphite bg-obsidian ${className}`}
+            className={"w-full overflow-hidden rounded-xl border border-graphite bg-obsidian " + className}
         >
             <div
                 className="flex w-full items-center justify-center overflow-hidden bg-white"
@@ -21,7 +21,7 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
                 {mostrarImagem ? (
                     <img
                         src={previewUrl}
-                        alt={`Prévia do documento: ${titulo}`}
+                        alt={"Prévia do documento: " + titulo}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-contain"
@@ -30,7 +30,7 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
                 ) : (
                     <div
                         role="img"
-                        aria-label={`Prévia visual de ${titulo} ainda não disponível`}
+                        aria-label={"Prévia visual de " + titulo + " ainda não disponível"}
                         className="flex h-full w-full flex-col items-center justify-center gap-2 bg-carbon px-4 text-center"
                     >
                         <span aria-hidden="true" className="font-space text-3xl font-semibold text-champagne/80">
@@ -40,7 +40,7 @@ function DocumentoPreview({ arquivo, titulo, className = "" }) {
                             Prévia do documento
                         </span>
                         <span className="max-w-sm text-xs leading-5 text-steel">
-                            A imagem WebP será exibida aqui quando for adicionada.
+                            A imagem de prévia será exibida aqui quando estiver disponível.
                         </span>
                     </div>
                 )}

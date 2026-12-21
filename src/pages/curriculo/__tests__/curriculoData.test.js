@@ -76,7 +76,9 @@ describe("dados da página Currículo", () => {
         expect(certificadoTeste.arquivo.url).toBe(
             "/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf",
         );
-        expect(certificadoTeste.arquivo.previewUrl).toBe("");
+        expect(certificadoTeste.arquivo.previewUrl).toBe(
+            "/documentos/certificados/frontend/preview/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.png",
+        );
         expect(documentosAindaSemPdf.every((documento) => documento?.url === "")).toBe(true);
         expect(documentosAindaSemPdf.every((documento) => documento?.nomeArquivo?.endsWith(".pdf"))).toBe(true);
     });
