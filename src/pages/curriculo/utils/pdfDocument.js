@@ -27,7 +27,7 @@ export function getPdfPreviewUrl(arquivo) {
         : "";
 
     if (!valor || valor === "/public" || valor.startsWith("/public/")) return "";
-    if (valor.startsWith("/") && !valor.startsWith("//")) return "";
+    if (valor.startsWith("/") && !valor.startsWith("//")) return valor;
 
     try {
         const urlExterna = new URL(valor);
