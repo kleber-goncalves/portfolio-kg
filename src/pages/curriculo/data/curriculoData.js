@@ -34,7 +34,7 @@ export const formacaoFrontEnd = {
             descricao: "Segunda atividade introdutória, também voltada à criação de uma página de captura de leads para um produto digital.",
             arquivo: {
                 url: "/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf",
-                previewUrl: "",
+                previewUrl: "/documentos/certificados/frontend/preview/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.png",
                 nomeArquivo: "Certificado-Introducao-Web-Atividade-2-2025.pdf",
             },
         },
