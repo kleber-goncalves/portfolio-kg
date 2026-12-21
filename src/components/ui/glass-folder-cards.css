@@ -156,14 +156,14 @@
 .glass-folder-card__file-label {
     position: absolute;
     inset-inline: 0;
-    bottom: 0;
+    top: 0;
     display: flex;
     min-height: 30%;
     flex-direction: column;
     justify-content: center;
     gap: 0.12rem;
     padding: 0.42rem 0.55rem;
-    background: linear-gradient(180deg, rgba(15, 15, 15, 0.72), rgba(15, 15, 15, 0.93));
+    background: linear-gradient(180deg, rgba(15, 15, 15, 0.94), rgba(15, 15, 15, 0.78) 72%, transparent);
     text-align: left;
     opacity: 0;
     transition: opacity 180ms ease;
@@ -398,7 +398,7 @@
     transform:
         translate3d(
             calc(-50% + var(--gf-slot) * 22%),
-            calc(-78% - var(--gf-level) * 7.5%),
+            calc(-78% - var(--gf-level) * 8.5%),
             0
         )
         rotate(calc(var(--gf-slot) * 7deg));
