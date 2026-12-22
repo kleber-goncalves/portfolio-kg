@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { FileText, FolderOpen } from "lucide-react";
+import "./glass-folder-cards.css";
 
 const FOLDER_BACK_PATH = [
     "M 19 63",
@@ -41,8 +42,6 @@ const FOLDER_FACE_PATH = [
 
 const FOLDER_FACE_HIGHLIGHT_PATH =
     "M 25 1 H 108 C 120 1 128 5 137 13 L 164 32 C 172 39 180 43 191 43 H 315";
-import "./glass-folder-cards.css";
-
 function GlassFolderCards({
     folders = [],
     openFolderId = null,
@@ -184,6 +183,7 @@ function GlassFolderCards({
                                 >
                                     <svg
                                         className="glass-folder-card__face-shape"
+                                        aria-hidden="true"
                                         viewBox="0 0 340 193"
                                         preserveAspectRatio="none"
                                         focusable="false"
