@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c39f108ba0fbf0afbd7f882f195434b933eca8a5`
-- **Data do commit analisado:** 2026-12-22T17:59:31-03:00
-- **Mensagem do commit:** style(curriculo): destacar preview do currículo em A4
+- **Commit de código analisado:** `af2ff3f40e5791f1dbedfd8e78b8d34ee4b7c3d8`
+- **Data do commit analisado:** 2026-12-22T18:00:22-03:00
+- **Mensagem do commit:** feat(curriculo): adicionar preview visual A4 do currículo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `af2ff3f` | 2026-12-22 | feat(curriculo): adicionar preview visual A4 do currículo |
+| `51460dd` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `792a3a2` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `c39f108` | 2026-12-22 | style(curriculo): destacar preview do currículo em A4 |
 | `32e4061` | 2026-12-22 | feat(curriculo): suportar preview A4 vertical |
 | `cfe82e1` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `de4282d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `312b6be` | 2026-12-22 | docs(ai-context): registrar preview ampliado do curriculo |
-| `ff8c5a5` | 2026-12-22 | docs(curriculo): registrar miniaturas e preview ampliado no mobile |
-| `9985328` | 2026-12-22 | style(curriculo): ampliar preview mobile e modal em tela cheia |
-| `7c7f1ae` | 2026-12-22 | feat(curriculo): adicionar visualizador ampliado de documentos |
 
 <!-- END AUTO-GENERATED SECTION -->
