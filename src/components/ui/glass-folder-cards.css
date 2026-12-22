@@ -82,7 +82,7 @@
 
 .glass-folder-card__file {
     position: absolute;
-    top: 46%;
+    top: 27%;
     left: 50%;
     z-index: var(--gf-order);
     display: block;
@@ -346,8 +346,8 @@
     .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__file {
         transform:
             translate3d(
-                calc(-50% + var(--gf-slot) * 13%),
-                calc(-42% - var(--gf-level) * 4.3%),
+                calc(-57% + var(--gf-slot) * 13%),
+                calc(-12% - var(--gf-level) * 4.3%),
                 0
             )
             rotate(calc(var(--gf-slot) * 5deg));
@@ -397,8 +397,8 @@
     pointer-events: auto;
     transform:
         translate3d(
-            calc(-50% + var(--gf-slot) * 22%),
-            calc(-78% - var(--gf-level) * 8.5%),
+            calc(-70% + var(--gf-slot) * 42%),
+            calc(-38% - var(--gf-level) * 8.5%),
             0
         )
         rotate(calc(var(--gf-slot) * 7deg));
@@ -415,8 +415,8 @@
      */
     transform:
         translate3d(
-            calc(-50% + var(--gf-slot) * 22%),
-            calc(-85% - var(--gf-level) * 8.5%),
+            calc(-40% + var(--gf-slot) * 22%),
+            calc(-105% - var(--gf-level) * 9.5%),
             0
         )
         rotate(calc(var(--gf-slot) * 7deg));
