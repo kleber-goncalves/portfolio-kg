@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `4d513ccde951643594f53792a6ec42cd55c713e3`
-- **Data do commit analisado:** 2026-12-22T14:56:16-03:00
-- **Mensagem do commit:** feat(curriculo): redesenhar silhueta da pasta com SVG
+- **Commit de código analisado:** `cc3faf18fafc8d66baafa27f4c649cf5b529acc0`
+- **Data do commit analisado:** 2026-12-22T14:56:22-03:00
+- **Mensagem do commit:** docs(curriculo): documentar geometria vetorial das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `cc3faf1` | 2026-12-22 | docs(curriculo): documentar geometria vetorial das pastas |
+| `fe0c869` | 2026-12-22 | style(curriculo): aplicar recorte curvo e aba integrada |
 | `4d513cc` | 2026-12-22 | feat(curriculo): redesenhar silhueta da pasta com SVG |
 | `0032048` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `b9afb3f` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `5aff519` | 2026-12-22 | docs(curriculo): registrar novo visual fisico das pastas |
 | `77c0910` | 2026-12-22 | style(curriculo): redesenhar pasta com acabamento de manila 3d |
 | `5bb8f65` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `1cebca9` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `04cde72` | 2026-12-22 | docs(curriculo): registrar hover com area de interacao estavel |
 
 <!-- END AUTO-GENERATED SECTION -->
