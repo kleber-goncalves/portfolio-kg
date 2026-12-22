@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `590c575fe5242e796f967714320489157c5c9b79`
-- **Data do commit analisado:** 2026-12-22T18:04:59-03:00
-- **Mensagem do commit:** copy(curriculo): esclarecer caráter ilustrativo da imagem
+- **Commit de código analisado:** `485268dcd299aebbca02a9e4a93c15a92b781795`
+- **Data do commit analisado:** 2026-12-22T18:10:12-03:00
+- **Mensagem do commit:** Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `485268d` | 2026-12-22 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
+| `074240f` | 2026-12-22 | Refactor code structure for improved readability and maintainability |
+| `d83d411` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `ee9c18c` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `590c575` | 2026-12-22 | copy(curriculo): esclarecer caráter ilustrativo da imagem |
 | `dff93c7` | 2026-12-22 | copy(curriculo): identificar prévia ilustrativa |
 | `f83b6bc` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `7cde65b` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `fdf2f71` | 2026-12-22 | docs(curriculo): documentar card e preview A4 |
-| `f9b7570` | 2026-12-22 | feat(curriculo): configurar prévia A4 do currículo |
-| `54bbbc9` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `af2ff3f` | 2026-12-22 | feat(curriculo): adicionar preview visual A4 do currículo |
 
 <!-- END AUTO-GENERATED SECTION -->
