@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import Dialog from "../../../components/ui/dialog";
 import GlassFolderCards from "../../../components/ui/glass-folder-cards";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
@@ -64,7 +63,7 @@ function CurriculoConteudo() {
             </section>
 
             <section aria-labelledby="curriculo-documentos-title" className="scroll-mt-24">
-                <header className="mb-7 max-w-3xl">
+                <header className="mb-30 max-w-3xl">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
                         Formação e trajetória
                     </p>
@@ -84,28 +83,6 @@ function CurriculoConteudo() {
                 />
             </section>
 
-            <section
-                aria-label="Navegação complementar"
-                className="flex flex-col gap-3 border-t border-graphite pt-8 sm:flex-row sm:items-center sm:justify-between"
-            >
-                <p className="max-w-2xl text-sm leading-6 text-steel">
-                    Quer conhecer minha trajetória e os projetos que desenvolvo? Acesse as outras áreas do portfólio.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                    <Link
-                        to="/sobre"
-                        className="inline-flex min-h-11 items-center rounded-full border border-graphite px-4 py-2 text-sm text-ivory transition-colors hover:border-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
-                    >
-                        Sobre
-                    </Link>
-                    <Link
-                        to="/contato"
-                        className="inline-flex min-h-11 items-center rounded-full bg-champagne px-4 py-2 text-sm font-semibold text-obsidian transition-colors hover:bg-champagne/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
-                    >
-                        Entrar em contato
-                    </Link>
-                </div>
-            </section>
 
             <Dialog
                 open={Boolean(documentoSelecionado)}
