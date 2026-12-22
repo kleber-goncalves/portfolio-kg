@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `18cdc4bd51db603db3fb8b95c6e4c60ba3ad0d03`
-- **Data do commit analisado:** 2026-12-22T14:40:56-03:00
-- **Mensagem do commit:** style(curriculo): organizar camada visual das folhas
+- **Commit de código analisado:** `04cde7220001f5a08dc3b4b111301920431e2aac`
+- **Data do commit analisado:** 2026-12-22T14:40:59-03:00
+- **Mensagem do commit:** docs(curriculo): registrar hover com area de interacao estavel
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `04cde72` | 2026-12-22 | docs(curriculo): registrar hover com area de interacao estavel |
 | `18cdc4b` | 2026-12-22 | style(curriculo): organizar camada visual das folhas |
 | `51f946d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `2f187f1` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `abf78b0` | 2026-12-22 | fix(curriculo): estabilizar area de hover das folhas |
 | `45af594` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `0f40c5b` | 2026-12-22 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
-| `fba0029` | 2026-12-22 | style(curriculo): ajustar transformações de arquivos nas cartas de pasta |
 
 <!-- END AUTO-GENERATED SECTION -->
