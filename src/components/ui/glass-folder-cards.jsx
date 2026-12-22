@@ -1,4 +1,46 @@
+import { useId } from "react";
 import { FileText, FolderOpen } from "lucide-react";
+
+const FOLDER_BACK_PATH = [
+    "M 19 63",
+    "C 19 49 30 38 45 38",
+    "H 183",
+    "C 196 38 205 34 214 25",
+    "L 241 7",
+    "C 249 2 258 0 268 0",
+    "H 316",
+    "C 330 0 340 10 340 24",
+    "V 246",
+    "C 340 260 329 272 314 272",
+    "H 26",
+    "C 11 272 0 261 0 246",
+    "V 82",
+    "C 0 71 8 63 19 63",
+    "Z",
+].join(" ");
+
+const FOLDER_BACK_HIGHLIGHT_PATH =
+    "M 19 63 C 19 49 30 38 45 38 H 183 C 196 38 205 34 214 25 L 241 7";
+
+const FOLDER_FACE_PATH = [
+    "M 25 0",
+    "H 108",
+    "C 120 0 128 4 137 12",
+    "L 164 32",
+    "C 172 38 180 42 191 42",
+    "H 315",
+    "C 329 42 340 53 340 67",
+    "V 168",
+    "C 340 182 329 193 315 193",
+    "H 26",
+    "C 11 193 0 182 0 168",
+    "V 25",
+    "C 0 11 11 0 25 0",
+    "Z",
+].join(" ");
+
+const FOLDER_FACE_HIGHLIGHT_PATH =
+    "M 25 1 H 108 C 120 1 128 5 137 13 L 164 32 C 172 39 180 43 191 43 H 315";
 import "./glass-folder-cards.css";
 
 function GlassFolderCards({
@@ -7,10 +49,17 @@ function GlassFolderCards({
     onOpenFolderChange,
     onFileSelect,
 }) {
+    const instanceId = useId().replace(/:/g, "");
+
     return (
         <div className="glass-folder-cards__grid">
-            {folders.map((folder) => {
+            {folders.map((folder, folderIndex) => {
                 const aberta = openFolderId === folder.id;
+                const shapeId = instanceId + "-folder-" + folderIndex;
+                const backGradientId = shapeId + "-back-gradient";
+                const backGlowId = shapeId + "-back-glow";
+                const faceGradientId = shapeId + "-face-gradient";
+                const faceGlowId = shapeId + "-face-glow";
                 const quantidade = folder.files.length;
                 const painelId = "glass-folder-files-" + folder.id;
 
@@ -25,8 +74,40 @@ function GlassFolderCards({
                         <div className="glass-folder-card__scene">
                             <div className="glass-folder-card__stage">
                                 <span className="glass-folder-card__shadow" aria-hidden="true" />
-                                <span className="glass-folder-card__back" aria-hidden="true" />
-                                <span className="glass-folder-card__tab" aria-hidden="true" />
+                                <span className="glass-folder-card__back" aria-hidden="true">
+                                    <svg
+                                        className="glass-folder-card__back-shape"
+                                        viewBox="0 0 340 272"
+                                        preserveAspectRatio="none"
+                                        focusable="false"
+                                    >
+                                        <defs>
+                                            <linearGradient id={backGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stopColor="#d5a15f" />
+                                                <stop offset="46%" stopColor="#b77a3f" />
+                                                <stop offset="100%" stopColor="#85502f" />
+                                            </linearGradient>
+                                            <radialGradient id={backGlowId} cx="14%" cy="0%" r="88%">
+                                                <stop offset="0%" stopColor="#ffe7bc" stopOpacity="0.78" />
+                                                <stop offset="100%" stopColor="#ffe7bc" stopOpacity="0" />
+                                            </radialGradient>
+                                        </defs>
+                                        <path
+                                            className="glass-folder-card__back-path"
+                                            d={FOLDER_BACK_PATH}
+                                            fill={`url(#${backGradientId})`}
+                                        />
+                                        <path
+                                            className="glass-folder-card__back-glow"
+                                            d={FOLDER_BACK_PATH}
+                                            fill={`url(#${backGlowId})`}
+                                        />
+                                        <path
+                                            className="glass-folder-card__back-highlight"
+                                            d={FOLDER_BACK_HIGHLIGHT_PATH}
+                                        />
+                                    </svg>
+                                </span>
 
                                 <div
                                     id={painelId}
@@ -101,6 +182,38 @@ function GlassFolderCards({
                                     aria-controls={painelId}
                                     onClick={() => onOpenFolderChange?.(aberta ? null : folder.id)}
                                 >
+                                    <svg
+                                        className="glass-folder-card__face-shape"
+                                        viewBox="0 0 340 193"
+                                        preserveAspectRatio="none"
+                                        focusable="false"
+                                    >
+                                        <defs>
+                                            <linearGradient id={faceGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop className="glass-folder-card__face-stop--start" offset="0%" />
+                                                <stop className="glass-folder-card__face-stop--middle" offset="54%" />
+                                                <stop className="glass-folder-card__face-stop--end" offset="100%" />
+                                            </linearGradient>
+                                            <radialGradient id={faceGlowId} cx="12%" cy="0%" r="86%">
+                                                <stop offset="0%" stopColor="#db9a5b" stopOpacity="0.36" />
+                                                <stop offset="100%" stopColor="#db9a5b" stopOpacity="0" />
+                                            </radialGradient>
+                                        </defs>
+                                        <path
+                                            className="glass-folder-card__face-path"
+                                            d={FOLDER_FACE_PATH}
+                                            fill={`url(#${faceGradientId})`}
+                                        />
+                                        <path
+                                            className="glass-folder-card__face-glow"
+                                            d={FOLDER_FACE_PATH}
+                                            fill={`url(#${faceGlowId})`}
+                                        />
+                                        <path
+                                            className="glass-folder-card__face-highlight"
+                                            d={FOLDER_FACE_HIGHLIGHT_PATH}
+                                        />
+                                    </svg>
                                     <span className="glass-folder-card__face-content">
                                         <span className="glass-folder-card__eyebrow">{folder.eyebrow}</span>
                                         <span className="glass-folder-card__title">{folder.label}</span>
@@ -115,7 +228,6 @@ function GlassFolderCards({
                                         </span>
                                     </span>
                                 </button>
-                                <span className="glass-folder-card__rim" aria-hidden="true" />
                             </div>
                         </div>
 
