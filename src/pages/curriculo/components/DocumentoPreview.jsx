@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Maximize2 } from "lucide-react";
 import { getPdfPreviewUrl, getPdfUrl } from "../utils/pdfDocument";
 
 function DocumentoPreview({
@@ -7,6 +8,7 @@ function DocumentoPreview({
     className = "",
     previewClassName = "",
     mostrarQuandoIndisponivel = false,
+    onExpand,
 }) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
@@ -24,7 +26,7 @@ function DocumentoPreview({
             className={"w-full overflow-hidden rounded-xl border border-graphite bg-obsidian " + className}
         >
             <div
-                className={"flex w-full items-center justify-center overflow-hidden bg-white " + previewClassName}
+                className={"relative flex w-full items-center justify-center overflow-hidden bg-white " + previewClassName}
                 style={{ aspectRatio: "1.414 / 1" }}
             >
                 {mostrarImagem ? (
@@ -52,6 +54,18 @@ function DocumentoPreview({
                             Adicione a imagem em previewUrl para exibir a prévia deste documento.
                         </span>
                     </div>
+                )}
+
+                {mostrarImagem && onExpand && (
+                    <button
+                        type="button"
+                        className="absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/75 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+                        aria-label={"Ampliar prévia de " + titulo}
+                        aria-haspopup="dialog"
+                        onClick={() => onExpand(previewUrl)}
+                    >
+                        <Maximize2 size={18} strokeWidth={1.9} aria-hidden="true" />
+                    </button>
                 )}
             </div>
             <figcaption className="px-3 py-2 text-[11px] text-steel">
