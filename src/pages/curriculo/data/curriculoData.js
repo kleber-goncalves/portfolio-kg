@@ -168,8 +168,9 @@ export const projetosPraticos = [
     },
 ];
 
-// Preencha somente "url" quando o arquivo estiver disponível em public/documentos/.
+// O PDF original entra em "url" quando estiver publicado em public/documentos/.
 export const curriculoPdf = {
     url: "",
+    previewUrl: "/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.svg",
     nomeArquivo: "Curriculo-Kleber-Goncalves.pdf",
 };
