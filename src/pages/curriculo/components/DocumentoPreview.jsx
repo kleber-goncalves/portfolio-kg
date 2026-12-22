@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { getPdfPreviewUrl, getPdfUrl } from "../utils/pdfDocument";
 
-function DocumentoPreview({ arquivo, titulo, className = "", mostrarQuandoIndisponivel = false }) {
+function DocumentoPreview({
+    arquivo,
+    titulo,
+    className = "",
+    previewClassName = "",
+    mostrarQuandoIndisponivel = false,
+}) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
     const [urlComErro, setUrlComErro] = useState("");
@@ -18,7 +24,7 @@ function DocumentoPreview({ arquivo, titulo, className = "", mostrarQuandoIndisp
             className={"w-full overflow-hidden rounded-xl border border-graphite bg-obsidian " + className}
         >
             <div
-                className="flex w-full items-center justify-center overflow-hidden bg-white"
+                className={"flex w-full items-center justify-center overflow-hidden bg-white " + previewClassName}
                 style={{ aspectRatio: "1.414 / 1" }}
             >
                 {mostrarImagem ? (
