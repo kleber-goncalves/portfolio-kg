@@ -252,3 +252,102 @@
         gap: 0.7rem;
     }
 }
+
+
+/*
+ * No celular, a prévia do certificado usa a largura disponível e mantém
+ * a proporção horizontal do documento. A altura deixa de ser um valor fixo
+ * pequeno, como era na composição compacta anterior.
+ */
+@media (max-width: 767px) {
+    .curriculo-documento-dialog__preview-frame {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 1.414 / 1 !important;
+    }
+
+    .curriculo-documento-dialog__layout {
+        gap: 0.95rem;
+    }
+}
+
+/* Visualização ampliada da imagem, em uma segunda camada modal acessível. */
+.curriculo-documento-preview-dialog {
+    width: min(82rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+}
+
+.curriculo-documento-preview-dialog .ui-dialog__surface {
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    background: #0c0c0c;
+}
+
+.curriculo-documento-preview-dialog .ui-dialog__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    float: none;
+    margin: 0;
+}
+
+.curriculo-documento-preview-dialog__content {
+    display: grid;
+    width: 100%;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 3.5rem 0.75rem 0.85rem;
+}
+
+.curriculo-documento-preview-dialog__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 6rem);
+    margin-inline: auto;
+    border-radius: 0.35rem;
+    background: #fff;
+    object-fit: contain;
+    touch-action: pinch-zoom;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.curriculo-documento-preview-dialog__caption {
+    color: #d2cbc2;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.curriculo-documento-preview-dialog__caption span {
+    color: #99928a;
+}
+
+@media (max-width: 767px) {
+    .curriculo-documento-preview-dialog {
+        width: calc(100vw - 0.5rem);
+        max-height: calc(100dvh - 0.5rem);
+    }
+
+    .curriculo-documento-preview-dialog .ui-dialog__surface {
+        max-height: calc(100dvh - 0.5rem);
+        border-radius: 0.85rem;
+    }
+
+    .curriculo-documento-preview-dialog__content {
+        gap: 0.5rem;
+        padding: 3.25rem 0.4rem 0.65rem;
+    }
+
+    .curriculo-documento-preview-dialog__image {
+        max-height: calc(100dvh - 5.25rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .curriculo-documento-preview-dialog .ui-dialog__surface {
+        animation: none;
+    }
+}
