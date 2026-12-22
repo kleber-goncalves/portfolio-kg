@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `32e406132252b588b33f67f51dd445fda63746c2`
-- **Data do commit analisado:** 2026-12-22T17:59:28-03:00
-- **Mensagem do commit:** feat(curriculo): suportar preview A4 vertical
+- **Commit de código analisado:** `c39f108ba0fbf0afbd7f882f195434b933eca8a5`
+- **Data do commit analisado:** 2026-12-22T17:59:31-03:00
+- **Mensagem do commit:** style(curriculo): destacar preview do currículo em A4
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c39f108` | 2026-12-22 | style(curriculo): destacar preview do currículo em A4 |
 | `32e4061` | 2026-12-22 | feat(curriculo): suportar preview A4 vertical |
 | `cfe82e1` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `de4282d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `ff8c5a5` | 2026-12-22 | docs(curriculo): registrar miniaturas e preview ampliado no mobile |
 | `9985328` | 2026-12-22 | style(curriculo): ampliar preview mobile e modal em tela cheia |
 | `7c7f1ae` | 2026-12-22 | feat(curriculo): adicionar visualizador ampliado de documentos |
-| `f928606` | 2026-12-22 | feat(curriculo): permitir ampliar a previsualizacao do documento |
 
 <!-- END AUTO-GENERATED SECTION -->
