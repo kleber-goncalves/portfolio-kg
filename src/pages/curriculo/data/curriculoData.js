@@ -168,8 +168,9 @@ export const projetosPraticos = [
     },
 ];
 
-// O PDF original entra em "url" quando estiver publicado em public/documentos/.
+// O PDF original e sua prévia WebP da primeira página ficam em public/documentos/curriculo/.
 export const curriculoPdf = {
     url: "/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf",
+    previewUrl: "/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.webp",
     nomeArquivo: "Curriculo-Kleber-Goncalves.pdf",
 };
