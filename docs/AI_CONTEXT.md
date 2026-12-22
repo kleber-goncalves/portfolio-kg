@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3770f0366e6a24d271bf88efafa14edf9f86d2ef`
-- **Data do commit analisado:** 2026-12-22T14:57:02-03:00
-- **Mensagem do commit:** chore(curriculo): organizar imports e svg decorativo
+- **Commit de código analisado:** `f9e7beff46114cc89a657bb354562dc25b865abd`
+- **Data do commit analisado:** 2026-12-22T15:32:39-03:00
+- **Mensagem do commit:** refactor(curriculo): ajustar espaçamento e remover seção de navegação
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `f9e7bef` | 2026-12-22 | refactor(curriculo): ajustar espaçamento e remover seção de navegação |
+| `0e3c4f0` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `3770f03` | 2026-12-22 | chore(curriculo): organizar imports e svg decorativo |
 | `67b8bee` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `b313fd3` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `cc3faf1` | 2026-12-22 | docs(curriculo): documentar geometria vetorial das pastas |
 | `fe0c869` | 2026-12-22 | style(curriculo): aplicar recorte curvo e aba integrada |
 | `4d513cc` | 2026-12-22 | feat(curriculo): redesenhar silhueta da pasta com SVG |
-| `0032048` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `b9afb3f` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
