@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `af2ff3f40e5791f1dbedfd8e78b8d34ee4b7c3d8`
-- **Data do commit analisado:** 2026-12-22T18:00:22-03:00
-- **Mensagem do commit:** feat(curriculo): adicionar preview visual A4 do currículo
+- **Commit de código analisado:** `f9b7570167dd05cb96a3c92a99e2056ea025633d`
+- **Data do commit analisado:** 2026-12-22T18:00:48-03:00
+- **Mensagem do commit:** feat(curriculo): configurar prévia A4 do currículo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `f9b7570` | 2026-12-22 | feat(curriculo): configurar prévia A4 do currículo |
+| `54bbbc9` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `af2ff3f` | 2026-12-22 | feat(curriculo): adicionar preview visual A4 do currículo |
 | `51460dd` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `792a3a2` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `c39f108` | 2026-12-22 | style(curriculo): destacar preview do currículo em A4 |
 | `32e4061` | 2026-12-22 | feat(curriculo): suportar preview A4 vertical |
 | `cfe82e1` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `de4282d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `312b6be` | 2026-12-22 | docs(ai-context): registrar preview ampliado do curriculo |
 
 <!-- END AUTO-GENERATED SECTION -->
