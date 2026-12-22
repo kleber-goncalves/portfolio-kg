@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `071e5e96b895d090c059fe1abd49591c3c643b58`
-- **Data do commit analisado:** 2026-12-22T14:05:27-03:00
-- **Mensagem do commit:** style(curriculo): ajustar posicionamento dos arquivos nas cartas de pasta
+- **Commit de código analisado:** `0f40c5b11c1f8bbac141fe225265abffb0560702`
+- **Data do commit analisado:** 2026-12-22T14:34:17-03:00
+- **Mensagem do commit:** Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0f40c5b` | 2026-12-22 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
+| `fba0029` | 2026-12-22 | style(curriculo): ajustar transformações de arquivos nas cartas de pasta |
+| `029109d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `071e5e9` | 2026-12-22 | style(curriculo): ajustar posicionamento dos arquivos nas cartas de pasta |
 | `f08c8fe` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `3cffa23` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `83db061` | 2026-12-21 | docs(curriculo): registrar abertura das folhas para a direita |
 | `aebee52` | 2026-12-21 | feat(curriculo): direcionar abertura das folhas para a direita |
-| `3f184cc` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `96c3ce0` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `1b6e43c` | 2026-12-21 | docs(curriculo): registrar elevacao individual no hover |
 
 <!-- END AUTO-GENERATED SECTION -->
