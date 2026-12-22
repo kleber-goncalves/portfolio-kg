@@ -47,6 +47,7 @@ function formatarData(data) {
 function CurriculoConteudo() {
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
+    const [previewAmpliada, setPreviewAmpliada] = useState(null);
     const isMobileViewport = useSyncExternalStore(
         subscribeToMobileViewport,
         getMobileViewportSnapshot,
@@ -158,6 +159,10 @@ function CurriculoConteudo() {
                             className="curriculo-documento-dialog__preview"
                             previewClassName="curriculo-documento-dialog__preview-frame"
                             mostrarQuandoIndisponivel
+                            onExpand={(url) => setPreviewAmpliada({
+                                url,
+                                titulo: documentoSelecionado.titulo,
+                            })}
                         />
 
                         <section
@@ -213,6 +218,33 @@ function CurriculoConteudo() {
                             </div>
                         </section>
                     </div>
+                )}
+            </Dialog>
+
+            <Dialog
+                open={Boolean(previewAmpliada)}
+                onOpenChange={(aberto) => {
+                    if (!aberto) setPreviewAmpliada(null);
+                }}
+                title={previewAmpliada ? "Prévia ampliada de " + previewAmpliada.titulo : "Prévia ampliada"}
+                closeLabel="Fechar prévia ampliada"
+                className="curriculo-documento-preview-dialog"
+            >
+                {previewAmpliada && (
+                    <figure className="curriculo-documento-preview-dialog__content">
+                        <img
+                            src={previewAmpliada.url}
+                            alt={"Prévia ampliada do documento: " + previewAmpliada.titulo}
+                            className="curriculo-documento-preview-dialog__image"
+                            decoding="async"
+                            fetchPriority="high"
+                            draggable={false}
+                        />
+                        <figcaption className="curriculo-documento-preview-dialog__caption">
+                            {previewAmpliada.titulo}
+                            <span> · Use o gesto de pinça para ampliar os detalhes.</span>
+                        </figcaption>
+                    </figure>
                 )}
             </Dialog>
         </div>
