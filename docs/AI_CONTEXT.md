@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `d97b9de98ba4487ebc7e2c36df25e563819f2b80`
-- **Data do commit analisado:** 2026-12-22T17:06:19-03:00
-- **Mensagem do commit:** docs(ai-context): registrar apresentacoes responsivas do curriculo
+- **Commit de código analisado:** `312b6be5d139793f76d6a837d1a9d9306539cf22`
+- **Data do commit analisado:** 2026-12-22T17:25:34-03:00
+- **Mensagem do commit:** docs(ai-context): registrar preview ampliado do curriculo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `d97b9de` | 2026-12-22 | docs(ai-context): registrar apresentacoes responsivas do curriculo |
-| `0ecf096` | 2026-12-22 | docs(curriculo): registrar experiência responsiva mobile |
-| `121b90a` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `6af015f` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `6fb047e` | 2026-12-22 | feat(curriculo): carregar apresentação mobile por viewport |
-| `1b52e47` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `67c72a4` | 2026-12-22 | style(curriculo): adicionar estilos da lista mobile |
-| `3226bc0` | 2026-12-22 | feat(curriculo): criar lista mobile de documentos |
+| `312b6be` | 2026-12-22 | docs(ai-context): registrar preview ampliado do curriculo |
+| `ff8c5a5` | 2026-12-22 | docs(curriculo): registrar miniaturas e preview ampliado no mobile |
+| `9985328` | 2026-12-22 | style(curriculo): ampliar preview mobile e modal em tela cheia |
+| `7c7f1ae` | 2026-12-22 | feat(curriculo): adicionar visualizador ampliado de documentos |
+| `f928606` | 2026-12-22 | feat(curriculo): permitir ampliar a previsualizacao do documento |
+| `9fbd389` | 2026-12-22 | style(curriculo): usar miniaturas horizontais maiores |
+| `276ae25` | 2026-12-22 | style(curriculo): ampliar miniaturas de documentos no mobile |
+| `276e6f8` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
