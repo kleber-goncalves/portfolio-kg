@@ -61,7 +61,8 @@ function GlassFolderCards({
                                                     aria-label={"Ver detalhes de " + file.name}
                                                     onClick={() => onFileSelect?.(file.documento ?? file, folder)}
                                                 >
-                                                    {file.previewUrl ? (
+                                                    <span className="glass-folder-card__file-visual">
+                                                        {file.previewUrl ? (
                                                         <img
                                                             className="glass-folder-card__file-preview"
                                                             src={file.previewUrl}
@@ -85,6 +86,7 @@ function GlassFolderCards({
                                                         {file.meta && (
                                                             <span className="glass-folder-card__file-meta">{file.meta}</span>
                                                         )}
+                                                        </span>
                                                     </span>
                                                 </button>
                                             </div>
