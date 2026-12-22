@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3226bc0ac61b28e4423dc5a610f897f213156cf2`
-- **Data do commit analisado:** 2026-12-22T17:05:08-03:00
-- **Mensagem do commit:** feat(curriculo): criar lista mobile de documentos
+- **Commit de código analisado:** `67c72a41493e29555db0e88a470f2528484d6c61`
+- **Data do commit analisado:** 2026-12-22T17:05:10-03:00
+- **Mensagem do commit:** style(curriculo): adicionar estilos da lista mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `67c72a4` | 2026-12-22 | style(curriculo): adicionar estilos da lista mobile |
 | `3226bc0` | 2026-12-22 | feat(curriculo): criar lista mobile de documentos |
 | `bbc3f48` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `7dba318` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `428d983` | 2026-12-22 | style(dialog): compactar modal de currículo por viewport |
 | `063b788` | 2026-12-22 | refactor(curriculo): permitir prévia compacta na modal |
 | `e0ba223` | 2026-12-22 | feat(curriculo): reorganizar modal em duas colunas |
-| `13c924d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
