@@ -35,7 +35,7 @@ Mantenha os PDFs originais dentro de public/documentos/ e as respectivas prévia
         ├── curriculo/
         │   ├── Curriculo-Kleber-Goncalves.pdf
         │   └── preview/
-        │       └── Curriculo-Kleber-Goncalves.svg
+        │       └── Curriculo-Kleber-Goncalves.webp
         ├── certificados/
         │   ├── frontend/
         │   │   ├── Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf
@@ -61,13 +61,13 @@ Os caminhos públicos correspondentes são:
 
 O card do currículo utiliza o mesmo componente DocumentoPreview usado pelos certificados, mas configura a proporção vertical A4 (210:297). O componente continua usando proporção horizontal como padrão; assim, as miniaturas dos certificados não são alteradas.
 
-- **Imagem:** `/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.svg`.
-- **Conteúdo:** representação vetorial da primeira página do currículo, dimensionada para a miniatura e para a modal ampliada.
+- **Imagem:** `/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.webp`.
+- **Conteúdo:** imagem WebP renderizada diretamente da primeira página do PDF original, dimensionada para a miniatura e para a modal ampliada.
 - **Legenda:** informa que é a primeira página e que o documento completo contém duas páginas.
 - **Ampliação:** o botão da miniatura reutiliza a modal de prévia ampliada já existente, sem criar outro visualizador.
 - **Ações:** Abrir PDF e Baixar PDF continuam dependendo de `curriculoPdf.url`; enquanto o caminho original estiver vazio, o componente informa que o PDF ainda não está publicado.
 
-A imagem de prévia não substitui o PDF original. Depois de publicar o PDF em `public/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`, configure `url` no objeto `curriculoPdf`. Não preencha esse campo com o caminho da imagem.
+A prévia WebP da primeira página é carregada pelo campo `previewUrl` de `curriculoPdf` e não substitui o PDF original. Depois de publicar o PDF em `public/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`, configure `url` no objeto `curriculoPdf`. Não preencha esse campo com o caminho da imagem.
 
 ## Como configurar cada documento
 
@@ -80,7 +80,7 @@ Abra src/pages/curriculo/data/curriculoData.js. Cada item usa um objeto arquivo:
     }
 
 - **url:** caminho público do PDF original, usado para abrir e baixar.
-- **previewUrl:** caminho público da imagem de prévia (SVG, WebP ou PNG). Enquanto a imagem não existir, deixe vazio; a folha mostrará um placeholder.
+- **previewUrl:** caminho público da imagem de prévia (WebP ou PNG). Enquanto a imagem não existir, deixe vazio; a folha mostrará um placeholder.
 - **nomeArquivo:** nome sugerido para o download.
 
 O currículo principal fica no objeto curriculoPdf. O certificado geral de Front-end fica em formacaoFrontEnd.arquivo. Os seis documentos específicos ficam em formacaoFrontEnd.modulos. Os demais certificados, cursos e comprovantes ficam nas coleções formacaoBackEnd, cursosComplementares e projetosPraticos.
