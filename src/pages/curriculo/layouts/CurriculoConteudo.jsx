@@ -71,7 +71,7 @@ function CurriculoConteudo() {
                                 className="w-full"
                                 previewClassName="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
                                 aspectRatio="210 / 297"
-                                legendaPersonalizada="Prévia da primeira página · documento completo com 2 páginas"
+                                legendaPersonalizada="Visão ilustrativa da primeira página · documento completo com 2 páginas"
                                 loading="eager"
                                 fetchPriority="high"
                                 onExpand={(url) => setPreviewAmpliada({
@@ -109,7 +109,7 @@ function CurriculoConteudo() {
                                     Formato A4
                                 </span>
                                 <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
-                                    Prévia ampliável
+                                    Visualização ampliável
                                 </span>
                             </div>
 
