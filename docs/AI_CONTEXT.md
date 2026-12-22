@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0ecf0963d30bf0b0f514f61a5acac638c62645b6`
-- **Data do commit analisado:** 2026-12-22T17:06:12-03:00
-- **Mensagem do commit:** docs(curriculo): registrar experiência responsiva mobile
+- **Commit de código analisado:** `d97b9de98ba4487ebc7e2c36df25e563819f2b80`
+- **Data do commit analisado:** 2026-12-22T17:06:19-03:00
+- **Mensagem do commit:** docs(ai-context): registrar apresentacoes responsivas do curriculo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d97b9de` | 2026-12-22 | docs(ai-context): registrar apresentacoes responsivas do curriculo |
 | `0ecf096` | 2026-12-22 | docs(curriculo): registrar experiência responsiva mobile |
 | `121b90a` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `6af015f` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `1b52e47` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `67c72a4` | 2026-12-22 | style(curriculo): adicionar estilos da lista mobile |
 | `3226bc0` | 2026-12-22 | feat(curriculo): criar lista mobile de documentos |
-| `bbc3f48` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
