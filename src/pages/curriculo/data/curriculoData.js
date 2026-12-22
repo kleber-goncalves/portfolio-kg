@@ -168,8 +168,8 @@ export const projetosPraticos = [
     },
 ];
 
-// Preencha somente "url" quando o arquivo estiver disponível em public/documentos/.
+// O PDF original entra em "url" quando estiver publicado em public/documentos/.
 export const curriculoPdf = {
-    url: "/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf",
+    url: "",
     nomeArquivo: "Curriculo-Kleber-Goncalves.pdf",
 };

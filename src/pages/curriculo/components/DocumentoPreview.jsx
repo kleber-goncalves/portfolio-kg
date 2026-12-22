@@ -9,6 +9,10 @@ function DocumentoPreview({
     previewClassName = "",
     mostrarQuandoIndisponivel = false,
     onExpand,
+    aspectRatio = "1.414 / 1",
+    legendaPersonalizada = "",
+    loading = "lazy",
+    fetchPriority = "auto",
 }) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
@@ -27,13 +31,14 @@ function DocumentoPreview({
         >
             <div
                 className={"relative flex w-full items-center justify-center overflow-hidden bg-white " + previewClassName}
-                style={{ aspectRatio: "1.414 / 1" }}
+                style={{ aspectRatio }}
             >
                 {mostrarImagem ? (
                     <img
                         src={previewUrl}
                         alt={"Prévia do documento: " + titulo}
-                        loading="lazy"
+                        loading={loading}
+                        fetchPriority={fetchPriority}
                         decoding="async"
                         className="h-full w-full object-contain"
                         onError={() => setUrlComErro(previewUrl)}
@@ -69,7 +74,7 @@ function DocumentoPreview({
                 )}
             </div>
             <figcaption className="px-3 py-2 text-[11px] text-steel">
-                {legenda}
+                {legendaPersonalizada || legenda}
             </figcaption>
         </figure>
     );

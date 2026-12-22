@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `998532872604b00cd1974ddc8259eb48b2583eb4`
-- **Data do commit analisado:** 2026-12-22T17:25:18-03:00
-- **Mensagem do commit:** style(curriculo): ampliar preview mobile e modal em tela cheia
+- **Commit de código analisado:** `590c575fe5242e796f967714320489157c5c9b79`
+- **Data do commit analisado:** 2026-12-22T18:04:59-03:00
+- **Mensagem do commit:** copy(curriculo): esclarecer caráter ilustrativo da imagem
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `9985328` | 2026-12-22 | style(curriculo): ampliar preview mobile e modal em tela cheia |
-| `7c7f1ae` | 2026-12-22 | feat(curriculo): adicionar visualizador ampliado de documentos |
-| `f928606` | 2026-12-22 | feat(curriculo): permitir ampliar a previsualizacao do documento |
-| `9fbd389` | 2026-12-22 | style(curriculo): usar miniaturas horizontais maiores |
-| `276ae25` | 2026-12-22 | style(curriculo): ampliar miniaturas de documentos no mobile |
-| `276e6f8` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `216afd5` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `d97b9de` | 2026-12-22 | docs(ai-context): registrar apresentacoes responsivas do curriculo |
+| `590c575` | 2026-12-22 | copy(curriculo): esclarecer caráter ilustrativo da imagem |
+| `dff93c7` | 2026-12-22 | copy(curriculo): identificar prévia ilustrativa |
+| `f83b6bc` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `7cde65b` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `fdf2f71` | 2026-12-22 | docs(curriculo): documentar card e preview A4 |
+| `f9b7570` | 2026-12-22 | feat(curriculo): configurar prévia A4 do currículo |
+| `54bbbc9` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `af2ff3f` | 2026-12-22 | feat(curriculo): adicionar preview visual A4 do currículo |
 
 <!-- END AUTO-GENERATED SECTION -->

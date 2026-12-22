@@ -57,40 +57,69 @@ function CurriculoConteudo() {
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
             <section aria-labelledby="curriculo-pdf-title">
-                <article className="flex flex-col gap-4 rounded-xl border border-champagne/30 bg-carbon p-4 b-md:p-6">
-                    <DocumentoPreview
-                        arquivo={curriculoPdf}
-                        titulo="Currículo profissional"
-                        className="max-w-2xl"
+                <article className="relative overflow-hidden rounded-2xl border border-champagne/30 bg-carbon p-4 shadow-[0_18px_55px_rgba(0,0,0,0.2)] b-md:p-6">
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full bg-champagne/5 blur-3xl"
                     />
 
-                    <div className="flex flex-col gap-4 b-md:flex-row b-md:items-center b-md:justify-between b-md:gap-6">
-                        <div className="flex min-w-0 items-start gap-4">
-                            <span
-                                aria-hidden="true"
-                                className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-champagne/40 bg-champagne/10 font-space text-sm font-bold text-champagne"
-                            >
-                                PDF
-                            </span>
-                            <div className="min-w-0">
-                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                                    Documento principal
-                                </p>
-                                <h2 id="curriculo-pdf-title" className="mt-1 font-space text-lg font-semibold text-ivory b-md:text-xl">
-                                    Currículo profissional
-                                </h2>
-                                <p className="mt-1 max-w-2xl text-sm leading-6 text-steel">
-                                    Arquivo completo para consulta e compartilhamento. Os certificados e comprovantes estão organizados nas pastas abaixo.
-                                </p>
-                            </div>
+                    <div className="relative grid grid-cols-[clamp(6rem,26vw,8rem)_minmax(0,1fr)] items-center gap-4 b-md:grid-cols-[clamp(11rem,17vw,13rem)_minmax(0,1fr)] b-md:gap-8">
+                        <div className="flex min-w-0 justify-center">
+                            <DocumentoPreview
+                                arquivo={curriculoPdf}
+                                titulo="Currículo profissional — primeira página"
+                                className="w-full"
+                                previewClassName="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
+                                aspectRatio="210 / 297"
+                                legendaPersonalizada="Visão ilustrativa da primeira página · documento completo com 2 páginas"
+                                loading="eager"
+                                fetchPriority="high"
+                                onExpand={(url) => setPreviewAmpliada({
+                                    url,
+                                    titulo: "Currículo profissional — primeira página",
+                                })}
+                            />
                         </div>
 
-                        <div className="b-md:min-w-[17rem]">
-                            <DocumentoPdfAcoes
-                                arquivo={curriculoPdf}
-                                titulo="Currículo profissional"
-                                mostrarMensagemQuandoIndisponivel
-                            />
+                        <div className="flex min-w-0 flex-col items-start gap-3 b-md:gap-4">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-flex items-center rounded-full border border-champagne/40 bg-champagne/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                                    Documento principal
+                                </span>
+                                <span className="inline-flex items-center rounded-full border border-graphite px-2.5 py-1 text-[10px] font-medium text-steel">
+                                    PDF · 2 páginas
+                                </span>
+                            </div>
+
+                            <div className="min-w-0">
+                                <h2 id="curriculo-pdf-title" className="font-space text-base font-semibold leading-tight text-ivory b-md:text-2xl">
+                                    Currículo profissional
+                                </h2>
+                                <p className="mt-1 text-xs font-medium text-champagne/90 b-md:mt-2 b-md:text-sm">
+                                    Desenvolvedor Web Full Stack | Júnior
+                                </p>
+                            </div>
+
+                            <p className="max-w-2xl text-xs leading-5 text-steel b-md:text-sm b-md:leading-6">
+                                Formação, competências técnicas, projetos e trajetória profissional organizados em um documento pronto para consulta e compartilhamento.
+                            </p>
+
+                            <div className="flex flex-wrap gap-2">
+                                <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
+                                    Formato A4
+                                </span>
+                                <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
+                                    Visualização ampliável
+                                </span>
+                            </div>
+
+                            <div className="w-full border-t border-white/10 pt-3 b-md:pt-4">
+                                <DocumentoPdfAcoes
+                                    arquivo={curriculoPdf}
+                                    titulo="Currículo profissional"
+                                    mostrarMensagemQuandoIndisponivel
+                                />
+                            </div>
                         </div>
                     </div>
                 </article>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842" role="img" aria-labelledby="title desc">
+<title id="title">Representação visual da primeira página do currículo de Kleber Gonçalves</title>
+<desc id="desc">Representação em formato A4 da primeira página do currículo, com perfil profissional, competências técnicas e projetos selecionados.</desc>
+<rect width="595" height="842" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+  <rect x="44" y="32" width="507" height="76" fill="#151515"/>
+  <text x="56" y="62" fill="#ffffff" font-size="21" font-weight="700">KLEBER GONÇALVES</text>
+  <text x="56" y="83" fill="#C08A61" font-size="10.5" font-weight="700" letter-spacing=".5">DESENVOLVEDOR WEB FULL STACK | JÚNIOR</text>
+  <text x="56" y="98" fill="#d7d2cc" font-size="8.2">Interfaces web, aplicações responsivas e integração de APIs</text>
+  <text x="45" y="126" fill="#85817c" font-size="8">Santa Maria do Suaçuí - MG</text>
+  <text x="185" y="126" fill="#85817c" font-size="8">|</text>
+  <text x="199" y="126" fill="#A87852" font-size="8">Portfólio</text>
+  <text x="242" y="126" fill="#85817c" font-size="8">|</text>
+  <text x="256" y="126" fill="#A87852" font-size="8">GitHub</text>
+  <text x="294" y="126" fill="#85817c" font-size="8">|</text>
+  <text x="308" y="126" fill="#A87852" font-size="8">LinkedIn</text>
+  <text x="359" y="126" fill="#85817c" font-size="8">|</text>
+  <text x="373" y="126" fill="#A87852" font-size="8">Contato</text>
+
+  <text x="45" y="157" fill="#171717" font-size="12" font-weight="700">PERFIL PROFISSIONAL</text>
+  <rect x="45" y="164" width="505" height="1.8" fill="#A87852"/>
+  <g fill="#303030" font-size="8.6">
+    <text x="45" y="183">Desenvolvedor web com experiência prática em projetos autorais, acadêmicos e colaborativos,</text>
+    <text x="45" y="195">construindo interfaces responsivas, aplicações React e integrações com APIs. Atua principalmente</text>
+    <text x="45" y="207">com JavaScript, React, HTML, CSS e Vite, complementando a formação com Node.js, Express,</text>
+    <text x="45" y="219">bancos de dados e fundamentos de segurança de aplicações. Busca oportunidade júnior ou estágio.</text>
+  </g>
+
+  <text x="45" y="247" fill="#171717" font-size="12" font-weight="700">COMPETÊNCIAS TÉCNICAS</text>
+  <rect x="45" y="254" width="505" height="1.8" fill="#A87852"/>
+  <g font-size="8.2">
+    <rect x="45" y="265" width="92" height="27" fill="#f2efec"/>
+    <rect x="45" y="292" width="92" height="27" fill="#f2efec"/>
+    <rect x="45" y="319" width="92" height="27" fill="#f2efec"/>
+    <rect x="45" y="346" width="92" height="27" fill="#f2efec"/>
+    <rect x="45" y="373" width="92" height="27" fill="#f2efec"/>
+    <g fill="#A87852" font-weight="700">
+      <text x="52" y="282">Front-end</text>
+      <text x="52" y="309">Back-end e APIs</text>
+      <text x="52" y="336">Dados</text>
+      <text x="52" y="363">Qualidade</text>
+      <text x="52" y="390">Práticas</text>
+    </g>
+    <g fill="#303030">
+      <text x="145" y="282">JavaScript, React, HTML5, CSS3, Tailwind CSS, Vite e interfaces responsivas.</text>
+      <text x="145" y="309">Node.js, Express.js, APIs REST e integração entre serviços.</text>
+      <text x="145" y="336">SQL, PostgreSQL, SQLite, Google Apps Script, Sheets e Drive.</text>
+      <text x="145" y="363">Git/GitHub, Postman, Vercel, Actions, Vitest, Playwright, Lighthouse e Axe.</text>
+      <text x="145" y="390">Code splitting, SEO técnico, acessibilidade e fundamentos de segurança.</text>
+    </g>
+    <g stroke="#e5e0da" stroke-width=".7">
+      <path d="M45 292H550 M45 319H550 M45 346H550 M45 373H550 M45 400H550"/>
+    </g>
+  </g>
+
+  <text x="45" y="428" fill="#171717" font-size="12" font-weight="700">EXPERIÊNCIA APLICADA E PROJETOS SELECIONADOS</text>
+  <rect x="45" y="435" width="505" height="1.8" fill="#A87852"/>
+
+  <text x="45" y="457" fill="#202020" font-size="9.3" font-weight="700">MVP Salve Vet</text>
+  <text x="131" y="457" fill="#A87852" font-size="8.5" font-weight="700">| Tech Lead / colaborador de desenvolvimento · fev-abr 2025</text>
+  <g fill="#333333" font-size="8">
+    <text x="45" y="472">Projeto de desenvolvimento de plataforma para serviços veterinários, em parceria com a Salve Vet.</text>
+    <text x="55" y="484">• Liderança de equipe com 5 desenvolvedores, organização de entregas com Scrum e Double Diamond.</text>
+    <text x="55" y="496">• Stack: Next.js, Chakra UI, NestJS, TypeORM, PostgreSQL e Firebase Authentication.</text>
+  </g>
+
+  <text x="45" y="523" fill="#202020" font-size="9.3" font-weight="700">KLEBER DEV - Portfólio pessoal</text>
+  <text x="225" y="523" fill="#A87852" font-size="8.5" font-weight="700">| Projeto autoral · em evolução</text>
+  <g fill="#333333" font-size="8">
+    <text x="45" y="538">Aplicação multipágina com projetos, competências e trajetória profissional; laboratório de arquitetura.</text>
+    <text x="55" y="550">• React 19, JavaScript/JSX, Vite 8, Tailwind CSS 4 e carregamento sob demanda por rota.</text>
+    <text x="55" y="562">• GSAP/ScrollTrigger, SEO, acessibilidade, performance e testes automatizados.</text>
+  </g>
+
+  <text x="45" y="589" fill="#202020" font-size="9.3" font-weight="700">Hauy Conecta</text>
+  <text x="131" y="589" fill="#A87852" font-size="8.5" font-weight="700">| Projeto educacional · 2026</text>
+  <g fill="#333333" font-size="8">
+    <text x="45" y="604">Central de ajuda digital para organizar tutoriais e apoiar a autonomia tecnológica da comunidade escolar.</text>
+    <text x="55" y="616">• React 19, Vite 8, PWA com Service Worker e recursos offline.</text>
+    <text x="55" y="628">• Busca, categorias, FAQ, acessibilidade, pré-renderização e cuidados com SEO.</text>
+  </g>
+
+  <text x="45" y="811" fill="#99948e" font-size="7.2">KLEBER GONÇALVES  •  DESENVOLVIMENTO WEB FULL STACK</text>
+  <text x="538" y="811" fill="#303030" font-size="8" text-anchor="end">1</text>
+</g>
+</svg>

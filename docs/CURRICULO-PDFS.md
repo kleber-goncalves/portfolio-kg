@@ -7,7 +7,7 @@ A página /curriculo organiza a formação e os comprovantes em quatro pastas in
 - **Projetos práticos:** comprovante do projeto Salve Vet.
 - **Formação complementar:** dois cursos adicionais.
 
-O currículo profissional em PDF fica em um bloco separado no início da página.
+O currículo profissional fica em um card de destaque no início da página. O card combina uma prévia vertical A4 da primeira página, metadados do documento e os controles para abrir/baixar o PDF quando a URL original estiver configurada.
 
 ## Como a interface funciona
 
@@ -28,14 +28,14 @@ A animação usa transforms CSS, sem canvas procedural, geração de arte por re
 
 ## Onde colocar os arquivos
 
-Mantenha os PDFs originais dentro de public/documentos/ e, quando existir, coloque a imagem de prévia em uma pasta preview:
+Mantenha os PDFs originais dentro de public/documentos/ e as respectivas prévias em uma pasta preview:
 
     public/
     └── documentos/
         ├── curriculo/
         │   ├── Curriculo-Kleber-Goncalves.pdf
         │   └── preview/
-        │       └── Curriculo-Kleber-Goncalves.webp
+        │       └── Curriculo-Kleber-Goncalves.svg
         ├── certificados/
         │   ├── frontend/
         │   │   ├── Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf
@@ -57,6 +57,18 @@ Os caminhos públicos correspondentes são:
 
 **Importante:** o caminho usado no código começa por /documentos/, nunca por /public/documentos/. A pasta public é removida da URL pública pelo Vite.
 
+## Prévia do currículo principal
+
+O card do currículo utiliza o mesmo componente DocumentoPreview usado pelos certificados, mas configura a proporção vertical A4 (210:297). O componente continua usando proporção horizontal como padrão; assim, as miniaturas dos certificados não são alteradas.
+
+- **Imagem:** `/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.svg`.
+- **Conteúdo:** representação vetorial da primeira página do currículo, dimensionada para a miniatura e para a modal ampliada.
+- **Legenda:** informa que é a primeira página e que o documento completo contém duas páginas.
+- **Ampliação:** o botão da miniatura reutiliza a modal de prévia ampliada já existente, sem criar outro visualizador.
+- **Ações:** Abrir PDF e Baixar PDF continuam dependendo de `curriculoPdf.url`; enquanto o caminho original estiver vazio, o componente informa que o PDF ainda não está publicado.
+
+A imagem de prévia não substitui o PDF original. Depois de publicar o PDF em `public/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`, configure `url` no objeto `curriculoPdf`. Não preencha esse campo com o caminho da imagem.
+
 ## Como configurar cada documento
 
 Abra src/pages/curriculo/data/curriculoData.js. Cada item usa um objeto arquivo:
@@ -68,7 +80,7 @@ Abra src/pages/curriculo/data/curriculoData.js. Cada item usa um objeto arquivo:
     }
 
 - **url:** caminho público do PDF original, usado para abrir e baixar.
-- **previewUrl:** caminho público da imagem de prévia (WebP ou PNG). Enquanto a imagem não existir, deixe vazio; a folha mostrará um placeholder.
+- **previewUrl:** caminho público da imagem de prévia (SVG, WebP ou PNG). Enquanto a imagem não existir, deixe vazio; a folha mostrará um placeholder.
 - **nomeArquivo:** nome sugerido para o download.
 
 O currículo principal fica no objeto curriculoPdf. O certificado geral de Front-end fica em formacaoFrontEnd.arquivo. Os seis documentos específicos ficam em formacaoFrontEnd.modulos. Os demais certificados, cursos e comprovantes ficam nas coleções formacaoBackEnd, cursosComplementares e projetosPraticos.
@@ -79,7 +91,7 @@ A transformação dos documentos em folhas é feita por src/pages/curriculo/util
 
 1. Renderize a primeira página do PDF sem redesenhar seu conteúdo.
 2. Exporte como WebP quando possível, preservando a proporção e sem cortar bordas ou informações. PNG também é aceito.
-3. Para documentos horizontais, use aproximadamente 1400–1600 px de largura; reduza mais se a leitura continuar nítida.
+3. Para documentos horizontais, use aproximadamente 1400–1600 px de largura; para documentos A4 verticais, preserve a proporção 210:297 e ajuste a resolução ao tamanho esperado da modal.
 4. Mantenha fundo branco e qualidade suficiente para que nomes, datas e selos não fiquem borrados.
 5. Salve a imagem na pasta preview e configure previewUrl no objeto correspondente.
 6. Confirme que o PDF original e a imagem mostram o mesmo documento.
