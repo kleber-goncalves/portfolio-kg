@@ -63,29 +63,29 @@ function GlassFolderCards({
                                                 >
                                                     <span className="glass-folder-card__file-visual">
                                                         {file.previewUrl ? (
-                                                        <img
-                                                            className="glass-folder-card__file-preview"
-                                                            src={file.previewUrl}
-                                                            alt=""
-                                                            loading="lazy"
-                                                            decoding="async"
-                                                            draggable={false}
-                                                        />
-                                                    ) : (
-                                                        <span className="glass-folder-card__file-placeholder">
-                                                            <FileText size={34} strokeWidth={1.4} aria-hidden="true" />
-                                                            <span>Prévia não adicionada</span>
-                                                            <span className="glass-folder-card__file-placeholder-title">
-                                                                {file.name}
+                                                            <img
+                                                                className="glass-folder-card__file-preview"
+                                                                src={file.previewUrl}
+                                                                alt=""
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                draggable={false}
+                                                            />
+                                                        ) : (
+                                                            <span className="glass-folder-card__file-placeholder">
+                                                                <FileText size={34} strokeWidth={1.4} aria-hidden="true" />
+                                                                <span>Prévia não adicionada</span>
+                                                                <span className="glass-folder-card__file-placeholder-title">
+                                                                    {file.name}
+                                                                </span>
                                                             </span>
-                                                        </span>
-                                                    )}
-
-                                                    <span className="glass-folder-card__file-label">
-                                                        <span className="glass-folder-card__file-name">{file.name}</span>
-                                                        {file.meta && (
-                                                            <span className="glass-folder-card__file-meta">{file.meta}</span>
                                                         )}
+
+                                                        <span className="glass-folder-card__file-label">
+                                                            <span className="glass-folder-card__file-name">{file.name}</span>
+                                                            {file.meta && (
+                                                                <span className="glass-folder-card__file-meta">{file.meta}</span>
+                                                            )}
                                                         </span>
                                                     </span>
                                                 </button>
