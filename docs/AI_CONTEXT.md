@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `6fb047e44ae8edb8b050f1f447214c59a347d7d6`
-- **Data do commit analisado:** 2026-12-22T17:05:30-03:00
-- **Mensagem do commit:** feat(curriculo): carregar apresentação mobile por viewport
+- **Commit de código analisado:** `0ecf0963d30bf0b0f514f61a5acac638c62645b6`
+- **Data do commit analisado:** 2026-12-22T17:06:12-03:00
+- **Mensagem do commit:** docs(curriculo): registrar experiência responsiva mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0ecf096` | 2026-12-22 | docs(curriculo): registrar experiência responsiva mobile |
+| `121b90a` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
+| `6af015f` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `6fb047e` | 2026-12-22 | feat(curriculo): carregar apresentação mobile por viewport |
 | `1b52e47` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `67c72a4` | 2026-12-22 | style(curriculo): adicionar estilos da lista mobile |
 | `3226bc0` | 2026-12-22 | feat(curriculo): criar lista mobile de documentos |
 | `bbc3f48` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `7dba318` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `048de20` | 2026-12-22 | docs(curriculo): documentar layout responsivo da modal |
-| `428d983` | 2026-12-22 | style(dialog): compactar modal de currículo por viewport |
 
 <!-- END AUTO-GENERATED SECTION -->
