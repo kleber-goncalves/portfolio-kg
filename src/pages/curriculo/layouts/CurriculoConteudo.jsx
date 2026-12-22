@@ -93,20 +93,27 @@ function CurriculoConteudo() {
                 className="curriculo-documento-dialog"
             >
                 {documentoSelecionado && (
-                    <div className="flex flex-col gap-5 p-4 sm:gap-6 sm:p-7">
+                    <div className="curriculo-documento-dialog__layout">
                         <DocumentoPreview
                             arquivo={documentoSelecionado.arquivo}
                             titulo={documentoSelecionado.titulo}
-                            className="mx-auto w-full max-w-3xl"
+                            className="curriculo-documento-dialog__preview"
+                            previewClassName="curriculo-documento-dialog__preview-frame"
                             mostrarQuandoIndisponivel
                         />
 
-                        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-                            <div>
+                        <section
+                            className="curriculo-documento-dialog__details"
+                            aria-labelledby="curriculo-documento-titulo"
+                        >
+                            <div className="curriculo-documento-dialog__heading">
                                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
                                     Documento selecionado
                                 </p>
-                                <h2 className="mt-2 font-space text-xl font-semibold leading-snug text-ivory sm:text-2xl">
+                                <h2
+                                    id="curriculo-documento-titulo"
+                                    className="mt-2 font-space text-xl font-semibold leading-snug text-ivory sm:text-2xl"
+                                >
                                     {documentoSelecionado.titulo}
                                 </h2>
                                 <p className="mt-2 text-sm leading-6 text-steel">
@@ -117,32 +124,36 @@ function CurriculoConteudo() {
                             </div>
 
                             {documentoSelecionado.descricao && (
-                                <p className="text-sm leading-7 text-steel">
+                                <p className="curriculo-documento-dialog__description text-sm leading-6 text-steel">
                                     {documentoSelecionado.descricao}
                                 </p>
                             )}
 
-                            {documentoSelecionado.observacao && (
-                                <p className="rounded-lg border border-graphite bg-obsidian/60 p-3 text-sm leading-6 text-steel">
-                                    {documentoSelecionado.observacao}
-                                </p>
+                            {(documentoSelecionado.observacao || documentoSelecionado.codigoValidacao) && (
+                                <div className="curriculo-documento-dialog__metadata">
+                                    {documentoSelecionado.observacao && (
+                                        <p className="rounded-lg border border-graphite bg-obsidian/60 p-3 text-sm leading-6 text-steel">
+                                            {documentoSelecionado.observacao}
+                                        </p>
+                                    )}
+
+                                    {documentoSelecionado.codigoValidacao && (
+                                        <p className="break-all text-xs leading-5 text-steel">
+                                            <span className="text-ivory/80">Código de validação: </span>
+                                            <code>{documentoSelecionado.codigoValidacao}</code>
+                                        </p>
+                                    )}
+                                </div>
                             )}
 
-                            {documentoSelecionado.codigoValidacao && (
-                                <p className="break-all text-xs leading-5 text-steel">
-                                    <span className="text-ivory/80">Código de validação: </span>
-                                    <code>{documentoSelecionado.codigoValidacao}</code>
-                                </p>
-                            )}
-
-                            <div className="border-t border-graphite pt-4">
+                            <div className="curriculo-documento-dialog__actions">
                                 <DocumentoPdfAcoes
                                     arquivo={documentoSelecionado.arquivo}
                                     titulo={documentoSelecionado.titulo}
                                     mostrarMensagemQuandoIndisponivel
                                 />
                             </div>
-                        </div>
+                        </section>
                     </div>
                 )}
             </Dialog>
