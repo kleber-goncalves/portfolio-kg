@@ -11,7 +11,7 @@ O currículo profissional em PDF fica em um bloco separado no início da página
 
 ## Como a interface funciona
 
-1. A pasta fechada mostra a categoria, a quantidade de documentos e o status.
+1. A pasta fechada usa um acabamento sólido em tons de caramelo e marrom, com aba superior destacada, bordas arredondadas, relevo e sombra suave. A categoria, a quantidade de documentos e o status permanecem na face frontal.
 2. Em dispositivos com mouse, passar o ponteiro sobre a pasta antecipa a abertura e revela parcialmente as folhas; essa prévia não libera a seleção dos documentos.
 3. Ao clicar na pasta (ou tocar nela em dispositivos móveis), a abertura se completa e as folhas sobem em leque da região central para a direita, seguindo a ordem da lista. A rotação também progride no sentido horário.
 4. A ordem das folhas é preservada em todas as interações: o primeiro documento permanece na frente e os seguintes ficam atrás, conforme a ordem da lista. O hover não altera o z-index nem a posição de profundidade de um documento.
