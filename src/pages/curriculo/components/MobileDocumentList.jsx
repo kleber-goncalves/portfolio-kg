@@ -94,8 +94,8 @@ function MobileDocumentList({ folders = [], onFileSelect }) {
                                                         <img
                                                             src={file.previewUrl}
                                                             alt=""
-                                                            width="44"
-                                                            height="56"
+                                                            width="120"
+                                                            height="85"
                                                             loading="lazy"
                                                             decoding="async"
                                                             draggable={false}
