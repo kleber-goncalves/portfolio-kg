@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `83db06113017cbb36258dd302ab503c9a9f23348`
-- **Data do commit analisado:** 2026-12-21T18:20:23-03:00
-- **Mensagem do commit:** docs(curriculo): registrar abertura das folhas para a direita
+- **Commit de código analisado:** `071e5e96b895d090c059fe1abd49591c3c643b58`
+- **Data do commit analisado:** 2026-12-22T14:05:27-03:00
+- **Mensagem do commit:** style(curriculo): ajustar posicionamento dos arquivos nas cartas de pasta
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,13 +619,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `071e5e9` | 2026-12-22 | style(curriculo): ajustar posicionamento dos arquivos nas cartas de pasta |
+| `f08c8fe` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
+| `3cffa23` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `83db061` | 2026-12-21 | docs(curriculo): registrar abertura das folhas para a direita |
 | `aebee52` | 2026-12-21 | feat(curriculo): direcionar abertura das folhas para a direita |
 | `3f184cc` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `96c3ce0` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `1b6e43c` | 2026-12-21 | docs(curriculo): registrar elevacao individual no hover |
-| `d0ba39a` | 2026-12-21 | feat(curriculo): elevar folha ao passar o mouse |
-| `c928081` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `47439cb` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
