@@ -1,11 +1,39 @@
-import { useState } from "react";
+import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import Dialog from "../../../components/ui/dialog";
-import GlassFolderCards from "../../../components/ui/glass-folder-cards";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
 import { curriculoPdf } from "../data/curriculoData";
 import { secoesCurriculo } from "../data/curriculoSecoes";
 import { prepararPastasCurriculo } from "../utils/prepararPastasCurriculo";
+
+const GlassFolderCards = lazy(() => import("../../../components/ui/glass-folder-cards"));
+const MobileDocumentList = lazy(() => import("../components/MobileDocumentList"));
+const MOBILE_DOCUMENTS_QUERY = "(max-width: 720px)";
+
+function getMobileMediaQuery() {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+        return null;
+    }
+
+    return window.matchMedia(MOBILE_DOCUMENTS_QUERY);
+}
+
+function subscribeToMobileViewport(callback) {
+    const mediaQuery = getMobileMediaQuery();
+
+    if (!mediaQuery) return () => {};
+
+    mediaQuery.addEventListener("change", callback);
+    return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getMobileViewportSnapshot() {
+    return getMobileMediaQuery()?.matches ?? false;
+}
+
+function getServerMobileViewportSnapshot() {
+    return false;
+}
 
 const pastasCurriculo = prepararPastasCurriculo(secoesCurriculo);
 
@@ -19,6 +47,11 @@ function formatarData(data) {
 function CurriculoConteudo() {
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
+    const isMobileViewport = useSyncExternalStore(
+        subscribeToMobileViewport,
+        getMobileViewportSnapshot,
+        getServerMobileViewportSnapshot,
+    );
 
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
@@ -71,16 +104,41 @@ function CurriculoConteudo() {
                         Documentos por área
                     </h2>
                     <p className="mt-2 text-sm leading-7 text-steel">
-                        Abra uma pasta para revelar as folhas dos certificados. Clique em uma delas para consultar os detalhes e acessar o documento original.
+                        {isMobileViewport
+                            ? "Escolha uma categoria para ver os documentos. Toque em um item para consultar os detalhes e acessar o arquivo original."
+                            : "Passe o mouse ou abra uma pasta para revelar os certificados. Selecione uma folha para consultar os detalhes e acessar o documento original."}
                     </p>
                 </header>
 
-                <GlassFolderCards
-                    folders={pastasCurriculo}
-                    openFolderId={pastaAbertaId}
-                    onOpenFolderChange={setPastaAbertaId}
-                    onFileSelect={(file) => setDocumentoSelecionado(file.documento ?? file)}
-                />
+                {isMobileViewport ? (
+                    <Suspense
+                        fallback={
+                            <p className="text-sm text-steel" role="status">
+                                Carregando documentos...
+                            </p>
+                        }
+                    >
+                        <MobileDocumentList
+                            folders={pastasCurriculo}
+                            onFileSelect={(documento) => setDocumentoSelecionado(documento)}
+                        />
+                    </Suspense>
+                ) : (
+                    <Suspense
+                        fallback={
+                            <p className="text-sm text-steel" role="status">
+                                Carregando pastas...
+                            </p>
+                        }
+                    >
+                        <GlassFolderCards
+                            folders={pastasCurriculo}
+                            openFolderId={pastaAbertaId}
+                            onOpenFolderChange={setPastaAbertaId}
+                            onFileSelect={(file) => setDocumentoSelecionado(file.documento ?? file)}
+                        />
+                    </Suspense>
+                )}
             </section>
 
 
