@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `77c09106509561fe7efa9ba2f089c6406b039703`
-- **Data do commit analisado:** 2026-12-22T14:46:44-03:00
-- **Mensagem do commit:** style(curriculo): redesenhar pasta com acabamento de manila 3d
+- **Commit de código analisado:** `5aff5197dfdd53321815686b1c767f4b1159d1be`
+- **Data do commit analisado:** 2026-12-22T14:46:47-03:00
+- **Mensagem do commit:** docs(curriculo): registrar novo visual fisico das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `5aff519` | 2026-12-22 | docs(curriculo): registrar novo visual fisico das pastas |
 | `77c0910` | 2026-12-22 | style(curriculo): redesenhar pasta com acabamento de manila 3d |
 | `5bb8f65` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `1cebca9` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `18cdc4b` | 2026-12-22 | style(curriculo): organizar camada visual das folhas |
 | `51f946d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `2f187f1` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `f077793` | 2026-12-22 | refactor(curriculo): separar area de interacao da camada visual |
 
 <!-- END AUTO-GENERATED SECTION -->
