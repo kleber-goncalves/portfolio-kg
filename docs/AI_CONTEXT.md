@@ -495,9 +495,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `abf78b045b2224752d0fbb59846787f97ff5a3af`
-- **Data do commit analisado:** 2026-12-22T14:40:17-03:00
-- **Mensagem do commit:** fix(curriculo): estabilizar area de hover das folhas
+- **Commit de código analisado:** `f07779336a3847d5031169689a1018add2b487ce`
+- **Data do commit analisado:** 2026-12-22T14:40:20-03:00
+- **Mensagem do commit:** refactor(curriculo): separar area de interacao da camada visual
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -619,6 +619,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `f077793` | 2026-12-22 | refactor(curriculo): separar area de interacao da camada visual |
 | `abf78b0` | 2026-12-22 | fix(curriculo): estabilizar area de hover das folhas |
 | `45af594` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `0f40c5b` | 2026-12-22 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
@@ -626,6 +627,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `029109d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `071e5e9` | 2026-12-22 | style(curriculo): ajustar posicionamento dos arquivos nas cartas de pasta |
 | `f08c8fe` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
-| `3cffa23` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
