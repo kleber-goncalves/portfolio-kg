@@ -81,6 +81,10 @@
 }
 
 .glass-folder-card__file {
+    /*
+     * O botão mantém a área de interação estável durante o hover.
+     * Somente a camada visual interna se desloca.
+     */
     position: absolute;
     top: 27%;
     left: 50%;
@@ -88,15 +92,12 @@
     display: block;
     width: 80%;
     aspect-ratio: 1.414 / 1;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 12px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
     padding: 0;
-    color: #191919;
-    background: #f8f7f4;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 9px 20px rgba(0, 0, 0, 0.24);
+    color: inherit;
+    background: transparent;
     opacity: 1;
     pointer-events: none;
     cursor: pointer;
@@ -108,11 +109,30 @@
         )
         rotate(calc(var(--gf-slot) * 1.8deg));
     transform-origin: 50% 90%;
+    transition: transform 720ms cubic-bezier(0.2, 0.78, 0.24, 1);
+    transition-delay: calc(var(--gf-level) * 22ms);
+}
+
+.glass-folder-card__file-visual {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    color: #191919;
+    background: #f8f7f4;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 9px 20px rgba(0, 0, 0, 0.24);
+    transform: translate3d(0, 0, 0);
+    transform-origin: 50% 90%;
     transition:
         transform 720ms cubic-bezier(0.2, 0.78, 0.24, 1),
-        box-shadow 220ms ease,
-        opacity 260ms ease;
+        border-color 220ms ease,
+        box-shadow 220ms ease;
     transition-delay: calc(var(--gf-level) * 22ms);
+    pointer-events: none;
 }
 
 .glass-folder-card__file-preview {
@@ -343,14 +363,18 @@
             rgba(26, 23, 20, 0.34);
     }
 
-    .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__file {
+    .glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:hover .glass-folder-card__file-visual {
+        /*
+         * A prévia desloca apenas a arte; a área do botão permanece imóvel.
+         * Os valores representam a diferença em relação à posição de repouso.
+         */
         transform:
             translate3d(
-                calc(-60% + var(--gf-slot) * 23%),
-                calc(-16% - var(--gf-level) * 2.5%),
+                calc(-10% + var(--gf-slot) * 21%),
+                calc(-14% - var(--gf-level) * 1.7%),
                 0
             )
-            rotate(calc(var(--gf-slot) * 5deg));
+            rotate(calc(var(--gf-slot) * 3.2deg));
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.95),
             0 12px 24px rgba(0, 0, 0, 0.3);
@@ -370,14 +394,14 @@
         rgba(26, 23, 20, 0.34);
 }
 
-.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__file {
+.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__file-visual {
     transform:
         translate3d(
-            calc(-60% + var(--gf-slot) * 22%),
-            calc(-16% - var(--gf-level) * 2.5%),
+            calc(-10% + var(--gf-slot) * 21%),
+            calc(-14% - var(--gf-level) * 1.7%),
             0
         )
-        rotate(calc(var(--gf-slot) * 5deg));
+        rotate(calc(var(--gf-slot) * 3.2deg));
 }
 
 /* Abertura completa acionada pelo clique ou toque. */
@@ -402,24 +426,27 @@
             0
         )
         rotate(calc(var(--gf-slot) * 10deg));
+}
+
+.glass-folder-card[data-open="true"] .glass-folder-card__file-visual {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.95),
         0 16px 32px rgba(0, 0, 0, 0.34);
 }
 
-.glass-folder-card[data-open="true"] .glass-folder-card__file:hover,
-.glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible {
+.glass-folder-card[data-open="true"] .glass-folder-card__file:hover .glass-folder-card__file-visual,
+.glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible .glass-folder-card__file-visual {
     /*
-     * A folha sobe ao receber hover/foco, mas conserva o z-index.
-     * Assim, ela se destaca sem ultrapassar os documentos que estão à frente.
+     * Somente o visual sobe. O botão que recebe o ponteiro conserva
+     * a posição e o z-index durante toda a animação.
      */
     transform:
         translate3d(
-            calc(-70% + var(--gf-slot) * 57%),
-            calc(-75% - var(--gf-level) * 5.5%),
+            calc(-3% + var(--gf-slot) * 20%),
+            calc(-37% + var(--gf-level) * 3%),
             0
         )
-        rotate(calc(var(--gf-slot) * 9deg));
+        rotate(calc(var(--gf-slot) * -1deg));
     border-color: #d8c2aa;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -429,8 +456,8 @@
     outline-offset: 2px;
 }
 
-.glass-folder-card[data-open="true"] .glass-folder-card__file:hover .glass-folder-card__file-label,
-.glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible .glass-folder-card__file-label {
+.glass-folder-card[data-open="true"] .glass-folder-card__file:hover .glass-folder-card__file-visual .glass-folder-card__file-label,
+.glass-folder-card[data-open="true"] .glass-folder-card__file:focus-visible .glass-folder-card__file-visual .glass-folder-card__file-label {
     opacity: 1;
 }
 
