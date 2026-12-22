@@ -11,7 +11,7 @@ O currículo profissional em PDF fica em um bloco separado no início da página
 
 ## Como a interface funciona
 
-1. A pasta fechada usa um acabamento sólido em tons de caramelo e marrom, com aba superior destacada, bordas arredondadas, relevo e sombra suave. A categoria, a quantidade de documentos e o status permanecem na face frontal.
+1. A pasta fechada usa uma silhueta vetorial responsiva: a parte traseira integra uma aba elevada com subida diagonal e curvas, enquanto a face frontal tem um recorte superior curvo que desce em diagonal antes de seguir horizontalmente. As laterais e a base usam curvas próprias, e o contorno acompanha o mesmo caminho SVG. A paleta de caramelo e marrom, o relevo e as sombras existentes foram preservados. A categoria, a quantidade de documentos e o status permanecem na face frontal.
 2. Em dispositivos com mouse, passar o ponteiro sobre a pasta antecipa a abertura e revela parcialmente as folhas; essa prévia não libera a seleção dos documentos.
 3. Ao clicar na pasta (ou tocar nela em dispositivos móveis), a abertura se completa e as folhas sobem em leque da região central para a direita, seguindo a ordem da lista. A rotação também progride no sentido horário.
 4. A ordem das folhas é preservada em todas as interações: o primeiro documento permanece na frente e os seguintes ficam atrás, conforme a ordem da lista. O hover não altera o z-index nem a posição de profundidade de um documento.
@@ -22,7 +22,7 @@ O currículo profissional em PDF fica em um bloco separado no início da página
 9. No modal, **Abrir PDF** abre o original em outra aba e **Baixar PDF** baixa o arquivo. Quando o PDF ainda não tem URL configurada, a interface informa que ele está pendente e não cria links fictícios.
 10. Somente uma pasta fica aberta por vez. O modal é independente e pode ser fechado com o botão de fechar, clicando fora ou pressionando Escape.
 
-O componente reutilizável da pasta fica em src/components/ui/glass-folder-cards.jsx e seu CSS em src/components/ui/glass-folder-cards.css. O modal reutilizável, baseado no elemento nativo dialog e estilizado no padrão dos componentes de UI do projeto, fica em src/components/ui/dialog.jsx e src/components/ui/dialog.css. A implementação usa React JSX, Tailwind e lucide-react já presentes no projeto; não exige TypeScript, CLI do shadcn ou novas dependências.
+O componente reutilizável da pasta fica em src/components/ui/glass-folder-cards.jsx e seu CSS em src/components/ui/glass-folder-cards.css. A silhueta traseira e a face frontal são desenhadas com SVG Path responsivo; os gradientes usam identificadores únicos por instância, evitando colisões entre as pastas. O modal reutilizável, baseado no elemento nativo dialog e estilizado no padrão dos componentes de UI do projeto, fica em src/components/ui/dialog.jsx e src/components/ui/dialog.css. A implementação usa React JSX, Tailwind e lucide-react já presentes no projeto; não exige TypeScript, CLI do shadcn ou novas dependências.
 
 A animação usa transforms CSS, sem canvas procedural, geração de arte por requestAnimationFrame ou parallax por ponteiro. Todas as folhas são mantidas no componente; não há limite fixo de quatro arquivos.
 
