@@ -116,6 +116,19 @@ Não substitua o PDF pela imagem: o PDF é sempre a fonte original para consulta
 - **Acessibilidade:** a abertura da pasta e cada folha são botões reais, utilizáveis por teclado. O modal usa o elemento nativo dialog, que controla a camada modal, o foco e Escape; há também botão explícito de fechar.
 - **Movimento reduzido:** o hook `useReducedMotion` do Motion reduz a duração das animações para um valor praticamente instantâneo quando o sistema solicita `prefers-reduced-motion`; o CSS também desativa as transições decorativas.
 
+## Efeitos sonoros da interface
+
+A página reutiliza o motor global `uisfx` configurado em `src/utils/uiSfx.js`; os componentes solicitam os efeitos por `src/utils/uiSfxEvents.js`, sem criar instâncias adicionais do player.
+
+- **Pastas desktop:** `hover` na descoberta da capa; `open` ao abrir e `close` ao fechar.
+- **Categorias mobile:** `expand` ao expandir e `collapse` ao recolher. O hover automático não toca em ponteiros touch.
+- **Seleção de documento:** `open` ao abrir a modal de detalhes, tanto no desktop quanto no mobile.
+- **Ampliação de prévia:** `open` ao abrir a modal ampliada.
+- **Modais:** `close` ao fechar pelo botão, pelo Escape ou pelo backdrop. O fechamento é tratado pelo callback controlado da página para evitar eventos duplicados.
+- **Ações de PDF:** continuam usando `MagneticExternalLink`, que já fornece `press` e `hover`; não adicionar outro cue nesses botões.
+
+A preferência de áudio e o volume continuam sob controle do sistema global. O som respeita o desbloqueio por interação real e a opção de desativação. Não há efeitos por folha individual, evitando excesso de sons ao percorrer documentos.
+
 ## Antes de publicar
 
 1. Confirme que o PDF e a imagem correspondem ao mesmo certificado.
