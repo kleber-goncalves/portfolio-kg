@@ -2,9 +2,8 @@ import { useCallback, useLayoutEffect, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 import {
-    getSmoothScrollPosition,
     pauseSmoothScrollForModal,
-    restoreScrollPosition,
+    startSmoothScroll,
 } from "../../utils/lenisControl";
 import "./dialog.css";
 
@@ -59,16 +58,11 @@ function lockDocumentScroll() {
             window.innerWidth - documentElement.clientWidth
         );
 
-        // Captura antes de pausar o Lenis ou abrir o dialog nativo.
-        const scrollPosition = getSmoothScrollPosition();
-        const activeElement = document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null;
-
+        // Mesmo padrão do MenuMobile: salva o scroll nativo antes de
+        // pausar o Lenis e antes de abrir o dialog nativo.
         documentScrollSnapshot = {
-            scrollX: scrollPosition.x,
-            scrollY: scrollPosition.y,
-            activeElement,
+            scrollX: window.scrollX,
+            scrollY: window.scrollY,
             bodyStyles: Object.fromEntries(
                 BODY_LOCKED_PROPERTIES.map((property) => [
                     property,
@@ -76,8 +70,17 @@ function lockDocumentScroll() {
                 ])
             ),
             rootOverflow: readInlineStyle(documentElement.style, "overflow"),
+            rootScrollBehavior: readInlineStyle(
+                documentElement.style,
+                "scroll-behavior"
+            ),
             releaseSmoothScroll: pauseSmoothScrollForModal(),
         };
+
+        // Reproduz a sequência do MenuMobile: pausa o Lenis, bloqueia o
+        // elemento raiz e desativa scroll-behavior antes de fixar o body.
+        documentElement.style.setProperty("overflow", "hidden");
+        documentElement.style.setProperty("scroll-behavior", "auto");
 
         // Fixar o body também impede a rolagem de fundo em navegadores mobile
         // que não respeitam overflow:hidden de forma consistente.
@@ -97,7 +100,6 @@ function lockDocumentScroll() {
             );
         }
 
-        documentElement.style.setProperty("overflow", "hidden");
     }
 
     let released = false;
@@ -126,20 +128,20 @@ function lockDocumentScroll() {
             snapshot.rootOverflow
         );
 
-        // dialog.close() devolve o foco ao acionador; reforçamos esse foco
-        // sem permitir que o navegador reposicione a página automaticamente.
-        if (snapshot.activeElement?.isConnected) {
-            try {
-                snapshot.activeElement.focus({ preventScroll: true });
-            } catch {
-                snapshot.activeElement.focus();
-            }
-        }
+        // Igual ao MenuMobile: restaura o scroll nativo enquanto o
+        // scroll-behavior ainda está em auto, evitando uma animação até a posição.
+        window.scrollTo(snapshot.scrollX, snapshot.scrollY);
+
+        restoreInlineStyle(
+            document.documentElement.style,
+            "scroll-behavior",
+            snapshot.rootScrollBehavior
+        );
 
         const resumeLenis = snapshot.releaseSmoothScroll?.() ?? false;
-        restoreScrollPosition(snapshot.scrollX, snapshot.scrollY, {
-            resumeLenis,
-        });
+        if (resumeLenis) {
+            startSmoothScroll();
+        }
     };
 }
 
