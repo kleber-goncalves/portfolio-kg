@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FileText, FolderOpen } from "lucide-react";
+import { requestUiSound } from "../../utils/uiSfxEvents";
 import "./glass-folder-cards.css";
 
 const FOLDER_BACK_PATH = [
@@ -294,6 +295,7 @@ function GlassFolderCards({
                                     <motion.button
                                         type="button"
                                         className="glass-folder-card__face"
+                                        data-ui-sfx-hover
                                         initial={false}
                                         animate={{ rotateX: aberta ? -32 : previa ? -12 : 0 }}
                                         transition={transicaoPasta}
@@ -303,7 +305,10 @@ function GlassFolderCards({
                                         }}
                                         aria-expanded={aberta}
                                         aria-controls={painelId}
-                                        onClick={() => onOpenFolderChange?.(aberta ? null : folder.id)}
+                                        onClick={() => {
+                                            requestUiSound(aberta ? "close" : "open");
+                                            onOpenFolderChange?.(aberta ? null : folder.id);
+                                        }}
                                     >
                                     <svg
                                         className="glass-folder-card__face-shape"
