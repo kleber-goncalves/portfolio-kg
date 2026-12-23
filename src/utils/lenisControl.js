@@ -3,6 +3,35 @@ let modalScrollLockCount = 0;
 let shouldResumeLenisAfterModal = false;
 
 /**
+ * Observa o fim de uma rolagem nativa do viewport.
+ * O timeout serve como fallback para navegadores sem suporte a scrollend.
+ */
+function waitForNativeScrollEnd(onComplete, fallbackDelay) {
+    let completed = false;
+    let fallbackTimeoutId = null;
+
+    const finish = () => {
+        if (completed) return;
+
+        completed = true;
+        window.removeEventListener("scrollend", finish);
+        document.removeEventListener("scrollend", finish);
+
+        if (fallbackTimeoutId !== null) {
+            window.clearTimeout(fallbackTimeoutId);
+        }
+
+        onComplete();
+    };
+
+    window.addEventListener("scrollend", finish);
+    document.addEventListener("scrollend", finish);
+    fallbackTimeoutId = window.setTimeout(finish, fallbackDelay);
+
+    return finish;
+}
+
+/**
  * Pausa o Lenis enquanto um ou mais modais estiverem abertos.
  * O contador também cobre a inicialização tardia do Lenis durante um modal.
  */
