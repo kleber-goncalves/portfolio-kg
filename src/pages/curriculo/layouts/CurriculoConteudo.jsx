@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import Dialog from "../../../components/ui/dialog";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
@@ -12,7 +12,7 @@ const MobileDocumentList = lazy(() => import("../components/MobileDocumentList")
 const MOBILE_DOCUMENTS_QUERY = "(max-width: 720px)";
 
 function RouteReady({ onReady, children }) {
-    useLayoutEffect(() => {
+    useEffect(() => {
         onReady?.("/curriculo");
     }, [onReady]);
 
