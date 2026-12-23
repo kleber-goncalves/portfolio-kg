@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `ddd9f2bc495b98d83149e9d76d9b7c7485fa3ec1`
-- **Data do commit analisado:** 2026-12-23T19:17:05-03:00
-- **Mensagem do commit:** feat(curriculo): adicionar animações de entrada aos elementos
+- **Commit de código analisado:** `dbc0dd735c5184abcd5906b5b1cb184f50fedde6`
+- **Data do commit analisado:** 2026-12-23T19:23:29-03:00
+- **Mensagem do commit:** fix(curriculo): sinalizar prontidão após efeito de layout
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `dbc0dd7` | 2026-12-23 | fix(curriculo): sinalizar prontidão após efeito de layout |
+| `0a720ca` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
+| `80482f0` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `ddd9f2b` | 2026-12-23 | feat(curriculo): adicionar animações de entrada aos elementos |
 | `6fbf599` | 2026-12-23 | feat(curriculo): animar entrada das pastas de documentos |
 | `60a01b1` | 2026-12-23 | feat(curriculo): adicionar animações de entrada aos elementos |
 | `9e9ae96` | 2026-12-23 | feat(curriculo): adicionar animações de entrada aos elementos |
 | `91ba81d` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `39225cf` | 2026-12-23 | feat(transition): adicionar rota do currículo ao preloader |
-| `b183e79` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `2282306` | 2026-12-23 | fix(dialog): atualizar ref de abertura no layout effect |
 
 <!-- END AUTO-GENERATED SECTION -->
