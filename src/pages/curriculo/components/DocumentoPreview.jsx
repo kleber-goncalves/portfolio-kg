@@ -64,8 +64,9 @@ function DocumentoPreview({
                 {mostrarImagem && onExpand && (
                     <button
                         type="button"
-                        className="absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/75 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+                        className="cursor-pointer absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/75 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
                         aria-label={"Ampliar prévia de " + titulo}
+                        title={"Ampliar prévia de " + titulo}
                         aria-haspopup="dialog"
                         onClick={() => onExpand(previewUrl)}
                     >

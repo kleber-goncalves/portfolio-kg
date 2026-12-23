@@ -60,6 +60,7 @@ function Dialog({
                     type="button"
                     className="ui-dialog__close"
                     aria-label={closeLabel}
+                    title={closeLabel}
                     onClick={() => onOpenChange?.(false)}
                 >
                     <X size={19} strokeWidth={1.8} aria-hidden="true" />

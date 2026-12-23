@@ -1,3 +1,5 @@
+import { ArrowUpRight, Download } from "lucide-react";
+import MagneticExternalLink from "../../../components/MagneticExternalLink";
 import { getPdfFilename, getPdfUrl } from "../utils/pdfDocument";
 
 function DocumentoPdfAcoes({
@@ -23,32 +25,16 @@ function DocumentoPdfAcoes({
     return (
         <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-                <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Abrir ${titulo} em uma nova aba`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-champagne/50 px-4 py-2 text-sm font-medium text-champagne transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
-                >
-                    Abrir PDF
-                    <span aria-hidden="true">↗</span>
-                </a>
+                <MagneticExternalLink href={url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${titulo} em uma nova aba`} Icon={ArrowUpRight}>
+                    Abrir currículo em PDF
+                </MagneticExternalLink>
 
-                <a
-                    href={url}
-                    download={nomeArquivo}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-champagne px-4 py-2 text-sm font-semibold text-obsidian transition-colors hover:bg-champagne/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
-                >
-                    Baixar PDF
-                    <span aria-hidden="true">↓</span>
-                </a>
+                <MagneticExternalLink href={url} download={nomeArquivo} accent="black" textColor="black" hoverTextColor="white" className="bg-ivory px-5 py-3" borderColor="transparent" Icon={Download}>
+                    Baixar currículo em PDF
+                </MagneticExternalLink>
             </div>
 
-            {urlExterna && (
-                <p className="text-xs leading-5 text-steel">
-                    Em links externos, o download pode depender das permissões do servidor de origem.
-                </p>
-            )}
+            {urlExterna && <p className="text-xs leading-5 text-steel">Em links externos, o download pode depender das permissões do servidor de origem.</p>}
         </div>
     );
 }

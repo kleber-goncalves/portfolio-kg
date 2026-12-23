@@ -259,7 +259,7 @@ function CurriculoConteudo() {
                             fetchPriority="high"
                             draggable={false}
                         />
-                        <figcaption className="curriculo-documento-preview-dialog__caption">
+                        <figcaption className="block lg:hidden curriculo-documento-preview-dialog__caption">
                             {previewAmpliada.titulo}
                             <span> · Use o gesto de pinça para ampliar os detalhes.</span>
                         </figcaption>

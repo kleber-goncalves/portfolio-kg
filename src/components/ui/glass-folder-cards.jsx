@@ -295,7 +295,7 @@ function GlassFolderCards({
                                         type="button"
                                         className="glass-folder-card__face"
                                         initial={false}
-                                        animate={{ rotateX: aberta ? -25 : previa ? -12 : 0 }}
+                                        animate={{ rotateX: aberta ? -32 : previa ? -12 : 0 }}
                                         transition={transicaoPasta}
                                         style={{
                                             transformPerspective: 760,
