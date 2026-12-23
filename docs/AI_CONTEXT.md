@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `900506c1a7b83cd94a18342ea672d8726dbe9845`
-- **Data do commit analisado:** 2026-12-23T15:33:22-03:00
-- **Mensagem do commit:** fix(curriculo): manter a capa em camada visual frontal
+- **Commit de código analisado:** `0c19dfdf7e9dbdd271d7a72ea77c5415434129e2`
+- **Data do commit analisado:** 2026-12-23T15:33:42-03:00
+- **Mensagem do commit:** docs(curriculo): registrar hierarquia da capa e molas atuais
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0c19dfd` | 2026-12-23 | docs(curriculo): registrar hierarquia da capa e molas atuais |
+| `bf11837` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `900506c` | 2026-12-23 | fix(curriculo): manter a capa em camada visual frontal |
 | `2b1b2be` | 2026-12-23 | fix(curriculo): isolar camada frontal das pastas |
 | `11eb61f` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `7180f67` | 2026-12-23 | fix(curriculo): ajustar propriedades de animação para melhor desempenho |
 | `74d61d9` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `cfbd8d7` | 2026-12-23 | docs(curriculo): documentar animações spring das pastas |
-| `e59917b` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `a2c638f` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
