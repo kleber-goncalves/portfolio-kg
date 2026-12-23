@@ -185,6 +185,7 @@ function CurriculoConteudo() {
             </section>
 
             <Dialog
+                animation="spring"
                 open={Boolean(documentoSelecionado)}
                 onOpenChange={handleDocumentoDialogChange}
                 title={documentoSelecionado ? "Detalhes de " + documentoSelecionado.titulo : "Detalhes do documento"}
@@ -258,6 +259,7 @@ function CurriculoConteudo() {
             </Dialog>
 
             <Dialog
+                animation="spring"
                 open={Boolean(previewAmpliada)}
                 onOpenChange={handlePreviewDialogChange}
                 title={previewAmpliada ? "Prévia ampliada de " + previewAmpliada.titulo : "Prévia ampliada"}
