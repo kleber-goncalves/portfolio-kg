@@ -103,18 +103,48 @@ function GlassFolderCards({
                         <div
                             className="glass-folder-card__scene"
                             onPointerEnter={() => {
-                                if (desktopPointer && !aberta) setPreviewFolderId(folder.id);
-                            }}
-                            onPointerLeave={(event) => {
-                                if (!event.currentTarget.matches(":focus-within")) {
-                                    setPreviewFolderId((atual) => (atual === folder.id ? null : atual));
+                                if (!desktopPointer) return;
+
+                                // Registra o hover mesmo quando a pasta já está aberta.
+                                // Assim, ao clicar para fechar, ela volta à prévia e só fecha
+                                // completamente quando o ponteiro sair da cena.
+                                if (previewFolderId !== folder.id) {
+                                    setPreviewFolderId(folder.id);
+                                    if (!aberta) requestUiSound("expand");
                                 }
                             }}
-                            onFocusCapture={() => {
-                                if (!aberta) setPreviewFolderId(folder.id);
+                            onPointerLeave={(event) => {
+                                const possuiFocoDeTeclado = Boolean(
+                                    event.currentTarget.querySelector(":focus-visible")
+                                );
+
+                                // O foco de teclado mantém a prévia acessível.
+                                if (possuiFocoDeTeclado) return;
+
+                                // Uma pasta aberta por clique permanece aberta ao sair o mouse.
+                                // Já uma prévia fecha aqui e reproduz o cue correspondente.
+                                if (!aberta && previewFolderId === folder.id) {
+                                    requestUiSound("collapse");
+                                }
+
+                                setPreviewFolderId((atual) => (atual === folder.id ? null : atual));
+                            }}
+                            onFocusCapture={(event) => {
+                                if (!event.target.matches?.(":focus-visible")) return;
+                                if (previewFolderId === folder.id) return;
+
+                                setPreviewFolderId(folder.id);
+                                if (!aberta) requestUiSound("expand");
                             }}
                             onBlurCapture={(event) => {
-                                if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(":hover")) {
+                                const saiuDaCena = !event.currentTarget.contains(event.relatedTarget);
+                                const ponteiroNaCena = event.currentTarget.matches(":hover");
+
+                                if (saiuDaCena && !ponteiroNaCena) {
+                                    if (!aberta && previewFolderId === folder.id) {
+                                        requestUiSound("collapse");
+                                    }
+
                                     setPreviewFolderId((atual) => (atual === folder.id ? null : atual));
                                 }
                             }}
@@ -242,8 +272,6 @@ function GlassFolderCards({
                                     <motion.button
                                         type="button"
                                         className="glass-folder-card__face"
-                                        data-ui-sfx-hover="expand"
-                                        data-ui-sfx-hover-leave="collapse"
                                         initial={false}
                                         animate={{ rotateX: aberta ? -32 : previa ? -12 : 0 }}
                                         transition={transicaoPasta}
@@ -253,9 +281,34 @@ function GlassFolderCards({
                                         }}
                                         aria-expanded={aberta}
                                         aria-controls={painelId}
-                                        onClick={() => {
-                                            requestUiSound(aberta ? "collapse" : "expand");
-                                            onOpenFolderChange?.(aberta ? null : folder.id);
+                                        onClick={(event) => {
+                                            if (aberta) {
+                                                const cena = event.currentTarget.closest(".glass-folder-card__scene");
+                                                const ponteiroNaCena = cena?.matches(":hover");
+                                                const ativacaoPorTeclado = (
+                                                    event.detail === 0
+                                                    || event.currentTarget.matches(":focus-visible")
+                                                );
+
+                                                if (ponteiroNaCena || ativacaoPorTeclado) {
+                                                    // O fechamento pelo clique retorna somente à prévia.
+                                                    setPreviewFolderId(folder.id);
+                                                } else {
+                                                    // Sem hover/foco de teclado, o clique fecha por completo.
+                                                    requestUiSound("collapse");
+                                                    setPreviewFolderId((atual) => (
+                                                        atual === folder.id ? null : atual
+                                                    ));
+                                                }
+
+                                                onOpenFolderChange?.(null);
+                                                return;
+                                            }
+
+                                            // Abrir por clique também usa o cue de expansão,
+                                            // mesmo quando a prévia já foi aberta pelo hover.
+                                            requestUiSound("expand");
+                                            onOpenFolderChange?.(folder.id);
                                         }}
                                     >
                                         <svg className="glass-folder-card__face-shape" aria-hidden="true" viewBox="0 0 340 193" preserveAspectRatio="none" focusable="false">
