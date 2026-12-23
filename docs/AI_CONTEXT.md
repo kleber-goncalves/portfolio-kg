@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `39225cf6b12b8b05c13ece82d22f65f21a02d600`
-- **Data do commit analisado:** 2026-12-23T19:11:40-03:00
-- **Mensagem do commit:** feat(transition): adicionar rota do currículo ao preloader
+- **Commit de código analisado:** `9e9ae96ede62c4937c7f1159e249de1070f0d644`
+- **Data do commit analisado:** 2026-12-23T19:16:58-03:00
+- **Mensagem do commit:** feat(curriculo): adicionar animações de entrada aos elementos
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `9e9ae96` | 2026-12-23 | feat(curriculo): adicionar animações de entrada aos elementos |
+| `91ba81d` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `39225cf` | 2026-12-23 | feat(transition): adicionar rota do currículo ao preloader |
 | `b183e79` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `2282306` | 2026-12-23 | fix(dialog): atualizar ref de abertura no layout effect |
 | `aa611a0` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `edb7c5e` | 2026-12-23 | feat(curriculo): adicionar sons ao hover dos arquivos |
 | `165d8f4` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `d5ee6ba` | 2026-12-23 | fix(dialog): ajustar altura máxima do diálogo de visualização em dispositivos móveis |
-| `fdf67f3` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
