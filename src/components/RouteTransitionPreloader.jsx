@@ -24,6 +24,10 @@ const PAGE_COPY = {
         title: "Contato",
         status: "Preparando os canais de contato",
     },
+    "/curriculo": {
+        title: "Currículo",
+        status: "Preparando documentos e certificações",
+    },
 };
 
 function prefersReducedMotion() {
