@@ -162,9 +162,6 @@ function Dialog({
     const springAnimation = animation === "spring";
     const reduceMotion = Boolean(prefersReducedMotion);
 
-    // Mantém o valor mais recente disponível para o callback de saída.
-    controlledOpenRef.current = open;
-
     const finishClosing = useCallback(() => {
         // Uma reabertura durante a saída cancela o fechamento pendente.
         if (controlledOpenRef.current) return;
@@ -177,6 +174,9 @@ function Dialog({
     }, []);
 
     useLayoutEffect(() => {
+        // Mantém o valor confirmado mais recente disponível para o callback de saída.
+        controlledOpenRef.current = open;
+
         const dialog = dialogRef.current;
 
         if (!dialog) return;
