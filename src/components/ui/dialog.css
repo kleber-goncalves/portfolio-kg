@@ -431,7 +431,7 @@
 
 @media (max-width: 767px) {
     .curriculo-documento-preview-dialog.ui-dialog--spring .ui-dialog__surface {
-        width: calc(100vw - 0.5rem);
+       
         max-height: calc(100dvh - 0.5rem);
     }
 }
