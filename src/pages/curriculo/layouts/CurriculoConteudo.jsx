@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import Dialog from "../../../components/ui/dialog";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
@@ -10,6 +10,14 @@ import { prepararPastasCurriculo } from "../utils/prepararPastasCurriculo";
 const GlassFolderCards = lazy(() => import("../../../components/ui/glass-folder-cards"));
 const MobileDocumentList = lazy(() => import("../components/MobileDocumentList"));
 const MOBILE_DOCUMENTS_QUERY = "(max-width: 720px)";
+
+function RouteReady({ onReady, children }) {
+    useLayoutEffect(() => {
+        onReady?.("/curriculo");
+    }, [onReady]);
+
+    return children;
+}
 
 function getMobileMediaQuery() {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -45,7 +53,7 @@ function formatarData(data) {
     return new Intl.DateTimeFormat("pt-BR").format(new Date(ano, mes - 1, dia));
 }
 
-function CurriculoConteudo() {
+function CurriculoConteudo({ onRouteReady }) {
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
     const [previewAmpliada, setPreviewAmpliada] = useState(null);
@@ -89,7 +97,7 @@ function CurriculoConteudo() {
                     />
 
                     <div className="relative grid grid-cols-1 items-start gap-5 b-md:grid-cols-[clamp(11rem,17vw,13rem)_minmax(0,1fr)] b-md:items-center b-md:gap-8">
-                        <div className="flex w-full min-w-0 justify-center">
+                        <div data-route-entrance="visual" className="flex w-full min-w-0 justify-center">
                             <DocumentoPreview
                                 arquivo={curriculoPdf}
                                 titulo="Currículo profissional — primeira página"
@@ -107,26 +115,26 @@ function CurriculoConteudo() {
 
 
                             <div className="min-w-0">
-                                <h2 id="curriculo-pdf-title" className="font-space text-lg font-semibold leading-tight text-ivory b-md:text-2xl">
+                                <h2 id="curriculo-pdf-title" data-route-entrance="item" className="font-space text-lg font-semibold leading-tight text-ivory b-md:text-2xl">
                                     Currículo profissional
                                 </h2>
-                                <p className="mt-1 text-sm font-medium text-champagne/90 b-md:mt-2">
+                                <p data-route-entrance="item" className="mt-1 text-sm font-medium text-champagne/90 b-md:mt-2">
                                     Desenvolvedor Web Full Stack | Júnior
                                 </p>
                             </div>
 
-                            <p className="max-w-2xl text-sm leading-6 text-steel">
+                            <p data-route-entrance="item" className="max-w-2xl text-sm leading-6 text-steel">
                                 Formação, competências técnicas, projetos e trajetória profissional organizados em um documento pronto para consulta e compartilhamento.
                             </p>
 
-                            <div className="flex flex-wrap gap-2">
+                            <div data-route-entrance="item" className="flex flex-wrap gap-2">
                                 <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
                                     Formato A4
                                 </span>
 
                             </div>
 
-                            <div className="w-full border-t border-white/10 pt-3 b-md:pt-4">
+                            <div data-route-entrance="item" className="w-full border-t border-white/10 pt-3 b-md:pt-4">
                                 <DocumentoPdfAcoes
                                     arquivo={curriculoPdf}
                                     titulo="Currículo profissional"
@@ -140,13 +148,13 @@ function CurriculoConteudo() {
 
             <section aria-labelledby="curriculo-documentos-title" className="scroll-mt-24">
                 <header className="mb-30 max-w-3xl">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
+                    <p data-route-entrance="item" className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
                         Formação e trajetória
                     </p>
-                    <h2 id="curriculo-documentos-title" className="mt-2 font-space text-2xl font-semibold text-ivory b-md:text-4xl">
+                    <h2 id="curriculo-documentos-title" data-route-entrance="item" className="mt-2 font-space text-2xl font-semibold text-ivory b-md:text-4xl">
                         Documentos por área
                     </h2>
-                    <p className="mt-2 text-sm leading-7 text-steel">
+                    <p data-route-entrance="item" className="mt-2 text-sm leading-7 text-steel">
                         {isMobileViewport
                             ? "Escolha uma categoria para ver os documentos. Toque em um item para consultar os detalhes e acessar o arquivo original."
                             : "Passe o mouse ou abra uma pasta para revelar os certificados. Selecione uma folha para consultar os detalhes e acessar o documento original."}
@@ -161,10 +169,12 @@ function CurriculoConteudo() {
                             </p>
                         }
                     >
-                        <MobileDocumentList
-                            folders={pastasCurriculo}
-                            onFileSelect={handleDocumentoSelect}
-                        />
+                        <RouteReady onReady={onRouteReady}>
+                            <MobileDocumentList
+                                folders={pastasCurriculo}
+                                onFileSelect={handleDocumentoSelect}
+                            />
+                        </RouteReady>
                     </Suspense>
                 ) : (
                     <Suspense
@@ -174,12 +184,14 @@ function CurriculoConteudo() {
                             </p>
                         }
                     >
-                        <GlassFolderCards
-                            folders={pastasCurriculo}
-                            openFolderId={pastaAbertaId}
-                            onOpenFolderChange={setPastaAbertaId}
-                            onFileSelect={handleDocumentoSelect}
-                        />
+                        <RouteReady onReady={onRouteReady}>
+                            <GlassFolderCards
+                                folders={pastasCurriculo}
+                                openFolderId={pastaAbertaId}
+                                onOpenFolderChange={setPastaAbertaId}
+                                onFileSelect={handleDocumentoSelect}
+                            />
+                        </RouteReady>
                     </Suspense>
                 )}
             </section>
