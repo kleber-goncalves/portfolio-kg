@@ -6,6 +6,7 @@ import {
     Folder,
     FolderOpen,
 } from "lucide-react";
+import { requestUiSound } from "../../../utils/uiSfxEvents";
 import "./MobileDocumentList.css";
 
 function MobileDocumentList({ folders = [], onFileSelect }) {
@@ -13,7 +14,9 @@ function MobileDocumentList({ folders = [], onFileSelect }) {
     const instanceId = useId().replace(/:/g, "");
 
     function toggleFolder(folderId) {
-        setExpandedFolderId((currentId) => currentId === folderId ? null : folderId);
+        const isExpanded = expandedFolderId === folderId;
+        requestUiSound(isExpanded ? "collapse" : "expand");
+        setExpandedFolderId(isExpanded ? null : folderId);
     }
 
     return (
@@ -34,6 +37,7 @@ function MobileDocumentList({ folders = [], onFileSelect }) {
                         <button
                             type="button"
                             className="mobile-document-list__category-trigger"
+                            data-ui-sfx-hover
                             aria-expanded={expanded}
                             aria-controls={panelId}
                             onClick={() => toggleFolder(folder.id)}
