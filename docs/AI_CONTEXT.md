@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `d5ee6baea72d46d0c5b46217323718ace69c78e2`
-- **Data do commit analisado:** 2026-12-23T18:56:46-03:00
-- **Mensagem do commit:** fix(dialog): ajustar altura máxima do diálogo de visualização em dispositivos móveis
+- **Commit de código analisado:** `edb7c5e8f75b6c30a7390df582bf8d160639499d`
+- **Data do commit analisado:** 2026-12-23T18:58:36-03:00
+- **Mensagem do commit:** feat(curriculo): adicionar sons ao hover dos arquivos
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `edb7c5e` | 2026-12-23 | feat(curriculo): adicionar sons ao hover dos arquivos |
+| `165d8f4` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `d5ee6ba` | 2026-12-23 | fix(dialog): ajustar altura máxima do diálogo de visualização em dispositivos móveis |
 | `fdf67f3` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `b84b017` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `3915cb4` | 2026-12-23 | fix(ui): alinhar bloqueio do modal ao menu mobile |
 | `a74c394` | 2026-12-23 | refactor(scroll): simplificar restauração do modal |
 | `a820b42` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `7bea92c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `9cc70ce` | 2026-12-23 | fix(ui): capturar scroll antes de abrir modal |
 
 <!-- END AUTO-GENERATED SECTION -->
