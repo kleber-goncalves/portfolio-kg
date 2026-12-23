@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `9d2f704f85bce5d3d61dca4c873681f59bf2339e`
-- **Data do commit analisado:** 2026-12-23T17:09:37-03:00
-- **Mensagem do commit:** docs(curriculo): documentar feedback sonoro dos componentes
+- **Commit de código analisado:** `898ec03c60aa6068950558aec10567426d68741f`
+- **Data do commit analisado:** 2026-12-23T17:40:55-03:00
+- **Mensagem do commit:** feat(ui): adicionar sons personalizados para hover e saída de hover
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `898ec03` | 2026-12-23 | feat(ui): adicionar sons personalizados para hover e saída de hover |
+| `23ef67c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
+| `ed3d25c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `9d2f704` | 2026-12-23 | docs(curriculo): documentar feedback sonoro dos componentes |
 | `895bb72` | 2026-12-23 | feat(ui): adicionar hover sonoro ao fechar dialog |
 | `8b774fe` | 2026-12-23 | feat(curriculo): sonorizar seleção e modais de documentos |
 | `86353ec` | 2026-12-23 | feat(curriculo): sonorizar accordion mobile |
 | `f6ae8fa` | 2026-12-23 | feat(curriculo): adicionar sons às pastas desktop |
-| `af59296` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `3512707` | 2026-12-23 | feat(curriculo): aprimorar componentes de visualização e interação do currículo |
-| `f7e7c38` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
