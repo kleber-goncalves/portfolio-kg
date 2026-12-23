@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2c5ebd18dc7cd9f95160320e99db4f409685451a`
-- **Data do commit analisado:** 2026-12-23T15:07:35-03:00
-- **Mensagem do commit:** chore(curriculo): remover regra CSS vazia da prévia
+- **Commit de código analisado:** `cfbd8d7ab411e42ddc32f8a55532602245fa30e9`
+- **Data do commit analisado:** 2026-12-23T15:08:22-03:00
+- **Mensagem do commit:** docs(curriculo): documentar animações spring das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `cfbd8d7` | 2026-12-23 | docs(curriculo): documentar animações spring das pastas |
+| `e59917b` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
+| `a2c638f` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `2c5ebd1` | 2026-12-23 | chore(curriculo): remover regra CSS vazia da prévia |
 | `9153687` | 2026-12-23 | fix(curriculo): ajustar escopo do estado de prévia da pasta |
 | `4f97278` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `f29741d` | 2026-12-23 | refactor(curriculo): deixar transforms das pastas sob controle do Motion |
 | `91a6804` | 2026-12-23 | feat(curriculo): adicionar spring motion às pastas e documentos |
-| `2f92175` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `76d9d4d` | 2026-12-23 | style(curriculo): ajustar largura do diálogo de visualização ampliada e remover elementos desnecessários |
-| `1c4fcec` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
