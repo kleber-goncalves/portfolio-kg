@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Dialog from "../../../components/ui/dialog";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
@@ -13,7 +13,7 @@ const MOBILE_DOCUMENTS_QUERY = "(max-width: 720px)";
 
 function RouteReady({ onReady, children }) {
     useEffect(() => {
-        onReady?.("/curriculo");
+        onReady?.();
     }, [onReady]);
 
     return children;
@@ -57,6 +57,16 @@ function CurriculoConteudo({ onRouteReady }) {
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
     const [previewAmpliada, setPreviewAmpliada] = useState(null);
+    const [previewPronta, setPreviewPronta] = useState(false);
+    const [documentosProntos, setDocumentosProntos] = useState(false);
+
+    const handlePreviewReady = useCallback(() => setPreviewPronta(true), []);
+    const handleDocumentsReady = useCallback(() => setDocumentosProntos(true), []);
+
+    useEffect(() => {
+        if (!previewPronta || !documentosProntos) return;
+        onRouteReady?.("/curriculo");
+    }, [documentosProntos, onRouteReady, previewPronta]);
 
     function handleDocumentoSelect(documento) {
         if (!documento) return;
@@ -107,6 +117,7 @@ function CurriculoConteudo({ onRouteReady }) {
                                 legendaPersonalizada="Visão ilustrativa da primeira página · documento completo com 2 páginas"
                                 loading="eager"
                                 fetchPriority="high"
+                                onReady={handlePreviewReady}
                                 onExpand={(url) => handlePreviewExpand(url, "Currículo profissional — primeira página")}
                             />
                         </div>
@@ -169,7 +180,7 @@ function CurriculoConteudo({ onRouteReady }) {
                             </p>
                         }
                     >
-                        <RouteReady onReady={onRouteReady}>
+                        <RouteReady onReady={handleDocumentsReady}>
                             <MobileDocumentList
                                 folders={pastasCurriculo}
                                 onFileSelect={handleDocumentoSelect}
@@ -184,7 +195,7 @@ function CurriculoConteudo({ onRouteReady }) {
                             </p>
                         }
                     >
-                        <RouteReady onReady={onRouteReady}>
+                        <RouteReady onReady={handleDocumentsReady}>
                             <GlassFolderCards
                                 folders={pastasCurriculo}
                                 openFolderId={pastaAbertaId}
