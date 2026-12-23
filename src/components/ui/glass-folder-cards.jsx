@@ -290,17 +290,21 @@ function GlassFolderCards({
                                     })}
                                 </div>
 
-                                <motion.button
-                                    type="button"
-                                    className="glass-folder-card__face"
-                                    initial={false}
-                                    animate={{ rotateX: aberta ? -25 : previa ? -12 : 0 }}
-                                    transition={transicaoPasta}
-                                    style={{ transformPerspective: 760 }}
-                                    aria-expanded={aberta}
-                                    aria-controls={painelId}
-                                    onClick={() => onOpenFolderChange?.(aberta ? null : folder.id)}
-                                >
+                                <div className="glass-folder-card__face-layer">
+                                    <motion.button
+                                        type="button"
+                                        className="glass-folder-card__face"
+                                        initial={false}
+                                        animate={{ rotateX: aberta ? -25 : previa ? -12 : 0 }}
+                                        transition={transicaoPasta}
+                                        style={{
+                                            transformPerspective: 760,
+                                            backfaceVisibility: "visible",
+                                        }}
+                                        aria-expanded={aberta}
+                                        aria-controls={painelId}
+                                        onClick={() => onOpenFolderChange?.(aberta ? null : folder.id)}
+                                    >
                                     <svg
                                         className="glass-folder-card__face-shape"
                                         aria-hidden="true"
@@ -347,7 +351,8 @@ function GlassFolderCards({
                                             <span className="glass-folder-card__count">{quantidade}</span>
                                         </span>
                                     </span>
-                                </motion.button>
+                                    </motion.button>
+                                </div>
                             </div>
                         </div>
 
