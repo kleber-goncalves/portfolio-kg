@@ -345,7 +345,10 @@ export function attachUiSfxHoverListeners() {
         if (!hasVisualHoverState(element)) return;
 
         const customCue = element.getAttribute("data-ui-sfx-hover")?.trim();
-        playUiSound(customCue || "hover");
+        const cue = customCue && customCue.toLowerCase() !== "true"
+            ? customCue
+            : "hover";
+        playUiSound(cue);
     };
 
     const handleTrustedPointerDown = (event) => {
