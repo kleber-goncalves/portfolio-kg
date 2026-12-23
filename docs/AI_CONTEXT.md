@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `8c5501ff10f42b3652935339c70c76e7880af8dd`
-- **Data do commit analisado:** 2026-12-23T14:36:10-03:00
-- **Mensagem do commit:** fix(curriculo): reorganizar card principal no mobile
+- **Commit de código analisado:** `d2fbcfce39634491d7663978729d0ad12030a4a8`
+- **Data do commit analisado:** 2026-12-23T14:36:20-03:00
+- **Mensagem do commit:** docs(curriculo): registrar ajuste responsivo mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d2fbcfc` | 2026-12-23 | docs(curriculo): registrar ajuste responsivo mobile |
+| `341d657` | 2026-12-23 | fix(curriculo): liberar espaço para títulos no mobile |
 | `8c5501f` | 2026-12-23 | fix(curriculo): reorganizar card principal no mobile |
 | `297a53d` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `efb8220` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
 | `b5712b5` | 2026-12-22 | docs(curriculo): documentar preview WebP do currículo |
 | `4c03228` | 2026-12-22 | feat(curriculo): conectar preview WebP do currículo |
 | `b973626` | 2026-12-22 | docs(ai-context): atualizar snapshot automaticamente |
-| `44e59cf` | 2026-12-22 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
-| `69550dc` | 2026-12-22 | Implement code changes to enhance functionality and improve performance |
 
 <!-- END AUTO-GENERATED SECTION -->
