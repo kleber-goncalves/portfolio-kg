@@ -1,36 +1,75 @@
 let lenisInstance = null;
+let modalScrollLockCount = 0;
+let shouldResumeLenisAfterModal = false;
 
 /**
- * Observa o fim de uma rolagem nativa do viewport.
- * O timeout serve como fallback para navegadores sem suporte a scrollend.
+ * Pausa o Lenis enquanto um ou mais modais estiverem abertos.
+ * O contador também cobre a inicialização tardia do Lenis durante um modal.
  */
-function waitForNativeScrollEnd(onComplete, fallbackDelay) {
-    let completed = false;
-    let fallbackTimeoutId = null;
+export function pauseSmoothScrollForModal() {
+    if (modalScrollLockCount === 0) {
+        // Se o Lenis ainda não foi inicializado, assumimos que ele deve
+        // funcionar normalmente quando a camada modal for fechada.
+        shouldResumeLenisAfterModal = lenisInstance
+            ? !lenisInstance.isStopped
+            : true;
+    }
 
-    const finish = () => {
-        if (completed) return;
+    modalScrollLockCount += 1;
+    lenisInstance?.stop();
 
-        completed = true;
-        window.removeEventListener("scrollend", finish);
-        document.removeEventListener("scrollend", finish);
+    let released = false;
 
-        if (fallbackTimeoutId !== null) {
-            window.clearTimeout(fallbackTimeoutId);
-        }
+    return () => {
+        if (released) return false;
+        released = true;
 
-        onComplete();
+        modalScrollLockCount = Math.max(0, modalScrollLockCount - 1);
+        if (modalScrollLockCount > 0) return false;
+
+        const shouldResume = shouldResumeLenisAfterModal;
+        shouldResumeLenisAfterModal = false;
+        return shouldResume;
     };
-
-    window.addEventListener("scrollend", finish);
-    document.addEventListener("scrollend", finish);
-    fallbackTimeoutId = window.setTimeout(finish, fallbackDelay);
-
-    return finish;
 }
 
+/**
+ * Restaura a posição sem animação.
+ * Com Lenis ativo, usa scrollTo(immediate) para sincronizar o estado interno
+ * e o scroll nativo. Sem Lenis (ou se ele já estava pausado), escreve direto
+ * no elemento raiz para não herdar scroll-behavior:smooth do CSS global.
+ */
+export function restoreScrollPosition(x, y, { resumeLenis = false } = {}) {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+
+    const scrollingElement = document.scrollingElement || document.documentElement;
+
+    if (resumeLenis && lenisInstance) {
+        lenisInstance.start();
+        lenisInstance.scrollTo(y, {
+            immediate: true,
+            force: true,
+        });
+
+        // Lenis controla o eixo vertical; preservamos o horizontal nativamente.
+        scrollingElement.scrollLeft = x;
+        return;
+    }
+
+    scrollingElement.scrollLeft = x;
+    scrollingElement.scrollTop = y;
+}
+
+/**
+ * Define a instância de Lenis usada pela aplicação.
+ * Se ela for criada enquanto um modal estiver aberto, começa pausada.
+ */
 export function setLenisInstance(instance) {
     lenisInstance = instance;
+
+    if (modalScrollLockCount > 0) {
+        lenisInstance?.stop();
+    }
 }
 
 export function stopSmoothScroll() {
@@ -38,6 +77,7 @@ export function stopSmoothScroll() {
 }
 
 export function startSmoothScroll() {
+    if (modalScrollLockCount > 0) return;
     lenisInstance?.start();
 }
 
@@ -66,6 +106,9 @@ export function scrollToTarget(
         onComplete,
     } = {},
 ) {
+    // A página de fundo não deve receber navegação enquanto um modal estiver aberto.
+    if (modalScrollLockCount > 0) return true;
+
     if (lenisInstance && typeof lenisInstance.scrollTo === "function") {
         // O menu para o Lenis enquanto está aberto; retomamos antes de navegar.
         lenisInstance.start();
