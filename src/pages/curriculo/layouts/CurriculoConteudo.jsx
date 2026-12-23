@@ -82,14 +82,7 @@ function CurriculoConteudo() {
                         </div>
 
                         <div className="flex w-full min-w-0 flex-col items-start gap-4 b-md:gap-4">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center rounded-full border border-champagne/40 bg-champagne/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne">
-                                    Documento principal
-                                </span>
-                                <span className="inline-flex items-center rounded-full border border-graphite px-2.5 py-1 text-[10px] font-medium text-steel">
-                                    PDF · 2 páginas
-                                </span>
-                            </div>
+
 
                             <div className="min-w-0">
                                 <h2 id="curriculo-pdf-title" className="font-space text-lg font-semibold leading-tight text-ivory b-md:text-2xl">
@@ -108,9 +101,7 @@ function CurriculoConteudo() {
                                 <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
                                     Formato A4
                                 </span>
-                                <span className="rounded-md border border-graphite bg-obsidian/60 px-2 py-1 text-[10px] text-steel">
-                                    Visualização ampliável
-                                </span>
+
                             </div>
 
                             <div className="w-full border-t border-white/10 pt-3 b-md:pt-4">

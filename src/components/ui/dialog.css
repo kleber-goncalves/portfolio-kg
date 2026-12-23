@@ -274,7 +274,7 @@
 
 /* Visualização ampliada da imagem, em uma segunda camada modal acessível. */
 .curriculo-documento-preview-dialog {
-    width: min(82rem, calc(100vw - 1.5rem));
+    width: fit-content;
     max-height: calc(100dvh - 1.5rem);
 }
 
