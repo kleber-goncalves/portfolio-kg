@@ -93,6 +93,7 @@ function GlassFolderCards({
                 const faceGlowId = shapeId + "-face-glow";
                 const quantidade = folder.files.length;
                 const painelId = "glass-folder-files-" + folder.id;
+                const previa = !aberta && previewFolderId === folder.id;
 
                 return (
                     <article
@@ -175,7 +176,6 @@ function GlassFolderCards({
                                             ? 0
                                             : index / (quantidade - 1);
                                         const nivel = index;
-                                        const previa = !aberta && previewFolderId === folder.id;
                                         const atraso = aberta
                                             ? nivel * 0.022
                                             : (quantidade - index - 1) * 0.022;
