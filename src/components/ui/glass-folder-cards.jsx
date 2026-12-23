@@ -226,6 +226,26 @@ function GlassFolderCards({
                                                     }}
                                                     tabIndex={aberta ? 0 : -1}
                                                     aria-label={"Ver detalhes de " + file.name}
+                                                    onPointerEnter={(event) => {
+                                                        if (
+                                                            !desktopPointer
+                                                            || (event.pointerType !== "mouse" && event.pointerType !== "pen")
+                                                        ) {
+                                                            return;
+                                                        }
+
+                                                        requestUiSound("hover");
+                                                    }}
+                                                    onPointerLeave={(event) => {
+                                                        if (
+                                                            !desktopPointer
+                                                            || (event.pointerType !== "mouse" && event.pointerType !== "pen")
+                                                        ) {
+                                                            return;
+                                                        }
+
+                                                        requestUiSound("release");
+                                                    }}
                                                     onClick={() => onFileSelect?.(file.documento ?? file, folder)}
                                                 >
                                                     <motion.span
