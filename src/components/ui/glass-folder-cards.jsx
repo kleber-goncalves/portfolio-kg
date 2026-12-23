@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { FileText, FolderOpen } from "lucide-react";
 import "./glass-folder-cards.css";
 
@@ -49,6 +50,37 @@ function GlassFolderCards({
     onFileSelect,
 }) {
     const instanceId = useId().replace(/:/g, "");
+    const prefereMovimentoReduzido = useReducedMotion();
+    const [previewFolderId, setPreviewFolderId] = useState(null);
+    const [desktopPointer, setDesktopPointer] = useState(() => (
+        typeof window !== "undefined"
+        && typeof window.matchMedia === "function"
+        && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ));
+
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return undefined;
+        }
+
+        const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+        const atualizarDispositivo = (event) => setDesktopPointer(event.matches);
+
+        if (typeof mediaQuery.addEventListener === "function") {
+            mediaQuery.addEventListener("change", atualizarDispositivo);
+            return () => mediaQuery.removeEventListener("change", atualizarDispositivo);
+        }
+
+        mediaQuery.addListener(atualizarDispositivo);
+        return () => mediaQuery.removeListener(atualizarDispositivo);
+    }, []);
+
+    const movimentoReduzido = Boolean(prefereMovimentoReduzido);
+    const transicaoPasta = movimentoReduzido
+        ? { duration: 0.01 }
+        : desktopPointer
+            ? { type: "spring", stiffness: 260, damping: 24, mass: 0.8 }
+            : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
 
     return (
         <div className="glass-folder-cards__grid">
@@ -70,7 +102,28 @@ function GlassFolderCards({
                     >
                         <h3 className="sr-only">{folder.label}</h3>
 
-                        <div className="glass-folder-card__scene">
+                        <div
+                            className="glass-folder-card__scene"
+                            onPointerEnter={() => {
+                                if (desktopPointer && !aberta) setPreviewFolderId(folder.id);
+                            }}
+                            onPointerLeave={(event) => {
+                                if (!event.currentTarget.matches(":focus-within")) {
+                                    setPreviewFolderId((atual) => atual === folder.id ? null : atual);
+                                }
+                            }}
+                            onFocusCapture={() => {
+                                if (!aberta) setPreviewFolderId(folder.id);
+                            }}
+                            onBlurCapture={(event) => {
+                                if (
+                                    !event.currentTarget.contains(event.relatedTarget)
+                                    && !event.currentTarget.matches(":hover")
+                                ) {
+                                    setPreviewFolderId((atual) => atual === folder.id ? null : atual);
+                                }
+                            }}
+                        >
                             <div className="glass-folder-card__stage">
                                 <span className="glass-folder-card__shadow" aria-hidden="true" />
                                 <span className="glass-folder-card__back" aria-hidden="true">
@@ -122,6 +175,41 @@ function GlassFolderCards({
                                             ? 0
                                             : index / (quantidade - 1);
                                         const nivel = index;
+                                        const previa = !aberta && previewFolderId === folder.id;
+                                        const atraso = aberta
+                                            ? nivel * 0.022
+                                            : (quantidade - index - 1) * 0.022;
+                                        const posicaoFechada = {
+                                            x: `${-50 + slot * 2}%`,
+                                            y: `${-2 - nivel * 0.8}%`,
+                                            rotate: slot * 1.8,
+                                        };
+                                        const posicaoAberta = {
+                                            x: `${-67 + slot * 37}%`,
+                                            y: `${-38 - nivel * 8.5}%`,
+                                            rotate: slot * 10,
+                                        };
+                                        const transicaoArquivo = movimentoReduzido
+                                            ? { duration: 0.01 }
+                                            : desktopPointer
+                                                ? {
+                                                    type: "spring",
+                                                    stiffness: 300,
+                                                    damping: 25,
+                                                    mass: 0.75,
+                                                    delay: atraso,
+                                                }
+                                                : {
+                                                    type: "tween",
+                                                    duration: 0.72,
+                                                    ease: [0.2, 0.78, 0.24, 1],
+                                                    delay: atraso,
+                                                };
+                                        const transicaoVisual = movimentoReduzido
+                                            ? { duration: 0.01 }
+                                            : desktopPointer
+                                                ? { type: "spring", stiffness: 420, damping: 28, mass: 0.6 }
+                                                : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
 
                                         return (
                                             <div
@@ -129,9 +217,19 @@ function GlassFolderCards({
                                                 className="glass-folder-card__file-slot"
                                                 role="listitem"
                                             >
-                                                <button
+                                                <motion.button
                                                     type="button"
                                                     className="glass-folder-card__file"
+                                                    initial={false}
+                                                    animate={previa ? "preview" : aberta ? "open" : "closed"}
+                                                    variants={{
+                                                        closed: posicaoFechada,
+                                                        preview: posicaoFechada,
+                                                        open: posicaoAberta,
+                                                    }}
+                                                    transition={transicaoArquivo}
+                                                    whileHover={aberta ? "lifted" : undefined}
+                                                    whileFocus={aberta ? "lifted" : undefined}
                                                     style={{
                                                         "--gf-slot": slot,
                                                         "--gf-level": nivel,
@@ -141,7 +239,25 @@ function GlassFolderCards({
                                                     aria-label={"Ver detalhes de " + file.name}
                                                     onClick={() => onFileSelect?.(file.documento ?? file, folder)}
                                                 >
-                                                    <span className="glass-folder-card__file-visual">
+                                                    <motion.span
+                                                        className="glass-folder-card__file-visual"
+                                                        initial={false}
+                                                        variants={{
+                                                            closed: { x: "0%", y: "0%", rotate: 0 },
+                                                            preview: {
+                                                                x: `${-10 + slot * 21}%`,
+                                                                y: `${-14 - nivel * 1.7}%`,
+                                                                rotate: slot * 3.2,
+                                                            },
+                                                            open: { x: "0%", y: "0%", rotate: 0 },
+                                                            lifted: {
+                                                                x: `${-3 + slot * 20}%`,
+                                                                y: `${-37 + nivel * 3}%`,
+                                                                rotate: -slot,
+                                                            },
+                                                        }}
+                                                        transition={transicaoVisual}
+                                                    >
                                                         {file.previewUrl ? (
                                                             <img
                                                                 className="glass-folder-card__file-preview"
@@ -167,16 +283,20 @@ function GlassFolderCards({
                                                                 <span className="glass-folder-card__file-meta">{file.meta}</span>
                                                             )}
                                                         </span>
-                                                    </span>
-                                                </button>
+                                                    </motion.span>
+                                                </motion.button>
                                             </div>
                                         );
                                     })}
                                 </div>
 
-                                <button
+                                <motion.button
                                     type="button"
                                     className="glass-folder-card__face"
+                                    initial={false}
+                                    animate={{ rotateX: aberta ? -25 : previa ? -12 : 0 }}
+                                    transition={transicaoPasta}
+                                    style={{ transformPerspective: 760 }}
                                     aria-expanded={aberta}
                                     aria-controls={painelId}
                                     onClick={() => onOpenFolderChange?.(aberta ? null : folder.id)}
@@ -227,7 +347,7 @@ function GlassFolderCards({
                                             <span className="glass-folder-card__count">{quantidade}</span>
                                         </span>
                                     </span>
-                                </button>
+                                </motion.button>
                             </div>
                         </div>
 
