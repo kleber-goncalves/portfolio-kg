@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `a74c394c1dca2ec568359b2c20d7dd47f272a0aa`
-- **Data do commit analisado:** 2026-12-23T18:39:54-03:00
-- **Mensagem do commit:** refactor(scroll): simplificar restauração do modal
+- **Commit de código analisado:** `3915cb40eac54b4c96b9a6302d04171e15af26d3`
+- **Data do commit analisado:** 2026-12-23T18:39:56-03:00
+- **Mensagem do commit:** fix(ui): alinhar bloqueio do modal ao menu mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `3915cb4` | 2026-12-23 | fix(ui): alinhar bloqueio do modal ao menu mobile |
 | `a74c394` | 2026-12-23 | refactor(scroll): simplificar restauração do modal |
 | `a820b42` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `7bea92c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `7f86fe2` | 2026-12-23 | fix(scroll): capturar posição real do Lenis |
 | `62e8ebc` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `35c8a4d` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `5e27c17` | 2026-12-23 | fix(scroll): preservar fallback de scrollend no Lenis |
 
 <!-- END AUTO-GENERATED SECTION -->
