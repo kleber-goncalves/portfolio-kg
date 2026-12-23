@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5223fdaf6fca6b21f388c49e2ed1c4c6edc5ca95`
-- **Data do commit analisado:** 2026-12-23T18:09:35-03:00
-- **Mensagem do commit:** fix(ui): tratar atributo booleano de hover como cue padrão
+- **Commit de código analisado:** `40df8bc813e078ef8fee193544010eff79408bf4`
+- **Data do commit analisado:** 2026-12-23T18:19:27-03:00
+- **Mensagem do commit:** fix(ui): bloquear scroll do documento com dialog aberto
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `40df8bc` | 2026-12-23 | fix(ui): bloquear scroll do documento com dialog aberto |
+| `a710a14` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `5223fda` | 2026-12-23 | fix(ui): tratar atributo booleano de hover como cue padrão |
 | `b42421d` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `6ebb4ce` | 2026-12-23 | docs(curriculo): documenta ciclo de sons das pastas |
 | `eccfdfd` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `aa0d40a` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `c12bbdb` | 2026-12-23 | refactor(ui-sfx): remove listener global de saída |
-| `f1c119e` | 2026-12-23 | fix(curriculo): sincroniza sons com estados da pasta |
-| `f2a95d2` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
