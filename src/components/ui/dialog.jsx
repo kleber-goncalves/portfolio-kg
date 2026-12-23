@@ -59,6 +59,7 @@ function Dialog({
                 <button
                     type="button"
                     className="ui-dialog__close"
+                    data-ui-sfx-hover
                     aria-label={closeLabel}
                     title={closeLabel}
                     onClick={() => onOpenChange?.(false)}
