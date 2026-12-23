@@ -79,7 +79,7 @@ function GlassFolderCards({
     const transicaoPasta = movimentoReduzido
         ? { duration: 0.01 }
         : desktopPointer
-            ? { type: "spring", stiffness: 260, damping: 24, mass: 0.8 }
+            ? { type: "spring", stiffness: 260, damping: 24, mass: 2.8 }
             : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
 
     return (
@@ -194,9 +194,9 @@ function GlassFolderCards({
                                             : desktopPointer
                                                 ? {
                                                     type: "spring",
-                                                    stiffness: 300,
-                                                    damping: 25,
-                                                    mass: 0.75,
+                                                    stiffness: 200,
+                                                    damping: 32,
+                                                    mass: 3.7,
                                                     delay: atraso,
                                                 }
                                                 : {
@@ -208,7 +208,7 @@ function GlassFolderCards({
                                         const transicaoVisual = movimentoReduzido
                                             ? { duration: 0.01 }
                                             : desktopPointer
-                                                ? { type: "spring", stiffness: 420, damping: 28, mass: 0.6 }
+                                                ? { type: "spring", stiffness: 220, damping: 32, mass: 3.7 }
                                                 : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
 
                                         return (
