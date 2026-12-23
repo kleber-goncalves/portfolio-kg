@@ -57,18 +57,18 @@ function CurriculoConteudo() {
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
             <section aria-labelledby="curriculo-pdf-title">
-                <article className="relative overflow-hidden rounded-2xl border border-champagne/30 bg-carbon p-4 shadow-[0_18px_55px_rgba(0,0,0,0.2)] b-md:p-6">
+                <article className="relative overflow-hidden rounded-2xl border border-champagne/30 bg-carbon p-5 shadow-[0_18px_55px_rgba(0,0,0,0.2)] b-md:p-6">
                     <div
                         aria-hidden="true"
                         className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full bg-champagne/5 blur-3xl"
                     />
 
-                    <div className="relative grid grid-cols-[clamp(6rem,26vw,8rem)_minmax(0,1fr)] items-center gap-4 b-md:grid-cols-[clamp(11rem,17vw,13rem)_minmax(0,1fr)] b-md:gap-8">
-                        <div className="flex min-w-0 justify-center">
+                    <div className="relative grid grid-cols-1 items-start gap-5 b-md:grid-cols-[clamp(11rem,17vw,13rem)_minmax(0,1fr)] b-md:items-center b-md:gap-8">
+                        <div className="flex w-full min-w-0 justify-center">
                             <DocumentoPreview
                                 arquivo={curriculoPdf}
                                 titulo="Currículo profissional — primeira página"
-                                className="w-full"
+                                className="w-full max-w-[11rem] b-md:max-w-none"
                                 previewClassName="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
                                 aspectRatio="210 / 297"
                                 legendaPersonalizada="Visão ilustrativa da primeira página · documento completo com 2 páginas"
@@ -81,7 +81,7 @@ function CurriculoConteudo() {
                             />
                         </div>
 
-                        <div className="flex min-w-0 flex-col items-start gap-3 b-md:gap-4">
+                        <div className="flex w-full min-w-0 flex-col items-start gap-4 b-md:gap-4">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="inline-flex items-center rounded-full border border-champagne/40 bg-champagne/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne">
                                     Documento principal
@@ -92,15 +92,15 @@ function CurriculoConteudo() {
                             </div>
 
                             <div className="min-w-0">
-                                <h2 id="curriculo-pdf-title" className="font-space text-base font-semibold leading-tight text-ivory b-md:text-2xl">
+                                <h2 id="curriculo-pdf-title" className="font-space text-lg font-semibold leading-tight text-ivory b-md:text-2xl">
                                     Currículo profissional
                                 </h2>
-                                <p className="mt-1 text-xs font-medium text-champagne/90 b-md:mt-2 b-md:text-sm">
+                                <p className="mt-1 text-sm font-medium text-champagne/90 b-md:mt-2">
                                     Desenvolvedor Web Full Stack | Júnior
                                 </p>
                             </div>
 
-                            <p className="max-w-2xl text-xs leading-5 text-steel b-md:text-sm b-md:leading-6">
+                            <p className="max-w-2xl text-sm leading-6 text-steel">
                                 Formação, competências técnicas, projetos e trajetória profissional organizados em um documento pronto para consulta e compartilhamento.
                             </p>
 
@@ -170,7 +170,6 @@ function CurriculoConteudo() {
                     </Suspense>
                 )}
             </section>
-
 
             <Dialog
                 open={Boolean(documentoSelecionado)}
