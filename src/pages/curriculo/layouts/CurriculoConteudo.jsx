@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import Dialog from "../../../components/ui/dialog";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
+import { requestUiSound } from "../../../utils/uiSfxEvents";
 import { curriculoPdf } from "../data/curriculoData";
 import { secoesCurriculo } from "../data/curriculoSecoes";
 import { prepararPastasCurriculo } from "../utils/prepararPastasCurriculo";
@@ -48,6 +49,30 @@ function CurriculoConteudo() {
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
     const [previewAmpliada, setPreviewAmpliada] = useState(null);
+
+    function handleDocumentoSelect(documento) {
+        if (!documento) return;
+        requestUiSound("open");
+        setDocumentoSelecionado(documento);
+    }
+
+    function handlePreviewExpand(url, titulo) {
+        requestUiSound("open");
+        setPreviewAmpliada({ url, titulo });
+    }
+
+    function handleDocumentoDialogChange(aberto) {
+        if (aberto || !documentoSelecionado) return;
+        requestUiSound("close");
+        setDocumentoSelecionado(null);
+    }
+
+    function handlePreviewDialogChange(aberto) {
+        if (aberto || !previewAmpliada) return;
+        requestUiSound("close");
+        setPreviewAmpliada(null);
+    }
+
     const isMobileViewport = useSyncExternalStore(
         subscribeToMobileViewport,
         getMobileViewportSnapshot,
@@ -74,10 +99,7 @@ function CurriculoConteudo() {
                                 legendaPersonalizada="Visão ilustrativa da primeira página · documento completo com 2 páginas"
                                 loading="eager"
                                 fetchPriority="high"
-                                onExpand={(url) => setPreviewAmpliada({
-                                    url,
-                                    titulo: "Currículo profissional — primeira página",
-                                })}
+                                onExpand={(url) => handlePreviewExpand(url, "Currículo profissional — primeira página")}
                             />
                         </div>
 
@@ -141,7 +163,7 @@ function CurriculoConteudo() {
                     >
                         <MobileDocumentList
                             folders={pastasCurriculo}
-                            onFileSelect={(documento) => setDocumentoSelecionado(documento)}
+                            onFileSelect={handleDocumentoSelect}
                         />
                     </Suspense>
                 ) : (
@@ -156,7 +178,7 @@ function CurriculoConteudo() {
                             folders={pastasCurriculo}
                             openFolderId={pastaAbertaId}
                             onOpenFolderChange={setPastaAbertaId}
-                            onFileSelect={(file) => setDocumentoSelecionado(file.documento ?? file)}
+                            onFileSelect={handleDocumentoSelect}
                         />
                     </Suspense>
                 )}
@@ -164,9 +186,7 @@ function CurriculoConteudo() {
 
             <Dialog
                 open={Boolean(documentoSelecionado)}
-                onOpenChange={(aberto) => {
-                    if (!aberto) setDocumentoSelecionado(null);
-                }}
+                onOpenChange={handleDocumentoDialogChange}
                 title={documentoSelecionado ? "Detalhes de " + documentoSelecionado.titulo : "Detalhes do documento"}
                 className="curriculo-documento-dialog"
             >
@@ -178,10 +198,7 @@ function CurriculoConteudo() {
                             className="curriculo-documento-dialog__preview"
                             previewClassName="curriculo-documento-dialog__preview-frame"
                             mostrarQuandoIndisponivel
-                            onExpand={(url) => setPreviewAmpliada({
-                                url,
-                                titulo: documentoSelecionado.titulo,
-                            })}
+                            onExpand={(url) => handlePreviewExpand(url, documentoSelecionado.titulo)}
                         />
 
                         <section
@@ -242,9 +259,7 @@ function CurriculoConteudo() {
 
             <Dialog
                 open={Boolean(previewAmpliada)}
-                onOpenChange={(aberto) => {
-                    if (!aberto) setPreviewAmpliada(null);
-                }}
+                onOpenChange={handlePreviewDialogChange}
                 title={previewAmpliada ? "Prévia ampliada de " + previewAmpliada.titulo : "Prévia ampliada"}
                 closeLabel="Fechar prévia ampliada"
                 className="curriculo-documento-preview-dialog"
