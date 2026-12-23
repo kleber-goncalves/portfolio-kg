@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `bfd97d7eb75433166691d00976f59e5d59a400f5`
-- **Data do commit analisado:** 2026-12-23T18:24:39-03:00
-- **Mensagem do commit:** fix(ui): estabilizar callback de fechamento do modal
+- **Commit de código analisado:** `fd4ec95220daf64c81951dce47bb7511162fc9a3`
+- **Data do commit analisado:** 2026-12-23T18:31:43-03:00
+- **Mensagem do commit:** fix(ui): restaurar scroll do modal sem salto
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `fd4ec95` | 2026-12-23 | fix(ui): restaurar scroll do modal sem salto |
+| `2531218` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `bfd97d7` | 2026-12-23 | fix(ui): estabilizar callback de fechamento do modal |
 | `d34d395` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `176f014` | 2026-12-23 | feat(curriculo): ativar mola nos modais de documentos e preview |
 | `1e7d2ea` | 2026-12-23 | style(ui): preparar camada visual dos modais com mola |
 | `ce66a81` | 2026-12-23 | feat(ui): adicionar animação mola aos modais |
 | `7d48a49` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `40df8bc` | 2026-12-23 | fix(ui): bloquear scroll do documento com dialog aberto |
-| `a710a14` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
