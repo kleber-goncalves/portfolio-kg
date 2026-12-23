@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c12bbdbe41b989c140101b9778e2ae6310a987c8`
-- **Data do commit analisado:** 2026-12-23T17:54:37-03:00
-- **Mensagem do commit:** refactor(ui-sfx): remove listener global de saída
+- **Commit de código analisado:** `6ebb4cebf1c7199c93b3e98579c281cd131d048a`
+- **Data do commit analisado:** 2026-12-23T17:55:19-03:00
+- **Mensagem do commit:** docs(curriculo): documenta ciclo de sons das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6ebb4ce` | 2026-12-23 | docs(curriculo): documenta ciclo de sons das pastas |
+| `eccfdfd` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
+| `aa0d40a` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `c12bbdb` | 2026-12-23 | refactor(ui-sfx): remove listener global de saída |
 | `f1c119e` | 2026-12-23 | fix(curriculo): sincroniza sons com estados da pasta |
 | `f2a95d2` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `898ec03` | 2026-12-23 | feat(ui): adicionar sons personalizados para hover e saída de hover |
 | `23ef67c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `ed3d25c` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `9d2f704` | 2026-12-23 | docs(curriculo): documentar feedback sonoro dos componentes |
-| `895bb72` | 2026-12-23 | feat(ui): adicionar hover sonoro ao fechar dialog |
 
 <!-- END AUTO-GENERATED SECTION -->
