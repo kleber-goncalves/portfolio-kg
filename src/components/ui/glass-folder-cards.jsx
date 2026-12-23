@@ -97,7 +97,7 @@ function GlassFolderCards({
                 const previa = !aberta && previewFolderId === folder.id;
 
                 return (
-                    <article key={folder.id} className="glass-folder-card" data-open={aberta ? "true" : "false"}>
+                    <article key={folder.id} className="glass-folder-card" data-route-entrance="item" data-open={aberta ? "true" : "false"}>
                         <h3 className="sr-only">{folder.label}</h3>
 
                         <div
