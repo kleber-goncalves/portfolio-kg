@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import InteriorPageLayout from "../../layouts/InteriorPageLayout";
 import CurriculoConteudo from "./layouts/CurriculoConteudo";
 
@@ -8,10 +7,6 @@ function Curriculo({
     onRouteReady,
     onRouteNavigationElementChange,
 }) {
-    useEffect(() => {
-        onRouteReady?.("/curriculo");
-    }, [onRouteReady]);
-
     return (
         <InteriorPageLayout
             title="Currículo e Certificações"
@@ -20,7 +15,7 @@ function Curriculo({
             isRouteTransitioning={isRouteTransitioning}
             onRouteNavigationElementChange={onRouteNavigationElementChange}
         >
-            <CurriculoConteudo />
+            <CurriculoConteudo onRouteReady={onRouteReady} />
         </InteriorPageLayout>
     );
 }
