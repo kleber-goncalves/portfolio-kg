@@ -35,26 +35,6 @@ function waitForNativeScrollEnd(onComplete, fallbackDelay) {
  * Pausa o Lenis enquanto um ou mais modais estiverem abertos.
  * O contador também cobre a inicialização tardia do Lenis durante um modal.
  */
-/**
- * Retorna a posição visual atual do scroll.
- * Quando Lenis está ativo, sua posição animada é a referência principal.
- */
-export function getSmoothScrollPosition() {
-    if (typeof window === "undefined") {
-        return { x: 0, y: 0 };
-    }
-
-    const nativeY = window.scrollY
-        ?? document.documentElement.scrollTop
-        ?? 0;
-    const lenisY = Number(lenisInstance?.scroll);
-
-    return {
-        x: window.scrollX ?? 0,
-        y: Number.isFinite(lenisY) ? lenisY : nativeY,
-    };
-}
-
 export function pauseSmoothScrollForModal() {
     if (modalScrollLockCount === 0) {
         // Se o Lenis ainda não foi inicializado, assumimos que ele deve
@@ -80,31 +60,6 @@ export function pauseSmoothScrollForModal() {
         shouldResumeLenisAfterModal = false;
         return shouldResume;
     };
-}
-
-/**
- * Restaura a posição sem animação.
- * Com Lenis ativo, usa scrollTo(immediate) para sincronizar o estado interno
- * e o scroll nativo. Sem Lenis (ou se ele já estava pausado), escreve direto
- * no elemento raiz para não herdar scroll-behavior:smooth do CSS global.
- */
-export function restoreScrollPosition(x, y, { resumeLenis = false } = {}) {
-    if (typeof document === "undefined" || typeof window === "undefined") return;
-
-    const scrollingElement = document.scrollingElement || document.documentElement;
-
-    // Atribuição direta não herda scroll-behavior:smooth do CSS global.
-    // Primeiro restauramos o scroll nativo; depois o Lenis retoma já sincronizado.
-    scrollingElement.scrollLeft = x;
-    scrollingElement.scrollTop = y;
-
-    if (resumeLenis && lenisInstance) {
-        lenisInstance.start();
-        lenisInstance.scrollTo(y, {
-            immediate: true,
-            force: true,
-        });
-    }
 }
 
 /**
