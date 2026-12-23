@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 import "./dialog.css";
@@ -137,7 +137,7 @@ function Dialog({
     // Mantém o valor mais recente disponível para o callback de saída.
     controlledOpenRef.current = open;
 
-    function finishClosing() {
+    const finishClosing = useCallback(() => {
         // Uma reabertura durante a saída cancela o fechamento pendente.
         if (controlledOpenRef.current) return;
 
@@ -146,7 +146,7 @@ function Dialog({
 
         releaseScrollLockRef.current?.();
         releaseScrollLockRef.current = null;
-    }
+    }, []);
 
     useEffect(() => {
         const dialog = dialogRef.current;
@@ -170,7 +170,7 @@ function Dialog({
         if (!springAnimation) {
             finishClosing();
         }
-    }, [open, springAnimation]);
+    }, [open, springAnimation, finishClosing]);
 
     useEffect(() => {
         return () => {
