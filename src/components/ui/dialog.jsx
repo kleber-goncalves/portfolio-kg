@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 import "./dialog.css";
 
@@ -114,7 +115,7 @@ function lockDocumentScroll() {
 
         window.scrollTo(snapshot.scrollX, snapshot.scrollY);
     };
-};
+}
 
 function Dialog({
     open,
@@ -123,31 +124,63 @@ function Dialog({
     closeLabel = "Fechar janela",
     children,
     className = "",
+    animation = "none",
 }) {
     const dialogRef = useRef(null);
+    const releaseScrollLockRef = useRef(null);
+    const controlledOpenRef = useRef(open);
     const titleId = useId();
+    const prefersReducedMotion = useReducedMotion();
+    const springAnimation = animation === "spring";
+    const reduceMotion = Boolean(prefersReducedMotion);
+
+    // Mantém o valor mais recente disponível para o callback de saída.
+    controlledOpenRef.current = open;
+
+    function finishClosing() {
+        // Uma reabertura durante a saída cancela o fechamento pendente.
+        if (controlledOpenRef.current) return;
+
+        const dialog = dialogRef.current;
+        if (dialog?.open) dialog.close();
+
+        releaseScrollLockRef.current?.();
+        releaseScrollLockRef.current = null;
+    }
 
     useEffect(() => {
         const dialog = dialogRef.current;
 
-        if (!dialog) return undefined;
+        if (!dialog) return;
 
-        if (!open) {
-            if (dialog.open) dialog.close();
-            return undefined;
+        if (open) {
+            if (!dialog.open) {
+                dialog.showModal();
+            }
+
+            if (!releaseScrollLockRef.current) {
+                releaseScrollLockRef.current = lockDocumentScroll();
+            }
+
+            return;
         }
 
-        if (!dialog.open) {
-            dialog.showModal();
+        // No modo mola, AnimatePresence mantém o dialog aberto até concluir
+        // a saída. Nos demais usos, o fechamento continua imediato.
+        if (!springAnimation) {
+            finishClosing();
         }
+    }, [open, springAnimation]);
 
-        const releaseScrollLock = lockDocumentScroll();
-
+    useEffect(() => {
         return () => {
-            if (dialog.open) dialog.close();
-            releaseScrollLock();
+            const dialog = dialogRef.current;
+            if (dialog?.open) dialog.close();
+
+            releaseScrollLockRef.current?.();
+            releaseScrollLockRef.current = null;
         };
-    }, [open]);
+    }, []);
 
     function handleCancel(event) {
         event.preventDefault();
@@ -168,30 +201,131 @@ function Dialog({
         if (clicouNoBackdrop) onOpenChange?.(false);
     }
 
+    const surfaceContent = (
+        <>
+            <button
+                type="button"
+                className="ui-dialog__close"
+                data-ui-sfx-hover
+                aria-label={closeLabel}
+                title={closeLabel}
+                onClick={() => onOpenChange?.(false)}
+            >
+                <X size={19} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            {children}
+        </>
+    );
+
+    const layerVariants = {
+        hidden: {},
+        visible: {},
+        exit: {
+            transition: { when: "afterChildren" },
+        },
+    };
+
+    const backdropVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                duration: reduceMotion ? 0.01 : 0.22,
+                ease: [0.22, 1, 0.36, 1],
+            },
+        },
+        exit: {
+            opacity: 0,
+            transition: {
+                duration: reduceMotion ? 0.01 : 0.18,
+                ease: "easeOut",
+            },
+        },
+    };
+
+    const surfaceVariants = {
+        hidden: {
+            opacity: 0,
+            y: reduceMotion ? 0 : 18,
+            scale: reduceMotion ? 1 : 0.965,
+        },
+        visible: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: reduceMotion
+                ? { duration: 0.01 }
+                : {
+                    type: "spring",
+                    stiffness: 340,
+                    damping: 28,
+                    mass: 0.8,
+                },
+        },
+        exit: {
+            opacity: 0,
+            y: reduceMotion ? 0 : 10,
+            scale: reduceMotion ? 1 : 0.975,
+            transition: reduceMotion
+                ? { duration: 0.01 }
+                : {
+                    type: "spring",
+                    stiffness: 420,
+                    damping: 34,
+                    mass: 0.7,
+                },
+        },
+    };
+
+    const dialogClassName = [
+        "ui-dialog",
+        springAnimation ? "ui-dialog--spring" : "",
+        className,
+    ].filter(Boolean).join(" ");
+
     return (
         <dialog
             ref={dialogRef}
-            className={"ui-dialog " + className}
+            className={dialogClassName}
             aria-label={title}
             aria-labelledby={title ? titleId : undefined}
             onCancel={handleCancel}
-            onClick={handleBackdropClick}
+            onClick={springAnimation ? undefined : handleBackdropClick}
         >
             {title && <h2 id={titleId} className="sr-only">{title}</h2>}
 
-            <div className="ui-dialog__surface">
-                <button
-                    type="button"
-                    className="ui-dialog__close"
-                    data-ui-sfx-hover
-                    aria-label={closeLabel}
-                    title={closeLabel}
-                    onClick={() => onOpenChange?.(false)}
-                >
-                    <X size={19} strokeWidth={1.8} aria-hidden="true" />
-                </button>
-                {children}
-            </div>
+            {springAnimation ? (
+                <AnimatePresence onExitComplete={finishClosing}>
+                    {open && (
+                        <motion.div
+                            key="dialog-layer"
+                            className="ui-dialog__layer"
+                            variants={layerVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="exit"
+                        >
+                            <motion.div
+                                className="ui-dialog__backdrop"
+                                variants={backdropVariants}
+                                aria-hidden="true"
+                                onClick={() => onOpenChange?.(false)}
+                            />
+
+                            <motion.div
+                                className="ui-dialog__surface"
+                                variants={surfaceVariants}
+                            >
+                                {surfaceContent}
+                            </motion.div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            ) : (
+                <div className="ui-dialog__surface">
+                    {surfaceContent}
+                </div>
+            )}
         </dialog>
     );
 }
