@@ -29,6 +29,7 @@ function MobileDocumentList({ folders = [], onFileSelect }) {
                 return (
                     <article
                         key={folder.id}
+                        data-route-entrance="item"
                         className="mobile-document-list__category"
                         data-expanded={expanded ? "true" : "false"}
                     >
