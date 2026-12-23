@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `4e64d4e7354ac435af851cb3276acb41a6c3eaca`
-- **Data do commit analisado:** 2026-12-23T18:31:45-03:00
-- **Mensagem do commit:** fix(scroll): sincronizar Lenis com bloqueio dos modais
+- **Commit de código analisado:** `5e27c1790da5f13961ac36cd34a3c0b47a4268f6`
+- **Data do commit analisado:** 2026-12-23T18:32:02-03:00
+- **Mensagem do commit:** fix(scroll): preservar fallback de scrollend no Lenis
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `5e27c17` | 2026-12-23 | fix(scroll): preservar fallback de scrollend no Lenis |
+| `e248de8` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `4e64d4e` | 2026-12-23 | fix(scroll): sincronizar Lenis com bloqueio dos modais |
 | `fd4ec95` | 2026-12-23 | fix(ui): restaurar scroll do modal sem salto |
 | `2531218` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `bfd97d7` | 2026-12-23 | fix(ui): estabilizar callback de fechamento do modal |
 | `d34d395` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `176f014` | 2026-12-23 | feat(curriculo): ativar mola nos modais de documentos e preview |
-| `1e7d2ea` | 2026-12-23 | style(ui): preparar camada visual dos modais com mola |
-| `ce66a81` | 2026-12-23 | feat(ui): adicionar animação mola aos modais |
 
 <!-- END AUTO-GENERATED SECTION -->
