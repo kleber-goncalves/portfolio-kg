@@ -65,7 +65,7 @@ export const secoesCurriculo = [
         id: "complementares",
         titulo: "Formação complementar",
         identificacao: "Aprendizado adicional",
-        resumo: "2 cursos · 7 horas",
+        resumo: "5 cursos · 16 horas",
         status: "Cursos concluídos",
         descricao: "Atividades adicionais que complementam a formação técnica e o desenvolvimento profissional.",
         documentos: cursosComplementares,

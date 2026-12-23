@@ -9,7 +9,8 @@ export const formacaoFrontEnd = {
     descricao: "Formação completa em desenvolvimento Front-end, com foco na criação de interfaces interativas e responsivas, usabilidade, performance e acessibilidade.",
     observacao: "Os módulos abaixo fazem parte da formação de 108 horas. Suas cargas horárias individuais não devem ser somadas novamente ao total da formação.",
     arquivo: {
-        url: "",
+        url: "/documentos/certificados/frontend/Certificado-Dev-Front-CERT-1778690275459-HHCJ.pdf",
+        previewUrl: "/documentos/certificados/frontend/preview/Certificado-Dev-Front-CERT-1778690275459-HHCJ.png",
         nomeArquivo: "Certificado-Desenvolvedor-Front-End-108h.pdf",
     },
     // Ordem didática informada pelo titular; as datas individuais permanecem as impressas nos certificados.
@@ -21,7 +22,8 @@ export const formacaoFrontEnd = {
             cargaHoraria: 10,
             descricao: "Atividade introdutória com criação de uma página de captura de leads para um produto digital.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/frontend/cestificado-introdução web-dnc.pdf",
+                previewUrl: "/documentos/certificados/frontend/preview/cestificado-introdução web-dnc.png",
                 nomeArquivo: "Certificado-Introducao-Web-Atividade-1-2024.pdf",
             },
         },
@@ -46,7 +48,8 @@ export const formacaoFrontEnd = {
             codigoValidacao: "CERT-MMKZ4B8N-13488",
             descricao: "CSS responsivo, Flexbox, Grid, Media Queries e conversão de protótipos em aplicações web responsivas.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/frontend/Certificado-HTML&CSS-CERT-MMKZ4B8N-13488.pdf",
+                previewUrl: "/documentos/certificados/frontend/preview/Certificado-HTML&CSS-CERT-MMKZ4B8N-13488.png",
                 nomeArquivo: "Certificado-HTML-CSS.pdf",
             },
         },
@@ -58,7 +61,8 @@ export const formacaoFrontEnd = {
             codigoValidacao: "CERT-MMKZ4B8F-7021",
             descricao: "Lógica de programação, manipulação do DOM, programação assíncrona, Promises e async/await, com atividade prática de gerenciamento de tarefas.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/frontend/Certificado-JavaScript-CERT-MMKZ4B8F-7021.pdf",
+                previewUrl: "/documentos/certificados/frontend/preview/Certificado-JavaScript-CERT-MMKZ4B8F-7021.png",
                 nomeArquivo: "Certificado-JavaScript.pdf",
             },
         },
@@ -70,7 +74,8 @@ export const formacaoFrontEnd = {
             codigoValidacao: "CERT-MMKZ4B8G-7774",
             descricao: "Conclusão de matéria focada em React.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/frontend/Certificado-React-CERT-MMKZ4B8G-7774.pdf",
+                previewUrl: "/documentos/certificados/frontend/preview/Certificado-React-CERT-MMKZ4B8G-7774.png",
                 nomeArquivo: "Certificado-React.pdf",
             },
         },
@@ -82,7 +87,8 @@ export const formacaoFrontEnd = {
             codigoValidacao: "CERT-MMKZ4B8E-5930",
             descricao: "Desenvolvimento de uma interface utilizando React e TypeScript.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/frontend/Certificado-react-typescript-CERT-MMKZ4B8E-5930.pdf",
+                previewUrl: "/documentos/certificados/frontend/preview/Certificado-react-typescript-CERT-MMKZ4B8E-5930.png",
                 nomeArquivo: "Certificado-React-TypeScript.pdf",
             },
         },
@@ -104,7 +110,8 @@ export const formacaoBackEnd = {
             codigoValidacao: "CERT-1779995076395-FOW1",
             descricao: "Conclusão de matéria focada em Fundamentos de Node.js.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/backend/Certificado-fundamento-node-CERT-1779995076395-FOW1.pdf",
+                previewUrl: "/documentos/certificados/backend/preview/Certificado-fundamento-node-CERT-1779995076395-FOW.png",
                 nomeArquivo: "Certificado-Fundamentos-NodeJS.pdf",
             },
         },
@@ -116,7 +123,8 @@ export const formacaoBackEnd = {
             codigoValidacao: "CERT-1783363523823-NT3R",
             descricao: "Desenvolvimento de APIs, estruturação da lógica, implementação de rotas e interfaces de comunicação entre sistemas.",
             arquivo: {
-                url: "",
+                url: "/documentos/certificados/backend/Certificado-Desenvolvimento-API-com-ExpressJs-CERT-1783363523823-NT3R.pdf",
+                previewUrl: "/documentos/certificados/backend/preview/Certificado-Desenvolvimento-API-com-ExpressJs-CERT-1783363523823-NT3R.png",
                 nomeArquivo: "Certificado-API-ExpressJS.pdf",
             },
         },
@@ -124,6 +132,20 @@ export const formacaoBackEnd = {
 };
 
 export const cursosComplementares = [
+    {
+        id: "introducao-nodejs",
+        titulo: "Introdução à Node.js",
+        instituicao: "Escola DNC",
+        dataConclusao: "2025-05-22",
+        cargaHoraria: 3,
+        codigoValidacao: "CERT-MMKZ4B9B-33501",
+        descricao: "Materia focada em desenvolver aplicações back-end com NodeJS, explorando seu modelo assincrono e orientado a eventos.",
+        arquivo: {
+            url: "/documentos/certificados/complementares/Certificado-indrocuçao-node-CERT-MMKZ4B9B-33501.pdf",
+            previewUrl: "/documentos/certificados/complementares/preview/Certificado-indrocuçao-node-CERT-MMKZ4B9B-33501.png",
+            nomeArquivo: "Certificado-Introducao-Nodejs.pdf",
+        },
+    },
     {
         id: "arquitetura-software",
         titulo: "Princípios de Arquitetura de Software",
@@ -133,8 +155,37 @@ export const cursosComplementares = [
         codigoValidacao: "CERT-MMKZ4B9B-33533",
         descricao: "Estruturação de aplicações escaláveis, boas práticas de arquitetura e organização de código.",
         arquivo: {
-            url: "",
+            url: "/documentos/certificados/complementares/Certificado-arquitetura-sofware-CERT-MMKZ4B9B-33533.pdf",
+            previewUrl: "/documentos/certificados/complementares/preview/Certificado-arquitetura-sofware-CERT-MMKZ4B9B-33533.png",
             nomeArquivo: "Certificado-Principios-Arquitetura-Software.pdf",
+        },
+    },
+    {
+        id: "jornada-orientacao-carreira",
+        titulo: "Jornada de Orientação de Carreira",
+        instituicao: "Escola DNC",
+        dataConclusao: "2025-11-02",
+        cargaHoraria: 3,
+        codigoValidacao: "CERT-MMKZ4B8E-5870",
+        descricao: "Atividade de orientação de carreira.",
+        arquivo: {
+            url: "/documentos/certificados/complementares/Certificado-jornada-carreira-CERT-MMKZ4B8E-5870.pdf",
+            previewUrl: "/documentos/certificados/complementares/preview/Certificado-jornada-carreira-CERT-MMKZ4B8E-5870.png",
+            nomeArquivo: "Certificado-Jornada-Orientacao-Carreira.pdf",
+        },
+    },
+    {
+        id: "preparatorio-para-mercado",
+        titulo: "Preparatório para o Mercado",
+        instituicao: "Escola DNC",
+        dataConclusao: "2025-11-03",
+        cargaHoraria: 3,
+        codigoValidacao: "CERT-MMKZ4B8E-5807",
+        descricao: "Ativida preparatoria para o mercado.",
+        arquivo: {
+            url: "/documentos/certificados/complementares/Certificado-preparatorio-mercado-CERT-MMKZ4B8E-5807.pdf",
+            previewUrl: "/documentos/certificados/complementares/preview/Certificado-preparatorio-mercado-CERT-MMKZ4B8E-5807.png",
+            nomeArquivo: "Certificado-Preparatorio-para-Mercado.pdf",
         },
     },
     {
@@ -146,7 +197,8 @@ export const cursosComplementares = [
         codigoValidacao: "CERT-MMKZ4B8E-5786",
         descricao: "Atividade preparatória para aumento de performance.",
         arquivo: {
-            url: "",
+            url: "/documentos/certificados/complementares/Certificado-acelerador-de-carreira-CERT-MMKZ4B8E-5786.pdf",
+            previewUrl: "/documentos/certificados/complementares/preview/Certificado-acelerador-de-carreira-CERT-MMKZ4B8E-5786.png",
             nomeArquivo: "Certificado-Acelerador-de-Carreiras-II.pdf",
         },
     },
@@ -162,7 +214,8 @@ export const projetosPraticos = [
         descricao: "Projeto prático de desenvolvimento de um site para serviços veterinários, realizado em parceria com a Salve Vet.",
         observacao: "O documento comprova a conclusão do projeto em parceria. Ele não representa, por si só, vínculo empregatício.",
         arquivo: {
-            url: "",
+            url: "/documentos/projetos/projeto-salve-pet-dnc.pdf",
+            previewUrl: "/documentos/projetos/preview/projeto-salve-pet-dnc.png",
             nomeArquivo: "Comprovante-Projeto-Salve-Vet.pdf",
         },
     },
