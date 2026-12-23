@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `fd4ec95220daf64c81951dce47bb7511162fc9a3`
-- **Data do commit analisado:** 2026-12-23T18:31:43-03:00
-- **Mensagem do commit:** fix(ui): restaurar scroll do modal sem salto
+- **Commit de código analisado:** `4e64d4e7354ac435af851cb3276acb41a6c3eaca`
+- **Data do commit analisado:** 2026-12-23T18:31:45-03:00
+- **Mensagem do commit:** fix(scroll): sincronizar Lenis com bloqueio dos modais
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `4e64d4e` | 2026-12-23 | fix(scroll): sincronizar Lenis com bloqueio dos modais |
 | `fd4ec95` | 2026-12-23 | fix(ui): restaurar scroll do modal sem salto |
 | `2531218` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `bfd97d7` | 2026-12-23 | fix(ui): estabilizar callback de fechamento do modal |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `176f014` | 2026-12-23 | feat(curriculo): ativar mola nos modais de documentos e preview |
 | `1e7d2ea` | 2026-12-23 | style(ui): preparar camada visual dos modais com mola |
 | `ce66a81` | 2026-12-23 | feat(ui): adicionar animação mola aos modais |
-| `7d48a49` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
