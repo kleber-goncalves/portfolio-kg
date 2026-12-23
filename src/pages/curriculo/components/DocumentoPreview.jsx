@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize2 } from "lucide-react";
 import { getPdfPreviewUrl, getPdfUrl } from "../utils/pdfDocument";
 
@@ -13,17 +13,36 @@ function DocumentoPreview({
     legendaPersonalizada = "",
     loading = "lazy",
     fetchPriority = "auto",
+    onReady,
 }) {
     const pdfUrl = getPdfUrl(arquivo);
     const previewUrl = getPdfPreviewUrl(arquivo);
     const [urlComErro, setUrlComErro] = useState("");
-
-    if (!pdfUrl && !previewUrl && !mostrarQuandoIndisponivel) return null;
-
+    const previewImageRef = useRef(null);
+    const readyNotifiedRef = useRef(false);
     const mostrarImagem = Boolean(previewUrl) && urlComErro !== previewUrl;
     const legenda = mostrarImagem
         ? (pdfUrl ? "Prévia em imagem · documento completo em PDF" : "Prévia do documento · PDF ainda não cadastrado")
         : (pdfUrl ? "Documento original disponível em PDF" : "Prévia do documento ainda não disponível");
+
+    const notifyReady = useCallback(() => {
+        if (readyNotifiedRef.current) return;
+
+        readyNotifiedRef.current = true;
+        onReady?.();
+    }, [onReady]);
+
+    useEffect(() => {
+        if (!onReady) return;
+
+        // Assim como na página Sobre, imagens em cache podem estar prontas
+        // antes do efeito; complete também cobre esse cenário.
+        if (!mostrarImagem || previewImageRef.current?.complete) {
+            notifyReady();
+        }
+    }, [mostrarImagem, onReady, notifyReady, previewUrl]);
+
+    if (!pdfUrl && !previewUrl && !mostrarQuandoIndisponivel) return null;
 
     return (
         <figure
@@ -35,13 +54,18 @@ function DocumentoPreview({
             >
                 {mostrarImagem ? (
                     <img
+                        ref={previewImageRef}
                         src={previewUrl}
                         alt={"Prévia do documento: " + titulo}
                         loading={loading}
                         fetchPriority={fetchPriority}
                         decoding="async"
                         className="h-full w-full object-contain"
-                        onError={() => setUrlComErro(previewUrl)}
+                        onLoad={notifyReady}
+                        onError={() => {
+                            setUrlComErro(previewUrl);
+                            notifyReady();
+                        }}
                     />
                 ) : (
                     <div
