@@ -390,9 +390,6 @@
     --gf-face-end: #4c2f20;
 }
 
-.glass-folder-card:not([data-open="true"]) .glass-folder-card__scene:focus-within .glass-folder-card__file-visual {
-}
-
 /* Abertura completa acionada pelo clique ou toque. */
 .glass-folder-card[data-open="true"] .glass-folder-card__shadow {
     transform: scaleX(1.08) translateY(4px);
