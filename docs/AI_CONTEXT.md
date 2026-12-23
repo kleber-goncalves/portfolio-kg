@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `7180f67ca4f3760cd6503988991b73840aa3e707`
-- **Data do commit analisado:** 2026-12-23T15:27:33-03:00
-- **Mensagem do commit:** fix(curriculo): ajustar propriedades de animação para melhor desempenho
+- **Commit de código analisado:** `2b1b2be12a233e7fb04be9cc80018b728d5ea77a`
+- **Data do commit analisado:** 2026-12-23T15:33:14-03:00
+- **Mensagem do commit:** fix(curriculo): isolar camada frontal das pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `2b1b2be` | 2026-12-23 | fix(curriculo): isolar camada frontal das pastas |
+| `11eb61f` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `7180f67` | 2026-12-23 | fix(curriculo): ajustar propriedades de animação para melhor desempenho |
 | `74d61d9` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `cfbd8d7` | 2026-12-23 | docs(curriculo): documentar animações spring das pastas |
 | `e59917b` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `a2c638f` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `2c5ebd1` | 2026-12-23 | chore(curriculo): remover regra CSS vazia da prévia |
-| `9153687` | 2026-12-23 | fix(curriculo): ajustar escopo do estado de prévia da pasta |
-| `4f97278` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
