@@ -97,11 +97,7 @@ function GlassFolderCards({
                 const previa = !aberta && previewFolderId === folder.id;
 
                 return (
-                    <article
-                        key={folder.id}
-                        className="glass-folder-card"
-                        data-open={aberta ? "true" : "false"}
-                    >
+                    <article key={folder.id} className="glass-folder-card" data-open={aberta ? "true" : "false"}>
                         <h3 className="sr-only">{folder.label}</h3>
 
                         <div
@@ -111,30 +107,22 @@ function GlassFolderCards({
                             }}
                             onPointerLeave={(event) => {
                                 if (!event.currentTarget.matches(":focus-within")) {
-                                    setPreviewFolderId((atual) => atual === folder.id ? null : atual);
+                                    setPreviewFolderId((atual) => (atual === folder.id ? null : atual));
                                 }
                             }}
                             onFocusCapture={() => {
                                 if (!aberta) setPreviewFolderId(folder.id);
                             }}
                             onBlurCapture={(event) => {
-                                if (
-                                    !event.currentTarget.contains(event.relatedTarget)
-                                    && !event.currentTarget.matches(":hover")
-                                ) {
-                                    setPreviewFolderId((atual) => atual === folder.id ? null : atual);
+                                if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(":hover")) {
+                                    setPreviewFolderId((atual) => (atual === folder.id ? null : atual));
                                 }
                             }}
                         >
                             <div className="glass-folder-card__stage">
                                 <span className="glass-folder-card__shadow" aria-hidden="true" />
                                 <span className="glass-folder-card__back" aria-hidden="true">
-                                    <svg
-                                        className="glass-folder-card__back-shape"
-                                        viewBox="0 0 340 272"
-                                        preserveAspectRatio="none"
-                                        focusable="false"
-                                    >
+                                    <svg className="glass-folder-card__back-shape" viewBox="0 0 340 272" preserveAspectRatio="none" focusable="false">
                                         <defs>
                                             <linearGradient id={backGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                                                 <stop offset="0%" stopColor="#d5a15f" />
@@ -146,40 +134,18 @@ function GlassFolderCards({
                                                 <stop offset="100%" stopColor="#ffe7bc" stopOpacity="0" />
                                             </radialGradient>
                                         </defs>
-                                        <path
-                                            className="glass-folder-card__back-path"
-                                            d={FOLDER_BACK_PATH}
-                                            fill={`url(#${backGradientId})`}
-                                        />
-                                        <path
-                                            className="glass-folder-card__back-glow"
-                                            d={FOLDER_BACK_PATH}
-                                            fill={`url(#${backGlowId})`}
-                                        />
-                                        <path
-                                            className="glass-folder-card__back-highlight"
-                                            d={FOLDER_BACK_HIGHLIGHT_PATH}
-                                        />
+                                        <path className="glass-folder-card__back-path" d={FOLDER_BACK_PATH} fill={`url(#${backGradientId})`} />
+                                        <path className="glass-folder-card__back-glow" d={FOLDER_BACK_PATH} fill={`url(#${backGlowId})`} />
+                                        <path className="glass-folder-card__back-highlight" d={FOLDER_BACK_HIGHLIGHT_PATH} />
                                     </svg>
                                 </span>
 
-                                <div
-                                    id={painelId}
-                                    className="glass-folder-card__files"
-                                    role="list"
-                                    aria-label={"Certificados e documentos de " + folder.label}
-                                    aria-hidden={!aberta}
-                                    inert={!aberta}
-                                >
+                                <div id={painelId} className="glass-folder-card__files" role="list" aria-label={"Certificados e documentos de " + folder.label} aria-hidden={!aberta} inert={!aberta}>
                                     {folder.files.map((file, index) => {
                                         // A abertura começa no centro e progride para a direita.
-                                        const slot = quantidade <= 1
-                                            ? 0
-                                            : index / (quantidade - 1);
+                                        const slot = quantidade <= 1 ? 0 : index / (quantidade - 1);
                                         const nivel = index;
-                                        const atraso = aberta
-                                            ? nivel * 0.022
-                                            : (quantidade - index - 1) * 0.022;
+                                        const atraso = aberta ? nivel * 0.022 : (quantidade - index - 1) * 0.022;
                                         const posicaoFechada = {
                                             x: `${-50 + slot * 2}%`,
                                             y: `${-2 - nivel * 0.8}%`,
@@ -193,31 +159,23 @@ function GlassFolderCards({
                                         const transicaoArquivo = movimentoReduzido
                                             ? { duration: 0.01 }
                                             : desktopPointer
-                                                ? {
+                                              ? {
                                                     type: "spring",
                                                     stiffness: 200,
                                                     damping: 32,
                                                     mass: 3.7,
                                                     delay: atraso,
                                                 }
-                                                : {
+                                              : {
                                                     type: "tween",
                                                     duration: 0.72,
                                                     ease: [0.2, 0.78, 0.24, 1],
                                                     delay: atraso,
                                                 };
-                                        const transicaoVisual = movimentoReduzido
-                                            ? { duration: 0.01 }
-                                            : desktopPointer
-                                                ? { type: "spring", stiffness: 220, damping: 32, mass: 3.7 }
-                                                : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
+                                        const transicaoVisual = movimentoReduzido ? { duration: 0.01 } : desktopPointer ? { type: "spring", stiffness: 220, damping: 32, mass: 3.7 } : { type: "tween", duration: 0.72, ease: [0.2, 0.78, 0.24, 1] };
 
                                         return (
-                                            <div
-                                                key={file.id}
-                                                className="glass-folder-card__file-slot"
-                                                role="listitem"
-                                            >
+                                            <div key={file.id} className="glass-folder-card__file-slot" role="listitem">
                                                 <motion.button
                                                     type="button"
                                                     className="glass-folder-card__file"
@@ -260,29 +218,18 @@ function GlassFolderCards({
                                                         transition={transicaoVisual}
                                                     >
                                                         {file.previewUrl ? (
-                                                            <img
-                                                                className="glass-folder-card__file-preview"
-                                                                src={file.previewUrl}
-                                                                alt=""
-                                                                loading="lazy"
-                                                                decoding="async"
-                                                                draggable={false}
-                                                            />
+                                                            <img className="glass-folder-card__file-preview" src={file.previewUrl} alt="" loading="lazy" decoding="async" draggable={false} />
                                                         ) : (
                                                             <span className="glass-folder-card__file-placeholder">
                                                                 <FileText size={34} strokeWidth={1.4} aria-hidden="true" />
                                                                 <span>Prévia não adicionada</span>
-                                                                <span className="glass-folder-card__file-placeholder-title">
-                                                                    {file.name}
-                                                                </span>
+                                                                <span className="glass-folder-card__file-placeholder-title">{file.name}</span>
                                                             </span>
                                                         )}
 
                                                         <span className="glass-folder-card__file-label">
                                                             <span className="glass-folder-card__file-name">{file.name}</span>
-                                                            {file.meta && (
-                                                                <span className="glass-folder-card__file-meta">{file.meta}</span>
-                                                            )}
+                                                            {file.meta && <span className="glass-folder-card__file-meta">{file.meta}</span>}
                                                         </span>
                                                     </motion.span>
                                                 </motion.button>
@@ -295,7 +242,8 @@ function GlassFolderCards({
                                     <motion.button
                                         type="button"
                                         className="glass-folder-card__face"
-                                        data-ui-sfx-hover
+                                        data-ui-sfx-hover="expand"
+                                        data-ui-sfx-hover-leave="collapse"
                                         initial={false}
                                         animate={{ rotateX: aberta ? -32 : previa ? -12 : 0 }}
                                         transition={transicaoPasta}
@@ -306,66 +254,43 @@ function GlassFolderCards({
                                         aria-expanded={aberta}
                                         aria-controls={painelId}
                                         onClick={() => {
-                                            requestUiSound(aberta ? "close" : "open");
+                                            requestUiSound(aberta ? "collapse" : "expand");
                                             onOpenFolderChange?.(aberta ? null : folder.id);
                                         }}
                                     >
-                                    <svg
-                                        className="glass-folder-card__face-shape"
-                                        aria-hidden="true"
-                                        viewBox="0 0 340 193"
-                                        preserveAspectRatio="none"
-                                        focusable="false"
-                                    >
-                                        <defs>
-                                            <linearGradient id={faceGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop className="glass-folder-card__face-stop--start" offset="0%" />
-                                                <stop className="glass-folder-card__face-stop--middle" offset="54%" />
-                                                <stop className="glass-folder-card__face-stop--end" offset="100%" />
-                                            </linearGradient>
-                                            <radialGradient id={faceGlowId} cx="12%" cy="0%" r="86%">
-                                                <stop offset="0%" stopColor="#db9a5b" stopOpacity="0.36" />
-                                                <stop offset="100%" stopColor="#db9a5b" stopOpacity="0" />
-                                            </radialGradient>
-                                        </defs>
-                                        <path
-                                            className="glass-folder-card__face-path"
-                                            d={FOLDER_FACE_PATH}
-                                            fill={`url(#${faceGradientId})`}
-                                        />
-                                        <path
-                                            className="glass-folder-card__face-glow"
-                                            d={FOLDER_FACE_PATH}
-                                            fill={`url(#${faceGlowId})`}
-                                        />
-                                        <path
-                                            className="glass-folder-card__face-highlight"
-                                            d={FOLDER_FACE_HIGHLIGHT_PATH}
-                                        />
-                                    </svg>
-                                    <span className="glass-folder-card__face-content">
-                                        <span className="glass-folder-card__eyebrow">{folder.eyebrow}</span>
-                                        <span className="glass-folder-card__title">{folder.label}</span>
-                                        <span className="glass-folder-card__meta">
-                                            {folder.meta || quantidade + (quantidade === 1 ? " documento" : " documentos")}
+                                        <svg className="glass-folder-card__face-shape" aria-hidden="true" viewBox="0 0 340 193" preserveAspectRatio="none" focusable="false">
+                                            <defs>
+                                                <linearGradient id={faceGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop className="glass-folder-card__face-stop--start" offset="0%" />
+                                                    <stop className="glass-folder-card__face-stop--middle" offset="54%" />
+                                                    <stop className="glass-folder-card__face-stop--end" offset="100%" />
+                                                </linearGradient>
+                                                <radialGradient id={faceGlowId} cx="12%" cy="0%" r="86%">
+                                                    <stop offset="0%" stopColor="#db9a5b" stopOpacity="0.36" />
+                                                    <stop offset="100%" stopColor="#db9a5b" stopOpacity="0" />
+                                                </radialGradient>
+                                            </defs>
+                                            <path className="glass-folder-card__face-path" d={FOLDER_FACE_PATH} fill={`url(#${faceGradientId})`} />
+                                            <path className="glass-folder-card__face-glow" d={FOLDER_FACE_PATH} fill={`url(#${faceGlowId})`} />
+                                            <path className="glass-folder-card__face-highlight" d={FOLDER_FACE_HIGHLIGHT_PATH} />
+                                        </svg>
+                                        <span className="glass-folder-card__face-content">
+                                            <span className="glass-folder-card__eyebrow">{folder.eyebrow}</span>
+                                            <span className="glass-folder-card__title">{folder.label}</span>
+                                            <span className="glass-folder-card__meta">{folder.meta || quantidade + (quantidade === 1 ? " documento" : " documentos")}</span>
+                                            <span className="glass-folder-card__status">{folder.status}</span>
+                                            <span className="glass-folder-card__action">
+                                                <FolderOpen size={16} strokeWidth={1.8} aria-hidden="true" />
+                                                {aberta ? "Fechar pasta" : "Abrir pasta"}
+                                                <span className="glass-folder-card__count">{quantidade}</span>
+                                            </span>
                                         </span>
-                                        <span className="glass-folder-card__status">{folder.status}</span>
-                                        <span className="glass-folder-card__action">
-                                            <FolderOpen size={16} strokeWidth={1.8} aria-hidden="true" />
-                                            {aberta ? "Fechar pasta" : "Abrir pasta"}
-                                            <span className="glass-folder-card__count">{quantidade}</span>
-                                        </span>
-                                    </span>
                                     </motion.button>
                                 </div>
                             </div>
                         </div>
 
-                        <p className="glass-folder-card__hint">
-                            {aberta
-                                ? "Selecione uma folha para ver os detalhes do documento."
-                                : "Passe o mouse para espiar; clique ou toque para abrir a pasta."}
-                        </p>
+                        <p className="glass-folder-card__hint">{aberta ? "Selecione uma folha para ver os detalhes do documento." : "Passe o mouse para espiar; clique ou toque para abrir a pasta."}</p>
                     </article>
                 );
             })}
