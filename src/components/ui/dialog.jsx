@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useLayoutEffect, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 import {
+    getSmoothScrollPosition,
     pauseSmoothScrollForModal,
     restoreScrollPosition,
 } from "../../utils/lenisControl";
@@ -58,9 +59,16 @@ function lockDocumentScroll() {
             window.innerWidth - documentElement.clientWidth
         );
 
+        // Captura antes de pausar o Lenis ou abrir o dialog nativo.
+        const scrollPosition = getSmoothScrollPosition();
+        const activeElement = document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+
         documentScrollSnapshot = {
-            scrollX: window.scrollX,
-            scrollY: window.scrollY,
+            scrollX: scrollPosition.x,
+            scrollY: scrollPosition.y,
+            activeElement,
             bodyStyles: Object.fromEntries(
                 BODY_LOCKED_PROPERTIES.map((property) => [
                     property,
@@ -118,6 +126,16 @@ function lockDocumentScroll() {
             snapshot.rootOverflow
         );
 
+        // dialog.close() devolve o foco ao acionador; reforçamos esse foco
+        // sem permitir que o navegador reposicione a página automaticamente.
+        if (snapshot.activeElement?.isConnected) {
+            try {
+                snapshot.activeElement.focus({ preventScroll: true });
+            } catch {
+                snapshot.activeElement.focus();
+            }
+        }
+
         const resumeLenis = snapshot.releaseSmoothScroll?.() ?? false;
         restoreScrollPosition(snapshot.scrollX, snapshot.scrollY, {
             resumeLenis,
@@ -156,18 +174,19 @@ function Dialog({
         releaseScrollLockRef.current = null;
     }, []);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const dialog = dialogRef.current;
 
         if (!dialog) return;
 
         if (open) {
-            if (!dialog.open) {
-                dialog.showModal();
-            }
-
+            // Bloqueia e captura a posição antes de showModal() mover o foco.
             if (!releaseScrollLockRef.current) {
                 releaseScrollLockRef.current = lockDocumentScroll();
+            }
+
+            if (!dialog.open) {
+                dialog.showModal();
             }
 
             return;
