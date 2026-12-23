@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `91536872ba33218f0c133ea9b001cc89c8701d49`
-- **Data do commit analisado:** 2026-12-23T15:07:33-03:00
-- **Mensagem do commit:** fix(curriculo): ajustar escopo do estado de prévia da pasta
+- **Commit de código analisado:** `2c5ebd18dc7cd9f95160320e99db4f409685451a`
+- **Data do commit analisado:** 2026-12-23T15:07:35-03:00
+- **Mensagem do commit:** chore(curriculo): remover regra CSS vazia da prévia
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `2c5ebd1` | 2026-12-23 | chore(curriculo): remover regra CSS vazia da prévia |
 | `9153687` | 2026-12-23 | fix(curriculo): ajustar escopo do estado de prévia da pasta |
 | `4f97278` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `f29741d` | 2026-12-23 | refactor(curriculo): deixar transforms das pastas sob controle do Motion |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `2f92175` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `76d9d4d` | 2026-12-23 | style(curriculo): ajustar largura do diálogo de visualização ampliada e remover elementos desnecessários |
 | `1c4fcec` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `017a0e3` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
