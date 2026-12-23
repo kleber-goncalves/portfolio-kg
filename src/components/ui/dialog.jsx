@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
+import {
+    pauseSmoothScrollForModal,
+    restoreScrollPosition,
+} from "../../utils/lenisControl";
 import "./dialog.css";
 
 let activeDocumentScrollLocks = 0;
@@ -64,6 +68,7 @@ function lockDocumentScroll() {
                 ])
             ),
             rootOverflow: readInlineStyle(documentElement.style, "overflow"),
+            releaseSmoothScroll: pauseSmoothScrollForModal(),
         };
 
         // Fixar o body também impede a rolagem de fundo em navegadores mobile
@@ -113,7 +118,10 @@ function lockDocumentScroll() {
             snapshot.rootOverflow
         );
 
-        window.scrollTo(snapshot.scrollX, snapshot.scrollY);
+        const resumeLenis = snapshot.releaseSmoothScroll?.() ?? false;
+        restoreScrollPosition(snapshot.scrollX, snapshot.scrollY, {
+            resumeLenis,
+        });
     };
 }
 
