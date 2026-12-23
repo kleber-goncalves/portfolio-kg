@@ -348,23 +348,6 @@ export function attachUiSfxHoverListeners() {
         playUiSound(customCue || "hover");
     };
 
-    const handlePointerOut = (event) => {
-        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-        if (!(event.target instanceof Element)) return;
-
-        const element = event.target.closest(HOVERABLE_SELECTOR);
-        if (!element) return;
-
-        // Evita tocar o som ao passar entre elementos internos da pasta.
-        if (element.contains(event.relatedTarget)) return;
-
-        const customCue = element.getAttribute("data-ui-sfx-hover-leave")?.trim();
-
-        if (customCue) {
-            playUiSound(customCue);
-        }
-    };
-
     const handleTrustedPointerDown = (event) => {
         if (!event.isTrusted || !getUiSoundsEnabled()) return;
 
@@ -410,7 +393,6 @@ export function attachUiSfxHoverListeners() {
     };
 
     document.addEventListener("pointerover", handlePointerOver, { passive: true });
-    document.addEventListener("pointerout", handlePointerOut, { passive: true });
     window.addEventListener(PLAY_REQUEST_EVENT, handlePlayRequest);
     document.addEventListener("pointerdown", handleTrustedPointerDown, { passive: true });
     document.addEventListener("pointerup", handleTrustedPointerUp, {
@@ -422,7 +404,6 @@ export function attachUiSfxHoverListeners() {
 
     return () => {
         document.removeEventListener("pointerover", handlePointerOver);
-        document.removeEventListener("pointerout", handlePointerOut);
         window.removeEventListener(PLAY_REQUEST_EVENT, handlePlayRequest);
         document.removeEventListener("pointerdown", handleTrustedPointerDown);
         document.removeEventListener("pointerup", handleTrustedPointerUp, true);
