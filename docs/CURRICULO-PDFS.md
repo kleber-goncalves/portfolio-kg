@@ -120,7 +120,7 @@ Não substitua o PDF pela imagem: o PDF é sempre a fonte original para consulta
 
 A página reutiliza o motor global `uisfx` configurado em `src/utils/uiSfx.js`; os componentes solicitam os efeitos por `src/utils/uiSfxEvents.js`, sem criar instâncias adicionais do player.
 
-- **Pastas desktop:** `hover` na descoberta da capa; `open` ao abrir e `close` ao fechar.
+- **Pastas desktop:** o componente controla os cues junto aos estados visuais. `expand` ao entrar no hover (prévia) e ao abrir completamente por clique; `collapse` somente quando a prévia fecha por saída do ponteiro, perda do foco de teclado ou quando um clique fecha a pasta sem hover/foco ativo. Ao fechar por clique enquanto o ponteiro permanece sobre a pasta, ela retorna à prévia e toca `collapse` somente quando o ponteiro sair. Uma pasta aberta por clique permanece aberta ao retirar o ponteiro.
 - **Categorias mobile:** `expand` ao expandir e `collapse` ao recolher. O hover automático não toca em ponteiros touch.
 - **Seleção de documento:** `open` ao abrir a modal de detalhes, tanto no desktop quanto no mobile.
 - **Ampliação de prévia:** `open` ao abrir a modal ampliada.
