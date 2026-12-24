@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5c16b26ea75861086264de8f49cc8dd881fd9734`
-- **Data do commit analisado:** 2026-12-24T15:57:50-03:00
-- **Mensagem do commit:** test(curriculo): validar classificação dos tipos de documento
+- **Commit de código analisado:** `a15747461fae49bf1788226dbf2fdbb5b29ed6b8`
+- **Data do commit analisado:** 2026-12-24T16:17:13-03:00
+- **Mensagem do commit:** feat(curriculo): padronizar layout responsivo e adiar documentos
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `a157474` | 2026-12-24 | feat(curriculo): padronizar layout responsivo e adiar documentos |
+| `e901981` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
+| `d762c46` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 | `5c16b26` | 2026-12-24 | test(curriculo): validar classificação dos tipos de documento |
 | `b662c0b` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 | `1ba47e2` | 2026-12-24 | test(curriculo): validar tipo preservado nos documentos |
 | `bc21d15` | 2026-12-24 | fix(curriculo): passar tipo correto para as ações PDF |
 | `47495a1` | 2026-12-24 | fix(ui): encaminhar atributos download e aria-label nos links |
-| `ec877ce` | 2026-12-24 | fix(curriculo): ajustar rótulos das ações conforme o documento |
-| `6a305af` | 2026-12-24 | fix(curriculo): preservar tipo do documento na seleção |
-| `21d0980` | 2026-12-24 | fix(curriculo): classificar tipo dos documentos por categoria |
 
 <!-- END AUTO-GENERATED SECTION -->
