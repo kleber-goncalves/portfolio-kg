@@ -62,14 +62,13 @@ function formatarData(data) {
     return new Intl.DateTimeFormat("pt-BR").format(new Date(ano, mes - 1, dia));
 }
 
-function CurriculoConteudo({ onDocumentsLayoutReady }) {
+function CurriculoConteudo({ onRouteReady }) {
     const documentsMountRef = useRef(null);
     const { isMobileLayout } = useResponsive();
 
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
     const [previewAmpliada, setPreviewAmpliada] = useState(null);
-    const [previewPronta, setPreviewPronta] = useState(false);
     const [deveCarregarDocumentos, setDeveCarregarDocumentos] = useState(
         deveCarregarDocumentosImediatamente,
     );
@@ -78,15 +77,12 @@ function CurriculoConteudo({ onDocumentsLayoutReady }) {
     const layoutDocumentosAtivo = isMobileLayout ? "mobile" : "desktop";
     const documentosProntos = layoutDocumentosPronto === layoutDocumentosAtivo;
 
-    const handlePreviewReady = useCallback(() => setPreviewPronta(true), []);
+    const handlePreviewReady = useCallback(() => {
+        onRouteReady?.("/curriculo");
+    }, [onRouteReady]);
     const handleDocumentsReady = useCallback(() => {
         setLayoutDocumentosPronto(layoutDocumentosAtivo);
     }, [layoutDocumentosAtivo]);
-
-    useEffect(() => {
-        if (!previewPronta) return;
-        onDocumentsLayoutReady?.("/curriculo");
-    }, [onDocumentsLayoutReady, previewPronta]);
 
     useEffect(() => {
         const section = documentsMountRef.current;
