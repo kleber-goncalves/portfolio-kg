@@ -149,6 +149,7 @@ function CurriculoConteudo({ onRouteReady }) {
                                 <DocumentoPdfAcoes
                                     arquivo={curriculoPdf}
                                     titulo="Currículo profissional"
+                                    tipoDocumento="curriculo"
                                     mostrarMensagemQuandoIndisponivel
                                 />
                             </div>
@@ -273,6 +274,7 @@ function CurriculoConteudo({ onRouteReady }) {
                                 <DocumentoPdfAcoes
                                     arquivo={documentoSelecionado.arquivo}
                                     titulo={documentoSelecionado.titulo}
+                                    tipoDocumento={documentoSelecionado.tipoDocumento}
                                     mostrarMensagemQuandoIndisponivel
                                 />
                             </div>
