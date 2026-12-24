@@ -26,6 +26,7 @@ const certificadoGeralFrontEnd = {
 export const secoesCurriculo = [
     {
         id: "frontend",
+        tipoDocumento: "certificado",
         titulo: formacaoFrontEnd.titulo,
         identificacao: "Formação principal",
         resumo: "108 horas · 7 documentos",
@@ -40,6 +41,7 @@ export const secoesCurriculo = [
     },
     {
         id: "backend",
+        tipoDocumento: "certificado",
         titulo: formacaoBackEnd.titulo,
         identificacao: "Formação em andamento",
         resumo: "2 certificados de módulos concluídos",
@@ -51,6 +53,7 @@ export const secoesCurriculo = [
     },
     {
         id: "projetos",
+        tipoDocumento: "comprovante",
         titulo: "Projetos práticos",
         identificacao: "Experiência aplicada",
         resumo: "1 documento · 62 horas",
@@ -63,6 +66,7 @@ export const secoesCurriculo = [
     },
     {
         id: "complementares",
+        tipoDocumento: "certificado",
         titulo: "Formação complementar",
         identificacao: "Aprendizado adicional",
         resumo: "5 cursos · 16 horas",
