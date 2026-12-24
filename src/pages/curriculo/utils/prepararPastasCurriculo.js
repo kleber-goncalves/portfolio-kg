@@ -22,7 +22,10 @@ export function prepararPastasCurriculo(secoes) {
                 formatarData(documento.dataConclusao),
             ].filter(Boolean).join(" · "),
             previewUrl: getPdfPreviewUrl(documento.arquivo),
-            documento,
+            documento: {
+                ...documento,
+                tipoDocumento: documento.tipoDocumento ?? secao.tipoDocumento ?? "documento",
+            },
         })),
     }));
 }
