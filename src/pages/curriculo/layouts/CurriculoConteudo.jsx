@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import useResponsive from "../../../hooks/useResponsive";
 import Dialog from "../../../components/ui/dialog";
 import DocumentoPdfAcoes from "../components/DocumentoPdfAcoes";
 import DocumentoPreview from "../components/DocumentoPreview";
@@ -9,7 +10,7 @@ import { prepararPastasCurriculo } from "../utils/prepararPastasCurriculo";
 
 const GlassFolderCards = lazy(() => import("../../../components/ui/glass-folder-cards"));
 const MobileDocumentList = lazy(() => import("../components/MobileDocumentList"));
-const MOBILE_DOCUMENTS_QUERY = "(max-width: 720px)";
+const DOCUMENTS_PREFETCH_MARGIN = "500px 0px";
 
 function RouteReady({ onReady, children }) {
     useEffect(() => {
@@ -19,29 +20,37 @@ function RouteReady({ onReady, children }) {
     return children;
 }
 
-function getMobileMediaQuery() {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-        return null;
-    }
+function deveCarregarDocumentosImediatamente() {
+    if (typeof window === "undefined") return true;
 
-    return window.matchMedia(MOBILE_DOCUMENTS_QUERY);
+    return (
+        window.location.hash === "#curriculo-documentos-title" ||
+        typeof window.IntersectionObserver === "undefined"
+    );
 }
 
-function subscribeToMobileViewport(callback) {
-    const mediaQuery = getMobileMediaQuery();
-
-    if (!mediaQuery) return () => {};
-
-    mediaQuery.addEventListener("change", callback);
-    return () => mediaQuery.removeEventListener("change", callback);
-}
-
-function getMobileViewportSnapshot() {
-    return getMobileMediaQuery()?.matches ?? false;
-}
-
-function getServerMobileViewportSnapshot() {
-    return false;
+function DocumentosPlaceholder({ isMobileLayout }) {
+    return (
+        <div
+            aria-hidden="true"
+            className={
+                isMobileLayout
+                    ? "grid w-full grid-cols-1 gap-3"
+                    : "grid w-full grid-cols-2 justify-items-center gap-x-5 gap-y-7"
+            }
+        >
+            {[0, 1, 2, 3].map((item) => (
+                <div
+                    key={item}
+                    className={
+                        isMobileLayout
+                            ? "h-[5.25rem] w-full animate-pulse rounded-2xl border border-champagne/15 bg-neutral-900/50"
+                            : "aspect-[340/326] w-full max-w-[340px] animate-pulse rounded-2xl border border-champagne/15 bg-neutral-900/50"
+                    }
+                />
+            ))}
+        </div>
+    );
 }
 
 const pastasCurriculo = prepararPastasCurriculo(secoesCurriculo);
@@ -54,19 +63,52 @@ function formatarData(data) {
 }
 
 function CurriculoConteudo({ onRouteReady }) {
+    const documentsMountRef = useRef(null);
+    const { isMobileLayout } = useResponsive();
+
     const [pastaAbertaId, setPastaAbertaId] = useState(null);
     const [documentoSelecionado, setDocumentoSelecionado] = useState(null);
     const [previewAmpliada, setPreviewAmpliada] = useState(null);
     const [previewPronta, setPreviewPronta] = useState(false);
-    const [documentosProntos, setDocumentosProntos] = useState(false);
+    const [deveCarregarDocumentos, setDeveCarregarDocumentos] = useState(
+        deveCarregarDocumentosImediatamente,
+    );
+    const [layoutDocumentosPronto, setLayoutDocumentosPronto] = useState(null);
+
+    const layoutDocumentosAtivo = isMobileLayout ? "mobile" : "desktop";
+    const documentosProntos = layoutDocumentosPronto === layoutDocumentosAtivo;
 
     const handlePreviewReady = useCallback(() => setPreviewPronta(true), []);
-    const handleDocumentsReady = useCallback(() => setDocumentosProntos(true), []);
+    const handleDocumentsReady = useCallback(() => {
+        setLayoutDocumentosPronto(layoutDocumentosAtivo);
+    }, [layoutDocumentosAtivo]);
 
     useEffect(() => {
-        if (!previewPronta || !documentosProntos) return;
+        if (!previewPronta) return;
         onRouteReady?.("/curriculo");
-    }, [documentosProntos, onRouteReady, previewPronta]);
+    }, [onRouteReady, previewPronta]);
+
+    useEffect(() => {
+        const section = documentsMountRef.current;
+
+        if (!section || deveCarregarDocumentos) return undefined;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+
+                observer.disconnect();
+                setDeveCarregarDocumentos(true);
+            },
+            {
+                rootMargin: DOCUMENTS_PREFETCH_MARGIN,
+                threshold: 0,
+            },
+        );
+
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, [deveCarregarDocumentos]);
 
     function handleDocumentoSelect(documento) {
         if (!documento) return;
@@ -90,12 +132,6 @@ function CurriculoConteudo({ onRouteReady }) {
         requestUiSound("close");
         setPreviewAmpliada(null);
     }
-
-    const isMobileViewport = useSyncExternalStore(
-        subscribeToMobileViewport,
-        getMobileViewportSnapshot,
-        getServerMobileViewportSnapshot,
-    );
 
     return (
         <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
@@ -167,45 +203,45 @@ function CurriculoConteudo({ onRouteReady }) {
                         Documentos por área
                     </h2>
                     <p data-route-entrance="item" className="mt-2 text-sm leading-7 text-steel">
-                        {isMobileViewport
+                        {isMobileLayout
                             ? "Escolha uma categoria para ver os documentos. Toque em um item para consultar os detalhes e acessar o arquivo original."
                             : "Passe o mouse ou abra uma pasta para revelar os certificados. Selecione uma folha para consultar os detalhes e acessar o documento original."}
                     </p>
                 </header>
 
-                {isMobileViewport ? (
-                    <Suspense
-                        fallback={
-                            <p className="text-sm text-steel" role="status">
-                                Carregando documentos...
-                            </p>
-                        }
-                    >
-                        <RouteReady onReady={handleDocumentsReady}>
-                            <MobileDocumentList
-                                folders={pastasCurriculo}
-                                onFileSelect={handleDocumentoSelect}
-                            />
-                        </RouteReady>
-                    </Suspense>
-                ) : (
-                    <Suspense
-                        fallback={
-                            <p className="text-sm text-steel" role="status">
-                                Carregando pastas...
-                            </p>
-                        }
-                    >
-                        <RouteReady onReady={handleDocumentsReady}>
-                            <GlassFolderCards
-                                folders={pastasCurriculo}
-                                openFolderId={pastaAbertaId}
-                                onOpenFolderChange={setPastaAbertaId}
-                                onFileSelect={handleDocumentoSelect}
-                            />
-                        </RouteReady>
-                    </Suspense>
-                )}
+                <div
+                    ref={documentsMountRef}
+                    aria-busy={deveCarregarDocumentos && !documentosProntos}
+                    className="min-h-[21rem] w-full"
+                >
+                    {!deveCarregarDocumentos ? (
+                        <DocumentosPlaceholder isMobileLayout={isMobileLayout} />
+                    ) : isMobileLayout ? (
+                        <Suspense
+                            fallback={<DocumentosPlaceholder isMobileLayout={isMobileLayout} />}
+                        >
+                            <RouteReady onReady={handleDocumentsReady}>
+                                <MobileDocumentList
+                                    folders={pastasCurriculo}
+                                    onFileSelect={handleDocumentoSelect}
+                                />
+                            </RouteReady>
+                        </Suspense>
+                    ) : (
+                        <Suspense
+                            fallback={<DocumentosPlaceholder isMobileLayout={isMobileLayout} />}
+                        >
+                            <RouteReady onReady={handleDocumentsReady}>
+                                <GlassFolderCards
+                                    folders={pastasCurriculo}
+                                    openFolderId={pastaAbertaId}
+                                    onOpenFolderChange={setPastaAbertaId}
+                                    onFileSelect={handleDocumentoSelect}
+                                />
+                            </RouteReady>
+                        </Suspense>
+                    )}
+                </div>
             </section>
 
             <Dialog
