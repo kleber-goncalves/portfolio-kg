@@ -21,6 +21,7 @@ describe("preparar documentos visuais das pastas", () => {
         const folhaSemPrevia = frontend.files.find((arquivo) => arquivo.id === "html-css");
 
         expect(folhaTeste.documento.id).toBe("introducao-web-2025");
+        expect(folhaTeste.documento.tipoDocumento).toBe("certificado");
         expect(folhaTeste.previewUrl).toBe(
             "/documentos/certificados/frontend/preview/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.png",
         );
@@ -31,6 +32,7 @@ describe("preparar documentos visuais das pastas", () => {
         const projeto = pastas.find((pasta) => pasta.id === "projetos").files[0].documento;
 
         expect(projeto.id).toBe("salve-vet");
+        expect(projeto.tipoDocumento).toBe("comprovante");
         expect(projeto.organizacao).toBe("Parceria com a empresa Salve Vet");
         expect(projeto.observacao).toContain("não representa");
     });
