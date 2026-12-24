@@ -21,6 +21,8 @@ function MagneticExternalLink({
 
     target = "_blank",
     rel = "noopener noreferrer",
+    download,
+    "aria-label": ariaLabel,
 
     Icon,
 }) {
@@ -157,6 +159,8 @@ function MagneticExternalLink({
             href={href}
             target={target}
             rel={rel}
+            download={download}
+            aria-label={ariaLabel}
             data-ui-sfx-hover
             onPointerDown={() => playUiSound("press")}
             onClick={(event) => {
