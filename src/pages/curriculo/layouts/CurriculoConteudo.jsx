@@ -12,7 +12,7 @@ const GlassFolderCards = lazy(() => import("../../../components/ui/glass-folder-
 const MobileDocumentList = lazy(() => import("../components/MobileDocumentList"));
 const DOCUMENTS_PREFETCH_MARGIN = "500px 0px";
 
-function RouteReady({ onReady, children }) {
+function DocumentsLayoutReady({ onReady, children }) {
     useEffect(() => {
         onReady?.();
     }, [onReady]);
@@ -44,7 +44,7 @@ function DocumentosPlaceholder({ isMobileLayout }) {
                     key={item}
                     className={
                         isMobileLayout
-                            ? "h-[5.25rem] w-full animate-pulse rounded-2xl border border-champagne/15 bg-neutral-900/50"
+                            ? "min-h-[6.75rem] w-full animate-pulse rounded-2xl border border-champagne/15 bg-neutral-900/50"
                             : "aspect-[340/326] w-full max-w-[340px] animate-pulse rounded-2xl border border-champagne/15 bg-neutral-900/50"
                     }
                 />
@@ -62,7 +62,7 @@ function formatarData(data) {
     return new Intl.DateTimeFormat("pt-BR").format(new Date(ano, mes - 1, dia));
 }
 
-function CurriculoConteudo({ onRouteReady }) {
+function CurriculoConteudo({ onDocumentsLayoutReady }) {
     const documentsMountRef = useRef(null);
     const { isMobileLayout } = useResponsive();
 
@@ -85,8 +85,8 @@ function CurriculoConteudo({ onRouteReady }) {
 
     useEffect(() => {
         if (!previewPronta) return;
-        onRouteReady?.("/curriculo");
-    }, [onRouteReady, previewPronta]);
+        onDocumentsLayoutReady?.("/curriculo");
+    }, [onDocumentsLayoutReady, previewPronta]);
 
     useEffect(() => {
         const section = documentsMountRef.current;
@@ -220,25 +220,25 @@ function CurriculoConteudo({ onRouteReady }) {
                         <Suspense
                             fallback={<DocumentosPlaceholder isMobileLayout={isMobileLayout} />}
                         >
-                            <RouteReady onReady={handleDocumentsReady}>
+                            <DocumentsLayoutReady onReady={handleDocumentsReady}>
                                 <MobileDocumentList
                                     folders={pastasCurriculo}
                                     onFileSelect={handleDocumentoSelect}
                                 />
-                            </RouteReady>
+                            </DocumentsLayoutReady>
                         </Suspense>
                     ) : (
                         <Suspense
                             fallback={<DocumentosPlaceholder isMobileLayout={isMobileLayout} />}
                         >
-                            <RouteReady onReady={handleDocumentsReady}>
+                            <DocumentsLayoutReady onReady={handleDocumentsReady}>
                                 <GlassFolderCards
                                     folders={pastasCurriculo}
                                     openFolderId={pastaAbertaId}
                                     onOpenFolderChange={setPastaAbertaId}
                                     onFileSelect={handleDocumentoSelect}
                                 />
-                            </RouteReady>
+                            </DocumentsLayoutReady>
                         </Suspense>
                     )}
                 </div>
