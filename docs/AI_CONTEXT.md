@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `1755434b62d15bf1c8d14418959295fec67b22e8`
-- **Data do commit analisado:** 2026-12-23T20:58:41-03:00
-- **Mensagem do commit:** Refactor code structure for improved readability and maintainability
+- **Commit de código analisado:** `21d09802370563fb09b769b9ddbea6e096e1133e`
+- **Data do commit analisado:** 2026-12-24T15:57:23-03:00
+- **Mensagem do commit:** fix(curriculo): classificar tipo dos documentos por categoria
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `21d0980` | 2026-12-24 | fix(curriculo): classificar tipo dos documentos por categoria |
+| `5206a1a` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `1755434` | 2026-12-23 | Refactor code structure for improved readability and maintainability |
 | `f4da1b2` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `2c207dc` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 | `9ba32ef` | 2026-12-23 | fix(curriculo): sincronizar prontidao da rota |
 | `41e7ac8` | 2026-12-23 | fix(curriculo): detectar prontidao da previa do documento |
 | `d7eea32` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
-| `dbc0dd7` | 2026-12-23 | fix(curriculo): sinalizar prontidão após efeito de layout |
-| `0a720ca` | 2026-12-23 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
