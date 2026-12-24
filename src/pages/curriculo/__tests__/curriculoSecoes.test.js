@@ -11,6 +11,15 @@ describe("organização das pastas da página Currículo", () => {
         ]);
     });
 
+    it("classifica cada categoria para apresentar as ações corretas do PDF", () => {
+        expect(secoesCurriculo.map(({ id, tipoDocumento }) => [id, tipoDocumento])).toEqual([
+            ["frontend", "certificado"],
+            ["backend", "certificado"],
+            ["projetos", "comprovante"],
+            ["complementares", "certificado"],
+        ]);
+    });
+
     it("inclui o certificado geral junto aos seis documentos de Front-end", () => {
         const frontEnd = secoesCurriculo.find((secao) => secao.id === "frontend");
 
