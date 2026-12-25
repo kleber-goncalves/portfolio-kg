@@ -41,7 +41,7 @@ function markRouteRuntimeAudit(name, detail) {
     markSobreRuntimeAudit(name, detail);
 }
 
-function Preloader() {
+function Preloader({ onComplete }) {
     const skipProjectsPreloaderForAudit = shouldSkipProjectsPreloaderForAudit(
         window.location.pathname,
         window.location.search,
@@ -56,7 +56,10 @@ function Preloader() {
     useEffect(() => {
         // Diagnóstico restrito à rota Projetos: não bloqueia o body nem inicia
         // o carregamento/animação do Preloader nessa variante.
-        if (skipProjectsPreloaderForAudit) return undefined;
+        if (skipProjectsPreloaderForAudit) {
+            onComplete?.();
+            return undefined;
+        }
 
         let cancelled = false;
         const startedAt = performance.now();
@@ -166,6 +169,7 @@ function Preloader() {
                     totalElapsedMs: Math.round((performance.now() - startedAt) * 100) / 100,
                 });
                 setVisible(false);
+                onComplete?.();
             }
         };
 
@@ -178,7 +182,7 @@ function Preloader() {
             cancelled = true;
             document.body.style.overflow = previousOverflow;
         };
-    }, [isMobileExperience, skipProjectsPreloaderForAudit]);
+    }, [isMobileExperience, skipProjectsPreloaderForAudit, onComplete]);
 
     if (!visible || skipProjectsPreloaderForAudit) return null;
 
