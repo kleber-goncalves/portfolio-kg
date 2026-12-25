@@ -111,7 +111,8 @@ function NotFound({
                     </div>
                 </section>
             </main>
-        </div>;
+        </div>
+    );
 }
 
 export default NotFound;
