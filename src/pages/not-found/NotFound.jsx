@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, FolderOpen, House } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 import useRouteEntrance from "../../hooks/useRouteEntrance";
 import NotFoundScramble from "./components/NotFoundScramble";
+import NotFoundMagneticNumber from "./components/NotFoundMagneticNumber";
 
 
 function NotFound({
@@ -14,8 +15,23 @@ function NotFound({
 }) {
     const { pathname } = useLocation();
     const pageRef = useRef(null);
+    const [completedEntranceKey, setCompletedEntranceKey] = useState(null);
 
-    useRouteEntrance(pageRef, entranceKey, isRouteTransitioning);
+    const handleEntranceComplete = useCallback(() => {
+        setCompletedEntranceKey(entranceKey);
+    }, [entranceKey]);
+
+    const isMagneticEnabled =
+        !isRouteTransitioning &&
+        isGlobalPreloaderComplete &&
+        completedEntranceKey === entranceKey;
+
+    useRouteEntrance(
+        pageRef,
+        entranceKey,
+        isRouteTransitioning,
+        handleEntranceComplete,
+    );
 
     useEffect(() => {
         onRouteReady?.(pathname);
@@ -52,7 +68,12 @@ function NotFound({
                                 className="font-bebas text-[clamp(9rem,30vw,20rem)] leading-[0.72] tracking-[-0.045em] text-ivory"
                             >
                                 <span className="sr-only">404</span>
-                                <NotFoundScramble text="404" runKey={isRouteTransitioning || !isGlobalPreloaderComplete ? null : entranceKey} />
+                                <NotFoundMagneticNumber active={isMagneticEnabled}>
+                                    <NotFoundScramble
+                                        text="404"
+                                        runKey={isRouteTransitioning || !isGlobalPreloaderComplete ? null : entranceKey}
+                                    />
+                                </NotFoundMagneticNumber>
                             </h1>
                             <div aria-hidden="true" className="mt-8 flex items-center gap-3">
                                 <span className="h-px w-12 bg-bronze" />
