@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import NotFoundMagneticNumber from "./NotFoundMagneticNumber";
 
 const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$?/";
 const SCRAMBLE_DURATION = 950;
 const TICK_INTERVAL = 45;
 
-function NotFoundScramble({ text = "404", runKey = null }) {
+function NotFoundScramble({ text = "404", runKey = null, magneticActive = false }) {
     const prefersReducedMotion = useReducedMotion();
     const [display, setDisplay] = useState(text);
 
@@ -57,7 +58,11 @@ function NotFoundScramble({ text = "404", runKey = null }) {
 
     return (
         <span aria-hidden="true" className="tabular-nums">
-            {display}
+            {Array.from(display).map((character, index) => (
+                <NotFoundMagneticNumber key={index} active={magneticActive}>
+                    {character}
+                </NotFoundMagneticNumber>
+            ))}
         </span>
     );
 }
