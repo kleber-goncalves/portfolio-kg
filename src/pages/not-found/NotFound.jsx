@@ -1,32 +1,29 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight, FolderOpen, House } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-import InteriorPageLayout from "../../layouts/InteriorPageLayout";
+import useRouteEntrance from "../../hooks/useRouteEntrance";
 
 function NotFound({
     entranceKey = 0,
     isRouteTransitioning = false,
     onRouteReady,
-    onRouteNavigationElementChange,
 }) {
     const { pathname } = useLocation();
+    const pageRef = useRef(null);
+
+    useRouteEntrance(pageRef, entranceKey, isRouteTransitioning);
 
     useEffect(() => {
         onRouteReady?.(pathname);
     }, [onRouteReady, pathname]);
 
     return (
-        <InteriorPageLayout
-            title="Página não encontrada"
-            description="O endereço solicitado não existe no portfólio."
-            entranceKey={entranceKey}
-            isRouteTransitioning={isRouteTransitioning}
-            onRouteNavigationElementChange={onRouteNavigationElementChange}
-            heroContent={
+        <div ref={pageRef} className="min-h-screen w-full bg-obsidian text-ivory">
+            <main id="main-content" tabIndex={-1} className="flex min-h-screen w-full outline-none">
                 <section
                     aria-labelledby="not-found-title"
-                    className="mx-auto flex min-h-[70vh] w-full page-container flex-col justify-center px-5 pb-16 pt-12 b-md:min-h-[calc(100vh-9rem)] b-md:px-10 b-md:pb-20 b-md:pt-10"
+                    className="mx-auto flex min-h-screen w-full page-container flex-col justify-center px-5 py-8 b-md:px-10 b-md:py-10"
                 >
                     <div className="flex items-center justify-between gap-4 border-b border-graphite pb-4" data-route-entrance="header">
                         <span className="font-space text-[9px] uppercase tracking-[0.2em] text-steel b-md:text-[10px]">
@@ -113,9 +110,8 @@ function NotFound({
                         </code>
                     </div>
                 </section>
-            }
-        />
-    );
+            </main>
+        </div>;
 }
 
 export default NotFound;
