@@ -260,11 +260,12 @@ function MenuMobile({ items = [] }) {
                 MENU
             ========================================== */}
 
-            {isOpen && createPortal(
-                <div
-                    data-mobile-menu-overlay
-                    data-a11y-click-surface="backdrop"
-                    className="
+            {isOpen &&
+                createPortal(
+                    <div
+                        data-mobile-menu-overlay
+                        data-a11y-click-surface="backdrop"
+                        className="
                         fixed
                         inset-0
                         z-[9999]
@@ -272,18 +273,18 @@ function MenuMobile({ items = [] }) {
                         bg-black/30
                         b-md:hidden
                     "
-                    onClick={handleOverlayClick}
-                >
-                    <nav
-                        ref={menuRef}
-                        data-mobile-menu
-                        data-lenis-prevent
-                        aria-label="Menu principal"
-                        style={{
-                            touchAction: "pan-y",
-                            WebkitOverflowScrolling: "touch",
-                        }}
-                        className="
+                        onClick={handleOverlayClick}
+                    >
+                        <nav
+                            ref={menuRef}
+                            data-mobile-menu
+                            data-lenis-prevent
+                            aria-label="Menu principal"
+                            style={{
+                                touchAction: "pan-y",
+                                WebkitOverflowScrolling: "touch",
+                            }}
+                            className="
                             relative
                             flex
                             h-full
@@ -301,24 +302,24 @@ function MenuMobile({ items = [] }) {
                             py-6
                             shadow-2xl
                         "
-                    >
-                        {/* =========================================
+                        >
+                            {/* =========================================
                             HEADER
                         ========================================== */}
 
-                        <div className="flex items-center justify-between border-b border-graphite pb-5">
-                            <div className="flex flex-col gap-1">
-                                <span className="text-[9px] uppercase tracking-[0.25em] text-bronze">Navigation</span>
+                            <div className="flex items-center justify-between border-b border-graphite pb-5">
+                                <div className="flex flex-col gap-1">
+                                    <span className="text-[9px] uppercase tracking-[0.25em] text-bronze">Navegação</span>
 
-                                <span className="font-space text-lg uppercase text-ivory">Kleber Dev.</span>
-                            </div>
+                                    <span className="font-space text-lg uppercase text-ivory">Kleber Dev.</span>
+                                </div>
 
-                            <button
-                                type="button"
-                                onClick={closeMenu}
-                                aria-label="Fechar menu"
-                                title="Fechar menu"
-                                className="
+                                <button
+                                    type="button"
+                                    onClick={closeMenu}
+                                    aria-label="Fechar menu"
+                                    title="Fechar menu"
+                                    className="
                                     flex
                                     control-size-icon
                                     items-center
@@ -335,26 +336,26 @@ function MenuMobile({ items = [] }) {
                                     active:border-bronze
                                     active:text-bronze
                                 "
-                            >
-                                <X className="h-5 w-5" />
-                            </button>
-                        </div>
+                                >
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
 
-                        {/* =========================================
+                            {/* =========================================
                             LINKS
                         ========================================== */}
 
-                        <div className="flex flex-1 flex-col pt-8">
-                            {items.map((item, index) => (
-                                <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    data-mobile-menu-link
-                                    onClick={(event) => {
-                                        event.preventDefault();
-                                        handleNavigation(item.href);
-                                    }}
-                                    className="
+                            <div className="flex flex-1 flex-col pt-8">
+                                {items.map((item, index) => (
+                                    <Link
+                                        key={item.href}
+                                        to={item.href}
+                                        data-mobile-menu-link
+                                        onClick={(event) => {
+                                            event.preventDefault();
+                                            handleNavigation(item.href);
+                                        }}
+                                        className="
                                         group
                                         flex
                                         items-center
@@ -371,15 +372,15 @@ function MenuMobile({ items = [] }) {
                                         focus-visible:outline-offset-4
                                         focus-visible:outline-champagne
                                     "
-                                >
-                                    <span className="flex items-center gap-4">
-                                        <span className="font-mono text-[10px] text-bronze">{String(index + 1).padStart(2, "0")}</span>
-                                        <span className="font-space text-sm uppercase tracking-wider text-ivory">{item.label}</span>
-                                    </span>
+                                    >
+                                        <span className="flex items-center gap-4">
+                                            <span className="font-mono text-[10px] text-bronze">{String(index + 1).padStart(2, "0")}</span>
+                                            <span className="font-space text-sm uppercase tracking-wider text-ivory">{item.label}</span>
+                                        </span>
 
-                                    <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="
+                                        <ArrowUpRight
+                                            aria-hidden="true"
+                                            className="
                                             h-4
                                             w-4
                                             text-steel
@@ -389,37 +390,30 @@ function MenuMobile({ items = [] }) {
                                             group-hover:translate-x-1
                                             group-hover:text-bronze
                                         "
-                                    />
-                                </Link>
-                            ))}
-                        </div>
+                                        />
+                                    </Link>
+                                ))}
+                            </div>
 
-                        {/* =========================================
+                            {/* =========================================
                             FOOTER
                         ========================================== */}
 
-                        <div className="border-t border-graphite pt-5">
-                            <div data-mobile-menu-entry>
-                                <SoundToggle />
+                            <div className="border-t border-graphite pt-5">
+                                <div data-mobile-menu-entry>
+                                    <SoundToggle />
+                                </div>
+                                <div data-mobile-menu-entry>
+                                    <Suspense fallback={<div aria-hidden="true" className="mt-3 h-[104px] border border-graphite bg-obsidian/40" />}>
+                                        <SoundVolumeSliderMobile />
+                                    </Suspense>
+                                </div>
+                                <span className="mt-4 block text-[9px] uppercase tracking-[0.2em] text-steel">Kleber Dev · Portfólio</span>
                             </div>
-                            <div data-mobile-menu-entry>
-                                <Suspense
-                                    fallback={
-                                        <div
-                                            aria-hidden="true"
-                                            className="mt-3 h-[104px] border border-graphite bg-obsidian/40"
-                                        />
-                                    }
-                                >
-                                    <SoundVolumeSliderMobile />
-                                </Suspense>
-                            </div>
-                            <span className="mt-4 block text-[9px] uppercase tracking-[0.2em] text-steel">Kleber Dev · Portfolio</span>
-                        </div>
-                    </nav>
-                </div>,
-                document.body,
-            )}
+                        </nav>
+                    </div>,
+                    document.body,
+                )}
         </div>
     );
 }

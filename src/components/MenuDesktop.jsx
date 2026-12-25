@@ -715,7 +715,7 @@ function MenuDesktop({ items = [], showMenu = false }) {
                                 text-steel
                             "
                         >
-                            Navigation
+                            Navegação
                         </p>
 
                         <p
@@ -954,6 +954,7 @@ function MenuDesktop({ items = [], showMenu = false }) {
 
                             <motion.button
                                 type="button"
+                                title="Todos os efeitos visuais e interações."
                                 data-experience-mode-option="full"
                                 onClick={() => handleExperienceChange("full")}
                                 whileHover={{
@@ -1013,6 +1014,7 @@ function MenuDesktop({ items = [], showMenu = false }) {
 
                             <motion.button
                                 type="button"
+                                title="Menos efeitos interativos, preservando animações leves."
                                 data-experience-mode-option="reduced"
                                 onClick={() => handleExperienceChange("reduced")}
                                 whileHover={{
@@ -1098,7 +1100,7 @@ function MenuDesktop({ items = [], showMenu = false }) {
                                 text-steel
                             "
                         >
-                            Kleber Dev · Portfolio
+                            Kleber Dev · Portfólio
                         </p>
                     </motion.div>
                 </motion.nav>

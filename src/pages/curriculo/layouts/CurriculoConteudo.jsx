@@ -200,8 +200,8 @@ function CurriculoConteudo({ onRouteReady }) {
                     </h2>
                     <p data-route-entrance="item" className="mt-2 text-sm leading-7 text-steel">
                         {isMobileLayout
-                            ? "Escolha uma categoria para ver os documentos. Toque em um item para consultar os detalhes e acessar o arquivo original."
-                            : "Passe o mouse ou abra uma pasta para revelar os certificados. Selecione uma folha para consultar os detalhes e acessar o documento original."}
+                            ? "Escolha uma formação para ver os certificados. Toque em um certificado para consultar os detalhes e acessar o certificado original."
+                            : "Passe o mouse ou abra uma pasta para revelar os certificados. Selecione uma certificado para consultar os detalhes e acessar o certificado original."}
                     </p>
                 </header>
 
