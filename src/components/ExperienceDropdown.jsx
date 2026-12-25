@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { ChevronDown } from "lucide-react";
 
@@ -25,6 +25,8 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
 
     const dropdownRef = useRef(null);
     const dropdownMotionRef = useRef(null);
+    const triggerRef = useRef(null);
+    const menuId = useId();
 
     /*
     ============================================================
@@ -116,6 +118,7 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
         if (mode === experienceMode) {
             if (isOpen) playUiSound("collapse");
             setIsOpen(false);
+            triggerRef.current?.focus();
             return;
         }
 
@@ -134,6 +137,68 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
         }
 
         window.location.reload();
+    };
+
+    /*
+    ============================================================
+    ACESSIBILIDADE DO MENU
+    ============================================================
+    */
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const selectedOption = dropdownMotionRef.current?.querySelector(
+            '[role="menuitemradio"][aria-checked="true"]',
+        );
+
+        selectedOption?.focus();
+    }, [isOpen, experienceMode]);
+
+    const handleMenuKeyDown = (event) => {
+        const options = Array.from(
+            dropdownMotionRef.current?.querySelectorAll('[role="menuitemradio"]') ?? [],
+        );
+
+        if (!options.length) return;
+
+        const activeIndex = options.indexOf(document.activeElement);
+
+        switch (event.key) {
+            case "ArrowDown": {
+                event.preventDefault();
+                options[(activeIndex + 1 + options.length) % options.length].focus();
+                break;
+            }
+            case "ArrowUp": {
+                event.preventDefault();
+                options[activeIndex <= 0 ? options.length - 1 : activeIndex - 1].focus();
+                break;
+            }
+            case "Home": {
+                event.preventDefault();
+                options[0].focus();
+                break;
+            }
+            case "End": {
+                event.preventDefault();
+                options[options.length - 1].focus();
+                break;
+            }
+            case "Escape": {
+                event.preventDefault();
+                playUiSound("collapse");
+                setIsOpen(false);
+                triggerRef.current?.focus();
+                break;
+            }
+            case "Tab": {
+                setIsOpen(false);
+                break;
+            }
+            default:
+                break;
+        }
     };
 
     /*
@@ -179,10 +244,12 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
             ================================================== */}
 
             <motion.button
+                ref={triggerRef}
                 data-ui-sfx-hover
                 type="button"
                 aria-expanded={isOpen}
                 aria-haspopup="menu"
+                aria-controls={menuId}
                 onClick={toggleDropdown}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseMove={handleMouseMove}
@@ -352,7 +419,10 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
                 {isOpen && (
                     <motion.div
                         ref={dropdownMotionRef}
+                        id={menuId}
                         role="menu"
+                        aria-label="Selecionar experiência"
+                        onKeyDown={handleMenuKeyDown}
                         initial={{
                             opacity: 0,
                             scale: 0,
@@ -406,13 +476,13 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
                                 FULL
                             ================================================== */}
 
-                            <ExperienceOption mode="full" currentMode={experienceMode} title="Completa" description="Com animações de tirar o folego" onSelect={handleExperienceChange} />
+                            <ExperienceOption mode="full" currentMode={experienceMode} title="Completa" description="Todos os efeitos visuais e interações." onSelect={handleExperienceChange} />
 
                             {/* ==================================================
                                 REDUCED
                             ================================================== */}
 
-                            <ExperienceOption mode="reduced" currentMode={experienceMode} title="Reduzida" description="Animações reduzidas para PCs fracos" onSelect={handleExperienceChange} />
+                            <ExperienceOption mode="reduced" currentMode={experienceMode} title="Reduzida" description="Menos efeitos interativos, preservando animações leves." onSelect={handleExperienceChange} />
                         </div>
                     </motion.div>
                 )}
@@ -433,7 +503,9 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
     return (
         <button
             type="button"
-            role="menuitem"
+            role="menuitemradio"
+            aria-checked={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => onSelect(mode)}
             className={`
                 group
