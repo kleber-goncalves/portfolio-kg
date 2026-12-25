@@ -12,18 +12,27 @@ function ContatoHero({ title, description }) {
             className="mx-auto w-full px-5 pb-10 pt-6 page-container b-md:px-10 b-md:pb-20 b-md:pt-0"
         >
             <div className="flex items-center gap-3 b-md:gap-8">
-                <h1
-                    id="contato-hero-title"
-                    data-route-entrance="title"
-                    className="order-2 min-w-0 flex-1 font-space text-[clamp(1.75rem,7vw,2.25rem)] font-semibold leading-[0.98] tracking-tight text-ivory b-md:order-1 b-md:text-7xl"
-                >
-                    {title}
-                </h1>
+                <div className="order-2 min-w-0 flex-1 b-md:order-1">
+                    <h1
+                        id="contato-hero-title"
+                        data-route-entrance="title"
+                        className="font-space text-[clamp(1.75rem,7vw,2.25rem)] font-semibold leading-[0.98] tracking-tight text-ivory b-md:text-7xl"
+                    >
+                        {title}
+                    </h1>
+
+                    <p
+                        data-route-entrance="description"
+                        className="mt-5 max-w-2xl text-sm leading-6 text-steel b-md:mt-7 b-md:text-base b-md:leading-7"
+                    >
+                        {description}
+                    </p>
+                </div>
 
                 <div
                     id="contato-hero-portrait"
                     data-route-entrance="visual"
-                    className="order-1 shrink-0 mr-75 overflow-hidden rounded-full border border-graphite bg-carbon b-md:order-2"
+                    className="order-1 shrink-0 overflow-hidden rounded-full border border-graphite bg-carbon b-md:mr-75 b-md:order-2"
                     style={PORTRAIT_STYLE}
                 >
                     <OptimizedImage
@@ -40,13 +49,6 @@ function ContatoHero({ title, description }) {
                     />
                 </div>
             </div>
-
-            <p
-                data-route-entrance="description"
-                className="mt-5 max-w-2xl text-sm leading-6 text-steel b-md:mt-7 b-md:text-base b-md:leading-7"
-            >
-                {description}
-            </p>
         </header>
     );
 }
