@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c4f054624a98c73cae39b9e1cfe5fc366741b31c`
-- **Data do commit analisado:** 2026-12-25T19:01:03-03:00
-- **Mensagem do commit:** feat(404): sincronizar scramble com entrada da página
+- **Commit de código analisado:** `c9cf53a84c4f2ee7775c57e983a5e9a7690ac9f7`
+- **Data do commit analisado:** 2026-12-25T19:10:26-03:00
+- **Mensagem do commit:** fix(404): sincronizar scramble com entrada de rota
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c9cf53a` | 2026-12-25 | fix(404): sincronizar scramble com entrada de rota |
+| `b815b02` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
+| `4485da8` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `c4f0546` | 2026-12-25 | feat(404): sincronizar scramble com entrada da página |
 | `1b4a963` | 2026-12-25 | feat(404): adicionar efeito de decodificação dos números |
 | `685497b` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `cce8252` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `b4fdc4d` | 2026-12-25 | fix(404): ocultar navegação global em rotas desconhecidas |
-| `915c491` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `0bc2685` | 2026-12-25 | fix(404): corrigir estrutura JSX da página independente |
-| `4c9a8ae` | 2026-12-25 | refactor(404): remover layout compartilhado da página |
 
 <!-- END AUTO-GENERATED SECTION -->
