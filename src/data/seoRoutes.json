@@ -32,5 +32,11 @@
       "description": "Conheça a formação em Front-end, os módulos de Back-end em andamento, cursos complementares e projetos práticos de Kleber Gonçalves.",
       "socialImageAlt": "Currículo, certificações e trajetória profissional de Kleber Gonçalves."
     }
+  },
+  "notFound": {
+    "title": "Página não encontrada | Kleber Dev",
+    "description": "O endereço solicitado não foi encontrado. Volte para o início ou explore os projetos de Kleber Dev.",
+    "robots": "noindex,nofollow",
+    "socialImageAlt": "Página de erro 404 do portfólio Kleber Dev."
   }
 }

@@ -28,6 +28,10 @@ const PAGE_COPY = {
         title: "Currículo",
         status: "Preparando documentos e certificações",
     },
+    "*": {
+        title: "404",
+        status: "Preparando uma orientação de navegação",
+    },
 };
 
 function prefersReducedMotion() {
@@ -111,7 +115,7 @@ function RouteTransitionPreloader({ transition, onExitStart, onComplete }) {
 
     if (!transition) return null;
 
-    const page = PAGE_COPY[transitionPathname] ?? PAGE_COPY["/"];
+    const page = PAGE_COPY[transitionPathname] ?? PAGE_COPY["*"];
 
     return (
         <div

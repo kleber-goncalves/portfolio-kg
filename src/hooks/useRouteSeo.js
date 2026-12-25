@@ -31,6 +31,21 @@ function upsertCanonical(url) {
     canonical.setAttribute("href", url);
 }
 
+function removeMeta(attribute, key) {
+    const elements = [...document.head.querySelectorAll(`meta[${attribute}]`)];
+    elements
+        .filter((element) => element.getAttribute(attribute) === key)
+        .forEach((element) => element.remove());
+}
+
+function removeCanonical() {
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+}
+
+function removeRouteJsonLd() {
+    document.getElementById("route-seo-jsonld")?.remove();
+}
+
 function upsertRouteJsonLd(page, canonicalUrl) {
     const elementId = "route-seo-jsonld";
     let script = document.getElementById(elementId);
@@ -62,9 +77,14 @@ function upsertRouteJsonLd(page, canonicalUrl) {
 export default function useRouteSeo(pathname) {
     useEffect(() => {
         const normalizedPath = normalizePath(pathname);
-        const route = SEO_CONFIG.routes[normalizedPath] ? normalizedPath : "/";
-        const page = SEO_CONFIG.routes[route];
-        const canonicalUrl = new URL(route, SEO_CONFIG.siteUrl).href;
+        const page = SEO_CONFIG.routes[normalizedPath] ?? SEO_CONFIG.notFound;
+        const isKnownRoute = Boolean(SEO_CONFIG.routes[normalizedPath]);
+
+        if (!page) return;
+
+        const canonicalUrl = isKnownRoute
+            ? new URL(normalizedPath, SEO_CONFIG.siteUrl).href
+            : null;
         const socialImageUrl = new URL(SEO_CONFIG.socialImagePath, SEO_CONFIG.siteUrl).href;
         const imageAlt = page.socialImageAlt || page.title;
 
@@ -72,14 +92,13 @@ export default function useRouteSeo(pathname) {
         document.title = page.title;
 
         upsertMeta("name", "description", page.description);
-        upsertMeta("name", "robots", "index,follow");
+        upsertMeta("name", "robots", isKnownRoute ? "index,follow" : (page.robots ?? "noindex,nofollow"));
 
         upsertMeta("property", "og:type", "website");
         upsertMeta("property", "og:locale", "pt_BR");
         upsertMeta("property", "og:site_name", SEO_CONFIG.siteName);
         upsertMeta("property", "og:title", page.title);
         upsertMeta("property", "og:description", page.description);
-        upsertMeta("property", "og:url", canonicalUrl);
         upsertMeta("property", "og:image", socialImageUrl);
         upsertMeta("property", "og:image:alt", imageAlt);
 
@@ -89,7 +108,14 @@ export default function useRouteSeo(pathname) {
         upsertMeta("name", "twitter:image", socialImageUrl);
         upsertMeta("name", "twitter:image:alt", imageAlt);
 
-        upsertCanonical(canonicalUrl);
-        upsertRouteJsonLd(page, canonicalUrl);
+        if (isKnownRoute) {
+            upsertMeta("property", "og:url", canonicalUrl);
+            upsertCanonical(canonicalUrl);
+            upsertRouteJsonLd(page, canonicalUrl);
+        } else {
+            removeMeta("property", "og:url");
+            removeCanonical();
+            removeRouteJsonLd();
+        }
     }, [pathname]);
 }

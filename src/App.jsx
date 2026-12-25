@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 
 // Camada global da aplicação
@@ -44,6 +44,7 @@ const Sobre = lazy(() => {
 });
 const Contato = lazy(() => import("./pages/contato/Contato"));
 const Curriculo = lazy(() => import("./pages/curriculo/Curriculo"));
+const NotFound = lazy(() => import("./pages/not-found/NotFound"));
 
 function RouteScrollReset() {
     const { pathname } = useLocation();
@@ -214,7 +215,7 @@ function App() {
                             <Route path="/sobre" element={<Sobre experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/curriculo" element={<Curriculo entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/contato" element={<Contato entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
-                            <Route path="*" element={<Navigate to="/" replace />} />
+                            <Route path="*" element={<NotFound entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                         </Routes>
                     </Suspense>
 

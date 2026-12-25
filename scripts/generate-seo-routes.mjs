@@ -65,6 +65,61 @@ function updateCanonical(html, canonicalUrl) {
     return html.replace(pattern, setAttribute(match[0], "href", canonicalUrl));
 }
 
+function removeMeta(html, attribute, key) {
+    const attributeValue = escapeRegex(key);
+    const pattern = new RegExp(
+        `<meta\\\\b(?=[^>]*\\\\b${attribute}=["']${attributeValue}["'])[^>]*>\\\\s*`,
+        "i",
+    );
+
+    return html.replace(pattern, "");
+}
+
+function createNotFoundHtml(baseHtml, page, config) {
+    const imageUrl = new URL(config.socialImagePath, config.siteUrl).href;
+    const imageAlt = page.socialImageAlt || page.title;
+    let html = baseHtml;
+
+    // A imagem da Home não é necessária na página de erro.
+    html = html.replace(
+        /<link\\b(?=[^>]*\\brel=["']preload["'])(?=[^>]*\\bas=["']image["'])(?=[^>]*\\bhref=["']\\/_optimized\\/hero\\/kleber-goncalves-320\\.webp["'])[^>]*>/i,
+        "",
+    );
+
+    html = html.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+    html = updateMeta(html, "name", "description", page.description);
+    html = updateMeta(html, "name", "robots", page.robots || "noindex,nofollow");
+
+    const metaValues = [
+        ["property", "og:type", "website"],
+        ["property", "og:locale", "pt_BR"],
+        ["property", "og:site_name", config.siteName],
+        ["property", "og:title", page.title],
+        ["property", "og:description", page.description],
+        ["property", "og:image", imageUrl],
+        ["property", "og:image:alt", imageAlt],
+        ["name", "twitter:card", "summary_large_image"],
+        ["name", "twitter:image", imageUrl],
+        ["name", "twitter:image:alt", imageAlt],
+        ["name", "twitter:title", page.title],
+        ["name", "twitter:description", page.description],
+    ];
+
+    for (const [attribute, key, value] of metaValues) {
+        html = updateMeta(html, attribute, key, value);
+    }
+
+    // Uma URL inexistente não deve herdar o canonical ou o schema da Home.
+    html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/i, "");
+    html = removeMeta(html, "property", "og:url");
+    html = html.replace(
+        /<script\\b(?=[^>]*\\bid=["']route-seo-jsonld["'])[^>]*>[\\s\\S]*?<\\/script>\\s*/i,
+        "",
+    );
+
+    return html;
+}
+
 function buildPageJsonLd(page, canonicalUrl, config) {
     return JSON.stringify({
         "@context": "https://schema.org",
@@ -173,6 +228,14 @@ async function main() {
         await fs.writeFile(path.join(routeDirectory, "index.html"), html, "utf8");
         console.log(`✓ HTML com SEO da rota gerado: ${route}/index.html`);
     }
+
+    if (!config.notFound) {
+        throw new Error("Metadados da página 404 ausentes em seoRoutes.json.");
+    }
+
+    const notFoundHtml = createNotFoundHtml(baseHtml, config.notFound, config);
+    await fs.writeFile(path.join(DIST, "404.html"), notFoundHtml, "utf8");
+    console.log("✓ Página 404 personalizada gerada: dist/404.html");
 
     await fs.writeFile(SITEMAP_FILE, createSitemap(config), "utf8");
     console.log(`✓ Sitemap gerado com ${Object.keys(config.routes).length} URLs.`);
