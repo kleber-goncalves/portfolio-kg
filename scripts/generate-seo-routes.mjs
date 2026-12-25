@@ -66,9 +66,9 @@ function updateCanonical(html, canonicalUrl) {
 }
 
 function removeMeta(html, attribute, key) {
-    return html.replace(/<meta\\b[^>]*>/gi, (tag) => {
-        const matchesDoubleQuoted = tag.includes(`${attribute}="${key}"`);
-        const matchesSingleQuoted = tag.includes(`${attribute}='${key}'`);
+    return html.replace(/<meta\b[^>]*>/gi, (tag) => {
+        const matchesDoubleQuoted = tag.includes(attribute + '="' + key + '"');
+        const matchesSingleQuoted = tag.includes(attribute + "='" + key + "'");
         return matchesDoubleQuoted || matchesSingleQuoted ? "" : tag;
     });
 }
