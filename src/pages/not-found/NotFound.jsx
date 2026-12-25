@@ -9,6 +9,7 @@ import NotFoundScramble from "./components/NotFoundScramble";
 function NotFound({
     entranceKey = 0,
     isRouteTransitioning = false,
+    isGlobalPreloaderComplete = false,
     onRouteReady,
 }) {
     const { pathname } = useLocation();
@@ -51,7 +52,7 @@ function NotFound({
                                 className="font-bebas text-[clamp(9rem,30vw,20rem)] leading-[0.72] tracking-[-0.045em] text-ivory"
                             >
                                 <span className="sr-only">404</span>
-                                <NotFoundScramble text="404" runKey={isRouteTransitioning ? null : entranceKey} />
+                                <NotFoundScramble text="404" runKey={isRouteTransitioning || !isGlobalPreloaderComplete ? null : entranceKey} />
                             </h1>
                             <div aria-hidden="true" className="mt-8 flex items-center gap-3">
                                 <span className="h-px w-12 bg-bronze" />
