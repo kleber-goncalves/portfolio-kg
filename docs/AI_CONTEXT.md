@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c9cf53a84c4f2ee7775c57e983a5e9a7690ac9f7`
-- **Data do commit analisado:** 2026-12-25T19:10:26-03:00
-- **Mensagem do commit:** fix(404): sincronizar scramble com entrada de rota
+- **Commit de código analisado:** `373d76192a47b33d312d8c0ca5b8718232ea6c1f`
+- **Data do commit analisado:** 2026-12-25T19:10:30-03:00
+- **Mensagem do commit:** style(404): alinhar duração do scramble ao título GSAP
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `373d761` | 2026-12-25 | style(404): alinhar duração do scramble ao título GSAP |
 | `c9cf53a` | 2026-12-25 | fix(404): sincronizar scramble com entrada de rota |
 | `b815b02` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `4485da8` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `1b4a963` | 2026-12-25 | feat(404): adicionar efeito de decodificação dos números |
 | `685497b` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `cce8252` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `b4fdc4d` | 2026-12-25 | fix(404): ocultar navegação global em rotas desconhecidas |
 
 <!-- END AUTO-GENERATED SECTION -->
