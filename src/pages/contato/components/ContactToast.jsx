@@ -23,7 +23,7 @@ function ContactToast({ toast, onClose }) {
     const Icon = isSuccess ? CheckCircle2 : AlertCircle;
 
     return createPortal(
-        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+1rem)] z-[10002] flex justify-center px-4 b-md:inset-x-auto b-md:bottom-auto b-md:right-6 b-md:top-6 b-md:w-[min(26rem,calc(100vw-3rem))] b-md:justify-end b-md:px-0">
+        <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[10002] flex justify-center px-4 b-md:inset-x-auto b-md:bottom-auto b-md:right-6 b-md:top-6 b-md:w-[26rem] b-md:justify-end b-md:px-0">
             <AnimatePresence initial={false}>
                 {toast && (
                     <motion.div
