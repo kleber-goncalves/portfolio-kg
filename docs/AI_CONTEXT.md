@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `64116871fea3fd5f000cda08df784bac711cab75`
-- **Data do commit analisado:** 2026-12-25T15:51:47-03:00
-- **Mensagem do commit:** refactor(responsive): padronizar largura dos contêineres
+- **Commit de código analisado:** `71d8c53eef0162da9fab2bffbacb04be3540f5f6`
+- **Data do commit analisado:** 2026-12-25T16:13:51-03:00
+- **Mensagem do commit:** style(layout): adicionar classe page-container ao rodapé e layout de página interna
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `71d8c53` | 2026-12-25 | style(layout): adicionar classe page-container ao rodapé e layout de página interna |
+| `05e7a0b` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `6411687` | 2026-12-25 | refactor(responsive): padronizar largura dos contêineres |
 | `37ec761` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 | `204d98d` | 2026-12-24 | fix(curriculo): reutilizar callback de prontidão da rota |
 | `3b22a99` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 | `2e7f558` | 2026-12-24 | fix(curriculo): reservar altura do placeholder mobile |
 | `42de0c3` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
-| `a157474` | 2026-12-24 | feat(curriculo): padronizar layout responsivo e adiar documentos |
-| `e901981` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
