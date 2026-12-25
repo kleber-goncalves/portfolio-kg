@@ -66,13 +66,11 @@ function updateCanonical(html, canonicalUrl) {
 }
 
 function removeMeta(html, attribute, key) {
-    const attributeValue = escapeRegex(key);
-    const pattern = new RegExp(
-        "<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + attributeValue + "[\\"'])[^>]*>\\s*",
-        "i",
-    );
-
-    return html.replace(pattern, "");
+    return html.replace(/<meta\\b[^>]*>/gi, (tag) => {
+        const matchesDoubleQuoted = tag.includes(`${attribute}="${key}"`);
+        const matchesSingleQuoted = tag.includes(`${attribute}='${key}'`);
+        return matchesDoubleQuoted || matchesSingleQuoted ? "" : tag;
+    });
 }
 
 function createNotFoundHtml(baseHtml, page, config) {
