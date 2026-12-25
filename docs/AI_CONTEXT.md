@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `1f1786af110d12a90b754a94b64666e8d39f0137`
-- **Data do commit analisado:** 2026-12-25T19:37:53-03:00
-- **Mensagem do commit:** feat(404): ativar magnetismo apos entrada da pagina
+- **Commit de código analisado:** `93f012c35022104ecca0442ed68ab7a843d412c3`
+- **Data do commit analisado:** 2026-12-25T19:43:11-03:00
+- **Mensagem do commit:** feat(404): aplicar magnetismo individual aos caracteres
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `93f012c` | 2026-12-25 | feat(404): aplicar magnetismo individual aos caracteres |
+| `05dc1af` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
+| `e0603de` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `1f1786a` | 2026-12-25 | feat(404): ativar magnetismo apos entrada da pagina |
 | `5d780fc` | 2026-12-25 | feat(404): adicionar magnetismo ao numero de erro |
 | `c12971e` | 2026-12-25 | feat(404): expor conclusão da animação de entrada |
 | `671333e` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `44d2889` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `71db1b3` | 2026-12-25 | fix(404): iniciar scramble após carregamento inicial |
-| `cf841ef` | 2026-12-25 | fix(404): notificar fim do preloader global |
-| `737a2f5` | 2026-12-25 | fix(404): aguardar o preloader global antes do scramble |
 
 <!-- END AUTO-GENERATED SECTION -->
