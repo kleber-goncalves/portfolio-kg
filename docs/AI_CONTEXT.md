@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `b4fdc4d1462e0bb6807e778330f2e39fd125bee3`
-- **Data do commit analisado:** 2026-12-25T18:51:50-03:00
-- **Mensagem do commit:** fix(404): ocultar navegação global em rotas desconhecidas
+- **Commit de código analisado:** `1b4a96331201f8f1596bcbcaa4383b11f4dcfb57`
+- **Data do commit analisado:** 2026-12-25T19:00:56-03:00
+- **Mensagem do commit:** feat(404): adicionar efeito de decodificação dos números
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `1b4a963` | 2026-12-25 | feat(404): adicionar efeito de decodificação dos números |
+| `685497b` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
+| `cce8252` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `b4fdc4d` | 2026-12-25 | fix(404): ocultar navegação global em rotas desconhecidas |
 | `915c491` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `0bc2685` | 2026-12-25 | fix(404): corrigir estrutura JSX da página independente |
 | `4c9a8ae` | 2026-12-25 | refactor(404): remover layout compartilhado da página |
 | `5089193` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `b8463f2` | 2026-12-25 | fix(not-found): ajustar seletor de metadados do build |
-| `8ac94c0` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `dbcea84` | 2026-12-25 | fix(not-found): simplificar remoção de metadados |
 
 <!-- END AUTO-GENERATED SECTION -->
