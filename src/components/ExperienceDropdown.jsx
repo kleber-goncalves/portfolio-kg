@@ -446,12 +446,12 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
                         }}
                         className="
                             absolute
-                            left-23
+                            left-34
                             top-full
                             z-50
                             rounded-sm
                             mt-5
-                            w-[190px]
+                            w-[270px]
 
                             -translate-x-1/2
 
@@ -568,6 +568,7 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
                         font-space
                         text-[9px]
                         tracking-wide
+                        max-w-lg
 
                         group-hover:text-warm-bronze
 
