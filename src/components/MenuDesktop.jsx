@@ -5,6 +5,8 @@ import { Link, useLocation } from "react-router-dom";
 import { stopSmoothScroll, startSmoothScroll } from "../utils/lenisControl";
 import { playUiSound } from "../utils/uiSfx";
 import SoundToggle from "./SoundToggle";
+import { ArrowUpRight } from "lucide-react";
+
 
 import { getExperienceMode, setExperienceMode } from "../utils/experienceMode";
 import usePortfolioNavigation from "../hooks/usePortfolioNavigation";
@@ -779,23 +781,23 @@ function MenuDesktop({ items = [], showMenu = false }) {
                                             hover:text-bronze
                                         "
                                     >
-                                    {/* =========================
+                                        {/* =========================
                                             ESQUERDA
                                         ========================= */}
 
-                                    <div
-                                        className="
+                                        <div
+                                            className="
                                                 flex
                                                 items-center
                                                 gap-5
                                             "
-                                    >
-                                        {/* ÍNDICE */}
+                                        >
+                                            {/* ÍNDICE */}
 
-                                        <motion.span
-                                            variants={indexVariants}
-                                            transition={hoverSpring}
-                                            className="
+                                            <motion.span
+                                                variants={indexVariants}
+                                                transition={hoverSpring}
+                                                className="
                                                     font-space
                                                     text-xs
                                                     text-steel
@@ -803,16 +805,16 @@ function MenuDesktop({ items = [], showMenu = false }) {
                                                     duration-300
                                                     group-hover:text-bronze
                                                 "
-                                        >
-                                            {String(index + 1).padStart(2, "0")}
-                                        </motion.span>
+                                            >
+                                                {String(index + 1).padStart(2, "0")}
+                                            </motion.span>
 
-                                        {/* TÍTULO */}
+                                            {/* TÍTULO */}
 
-                                        <motion.span
-                                            variants={titleVariants}
-                                            transition={hoverSpring}
-                                            className={`
+                                            <motion.span
+                                                variants={titleVariants}
+                                                transition={hoverSpring}
+                                                className={`
                                                     font-bebas
                                                     text-4xl
                                                     tracking-wide
@@ -823,66 +825,47 @@ function MenuDesktop({ items = [], showMenu = false }) {
 
                                                     group-hover:text-bronze
                                                 `}
-                                        >
-                                            {item.label}
-                                        </motion.span>
-                                    </div>
+                                            >
+                                                {item.label}
+                                            </motion.span>
+                                        </div>
 
-                                    {/* =========================
+                                        {/* =========================
                                             SETA
                                         ========================= */}
 
-                                    <motion.span
-                                        variants={arrowVariants}
-                                        transition={hoverSpring}
-                                        className={`
+                                        <motion.span
+                                            variants={arrowVariants}
+                                            transition={hoverSpring}
+                                            className={`
                                                 font-space
                                                 text-xl
                                                 transition-colors
                                                 duration-300
+                                                group-hover:text-bronze
 
                                                 ${isActive ? "text-bronze" : "text-steel"}
                                             `}
-                                    >
-                                        ↗
-                                    </motion.span>
+                                        >
+                                            <ArrowUpRight
+                                                className="
+                                                    h-6.0
+                                                    w-6.0
+                                                "
+                                            />
+                                        </motion.span>
 
-                                    {/* =========================
+                                        {/* =========================
                                             LINHA
                                         ========================= */}
 
-                                    <motion.span
-                                        data-menu-line
-                                        data-active={isActive ? "true" : "false"}
-                                        aria-hidden="true"
-                                        variants={lineVariants}
-                                        animate={isActive ? "hover" : "rest"}
-                                        transition={lineSpring}
-                                        style={{
-                                            transformOrigin: "left center",
-                                        }}
-                                        className="
-                                                pointer-events-none
-                                                absolute
-                                                bottom-0
-                                                left-0
-                                                h-[1px]
-                                                w-full
-                                                bg-[#C49A78]
-                                                shadow-[0_0_10px_rgba(196,154,120,0.35)]
-                                            "
-                                    />
-
-                                    {/* =========================
-                                        LINHA HOVER
-                                    ========================= */}
-
-                                    {!isActive && (
                                         <motion.span
+                                            data-menu-line
+                                            data-active={isActive ? "true" : "false"}
                                             aria-hidden="true"
-                                            initial="rest"
-                                            variants={hoverLineVariants}
-                                            transition={HoverlineSpring}
+                                            variants={lineVariants}
+                                            animate={isActive ? "hover" : "rest"}
+                                            transition={lineSpring}
                                             style={{
                                                 transformOrigin: "left center",
                                             }}
@@ -894,9 +877,34 @@ function MenuDesktop({ items = [], showMenu = false }) {
                                                 h-[1px]
                                                 w-full
                                                 bg-[#C49A78]
+                                                shadow-[0_0_10px_rgba(196,154,120,0.35)]
                                             "
                                         />
-                                    )}
+
+                                        {/* =========================
+                                        LINHA HOVER
+                                    ========================= */}
+
+                                        {!isActive && (
+                                            <motion.span
+                                                aria-hidden="true"
+                                                initial="rest"
+                                                variants={hoverLineVariants}
+                                                transition={HoverlineSpring}
+                                                style={{
+                                                    transformOrigin: "left center",
+                                                }}
+                                                className="
+                                                pointer-events-none
+                                                absolute
+                                                bottom-0
+                                                left-0
+                                                h-[1px]
+                                                w-full
+                                                bg-[#C49A78]
+                                            "
+                                            />
+                                        )}
                                     </Link>
                                 </motion.div>
                             );

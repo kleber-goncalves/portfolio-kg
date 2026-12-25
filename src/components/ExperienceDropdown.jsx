@@ -304,7 +304,7 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
                         },
                     }}
                 >
-                    Experience
+                    Experiência
                 </motion.span>
 
                 {/* ==================================================
@@ -406,13 +406,13 @@ function ExperienceDropdown({ experienceMode = getExperienceMode() || "full", on
                                 FULL
                             ================================================== */}
 
-                            <ExperienceOption mode="full" currentMode={experienceMode} title="Full" description="Full experience" onSelect={handleExperienceChange} />
+                            <ExperienceOption mode="full" currentMode={experienceMode} title="Completa" description="Com animações de tirar o folego" onSelect={handleExperienceChange} />
 
                             {/* ==================================================
                                 REDUCED
                             ================================================== */}
 
-                            <ExperienceOption mode="reduced" currentMode={experienceMode} title="Reduced" description="Lightweight mode" onSelect={handleExperienceChange} />
+                            <ExperienceOption mode="reduced" currentMode={experienceMode} title="Reduzida" description="Animações reduzidas para PCs fracos" onSelect={handleExperienceChange} />
                         </div>
                     </motion.div>
                 )}
