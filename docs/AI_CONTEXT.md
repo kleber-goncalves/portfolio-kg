@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `4c9a8aeb5d061fcf88be9308249ee05656581419`
-- **Data do commit analisado:** 2026-12-25T18:51:32-03:00
-- **Mensagem do commit:** refactor(404): remover layout compartilhado da página
+- **Commit de código analisado:** `0bc2685e5e9bd3790203f05cf8366533187532ac`
+- **Data do commit analisado:** 2026-12-25T18:51:40-03:00
+- **Mensagem do commit:** fix(404): corrigir estrutura JSX da página independente
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0bc2685` | 2026-12-25 | fix(404): corrigir estrutura JSX da página independente |
 | `4c9a8ae` | 2026-12-25 | refactor(404): remover layout compartilhado da página |
 | `5089193` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `b8463f2` | 2026-12-25 | fix(not-found): ajustar seletor de metadados do build |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `dbcea84` | 2026-12-25 | fix(not-found): simplificar remoção de metadados |
 | `ceb4b9c` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `0e61174` | 2026-12-25 | fix(not-found): corrigir geração do HTML de erro |
-| `85fc9e1` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
