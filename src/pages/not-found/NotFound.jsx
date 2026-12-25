@@ -4,7 +4,6 @@ import { Link, useLocation } from "react-router-dom";
 
 import useRouteEntrance from "../../hooks/useRouteEntrance";
 import NotFoundScramble from "./components/NotFoundScramble";
-import NotFoundMagneticNumber from "./components/NotFoundMagneticNumber";
 
 
 function NotFound({
@@ -68,12 +67,11 @@ function NotFound({
                                 className="font-bebas text-[clamp(9rem,30vw,20rem)] leading-[0.72] tracking-[-0.045em] text-ivory"
                             >
                                 <span className="sr-only">404</span>
-                                <NotFoundMagneticNumber active={isMagneticEnabled}>
-                                    <NotFoundScramble
-                                        text="404"
-                                        runKey={isRouteTransitioning || !isGlobalPreloaderComplete ? null : entranceKey}
-                                    />
-                                </NotFoundMagneticNumber>
+                                <NotFoundScramble
+                                    text="404"
+                                    runKey={isRouteTransitioning || !isGlobalPreloaderComplete ? null : entranceKey}
+                                    magneticActive={isMagneticEnabled}
+                                />
                             </h1>
                             <div aria-hidden="true" className="mt-8 flex items-center gap-3">
                                 <span className="h-px w-12 bg-bronze" />
