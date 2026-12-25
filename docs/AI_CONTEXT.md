@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0e6117406fdda4a478be91343533f4c72e21b720`
-- **Data do commit analisado:** 2026-12-25T18:31:47-03:00
-- **Mensagem do commit:** fix(not-found): corrigir geração do HTML de erro
+- **Commit de código analisado:** `dbcea84cb84385064bb5ca61968658a3ac027d64`
+- **Data do commit analisado:** 2026-12-25T18:32:08-03:00
+- **Mensagem do commit:** fix(not-found): simplificar remoção de metadados
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `dbcea84` | 2026-12-25 | fix(not-found): simplificar remoção de metadados |
+| `ceb4b9c` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `0e61174` | 2026-12-25 | fix(not-found): corrigir geração do HTML de erro |
 | `85fc9e1` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `5315f1f` | 2026-12-25 | feat(not-found): adicionar página 404 personalizada |
 | `c2928df` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `d6fb53f` | 2026-12-25 | fix(curriculo): corrigir textos de instrução para clareza e consistência |
 | `7d513f8` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `eb4924e` | 2026-12-25 | fix(experience): impedir compressão do indicador de status |
-| `435ae66` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
