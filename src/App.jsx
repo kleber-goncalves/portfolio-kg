@@ -146,10 +146,12 @@ function App() {
     }));
     const [routeNavigationElement, setRouteNavigationElement] = useState(null);
     const [menuHasBeenShown, setMenuHasBeenShown] = useState(false);
-    const isHomePath = location.pathname === "/";
+    const normalizedPathname = location.pathname.replace(/\/+$/, "") || "/";
+    const isNotFoundPath = !["/", "/projetos", "/sobre", "/curriculo", "/contato"].includes(normalizedPathname);
+    const isHomePath = normalizedPathname === "/";
     const isRouteTransitioning = (Boolean(routeTransition) && !routeTransition.entranceStarted) || lastRenderedRoutePathname !== pathname;
     const routeNavigationVisible = routeNavigationStatus.pathname === location.pathname ? routeNavigationStatus.visible : true;
-    const showDesktopMenu = isHomePath ? homeMenuVisible : !routeNavigationVisible;
+    const showDesktopMenu = !isNotFoundPath && (isHomePath ? homeMenuVisible : !routeNavigationVisible);
 
     const handleHomeMenuVisibilityChange = useCallback((visible) => {
         setHomeMenuVisible(visible);
@@ -163,7 +165,7 @@ function App() {
     useEffect(() => attachUiSfxHoverListeners(), []);
 
     useEffect(() => {
-        if (isHomePath || !routeNavigationElement) return undefined;
+        if (isHomePath || isNotFoundPath || !routeNavigationElement) return undefined;
 
         const pathname = location.pathname;
         const observer = new IntersectionObserver(
@@ -182,7 +184,7 @@ function App() {
 
         observer.observe(routeNavigationElement);
         return () => observer.disconnect();
-    }, [isHomePath, location.pathname, routeNavigationElement]);
+    }, [isHomePath, isNotFoundPath, location.pathname, routeNavigationElement]);
 
     return (
         <>
@@ -215,11 +217,11 @@ function App() {
                             <Route path="/sobre" element={<Sobre experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/curriculo" element={<Curriculo entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/contato" element={<Contato entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
-                            <Route path="*" element={<NotFound entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
+                            <Route path="*" element={<NotFound entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} />} />
                         </Routes>
                     </Suspense>
 
-                    {menuHasBeenShown && (
+                    {menuHasBeenShown && !isNotFoundPath && (
                         <Suspense fallback={null}>
                             <MenuDesktop items={NAVIGATION_ITEMS} showMenu={showDesktopMenu} />
                         </Suspense>
