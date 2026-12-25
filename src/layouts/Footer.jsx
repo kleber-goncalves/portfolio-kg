@@ -374,9 +374,10 @@ function Footer() {
                         justify-between
                         border-t
                         border-graphite
+                        page-container
                         pt-6
-                                         px-5
-                b-md:px-0
+                        px-5
+                        b-md:px-0
                         b-md:pt-8
                     "
                 >
@@ -452,11 +453,11 @@ function Footer() {
                        
                         flex-col
                        
-
+                        page-container
                         py-20
                         pb-[8vh]
-                                         px-5
-                b-md:px-0
+                        px-5
+                         b-md:px-0
                         b-md:py-24
                         b-md:pb-30
                     "
@@ -550,9 +551,7 @@ function Footer() {
 
                         {/* CONTATO */}
 
-                       
-
-                        <MagneticExternalLink href="https://www.linkedin.com/in/kleber-goncalve-s/" accent="black" textColor="black"  hoverTextColor="white" className="bg-ivory px-5 py-3" borderColor="transparent" Icon={ArrowUpRight}>
+                        <MagneticExternalLink href="https://www.linkedin.com/in/kleber-goncalve-s/" accent="black" textColor="black" hoverTextColor="white" className="bg-ivory px-5 py-3" borderColor="transparent" Icon={ArrowUpRight}>
                             Entrar em contato
                         </MagneticExternalLink>
                     </div>
@@ -570,6 +569,7 @@ function Footer() {
                         gap-y-4
                         border-t
                         border-graphite
+                        page-container
                         py-6
                                          px-5
                 b-md:px-0
@@ -750,6 +750,7 @@ function Footer() {
                         gap-2
                         border-t
                         border-graphite
+                        page-container
                         py-5
                         pb-0
                         text-[9px]
