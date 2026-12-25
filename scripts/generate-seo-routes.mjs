@@ -68,7 +68,7 @@ function updateCanonical(html, canonicalUrl) {
 function removeMeta(html, attribute, key) {
     const attributeValue = escapeRegex(key);
     const pattern = new RegExp(
-        `<meta\\\\b(?=[^>]*\\\\b${attribute}=["']${attributeValue}["'])[^>]*>\\\\s*`,
+        "<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + attributeValue + "[\\"'])[^>]*>\\s*",
         "i",
     );
 
@@ -82,11 +82,11 @@ function createNotFoundHtml(baseHtml, page, config) {
 
     // A imagem da Home não é necessária na página de erro.
     html = html.replace(
-        /<link\\b(?=[^>]*\\brel=["']preload["'])(?=[^>]*\\bas=["']image["'])(?=[^>]*\\bhref=["']\\/_optimized\\/hero\\/kleber-goncalves-320\\.webp["'])[^>]*>/i,
+        /<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']image["'])(?=[^>]*\bhref=["']\/_optimized\/hero\/kleber-goncalves-320\.webp["'])[^>]*>/i,
         "",
     );
 
-    html = html.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+    html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(page.title) + "</title>");
     html = updateMeta(html, "name", "description", page.description);
     html = updateMeta(html, "name", "robots", page.robots || "noindex,nofollow");
 
@@ -110,10 +110,10 @@ function createNotFoundHtml(baseHtml, page, config) {
     }
 
     // Uma URL inexistente não deve herdar o canonical ou o schema da Home.
-    html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/i, "");
+    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/i, "");
     html = removeMeta(html, "property", "og:url");
     html = html.replace(
-        /<script\\b(?=[^>]*\\bid=["']route-seo-jsonld["'])[^>]*>[\\s\\S]*?<\\/script>\\s*/i,
+        /<script\b(?=[^>]*\bid=["']route-seo-jsonld["'])[^>]*>[\s\S]*?<\/script>\s*/i,
         "",
     );
 
