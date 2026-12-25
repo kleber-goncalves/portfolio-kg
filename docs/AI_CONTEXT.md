@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `14616f7aa9f7946c666dde6e23755246bdea673b`
-- **Data do commit analisado:** 2026-12-25T18:04:25-03:00
-- **Mensagem do commit:** style(experience-dropdown): ajustar posicionamento e largura do dropdown
+- **Commit de código analisado:** `eb4924ecc56d4ff92331e401d298b2f222f134cd`
+- **Data do commit analisado:** 2026-12-25T18:09:47-03:00
+- **Mensagem do commit:** fix(experience): impedir compressão do indicador de status
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `eb4924e` | 2026-12-25 | fix(experience): impedir compressão do indicador de status |
+| `435ae66` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `14616f7` | 2026-12-25 | style(experience-dropdown): ajustar posicionamento e largura do dropdown |
 | `b51e8bd` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `d250f9c` | 2026-12-25 | refactor(experience): melhorar descrições e acessibilidade do menu |
 | `ec7011e` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `e21f90e` | 2026-12-25 | traduzir textos do dropdown de experiência para português |
 | `7b6c489` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `3abea47` | 2026-12-25 | fix(contato): simplificar posicionamento do toast |
-| `c30bc34` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
