@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight, FolderOpen, House } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 import useRouteEntrance from "../../hooks/useRouteEntrance";
 import NotFoundScramble from "./components/NotFoundScramble";
 
-const SCRAMBLE_START_DELAY = 160;
 
 function NotFound({
     entranceKey = 0,
@@ -14,7 +13,6 @@ function NotFound({
 }) {
     const { pathname } = useLocation();
     const pageRef = useRef(null);
-    const [scrambleRunKey, setScrambleRunKey] = useState(null);
 
     useRouteEntrance(pageRef, entranceKey, isRouteTransitioning);
 
@@ -22,15 +20,6 @@ function NotFound({
         onRouteReady?.(pathname);
     }, [onRouteReady, pathname]);
 
-    useEffect(() => {
-        if (isRouteTransitioning) return undefined;
-
-        const timeoutId = window.setTimeout(() => {
-            setScrambleRunKey((current) => (current ?? 0) + 1);
-        }, SCRAMBLE_START_DELAY);
-
-        return () => window.clearTimeout(timeoutId);
-    }, [entranceKey, isRouteTransitioning, pathname]);
 
     return (
         <div ref={pageRef} className="min-h-screen w-full bg-obsidian text-ivory">
@@ -62,7 +51,7 @@ function NotFound({
                                 className="font-bebas text-[clamp(9rem,30vw,20rem)] leading-[0.72] tracking-[-0.045em] text-ivory"
                             >
                                 <span className="sr-only">404</span>
-                                <NotFoundScramble text="404" runKey={scrambleRunKey} />
+                                <NotFoundScramble text="404" runKey={isRouteTransitioning ? null : entranceKey} />
                             </h1>
                             <div aria-hidden="true" className="mt-8 flex items-center gap-3">
                                 <span className="h-px w-12 bg-bronze" />
