@@ -196,7 +196,7 @@ function CurriculoConteudo({ onRouteReady }) {
                         Formação e trajetória
                     </p>
                     <h2 id="curriculo-documentos-title" data-route-entrance="item" className="mt-2 font-space text-2xl font-semibold text-ivory b-md:text-4xl">
-                        Documentos por área
+                        Certificados por área
                     </h2>
                     <p data-route-entrance="item" className="mt-2 text-sm leading-7 text-steel">
                         {isMobileLayout
@@ -264,7 +264,7 @@ function CurriculoConteudo({ onRouteReady }) {
                         >
                             <div className="curriculo-documento-dialog__heading">
                                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                                    Documento selecionado
+                                    Certificado selecionado
                                 </p>
                                 <h2
                                     id="curriculo-documento-titulo"

@@ -23,7 +23,7 @@ function ContatoHero({ title, description }) {
                 <div
                     id="contato-hero-portrait"
                     data-route-entrance="visual"
-                    className="order-1 shrink-0 overflow-hidden rounded-full border border-graphite bg-carbon b-md:order-2"
+                    className="order-1 shrink-0 mr-75 overflow-hidden rounded-full border border-graphite bg-carbon b-md:order-2"
                     style={PORTRAIT_STYLE}
                 >
                     <OptimizedImage

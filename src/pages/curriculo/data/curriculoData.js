@@ -212,7 +212,7 @@ export const projetosPraticos = [
         dataConclusao: "2025-04-01",
         cargaHoraria: 62,
         descricao: "Projeto prático de desenvolvimento de um site para serviços veterinários, realizado em parceria com a Salve Vet.",
-        observacao: "O documento comprova a conclusão do projeto em parceria. Ele não representa, por si só, vínculo empregatício.",
+        observacao: "O certificado comprova a conclusão do projeto em parceria. Ele não representa, por si só, vínculo empregatício.",
         arquivo: {
             url: "/documentos/projetos/projeto-salve-pet-dnc.pdf",
             previewUrl: "/documentos/projetos/preview/projeto-salve-pet-dnc.png",

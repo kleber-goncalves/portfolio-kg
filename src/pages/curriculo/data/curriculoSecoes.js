@@ -19,7 +19,7 @@ const certificadoGeralFrontEnd = {
     dataConclusao: formacaoFrontEnd.dataConclusao,
     cargaHoraria: formacaoFrontEnd.cargaHoraria,
     codigoValidacao: formacaoFrontEnd.codigoValidacao,
-    descricao: "Documento geral que comprova a conclusão da formação completa em desenvolvimento Front-end.",
+    descricao: "Certificado geral que comprova a conclusão da formação completa em desenvolvimento Front-end.",
     arquivo: formacaoFrontEnd.arquivo,
 };
 
@@ -29,15 +29,10 @@ export const secoesCurriculo = [
         tipoDocumento: "certificado",
         titulo: formacaoFrontEnd.titulo,
         identificacao: "Formação principal",
-        resumo: "108 horas · 7 documentos",
+        resumo: "7 certificados · 108 horas",
         status: "Concluída",
         descricao: formacaoFrontEnd.descricao,
-        documentos: [
-            certificadoGeralFrontEnd,
-            ...formacaoFrontEnd.modulos.map((documento) =>
-                incluirInstituicao(documento, formacaoFrontEnd.instituicao),
-            ),
-        ],
+        documentos: [certificadoGeralFrontEnd, ...formacaoFrontEnd.modulos.map((documento) => incluirInstituicao(documento, formacaoFrontEnd.instituicao))],
     },
     {
         id: "backend",
@@ -47,16 +42,14 @@ export const secoesCurriculo = [
         resumo: "2 certificados de módulos concluídos",
         status: "Em andamento",
         descricao: formacaoBackEnd.descricao,
-        documentos: formacaoBackEnd.modulos.map((documento) =>
-            incluirInstituicao(documento, formacaoBackEnd.instituicao),
-        ),
+        documentos: formacaoBackEnd.modulos.map((documento) => incluirInstituicao(documento, formacaoBackEnd.instituicao)),
     },
     {
         id: "projetos",
         tipoDocumento: "comprovante",
         titulo: "Projetos práticos",
         identificacao: "Experiência aplicada",
-        resumo: "1 documento · 62 horas",
+        resumo: "1 certificado · 62 horas",
         status: "Projeto documentado",
         descricao: "Comprovantes de participação e conclusão de projetos práticos, separados dos certificados de cursos e formações.",
         documentos: projetosPraticos.map((projeto) => ({
