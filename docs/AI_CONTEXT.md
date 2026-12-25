@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `737a2f5e43d89a1b0b3693dc6fca6f684a6c2382`
-- **Data do commit analisado:** 2026-12-25T19:30:58-03:00
-- **Mensagem do commit:** fix(404): aguardar o preloader global antes do scramble
+- **Commit de código analisado:** `71db1b34f667782d56d21f9df2e22c1245755597`
+- **Data do commit analisado:** 2026-12-25T19:31:03-03:00
+- **Mensagem do commit:** fix(404): iniciar scramble após carregamento inicial
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `71db1b3` | 2026-12-25 | fix(404): iniciar scramble após carregamento inicial |
+| `cf841ef` | 2026-12-25 | fix(404): notificar fim do preloader global |
 | `737a2f5` | 2026-12-25 | fix(404): aguardar o preloader global antes do scramble |
 | `feac6ad` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `866ed6c` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `373d761` | 2026-12-25 | style(404): alinhar duração do scramble ao título GSAP |
 | `c9cf53a` | 2026-12-25 | fix(404): sincronizar scramble com entrada de rota |
 | `b815b02` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `4485da8` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `c4f0546` | 2026-12-25 | feat(404): sincronizar scramble com entrada da página |
 
 <!-- END AUTO-GENERATED SECTION -->
