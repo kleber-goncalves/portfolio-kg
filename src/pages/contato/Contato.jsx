@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
     AlertCircle,
     ArrowUpRight,
@@ -7,6 +7,7 @@ import {
 import InteriorPageLayout from "../../layouts/InteriorPageLayout";
 import ContatoHero from "./layouts/ContatoHero";
 import MagneticSubmitButton from "./components/MagneticSubmitButton";
+import ContactToast from "./components/ContactToast";
 import MagneticExternalLink from "../../components/MagneticExternalLink";
 import {
     getContactFieldErrors,
@@ -55,6 +56,9 @@ function getContactFormValues(form) {
 function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, onRouteNavigationElementChange }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submissionStatus, setSubmissionStatus] = useState(null);
+    const [toast, setToast] = useState(null);
+    const toastSequence = useRef(0);
+    const dismissToast = useCallback(() => setToast(null), []);
     const [fieldErrors, setFieldErrors] = useState({});
     const [touchedFields, setTouchedFields] = useState({});
     const [hasInteractedWithForm, setHasInteractedWithForm] = useState(false);
@@ -102,8 +106,8 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
             updateFieldError(fieldName, value);
         }
 
-        if (submissionStatus?.type === "error") {
-            setSubmissionStatus(null);
+        if (toast?.type === "error") {
+            setToast(null);
         }
     };
 
@@ -126,6 +130,8 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
         const form = event.currentTarget;
         const formData = new FormData(form);
         const validation = validateContactForm(getContactFormValues(form));
+
+        setToast(null);
 
         setHasInteractedWithForm(true);
         setIsFormValid(validation.success);
@@ -159,12 +165,18 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
             setTouchedFields({});
             setHasInteractedWithForm(false);
             setIsFormValid(false);
-            setSubmissionStatus({
+            setSubmissionStatus(null);
+            toastSequence.current += 1;
+            setToast({
+                id: toastSequence.current,
                 type: "success",
-                message: "Mensagem enviada com sucesso. Obrigado pelo contato!",
+                message: "Obrigado pelo contato!",
             });
         } catch {
-            setSubmissionStatus({
+            setSubmissionStatus(null);
+            toastSequence.current += 1;
+            setToast({
+                id: toastSequence.current,
                 type: "error",
                 message: "Não foi possível enviar a mensagem agora. Tente novamente ou use um dos canais alternativos.",
             });
@@ -295,10 +307,9 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                                 </p>
                             )}
 
-                            {submissionStatus && (
-                                <p role={submissionStatus.type === "error" ? "alert" : "status"} aria-live={submissionStatus.type === "error" ? "assertive" : "polite"} className={["mt-5 flex items-start gap-2 text-xs leading-5", submissionStatus.type === "success" ? "text-warm-bronze" : "", submissionStatus.type === "error" ? "text-red-300" : "", submissionStatus.type === "pending" ? "text-steel" : ""].join(" ")}>
-                                    {submissionStatus.type === "success" ? <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" /> : submissionStatus.type === "error" ? <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" /> : null}
-                                    <span>{submissionStatus.message}</span>
+                            {submissionStatus?.type === "pending" && (
+                                <p role="status" aria-live="polite" className="mt-5 text-xs leading-5 text-steel">
+                                    {submissionStatus.message}
                                 </p>
                             )}
                         </form>
@@ -329,6 +340,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                     </aside>
                 </div>
             </section>
+            <ContactToast toast={toast} onClose={dismissToast} />
         </InteriorPageLayout>
     );
 }

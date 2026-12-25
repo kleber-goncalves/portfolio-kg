@@ -260,7 +260,13 @@ describe("Contato", () => {
         expect(options.body.get("assunto")).toBe("Projeto novo");
         expect(options.body.get("mensagem")).toBe("Podemos conversar sobre uma oportunidade?");
         expect(options.body.get("origem")).toBe("KLEBER DEV — página de contato");
-        expect(container.textContent).toContain("Mensagem enviada com sucesso.");
+        const successToast = document.body.querySelector('[data-contact-toast="success"]');
+        expect(successToast).not.toBeNull();
+        expect(successToast.getAttribute("role")).toBe("status");
+        expect(successToast.className).toContain("border-success/40");
+        expect(successToast.querySelector("svg")?.classList.contains("text-success")).toBe(true);
+        expect(successToast.textContent).toContain("Mensagem enviada com sucesso");
+        expect(successToast.textContent).toContain("Obrigado pelo contato!");
         expect(container.querySelector('[name="nome"]').value).toBe("");
     });
 
@@ -270,7 +276,12 @@ describe("Contato", () => {
 
         await submitForm();
 
-        expect(container.querySelector('[role="alert"]').textContent)
+        const errorToast = document.body.querySelector('[data-contact-toast="error"]');
+        expect(errorToast).not.toBeNull();
+        expect(errorToast.getAttribute("role")).toBe("alert");
+        expect(errorToast.className).toContain("border-red-300/40");
+        expect(errorToast.querySelector("svg")?.classList.contains("text-red-300")).toBe(true);
+        expect(errorToast.textContent)
             .toContain("Não foi possível enviar a mensagem agora.");
     });
 
@@ -292,6 +303,6 @@ describe("Contato", () => {
             resolveFetch(successResponse());
         });
 
-        expect(container.textContent).toContain("Mensagem enviada com sucesso.");
+        expect(document.body.querySelector('[data-contact-toast="success"]')).not.toBeNull();
     });
 });
