@@ -11,7 +11,7 @@ const ENTRANCE_SELECTORS = {
     item: '[data-route-entrance="item"]',
 };
 
-function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = false) {
+function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = false, onEntranceComplete) {
     const previousEntranceKeyRef = useRef(entranceKey);
 
     useLayoutEffect(() => {
@@ -21,8 +21,11 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
         // A entranceKey muda no começo da saída do overlay, sincronizando as animações.
         if (isRouteTransitioning) return undefined;
 
-        if (!container || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        if (!container) return undefined;
+
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
             previousEntranceKeyRef.current = entranceKey;
+            onEntranceComplete?.();
             return undefined;
         }
 
@@ -43,7 +46,10 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
         );
         const allTargets = Object.values(targets).flat();
 
-        if (!allTargets.length) return undefined;
+        if (!allTargets.length) {
+            onEntranceComplete?.();
+            return undefined;
+        }
 
         let frameId = null;
         let context = null;
@@ -65,6 +71,7 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
                     // As transforms servem apenas à entrada; limpá-los evita
                     // manter contextos de empilhamento depois da animação.
                     gsap.set(allTargets, { clearProps: "transform" });
+                    onEntranceComplete?.();
                 },
             });
 
@@ -152,6 +159,7 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
                         context?.revert();
                         context = null;
                         timeline = null;
+                        onEntranceComplete?.();
                         return;
                     }
 
@@ -174,7 +182,7 @@ function useRouteEntrance(containerRef, entranceKey = 0, isRouteTransitioning = 
 
             context?.revert();
         };
-    }, [containerRef, entranceKey, isRouteTransitioning]);
+    }, [containerRef, entranceKey, isRouteTransitioning, onEntranceComplete]);
 }
 
 export default useRouteEntrance;
