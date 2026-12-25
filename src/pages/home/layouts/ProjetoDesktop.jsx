@@ -589,7 +589,7 @@ function ProjetoDesktop({ projetos, experienceMode = "full", onReady }) {
                     mx-auto
                     flex
                     w-full
-                    max-w-[1500px]
+                    page-container
                     flex-col
                 "
             >

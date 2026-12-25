@@ -576,7 +576,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
     }, [categoriaAtiva, currentPage]);
 
     return (
-        <section ref={sectionRef} className="mx-auto w-full b-md:max-w-[1500px] px-5 pb-16 b-md:px-10 b-md:pb-24">
+        <section ref={sectionRef} className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
             {/* FILTROS DO CATÁLOGO */}
             <div data-route-entrance="content" className="mb-8 border-b border-graphite pb-6">
                 <p

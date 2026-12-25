@@ -236,7 +236,7 @@ function Diferenciais({ experienceMode = "full" }) {
                     mx-auto
                     flex
                     w-full
-                    max-w-[1500px]
+                    page-container
                     flex-col
                 "
             >

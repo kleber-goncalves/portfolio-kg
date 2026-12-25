@@ -111,6 +111,14 @@ html::-webkit-scrollbar {
         #0d0d0d;
 }
 
+/* Contêiner compartilhado das páginas: cresce conforme o viewport,
+   mantendo margens laterais consistentes e um limite para telas amplas. */
+@utility page-container {
+    width: 100%;
+    max-width: clamp(1080px, calc(100vw - 206px), 1500px);
+    margin-inline: auto;
+}
+
 .bebas-neue-regular {
     font-family: "Bebas Neue", sans-serif;
 

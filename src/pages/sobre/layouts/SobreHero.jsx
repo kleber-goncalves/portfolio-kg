@@ -222,7 +222,7 @@ function SobreHero({ experienceMode = "full", onRouteReady }) {
                     mx-auto
                     grid
                     w-full
-                    b-md:max-w-[1500px]
+                    page-container
                     grid-cols-1
 
                     gap-12

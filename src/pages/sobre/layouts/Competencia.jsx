@@ -252,7 +252,7 @@ function Competencia({ experienceMode = "full" }) {
                     flex
                     w-full
                     flex-col
-                    b-md:max-w-[1500px]
+                    page-container
                 "
             >
                 {/* ==================================================

@@ -9,7 +9,7 @@ function ContatoHero({ title, description }) {
     return (
         <header
             aria-labelledby="contato-hero-title"
-            className="mx-auto w-full px-5 pb-10 pt-6 b-md:max-w-[1500px] b-md:px-10 b-md:pb-20 b-md:pt-0"
+            className="mx-auto w-full px-5 pb-10 pt-6 page-container b-md:px-10 b-md:pb-20 b-md:pt-0"
         >
             <div className="flex items-center gap-3 b-md:gap-8">
                 <h1

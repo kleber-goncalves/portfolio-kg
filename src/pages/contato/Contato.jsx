@@ -187,7 +187,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                 />
             }
         >
-            <section className="mx-auto w-full b-md:max-w-[1500px]  px-5 pb-16 b-md:px-10 b-md:pb-24">
+            <section className="mx-auto w-full page-container  px-5 pb-16 b-md:px-10 b-md:pb-24">
                 <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
                     <div className="min-w-0 max-w-4xl">
                         {!isBasinFormConfigured && (

@@ -362,7 +362,7 @@ function Formacao({ experienceMode = "full" }) {
                     gap-10
                     b-md:gap-20
                     w-full
-                    b-md:max-w-[1500px]
+                    page-container
                 "
             >
                 {/* =====================================================

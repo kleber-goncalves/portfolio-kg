@@ -130,7 +130,7 @@ function CurriculoConteudo({ onRouteReady }) {
     }
 
     return (
-        <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
+        <div className="mx-auto flex w-full page-container flex-col gap-10 px-5 pb-20 b-md:gap-16 b-md:px-10 b-md:pb-28">
             <section aria-labelledby="curriculo-pdf-title">
                 <article className="relative overflow-hidden rounded-2xl border border-champagne/30 bg-carbon p-5 shadow-[0_18px_55px_rgba(0,0,0,0.2)] b-md:p-6">
                     <div
