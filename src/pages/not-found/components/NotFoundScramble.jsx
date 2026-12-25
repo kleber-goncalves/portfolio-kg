@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$?/";
-const SCRAMBLE_DURATION = 700;
+const SCRAMBLE_DURATION = 950;
 const TICK_INTERVAL = 45;
 
 function NotFoundScramble({ text = "404", runKey = null }) {
