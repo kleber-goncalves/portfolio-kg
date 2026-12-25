@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3abea47e7f6220241c7b85077b900e16523a0ff0`
-- **Data do commit analisado:** 2026-12-25T17:24:49-03:00
-- **Mensagem do commit:** fix(contato): simplificar posicionamento do toast
+- **Commit de código analisado:** `e21f90e3d77e99a1a6d79f88edef96531ae7d610`
+- **Data do commit analisado:** 2026-12-25T17:42:32-03:00
+- **Mensagem do commit:** traduzir textos do dropdown de experiência para português
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `e21f90e` | 2026-12-25 | traduzir textos do dropdown de experiência para português |
+| `7b6c489` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `3abea47` | 2026-12-25 | fix(contato): simplificar posicionamento do toast |
 | `c30bc34` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `d861098` | 2026-12-25 | chore(contato): remover import não utilizado |
 | `9913922` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `65415c3` | 2026-12-25 | feat(contato): adicionar toast de sucesso e erro |
 | `8596d79` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `d1d89c1` | 2026-12-25 | fix(contato): posicionar outras opções acima no mobile |
-| `e2ea927` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
