@@ -92,6 +92,8 @@ function App() {
     const previousRoutePathname = useRef(pathname);
     const routeTransitionSequence = useRef(0);
     const routeEntranceStartedRef = useRef(null);
+    const [globalPreloaderComplete, setGlobalPreloaderComplete] = useState(false);
+    const handleGlobalPreloaderComplete = useCallback(() => setGlobalPreloaderComplete(true), []);
 
     useLayoutEffect(() => {
         if (previousRoutePathname.current === pathname) return;
@@ -188,7 +190,7 @@ function App() {
 
     return (
         <>
-            <Preloader />
+            <Preloader onComplete={handleGlobalPreloaderComplete} />
             <RouteTransitionPreloader key={routeTransition?.id ?? "idle"} transition={routeTransition} onExitStart={handleRouteTransitionExitStart} onComplete={handleRouteTransitionComplete} />
             <CursorTrail />
 
@@ -217,7 +219,7 @@ function App() {
                             <Route path="/sobre" element={<Sobre experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/curriculo" element={<Curriculo entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/contato" element={<Contato entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
-                            <Route path="*" element={<NotFound entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} />} />
+                            <Route path="*" element={<NotFound entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} isGlobalPreloaderComplete={globalPreloaderComplete} onRouteReady={handleRouteReady} />} />
                         </Routes>
                     </Suspense>
 
