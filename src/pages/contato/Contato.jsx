@@ -304,7 +304,7 @@ function Contato({ entranceKey = 0, isRouteTransitioning = false, onRouteReady, 
                         </form>
                     </div>
 
-                    <aside className="space-y-5">
+                    <aside className="order-first space-y-5 lg:order-last">
                         <div className=" p-5 b-md:p-7">
                             <p data-route-entrance="content" className="font-space text-[10px] uppercase tracking-[0.2em] text-bronze">
                                 Outras opções
