@@ -515,6 +515,7 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
                 w-full
                 items-center
                 justify-between
+                gap-3
                 rounded-sm
                 px-3
                 py-3
@@ -548,6 +549,8 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
             <div
                 className="
                     flex
+                    min-w-0
+                    flex-1
                     flex-col
                     gap-1
                 "
@@ -568,7 +571,6 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
                         font-space
                         text-[9px]
                         tracking-wide
-                        max-w-lg
 
                         group-hover:text-warm-bronze
 
@@ -588,6 +590,7 @@ function ExperienceOption({ mode, currentMode, title, description, onSelect }) {
                     flex
                     h-4
                     w-4
+                    shrink-0
                     items-center
                     justify-center
 
