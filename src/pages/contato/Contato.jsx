@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
     AlertCircle,
     ArrowUpRight,
-    CheckCircle2,
 } from "lucide-react";
 import InteriorPageLayout from "../../layouts/InteriorPageLayout";
 import ContatoHero from "./layouts/ContatoHero";
