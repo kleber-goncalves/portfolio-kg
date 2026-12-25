@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `80c6035610b7b74cebaa1556c899b3c41be0e015`
-- **Data do commit analisado:** 2026-12-25T16:47:24-03:00
-- **Mensagem do commit:** fix(contato): centralizar retrato no header
+- **Commit de código analisado:** `d1d89c106a2473c75dd529a086ed4dfec169644b`
+- **Data do commit analisado:** 2026-12-25T16:54:45-03:00
+- **Mensagem do commit:** fix(contato): posicionar outras opções acima no mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d1d89c1` | 2026-12-25 | fix(contato): posicionar outras opções acima no mobile |
+| `e2ea927` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `80c6035` | 2026-12-25 | fix(contato): centralizar retrato no header |
 | `c320bf0` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `0cc6f52` | 2026-12-25 | refactor(curriculo): atualizar terminologia de documentos para certificados |
 | `deffca9` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `71d8c53` | 2026-12-25 | style(layout): adicionar classe page-container ao rodapé e layout de página interna |
 | `05e7a0b` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
-| `6411687` | 2026-12-25 | refactor(responsive): padronizar largura dos contêineres |
-| `37ec761` | 2026-12-24 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
