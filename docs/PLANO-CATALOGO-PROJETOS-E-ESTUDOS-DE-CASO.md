@@ -206,7 +206,10 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - O texto diferencia a vitrine pública do backend integrado: autenticação/gestão só foram preparadas no Preview com dados fictícios; Production mantém o backend de negócio desativado.
 - A página registra limitações do protótipo e da cadeia de dependências; não afirma marketplace, disponibilidade nacional de profissionais, validação de mercado, auditoria independente ou segurança certificada.
 - Testes dedicados: sete. A CI do repositório AgiPerto, no commit de referência `03acb17`, passou com 346 testes em 12 suítes; essa evidência pertence ao repositório do projeto, não valida a página do portfólio.
-- **Pendente:** Unit Tests, lint/build, UI/UX nos viewports, Accessibility/SEO/Axe e Lighthouse na branch do portfólio; conferir Preview e links.
+- **Build no portfólio:** o workflow Lighthouse `52007181721` concluiu setup, instalação, build de produção e servidor local. A medição mobile está em execução; desktop e A/B ainda aguardam.
+- **Unit Tests do portfólio:** os sete testes do caso foram criados, mas ainda não há execução de CI confirmada para esta nova suíte.
+- **Preview Vercel:** o check de deploy retornou `build-rate-limit`; ainda não há deployment READY que contenha a página AgiPerto completa. O deployment READY anterior pertence apenas ao commit que adicionou os dados do caso e não deve ser usado como Preview da rota.
+- **Pendente:** obter build Preview após liberação do limite da equipe e então executar/revisar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
 
 ### Fase 7 — Próximos estudos
 **Estado: planejado.**
