@@ -565,9 +565,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `087e10dd2b5dcb45e00624cd72a01fd3d8d86592`
-- **Data do commit analisado:** 2026-12-26T17:27:38-03:00
-- **Mensagem do commit:** docs(projects): registrar resultado de UIUX do estudo Hauy
+- **Commit de código analisado:** `512fe41fff66a11fa5bc753b7be2ddffc4d132d9`
+- **Data do commit analisado:** 2026-12-26T17:30:29-03:00
+- **Mensagem do commit:** test(performance): incluir estudo Hauy na matriz Lighthouse
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -689,13 +689,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `512fe41` | 2026-12-26 | test(performance): incluir estudo Hauy na matriz Lighthouse |
+| `61974f9` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `087e10d` | 2026-12-26 | docs(projects): registrar resultado de UIUX do estudo Hauy |
 | `0e2b3e3` | 2026-12-26 | docs(ai-context): registrar resultado da auditoria UIUX Hauy |
 | `872171a` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `2304eb2` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `c5911f3` | 2026-12-26 | docs(backlog): atualizar inventário das rotas públicas |
 | `dfaf6a2` | 2026-12-26 | docs(readme): corrigir contagem das rotas públicas |
-| `c191cb2` | 2026-12-26 | docs(ai-context): atualizar rotas públicas do estudo Hauy |
-| `210a637` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
