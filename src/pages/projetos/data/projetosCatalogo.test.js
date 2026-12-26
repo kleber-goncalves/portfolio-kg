@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+import {
+    CATEGORIAS_PROJETOS,
+    projetosCatalogo,
+    projetosPorId,
+} from "./projetosCatalogo";
+
+const categoriasTecnicas = CATEGORIAS_PROJETOS.filter(
+    (categoria) => categoria !== "Todos",
+);
+
+const naturezasPermitidas = [
+    "academico",
+    "exercicio-curso",
+    "estudo-pessoal",
+    "projeto-pessoal",
+    "referencia-de-estudo",
+    "a-confirmar",
+];
+
+const statusPermitidos = [
+    "concluido",
+    "em-desenvolvimento",
+    "nao-concluido",
+    "prototipo",
+    "a-confirmar",
+];
+
+describe("catálogo compartilhado de projetos", () => {
+    it("mantém os 42 projetos com IDs únicos", () => {
+        const ids = projetosCatalogo.map((projeto) => projeto.id);
+
+        expect(projetosCatalogo).toHaveLength(42);
+        expect(new Set(ids).size).toBe(42);
+    });
+
+    it("mantém numeração única e contínua de 01 a 42", () => {
+        const numeros = projetosCatalogo.map((projeto) => projeto.numero);
+
+        expect(new Set(numeros).size).toBe(42);
+        expect(numeros).toEqual(
+            Array.from({ length: 42 }, (_, index) =>
+                String(index + 1).padStart(2, "0"),
+            ),
+        );
+    });
+
+    it("usa categorias técnicas conhecidas e separa natureza/status", () => {
+        for (const projeto of projetosCatalogo) {
+            expect(categoriasTecnicas).toContain(projeto.categoria);
+            expect(naturezasPermitidas).toContain(projeto.natureza);
+            expect(statusPermitidos).toContain(projeto.status);
+            expect(projeto.tipoProjeto).toEqual(expect.any(String));
+            expect(projeto.tipoProjeto.length).toBeGreaterThan(0);
+            expect(projeto).toHaveProperty("estudoDeCaso");
+        }
+    });
+
+    it("inclui AgiPerto como projeto 19, acadêmico e protótipo", () => {
+        const agiperto = projetosPorId.agiperto;
+
+        expect(agiperto).toBeDefined();
+        expect(agiperto.numero).toBe("19");
+        expect(agiperto.categoria).toBe("Full-stack");
+        expect(agiperto.natureza).toBe("academico");
+        expect(agiperto.status).toBe("prototipo");
+        expect(agiperto.github).toBe(
+            "https://github.com/kleber-goncalves/home-service",
+        );
+        expect(agiperto.demo).toBe("https://agiperto.vercel.app/");
+    });
+
+    it("descreve Techshed conforme o estado documentado da branch administrativa", () => {
+        const techshed = projetosPorId.techshed;
+
+        expect(techshed.categoria).toBe("Full-stack");
+        expect(techshed.status).toBe("em-desenvolvimento");
+        expect(techshed.estudoDeCaso).toBe("avaliar");
+        expect(techshed.descricao).toMatch(/painel administrativo/i);
+        expect(techshed.tecnologias).toContain("Prisma");
+        expect(techshed.tecnologias).toContain("PostgreSQL");
+    });
+
+    it("identifica Wallaby como repositório pessoal de estudos, sem reivindicar autoria do tutorial", () => {
+        const wallaby = projetosPorId["wallaby-tutorial"];
+
+        expect(wallaby.natureza).toBe("referencia-de-estudo");
+        expect(wallaby.descricao).toMatch(/repositório pessoal/i);
+        expect(wallaby.descricao).toMatch(/tutorial oficial/i);
+        expect(wallaby.descricao).toMatch(/não se trata de um tutorial original/i);
+    });
+
+    it("mantém os projetos confirmados como não concluídos no catálogo", () => {
+        for (const id of [
+            "jogo-forca-v2",
+            "landing-dnc",
+            "landing-gestao-projetos",
+            "api-gerenciamento-tarefas",
+        ]) {
+            expect(projetosPorId[id].status).toBe("nao-concluido");
+        }
+    });
+
+    it("disponibiliza uma consulta indexada por ID sem duplicar registros", () => {
+        for (const projeto of projetosCatalogo) {
+            expect(projetosPorId[projeto.id]).toBe(projeto);
+        }
+
+        expect(Object.keys(projetosPorId)).toHaveLength(42);
+    });
+});
