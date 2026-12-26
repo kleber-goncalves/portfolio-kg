@@ -10,22 +10,44 @@ describe("preparar documentos visuais das pastas", () => {
             ["frontend", 7],
             ["backend", 2],
             ["projetos", 1],
-            ["complementares", 2],
+            ["complementares", 5],
         ]);
-        expect(pastas.reduce((total, pasta) => total + pasta.files.length, 0)).toBe(12);
+        expect(pastas.reduce((total, pasta) => total + pasta.files.length, 0)).toBe(15);
     });
 
     it("associa cada folha ao documento original e à prévia configurada", () => {
         const frontend = pastas.find((pasta) => pasta.id === "frontend");
         const folhaTeste = frontend.files.find((arquivo) => arquivo.id === "introducao-web-2025");
-        const folhaSemPrevia = frontend.files.find((arquivo) => arquivo.id === "html-css");
+        const folhaComPrevia = frontend.files.find((arquivo) => arquivo.id === "html-css");
 
         expect(folhaTeste.documento.id).toBe("introducao-web-2025");
         expect(folhaTeste.documento.tipoDocumento).toBe("certificado");
         expect(folhaTeste.previewUrl).toBe(
             "/documentos/certificados/frontend/preview/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.png",
         );
-        expect(folhaSemPrevia.previewUrl).toBe("");
+        expect(folhaComPrevia.previewUrl).toBe(
+            "/documentos/certificados/frontend/preview/Certificado-HTML&CSS-CERT-MMKZ4B8N-13488.png",
+        );
+    });
+
+    it("mantém a folha sem prévia quando o documento ainda não possui uma imagem configurada", () => {
+        const secaoSemPrevia = [
+            {
+                id: "teste",
+                titulo: "Documentos de teste",
+                documentos: [
+                    {
+                        id: "sem-previa",
+                        titulo: "Documento sem prévia",
+                        arquivo: { url: "/documentos/teste.pdf" },
+                    },
+                ],
+            },
+        ];
+
+        const pastasSemPrevia = prepararPastasCurriculo(secaoSemPrevia);
+
+        expect(pastasSemPrevia[0].files[0].previewUrl).toBe("");
     });
 
     it("não altera nem remove informações originais dos documentos", () => {
