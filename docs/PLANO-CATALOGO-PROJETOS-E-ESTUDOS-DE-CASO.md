@@ -4,9 +4,9 @@
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
-**Estado:** catálogo de 42 projetos implementado e testado; primeiro estudo de caso Hauy Conecta implementado na branch, com rota lazy, SEO e pré-render. Unit tests, lint e build passaram; auditorias de UI/UX, Lighthouse e Accessibility/SEO ainda precisam concluir.
+**Estado:** catálogo de 42 projetos e primeiro estudo de caso Hauy Conecta implementados na branch, com rota lazy, SEO e pré-render. Unit tests, lint e build passaram. Accessibility/SEO passou; UI/UX confirmou a nova rota nos três viewports, com falha independente no retry do Contato. A matriz Lighthouse desktop anterior reprovou quatro rotas antigas; os configs agora incluem Hauy e a nova execução está em andamento.
 
-> **Objetivo para o próximo chat:** ler este documento, `docs/AI_CONTEXT.md`, `docs/PLANO-MELHORIAS-FUTURAS.md` e `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`. Não repetir a auditoria inicial. Conferir os relatórios de UI/UX, Lighthouse e Accessibility/SEO do estudo de caso Hauy, fazer revisão visual no Preview e corrigir eventuais pendências antes de iniciar o próximo caso.
+> **Objetivo para o próximo chat:** ler este documento, `docs/AI_CONTEXT.md`, `docs/PLANO-MELHORIAS-FUTURAS.md` e `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`. Não repetir a auditoria inicial. Conferir o novo run Lighthouse `52004492276` (agora com seis rotas), revisar as pendências globais de performance desktop e retry do Contato separadamente, e fazer revisão visual do Preview antes de iniciar o próximo caso.
 
 ---
 
@@ -288,10 +288,12 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 - O primeiro estudo de caso, Hauy Conecta, está implementado em `/projetos/hauy-conecta`, com conteúdo e testes dedicados, metadados SEO e link a partir do cartão do catálogo.
 - Unit Tests run `52003281636`: 17 arquivos/121 testes aprovados; ESLint zero erros e seis avisos; build aprovado; auditorias npm completa e de produção sem vulnerabilidades.
 - Vercel Preview READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
-- UI/UX `52003281677`: terminou com falha no retry do formulário Contato após sucesso em desktop/mobile; a rota Hauy passou nos três viewports e as 10 navegações SPA passaram. Lighthouse `52003281584` e Accessibility/SEO `52003281598` estavam em execução na última consulta.
+- UI/UX `52003281677`: terminou com falha no retry do formulário Contato após sucesso em desktop/mobile; a rota Hauy passou nos três viewports e as 10 navegações SPA passaram.
+- Accessibility/SEO `52003281598`: sucesso; 113 verificações SEO aprovadas, 1 aviso, 0 erros e nenhum grupo de violações Axe nas seis rotas/estados examinados. Avisos: conteúdo principal depende de React/JS e um estado mobile não mostrou botão “Abrir menu”.
+- Lighthouse `52003281584`: a matriz antiga não incluía Hauy. Mobile passou nas cinco rotas antigas (medianas 79/76/70/74/82); desktop falhou o gate de 60 em Home (58), Projetos (59), Sobre (58) e Currículo (57). As configurações mobile/desktop foram atualizadas para incluir Hauy; run `52004492276` está em andamento.
 - `main` e `dev` não foram alteradas e o estudo de caso ainda não está publicado em produção.
 
-**Próxima ação obrigatória:** conferir o resultado das três auditorias; abrir o Preview em desktop/mobile, navegar direto e via catálogo, testar Full/Reduced, foco e retorno ao catálogo; corrigir qualquer falha antes de marcar a Fase 5/7 como completamente aceita.
+**Próxima ação obrigatória:** conferir o Lighthouse run `52004492276`, que agora coleta seis rotas, inclusive Hauy. Manter as reprovações desktop das rotas antigas como trabalho global de performance e o retry do Contato como pendência separada. Depois fazer revisão manual do Preview em desktop/mobile, Full/Reduced, foco e retorno ao catálogo.
 
 Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de concluir a revisão dos links externos e os campos `a-confirmar`. A URL da CAFENA fica intocada até o usuário ajustar.
 
