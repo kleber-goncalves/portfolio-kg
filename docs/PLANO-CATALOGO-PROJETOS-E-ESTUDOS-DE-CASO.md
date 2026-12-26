@@ -4,9 +4,9 @@
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
-**Estado:** catálogo de 42 projetos e primeiro estudo de caso Hauy Conecta implementados na branch, com rota lazy, SEO e pré-render. Unit tests, lint e build passaram. Accessibility/SEO passou; UI/UX confirmou a nova rota nos três viewports, com falha independente no retry do Contato. A matriz Lighthouse desktop anterior reprovou quatro rotas antigas; os configs agora incluem Hauy e a nova execução está em andamento.
+**Estado:** catálogo de 42 projetos e dois estudos de caso (Hauy Conecta e AgiPerto) implementados na branch, com rotas lazy, metadados SEO e ligação com os respectivos registros do catálogo. O caso AgiPerto tem sete testes dedicados. A nova rota ainda precisa ser validada pelos workflows do portfólio e revisada visualmente no Preview. As pendências globais de Lighthouse desktop e retry do Contato permanecem independentes.
 
-> **Objetivo para o próximo chat:** ler este documento, `docs/AI_CONTEXT.md`, `docs/PLANO-MELHORIAS-FUTURAS.md` e `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`. Não repetir a auditoria inicial. Conferir o novo run Lighthouse `52004492276` (agora com seis rotas), revisar as pendências globais de performance desktop e retry do Contato separadamente, e fazer revisão visual do Preview antes de iniciar o próximo caso.
+> **Objetivo para o próximo chat:** ler este documento e `docs/AI_CONTEXT.md`. Não repetir a auditoria dos repositórios Hauy/AgiPerto. Conferir os workflows desencadeados pelas alterações de AgiPerto, revisar o Preview da nova rota em desktop/mobile/compacto e confirmar SEO, Axe, UI/UX e Lighthouse. Tratar retry do Contato e performance desktop como pendências globais separadas. Não integrar à produção sem autorização.
 
 ---
 
@@ -26,7 +26,7 @@ O catálogo deve continuar sendo o inventário amplo de projetos. Os estudos de 
 - Descrições, tecnologias, anos e links revisados.
 - Destaques da Home selecionados com intenção editorial.
 - Um padrão consistente para estudos de caso.
-- Uma primeira página de estudo de caso, começando pelo Hauy Conecta, depois da verificação das informações e do conteúdo.
+- Um padrão editorial de estudos de caso, já aplicado ao Hauy Conecta e ao AgiPerto, com dados, limites e evidências rastreáveis.
 - Testes para impedir que as inconsistências atuais reapareçam.
 
 ## 2. Regras obrigatórias de continuidade
@@ -184,30 +184,45 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Preservar composições e comportamento desktop/mobile.
 - Só mudar a seleção depois de decisão editorial.
 
-### Fase 5 — Primeiro estudo de caso
-**Estado: implementação concluída na branch; auditorias complementares pendentes.**
+### Fase 5 — Primeiro estudo de caso: Hauy Conecta
+**Estado: implementado e validado na branch em auditorias anteriores; não integrado à produção.**
 
-- Conteúdo factual criado em `src/pages/projetos/data/hauyConectaCase.js`.
-- Página criada em `src/pages/projetos/estudos/HauyConecta.jsx`.
-- Rota lazy `/projetos/hauy-conecta` adicionada ao `src/App.jsx`.
-- SEO da rota adicionado em `src/data/seoRoutes.json`; build gera `dist/projetos/hauy-conecta/index.html` e sitemap com seis URLs.
-- Registro do catálogo aponta para `rotaEstudoDeCaso`; o cartão do Hauy exibe o link “Estudo de caso”.
-- Navegação preserva Projetos como item ativo e o `RouteTransitionPreloader` tem copy específico para a rota.
-- Seis testes dedicados validam vínculo com catálogo, pesquisa/tutoriais, equipe, PRs, limitações e evidências.
-- O texto distingue projeto em equipe de contribuições individuais e registra limitações sem alegar impacto pedagógico ou adoção em escala.
-- Validação CI run `52003281636`: 17 arquivos/121 testes, zero erros de ESLint (seis avisos), build aprovado e zero vulnerabilidades em auditorias npm.
-- Preview da Vercel READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
-- Route UI/UX `52003281677` terminou com falha apenas no retry do formulário Contato em desktop/mobile (timeout de 10 s), pendência preexistente e separada deste caso. Hauy passou em Desktop 1365×900, Mobile 390×844 e compacto 360×800: largura do documento igual ao viewport, 1 H1, main visível, nenhuma imagem sem alt e nenhum controle abaixo de 24 px. As 10 navegações SPA passaram. Accessibility/SEO `52003281598` passou com 113 checks SEO, 1 aviso, 0 erros e 0 grupos de violações Axe, incluindo Hauy em desktop e mobile. Permanecem avisos de conteúdo React dependente de JavaScript e Home em desktop sem botão visível “Abrir menu”; a rota Hauy não apresentou esse aviso. Lighthouse `52003281584` reprovou o gate desktop nas rotas antigas: Home 58, Projetos 59, Sobre 58, Currículo 57 (mínimo 60); as cinco medições móveis passaram. A matriz antiga não incluía Hauy; os dois arquivos `lighthouserc-performance-*.json` foram corrigidos para incluir a rota, e o novo run `52004492276` está em andamento.
+- Conteúdo factual em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
+- Rota lazy `/projetos/hauy-conecta` em `src/App.jsx`; metadata SEO em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com sete URLs após inclusão do novo caso.
+- O cartão do projeto aponta para a rota interna. `InteriorPageLayout` mantém Projetos ativo e o preloader tem copy próprio.
+- Seis testes dedicados cobrem associação ao catálogo, pesquisa/tutoriais, equipe, PRs, limitações e validação.
+- O conteúdo separa projeto em equipe de contribuições individuais; não afirma impacto pedagógico ou adoção em escala.
+- Validação do projeto Hauy: workflow `41529815643` com 11 testes de busca/resposta, 16 testes unitários PWA e 12 E2E PWA; ESLint zero erros/dois avisos; build/pré-render e auditoria de imagens aprovados.
+- Auditoria do portfólio: Hauy passou em três viewports e nas navegações SPA examinadas. A falha de retry do formulário Contato é independente. Accessibility/SEO anterior passou; Lighthouse desktop antigo reprovou quatro rotas anteriores ao caso.
 
-### Fase 6 — Estudos seguintes
+### Fase 6 — Segundo estudo de caso: AgiPerto
+**Estado: conteúdo, página, rota, catálogo, SEO, testes e documentação implementados em `feat/pagina-curriculo`; validação específica do portfólio pendente.**
 
-Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA VI. Techshed somente após README, revisão de upload e sincronização de roles.
+- Conteúdo factual em `src/pages/projetos/data/agipertoCase.js`; página em `src/pages/projetos/estudos/AgiPerto.jsx`; testes em `src/pages/projetos/data/agipertoCase.test.js`.
+- Rota lazy `/projetos/agiperto` adicionada ao `src/App.jsx`; incluída no whitelist de rotas válidas e no `RouteTransitionPreloader`.
+- SEO próprio em `src/data/seoRoutes.json`; o build deve gerar `dist/projetos/agiperto/index.html` e sitemap com sete URLs.
+- Projeto 19 no catálogo agora aponta para a rota do estudo e exibe o link interno “Estudo de caso”.
+- Conteúdo inclui contexto e hipótese ainda não validada, jornada, recursos públicos/profissionais, arquitetura, 10 abas operacionais do Sheets, 5.571 municípios de referência, intervalo de 15 s, controles de segurança, PRs de evolução, validação e limitações.
+- O texto diferencia a vitrine pública do backend integrado: autenticação/gestão só foram preparadas no Preview com dados fictícios; Production mantém o backend de negócio desativado.
+- A página registra limitações do protótipo e da cadeia de dependências; não afirma marketplace, disponibilidade nacional de profissionais, validação de mercado, auditoria independente ou segurança certificada.
+- Testes dedicados: sete. A CI do repositório AgiPerto, no commit de referência `03acb17`, passou com 346 testes em 12 suítes; essa evidência pertence ao repositório do projeto, não valida a página do portfólio.
+- **Pendente:** Unit Tests, lint/build, UI/UX nos viewports, Accessibility/SEO/Axe e Lighthouse na branch do portfólio; conferir Preview e links.
+
+### Fase 7 — Próximos estudos e validação das rotas
+**Estado: planejado.**
+
+- Próximo candidato: My Sales, após conferir código, estado funcional e testes antes de escrever o caso.
+- GTA VI permanece candidato intermediário de Front-end/motion design.
+- Techshed só deve virar estudo de caso após tratar as pendências registradas no relatório técnico.
+- Validar as sete rotas públicas do portfólio, incluindo Hauy e AgiPerto; confirmar que o sitemap não inclui a página 404.
+- Comparar Lighthouse pela mesma matriz e mediana. Manter o problema de retry do Contato e as reprovações desktop globais como itens separados.
+- Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ### Fase 7 — Rotas, SEO e validação final
 **Estado: implementação da primeira rota e configuração SEO concluídas; revisão automatizada e manual pendentes.**
 
 - A rota `/projetos/hauy-conecta` está integrada ao React Router e é carregada sob demanda.
-- Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com seis URLs.
+- Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com sete URLs.
 - A página usa o `InteriorPageLayout`, mantém Projetos ativo no cabeçalho, apresenta retorno ao catálogo e respeita o preloader da rota.
 - Playwright direto/SPA e geometria responsiva foram executados; Hauy passou nos três viewports e as 10 navegações SPA passaram. A falha de retry do Contato é independente deste caso. Aguardar Lighthouse e Axe/SEO, depois revisar teclado, Full/Reduced e experiência real no Preview.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
@@ -285,7 +300,7 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 - Fonte canônica: `src/data/projetos.js`; Home e catálogo consomem os mesmos metadados.
 - Natureza, status e tipo foram separados da categoria técnica; valores `a-confirmar` não são exibidos como fatos.
 - Techshed foi analisado na branch `feat/dashboard-admin`; relatório em `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`.
-- O primeiro estudo de caso, Hauy Conecta, está implementado em `/projetos/hauy-conecta`, com conteúdo e testes dedicados, metadados SEO e link a partir do cartão do catálogo.
+- O primeiro estudo de caso, Hauy Conecta, está implementado em `/projetos/hauy-conecta`; o segundo, AgiPerto, em `/projetos/agiperto`. Ambos possuem conteúdo separado, testes, SEO e link interno no catálogo.
 - Unit Tests run `52003281636`: 17 arquivos/121 testes aprovados; ESLint zero erros e seis avisos; build aprovado; auditorias npm completa e de produção sem vulnerabilidades.
 - Vercel Preview READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
 - UI/UX `52003281677`: terminou com falha no retry do formulário Contato após sucesso em desktop/mobile; a rota Hauy passou nos três viewports e as 10 navegações SPA passaram.
@@ -302,6 +317,9 @@ Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de co
 - [Fonte canônica do catálogo](../src/data/projetos.js)
 - [Testes de integridade do catálogo](../src/pages/projetos/data/projetosCatalogo.test.js)
 - [Página do estudo de caso Hauy Conecta](../src/pages/projetos/estudos/HauyConecta.jsx)
+- [Página do estudo de caso AgiPerto](../src/pages/projetos/estudos/AgiPerto.jsx)
+- [Conteúdo e evidências do AgiPerto](../src/pages/projetos/data/agipertoCase.js)
+- [Testes do estudo de caso AgiPerto](../src/pages/projetos/data/agipertoCase.test.js)
 - [Conteúdo e evidências do Hauy Conecta](../src/pages/projetos/data/hauyConectaCase.js)
 - [Testes do estudo de caso Hauy Conecta](../src/pages/projetos/data/hauyConectaCase.test.js)
 - [Revisão da branch administrativa Techshed](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md)
