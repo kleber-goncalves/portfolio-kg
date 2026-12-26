@@ -168,7 +168,9 @@ O catálogo possui 42 registros: Full-stack (4), Front-end (23), Back-end (5), M
 
 O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto foi incluído no número 19; projetos incompletos mantêm status explícito; valores sem confirmação permanecem como `a-confirmar`. O mapa de tecnologias recebeu aliases para JavaScript e Tailwind CSS, com fallback textual para as tecnologias sem ícone.
 
-**Plano restante:** conferir os relatórios Route UI/UX, Lighthouse e Accessibility/SEO da revisão testada; validar filtros/contagens/paginação e layouts Home desktop/mobile; completar a verificação dos links; resolver confirmações pontuais. Não alterar a URL CAFENA, conforme decisão do usuário.
+**Validação:** 121 testes, lint e build passaram; UI/UX executou as seis rotas e três viewports. Hauy passou em desktop/mobile/compacto, sem overflow e com 10 navegações SPA aprovadas. O workflow UI/UX reprova somente o retry do formulário Contato após sucesso (desktop/mobile), pendência já conhecida e separada. Accessibility/SEO passou com 113 checks SEO, 1 aviso, 0 erros e 0 violações Axe; permanecem avisos sobre conteúdo React depender de JS e ausência de botão de menu visível em um estado mobile. Lighthouse mobile passou nas cinco rotas da matriz antiga; desktop falhou o gate 60 em Home 58, Projetos 59, Sobre 58 e Currículo 57. A matriz antiga não incluía Hauy; os configs foram corrigidos e o run `52004492276` foi iniciado com as seis URLs.
+
+**Plano restante:** conferir o novo Lighthouse, corrigir as reprovações desktop em um trabalho de performance separado; manter retry do Contato como pendência independente; validar filtros/contagens/paginação e layouts Home desktop/mobile; completar a verificação dos links e resolver confirmações pontuais. Não alterar a URL CAFENA.
 
 **Critério:** 42 registros sem perda, IDs/números únicos, dados coerentes, categorias técnicas consistentes, Home/catálogo alinhados, filtros e paginação operantes e checks automatizados aprovados.
 
