@@ -126,7 +126,7 @@ A rota `/projetos/agiperto` é carregada sob demanda e utiliza o `InteriorPageLa
 
 O estudo descreve o protótipo acadêmico de diretório regional: busca lexical, categorias e municípios, perfis públicos, gestão pelo profissional, imagens, modalidades de preço e contato iniciado no WhatsApp. Expõe a arquitetura React/Vercel Functions/Apps Script/Sheets/Drive, os controles de autenticação/autorização e os limites do protótipo. A hipótese de demanda regional permanece sem validação de campo; não há pagamentos, agendamentos, chat, contratação ou métricas de conversão.
 
-A URL pública `agiperto.vercel.app` apresenta a vitrine. O backend integrado de cadastro, sessão e gestão permanece restrito ao ambiente Preview com dados fictícios; não é habilitado em Production. O estudo distingue os 10 registros operacionais no Sheets da modelagem de referência, informa as limitações do armazenamento em Sheets/Drive e não apresenta os controles de segurança como certificação ou auditoria independente.
+A URL pública `agiperto.vercel.app` apresenta a vitrine. O backend integrado de cadastro, sessão e gestão permanece restrito ao ambiente Preview com dados fictícios; não é habilitado em Production. A nova página de estudo de caso do portfólio está na branch `feat/pagina-curriculo`, mas seu Preview ainda depende da liberação do limite de builds da equipe na Vercel. O estudo distingue os 10 registros operacionais no Sheets da modelagem de referência, informa as limitações do armazenamento em Sheets/Drive e não apresenta os controles de segurança como certificação ou auditoria independente.
 
 ### Modos de experiência: Full e Reduced
 
