@@ -622,7 +622,7 @@ export const projetosCatalogo = [
     {
         id: "wallaby-tutorial",
         numero: "41",
-        natureza: "referencia-de-estudo",
+        natureza: "estudo-pessoal",
         status: "a-confirmar",
         tipoProjeto: "repositorio-de-estudos",
         estudoDeCaso: null,
