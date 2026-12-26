@@ -22,7 +22,7 @@ export const hauyConectaCaseStudy = {
         description:
             "A biblioteca inicial cobre tarefas de Excel, Word, compartilhamento, PDF, e-mail, Google Drive e Canva.",
     },
-    offlineLayers: {
+    offlineStrategyCount: {
         value: "03",
         label: "estratégias complementares de disponibilidade",
         description:
