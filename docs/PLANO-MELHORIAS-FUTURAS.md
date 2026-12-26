@@ -162,13 +162,13 @@ Registrar versão do navegador, viewport, modo de experiência, comportamento vi
 
 ### P1.5 — Revisar catálogo de Projetos e normalizar os dados
 
-**Estado:** fonte de dados compartilhada e integração inicial implementadas; testes, lint e build aprovados pela CI. Auditorias visuais adicionais e revisão dos links pendentes.
+**Estado:** fonte compartilhada, normalização dos 42 registros e integração Home/catálogo implementadas; testes, lint e build aprovados pela CI. UI/UX executada para seis rotas; a nova rota Hauy passou nos três viewports. Revisão manual do Preview e links externos pendentes.
 
 O catálogo possui 42 registros: Full-stack (4), Front-end (23), Back-end (5), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4). A fonte canônica está em `src/data/projetos.js`; `src/pages/projetos/data/projetosCatalogo.js` preserva os imports antigos por reexport. A Home deriva metadados dos seis destaques por ID e mantém seus assets lazy.
 
 O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto foi incluído no número 19; projetos incompletos mantêm status explícito; valores sem confirmação permanecem como `a-confirmar`. O mapa de tecnologias recebeu aliases para JavaScript e Tailwind CSS, com fallback textual para as tecnologias sem ícone.
 
-**Validação:** 121 testes, lint e build passaram; UI/UX executou as seis rotas e três viewports. Hauy passou em desktop/mobile/compacto, sem overflow e com 10 navegações SPA aprovadas. O workflow UI/UX reprova somente o retry do formulário Contato após sucesso (desktop/mobile), pendência já conhecida e separada. Accessibility/SEO passou com 113 checks SEO, 1 aviso, 0 erros e 0 violações Axe; permanecem avisos sobre conteúdo React depender de JS e ausência de botão de menu visível em um estado mobile. Lighthouse mobile passou nas cinco rotas da matriz antiga; desktop falhou o gate 60 em Home 58, Projetos 59, Sobre 58 e Currículo 57. A matriz antiga não incluía Hauy; os configs foram corrigidos e o run `52004492276` foi iniciado com as seis URLs.
+**Validação:** 121 testes, lint e build passaram; UI/UX percorreu seis rotas e três viewports. Hauy passou em desktop/mobile/compacto, sem overflow, e as 10 navegações SPA passaram. UI/UX reprova somente o retry do formulário Contato após sucesso (desktop/mobile), pendência preexistente e separada. Accessibility/SEO passou com 113 checks SEO, 1 aviso, 0 erros e 0 grupos de violações Axe nas seis rotas/estados examinados; avisos: o corpo React depende de JS e um estado mobile não exibiu botão visível “Abrir menu”. Lighthouse móvel passou nas cinco rotas antigas (Home 79, Projetos 76, Sobre 70, Currículo 74, Contato 82). A matriz desktop antiga falhou o gate 60 em Home 58, Projetos 59, Sobre 58 e Currículo 57. Ela não incluía Hauy; os arquivos de configuração foram corrigidos para incluir a sexta rota e o novo run `52004492276` está em andamento.
 
 **Plano restante:** conferir o novo Lighthouse, corrigir as reprovações desktop em um trabalho de performance separado; manter retry do Contato como pendência independente; validar filtros/contagens/paginação e layouts Home desktop/mobile; completar a verificação dos links e resolver confirmações pontuais. Não alterar a URL CAFENA.
 
@@ -188,7 +188,7 @@ O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto
 - SEO da rota está configurado em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com seis URLs.
 - Testes dedicados: seis; suíte completa no run `52003281636` passou com 121 testes em 17 arquivos, zero erros de ESLint (seis avisos) e build aprovado; auditorias npm completa/produção sem vulnerabilidades.
 - Preview Vercel: deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`, state READY.
-- UI/UX run `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` permaneciam em execução na última consulta. Conferir relatórios antes do aceite final.
+- UI/UX run `52003281677`: falha exclusiva do retry do Contato em desktop/mobile; a rota Hauy passou nos três viewports e 10 navegações SPA. Accessibility/SEO run `52003281598`: sucesso, 113 checks SEO, zero erros e zero violações Axe, com os avisos documentados em P1.5. Lighthouse run `52003281584`: falha do gate desktop nas quatro rotas antigas (scores medianos 57–59); a matriz antiga não coletava Hauy. Os arquivos `lighthouserc-performance-mobile.json` e `lighthouserc-performance-desktop.json` agora incluem `/projetos/hauy-conecta`; nova execução `52004492276` está em andamento.
 
 **Próximos candidatos:**
 1. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico, explicitar limitações e hipótese de demanda não validada.
