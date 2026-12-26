@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { projetosPorId } from "../../../../data/projetos";
+import { projetosPorId } from "../../../data/projetos";
 import { hauyConectaCaseStudy } from "./hauyConectaCase";
 
 describe("estudo de caso Hauy Conecta", () => {
