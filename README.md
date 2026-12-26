@@ -86,7 +86,7 @@ O portfólio também serve como laboratório de aprendizado. Nele, consigo testa
 
 ## Contexto técnico para IAs
 
-O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto técnico para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA. O [Plano de melhorias futuras](docs/PLANO-MELHORIAS-FUTURAS.md) organiza o backlog técnico e de produto, com prioridades, evidências e critérios de conclusão.
+O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto técnico para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA. O [Plano de melhorias futuras](docs/PLANO-MELHORIAS-FUTURAS.md) organiza o backlog técnico e de produto, com prioridades, evidências e critérios de conclusão. A frente atual de revisão do catálogo e criação de estudos de caso tem um [plano de continuidade próprio](docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md), com inventário inicial, arquitetura proposta, fases de execução e instruções para o próximo chat.
 
 O workflow [AI Context — Synchronize](.github/workflows/ai-context.yml) atualiza automaticamente o snapshot verificável — commit de referência, scripts npm, dependências declaradas, inventário de workflows/scripts e histórico recente — quando há commits e pull requests no mesmo repositório. A documentação narrativa deve continuar sendo revisada quando uma mudança alterar regras, arquitetura, decisões ou comportamentos; a automação não presume que consegue entender semanticamente toda alteração de código.
 
