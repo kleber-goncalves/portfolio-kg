@@ -16,6 +16,10 @@ const PAGE_COPY = {
         title: "Projetos",
         status: "Preparando o catálogo",
     },
+    "/projetos/hauy-conecta": {
+        title: "Hauy Conecta",
+        status: "Preparando estudo de caso",
+    },
     "/sobre": {
         title: "Sobre",
         status: "Preparando minha trajetória",
