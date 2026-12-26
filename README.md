@@ -86,7 +86,7 @@ O portfólio também serve como laboratório de aprendizado. Nele, consigo testa
 
 ## Contexto técnico para IAs
 
-O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto técnico para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA. O [Plano de melhorias futuras](docs/PLANO-MELHORIAS-FUTURAS.md) organiza o backlog técnico e de produto, com prioridades, evidências e critérios de conclusão. A frente atual de revisão do catálogo e criação de estudos de caso tem um [plano de continuidade próprio](docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md), com inventário inicial, arquitetura proposta, fases de execução e instruções para o próximo chat.
+O documento [\`docs/AI_CONTEXT.md\`](docs/AI_CONTEXT.md) reúne o contexto técnico para retomar o desenvolvimento em novos chats ou com outras ferramentas de IA. O [Plano de melhorias futuras](docs/PLANO-MELHORIAS-FUTURAS.md) organiza o backlog técnico e de produto. A frente do catálogo de Projetos e estudos de caso possui um [plano de continuidade próprio](docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md), atualizado com os 42 registros, a fonte compartilhada e as próximas validações. A revisão da branch administrativa do Techshed está registrada em [relatório específico](docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
 
 O workflow [AI Context — Synchronize](.github/workflows/ai-context.yml) atualiza automaticamente o snapshot verificável — commit de referência, scripts npm, dependências declaradas, inventário de workflows/scripts e histórico recente — quando há commits e pull requests no mesmo repositório. A documentação narrativa deve continuar sendo revisada quando uma mudança alterar regras, arquitetura, decisões ou comportamentos; a automação não presume que consegue entender semanticamente toda alteração de código.
 
@@ -105,6 +105,12 @@ A aplicação organiza a navegação em rotas próprias para Home, Projetos, Sob
 | **Rodapé e contato**          | Facilitar o acesso aos perfis externos e retornar ao início.                  |
 
 O site usa animações de entrada, transições acionadas pelo scroll, efeitos visuais e elementos interativos. A intensidade desses efeitos depende também do modo de experiência selecionado.
+
+### Catálogo de projetos
+
+A rota `/projetos` reúne **42 projetos** organizados por área técnica, com filtros e paginação. Os metadados compartilhados ficam em `src/data/projetos.js`, usados pelo catálogo e pelos seis destaques da Home. Natureza e status são apresentados separadamente da categoria técnica, para diferenciar a área do projeto do seu contexto e estágio.
+
+A Home mantém seus layouts desktop/mobile e as imagens carregadas sob demanda. O inventário inclui projetos acadêmicos, exercícios, estudos pessoais, protótipos e projetos em desenvolvimento; a presença no catálogo não significa, por si só, que todo projeto esteja concluído ou que todos os links externos tenham sido testados.
 
 ### Modos de experiência: Full e Reduced
 
