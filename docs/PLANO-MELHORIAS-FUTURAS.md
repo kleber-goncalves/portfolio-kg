@@ -19,14 +19,17 @@ Este documento transforma os achados da auditoria multirrota e as oportunidades 
 
 ## 1.1 Frente ativa — Catálogo de Projetos e estudos de caso (26/12/2026)
 
-**Estado:** análise inicial concluída; plano documentado; implementação de código ainda não iniciada.
+**Estado:** Fase 0 concluída; fonte compartilhada de dados e integração inicial Home/catálogo implementadas em `feat/pagina-curriculo`. Testes, lint e build ainda precisam ser executados.
 
-- **Documento de continuidade obrigatório:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md). O próximo chat deve lê-lo por inteiro antes de editar.
-- **Escopo:** revisar os 41 projetos, reconciliar os seis destaques da Home, corrigir metadados/links/tecnologias/categorias e planejar estudos de caso selecionados.
-- **Pontos confirmados:** Home e catálogo mantêm metadados duplicados; o botão GitHub do Dashboard de Vendas na Home aponta para a demo; as tecnologias divergem entre Home e catálogo; o mapa visual de tecnologias não cobre 13 nomes usados no catálogo; a categoria “Estudos” mistura natureza e área técnica; falta o número 19; a validade HTTP dos 41 links ainda não foi verificada.
-- **Candidatos iniciais:** Hauy Conecta e AgiPerto (prioridade alta); My Sales e GTA VI (prioridade intermediária). Techshed fica fora da primeira rodada até validar o estado implementado e atualizar o README, pois a documentação da branch analisada distingue código existente de arquitetura proposta.
-- **Próximo passo obrigatório:** Fase 0 do documento dedicado — inventariar integralmente os 41 objetos e reconciliar os seis destaques, sem editar código. Depois apresentar matriz de divergências e proposta de schema/curadoria para aprovação.
-- **Preservação:** manter a composição desktop/mobile, lazy loading, animações e comportamento atuais da Home; não transformar todos os projetos em estudos de caso; não afirmar métricas, status, tecnologias ou resultados sem evidência.
+- **Plano de continuidade:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
+- **Fonte canônica:** `src/data/projetos.js`, com 42 registros, IDs únicos, numeração 01–42, `projetosPorId` e campos separados de categoria, natureza, status e tipo.
+- **Categorias atuais:** Full-stack (4), Front-end (23), Back-end (5), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1), Ferramentas & Bibliotecas (4).
+- **Home:** os seis destaques derivam metadados da fonte compartilhada; imagens e seleção visual continuam isoladas no módulo lazy. O link GitHub do Dashboard de Vendas foi corrigido pela fonte canônica.
+- **Catálogo:** filtros, paginação de dez itens, metadados e fallback textual das tecnologias foram preservados. Natureza e status só aparecem quando confirmados.
+- **AgiPerto:** incluído como projeto 19, acadêmico e em estado de protótipo. **Wallaby Tutorial:** identificado corretamente como repositório pessoal de estudos JavaScript com referência ao tutorial oficial.
+- **Pontos pendentes:** executar testes/Vitest, lint e build; verificar links externos; concluir valores `a-confirmar`. A URL da CAFENA permanece inalterada por decisão do usuário.
+- **Estudos de caso:** Hauy Conecta e AgiPerto (prioridade alta); My Sales e GTA VI (intermediária); Techshed em avaliação após revisão técnica.
+- **Techshed:** revisão estática da branch `feat/dashboard-admin` (commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`) registrada em [relatório específico](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md). O painel e as APIs de produto estão implementados; permanecem pendências de validação de upload, sincronização de roles, README e arquitetura em camadas.
 - **Branch:** permanecer em `feat/pagina-curriculo`; não alterar `main` ou `dev`.
 
 ## 2. Estado conhecido na auditoria pós-merge de 09/12/2026
@@ -158,31 +161,33 @@ Registrar versão do navegador, viewport, modo de experiência, comportamento vi
 
 ### P1.5 — Revisar catálogo de Projetos e normalizar os dados
 
-**Estado:** análise inicial concluída; implementação pendente. Consulte [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
+**Estado:** fonte de dados compartilhada e primeira integração implementadas; validação técnica e revisão dos links pendentes.
 
-A primeira leitura encontrou 41 registros: Front-end (17), Back-end (7), Dados & redes (5), Full-stack (3), Mobile (1) e Estudos (8). A Home mantém seis entradas duplicadas em `src/pages/home/layouts/ProjetosTeste2.jsx`; o catálogo vive em `src/pages/projetos/data/projetosCatalogo.js`. Foram identificados: link GitHub errado no destaque Dashboard de Vendas; divergências de tecnologias em GTA VI, iPhone 17 Pro, Arquitetura DNC e Dashboard; 13 tecnologias sem mapeamento de ícone; categoria “Estudos” misturando natureza e área técnica; lacuna na numeração (19); campos separados de natureza/status ausentes; links ainda não verificados por HTTP.
+O catálogo possui 42 registros: Full-stack (4), Front-end (23), Back-end (5), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4). A fonte canônica está em `src/data/projetos.js`; `src/pages/projetos/data/projetosCatalogo.js` preserva os imports antigos por reexport. A Home deriva metadados dos seis destaques por ID e mantém seus assets lazy.
 
-**Plano:** inventariar os 41 registros integralmente; conferir READMEs/código e URLs; confirmar natureza/status com evidência; propor fonte de metadados compartilhada sem prejudicar assets/lazy loading; separar área técnica, natureza e status; revisar tecnologias e metadados temporais; preservar a aparência e os comportamentos da Home e os filtros/paginação do catálogo.
+O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto foi incluído no número 19; projetos incompletos mantêm status explícito; valores sem confirmação permanecem como `a-confirmar`. O mapa de tecnologias recebeu aliases para JavaScript e Tailwind CSS, com fallback textual para as tecnologias sem ícone.
 
-**Critério:** 41 registros revisados sem perda; IDs únicos; conteúdo e tecnologias fiéis; categorias semanticamente consistentes; links testados ou explicitamente marcados como ausentes/indisponíveis; Home e catálogo sem divergência de metadados essenciais; testes para dados, filtros, contagens e paginação.
+**Plano restante:** executar testes, lint e build; validar os filtros/contagens/paginação e os layouts Home desktop/mobile; completar a verificação dos links; resolver confirmações pontuais. Não alterar a URL CAFENA, conforme decisão do usuário.
+
+**Critério:** 42 registros sem perda, IDs/números únicos, dados coerentes, categorias técnicas consistentes, Home/catálogo alinhados, filtros e paginação operantes e checks automatizados aprovados.
 
 ## 5. Prioridade P2 — evolução do produto
 
 ### P2.1 — Estudos de caso para projetos selecionados
 
-**Estado:** seleção preliminar e plano editorial registrados; nenhum estudo de caso foi implementado.
+**Estado:** candidatos priorizados; nenhum estudo de caso foi publicado.
 
-Candidatos iniciais:
-1. **Hauy Conecta:** prioridade alta; README detalha problema escolar, levantamento de necessidades, tutoriais, busca, assistente contextual, PWA/offline, acessibilidade, arquitetura, privacidade e limitações.
-2. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets/Drive e controles documentados de segurança. Explicitar que a demanda comunitária ainda é hipótese, que os dados devem ser fictícios e que não há contratação, pagamento ou agendamento interno.
-3. **My Sales:** prioridade intermediária; API Node.js/TypeScript com módulos de usuários, clientes, produtos e pedidos; validar no código a implementação e a cobertura de testes antes de escrever o caso.
-4. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP, storytelling visual, scroll, parallax, mídia e carregamento de assets.
+Candidatos:
+1. **Hauy Conecta:** prioridade alta; README e código oferecem base para documentar contexto escolar, tutoriais, busca, assistente, PWA/offline, acessibilidade e arquitetura.
+2. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets/Drive e controles de segurança documentados. Explicitar limitações e que a demanda local ainda é hipótese.
+3. **My Sales:** prioridade intermediária; confirmar implementação e cobertura real dos testes.
+4. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP.
 
-**Techshed:** não selecionar na primeira rodada. O README da raiz ainda é o boilerplate do Next.js e a documentação da branch `feat/dashboard-admin` diferencia arquitetura proposta de arquitetura efetivamente implementada. Retomar somente após nova inspeção do HEAD e revisão factual da documentação.
+**Techshed:** a branch `feat/dashboard-admin` foi examinada no commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`. Painel de produtos e APIs administrativas já existem, com verificação server-side de `requireAdmin`. Antes de promovê-lo a estudo de caso, tratar validação de upload, sincronização de roles, atualizar README e decidir se/como migrar Route Handlers complexos para camadas de domínio. A arquitetura Controller/Service/Repository ainda é proposta, não realidade. Ver [relatório da revisão](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
 
-**Plano:** adotar um template reutilizável (contexto, problema, objetivo/escopo, participação, solução, arquitetura/fluxos, decisões técnicas, desafios, segurança/acessibilidade/testes/desempenho quando houver evidência, resultados, limitações, imagens/diagramas e links). Começar pelo Hauy Conecta. A proposta de rotas dedicadas sob `/projetos/<slug>` é preliminar; decidir o padrão depois de conferir React Router, SEO, sitemap e carregamento lazy.
+**Plano:** adotar template reutilizável com contexto, escopo, papel, solução, arquitetura efetiva, decisões técnicas, desafios, validação, resultados e limitações. Começar pelo Hauy Conecta. As rotas dedicadas sob `/projetos/<slug>` continuam preliminares até revisar React Router, SEO, sitemap e carregamento lazy.
 
-**Critério:** estudo compreensível sem abrir o GitHub, com alegações rastreáveis a README/código/relatórios, limitações explícitas, participação individual fiel e nenhuma métrica ou funcionalidade inventada.
+**Critério:** estudo compreensível sem abrir o GitHub, alegações rastreáveis, participação individual fiel e nenhuma métrica ou funcionalidade inventada.
 
 ### P2.2 — Currículo e certificados (implementado nesta branch)
 
