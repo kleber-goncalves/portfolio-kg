@@ -567,9 +567,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `6f8cb8b9be7efa3b501ef705ca8ba00931504550`
-- **Data do commit analisado:** 2026-12-26T17:32:47-03:00
-- **Mensagem do commit:** docs(ai-context): alinhar cobertura de seis rotas públicas
+- **Commit de código analisado:** `63cf375f89f04d6860edb836ca070380701f83a8`
+- **Data do commit analisado:** 2026-12-26T17:33:38-03:00
+- **Mensagem do commit:** docs(projects): precisar aviso A11y na Home desktop
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -691,13 +691,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `63cf375` | 2026-12-26 | docs(projects): precisar aviso A11y na Home desktop |
+| `6bff0c3` | 2026-12-26 | docs(ai-context): precisar aviso de menu no relatório Axe |
+| `9a339d7` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `6f8cb8b` | 2026-12-26 | docs(ai-context): alinhar cobertura de seis rotas públicas |
 | `a2f9724` | 2026-12-26 | docs(backlog): atualizar resultados finais do estudo Hauy |
 | `2597550` | 2026-12-26 | docs(projects): atualizar status final das auditorias |
 | `b40e944` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `c362ede` | 2026-12-26 | docs(backlog): registrar auditorias A11y e Lighthouse da página Hauy |
-| `16b1d0e` | 2026-12-26 | docs(projects): registrar resultados de acessibilidade e Lighthouse |
-| `8b79b86` | 2026-12-26 | docs(ai-context): registrar resultados Axe e Lighthouse |
-| `30f7955` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
