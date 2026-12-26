@@ -507,9 +507,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `1f0adf8acbb95f5b0cb920e1c7de53f695a8cfe0`
-- **Data do commit analisado:** 2026-12-26T15:23:38-03:00
-- **Mensagem do commit:** test(contato): validar retry e localizar toast no portal
+- **Commit de código analisado:** `e0abc82abacbdece153dda22ceb6c44a56828e77`
+- **Data do commit analisado:** 2026-12-26T15:27:02-03:00
+- **Mensagem do commit:** docs(contato): registrar causa da falha de auditoria
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -631,13 +631,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `e0abc82` | 2026-12-26 | docs(contato): registrar causa da falha de auditoria |
+| `d3760d4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `1f0adf8` | 2026-12-26 | test(contato): validar retry e localizar toast no portal |
 | `a983e87` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `78060b8` | 2026-12-26 | docs(ai-context): registrar validacao e preview atuais |
 | `f68a6c1` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `edf10ff` | 2026-12-26 | docs: alinhar contexto às rotas e documentos atuais |
 | `54d8b5c` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `f4b1a49` | 2026-12-26 | fix(404): manter links internos na mesma aba |
-| `6bb6466` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
