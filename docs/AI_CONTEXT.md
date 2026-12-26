@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5c6efd99c25a9bf2da72c91f9dcdf1b28d726c80`
-- **Data do commit analisado:** 2026-12-26T15:04:01-03:00
-- **Mensagem do commit:** fix(deps): sobrescrever minimatch vulnerável
+- **Commit de código analisado:** `56f27eedb4555b9293cdad6e9ef75d3a0709b206`
+- **Data do commit analisado:** 2026-12-26T15:04:03-03:00
+- **Mensagem do commit:** fix(deps): atualizar minimatch e flatted
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,6 +621,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `56f27ee` | 2026-12-26 | fix(deps): atualizar minimatch e flatted |
 | `5c6efd9` | 2026-12-26 | fix(deps): sobrescrever minimatch vulnerável |
 | `73bf322` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `8d3e3dc` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
@@ -628,6 +629,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `40370a8` | 2026-12-26 | fix(deps): exigir versão corrigida do Vite |
 | `cd45e2e` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `3cb453c` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `ef6a086` | 2026-12-26 | test(curriculo): acompanhar prévias disponíveis nas pastas |
 
 <!-- END AUTO-GENERATED SECTION -->
