@@ -27,7 +27,8 @@ Este documento transforma os achados da auditoria multirrota e as oportunidades 
 - **Home:** os seis destaques derivam metadados da fonte compartilhada; imagens e seleção visual continuam isoladas no módulo lazy. O link GitHub do Dashboard de Vendas foi corrigido pela fonte canônica.
 - **Catálogo:** filtros, paginação de dez itens, metadados e fallback textual das tecnologias foram preservados. Natureza e status só aparecem quando confirmados.
 - **AgiPerto:** incluído como projeto 19, acadêmico e em estado de protótipo. **Wallaby Tutorial:** identificado corretamente como repositório pessoal de estudos JavaScript com referência ao tutorial oficial.
-- **Pontos pendentes:** executar testes/Vitest, lint e build; verificar links externos; concluir valores `a-confirmar`. A URL da CAFENA permanece inalterada por decisão do usuário.
+- **Validação CI:** Unit Tests run `51998482081` passou no commit `c4d4133b2db63e067a91f1bcb4294f8e6e545875`: 16 arquivos/115 testes aprovados, incluindo os 8 testes de catálogo; ESLint com 0 erros e 6 avisos; build de produção aprovado; auditorias completa e de produção com zero vulnerabilidades. O HEAD atual recebeu depois apenas sincronização documental automática.
+- **Pontos pendentes:** conferir os relatórios Route UI/UX, Lighthouse e Accessibility/SEO ainda em execução; validar filtros e layouts visualmente; verificar links externos e concluir valores `a-confirmar`. A URL da CAFENA permanece inalterada por decisão do usuário.
 - **Estudos de caso:** Hauy Conecta e AgiPerto (prioridade alta); My Sales e GTA VI (intermediária); Techshed em avaliação após revisão técnica.
 - **Techshed:** revisão estática da branch `feat/dashboard-admin` (commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`) registrada em [relatório específico](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md). O painel e as APIs de produto estão implementados; permanecem pendências de validação de upload, sincronização de roles, README e arquitetura em camadas.
 - **Branch:** permanecer em `feat/pagina-curriculo`; não alterar `main` ou `dev`.
@@ -161,13 +162,13 @@ Registrar versão do navegador, viewport, modo de experiência, comportamento vi
 
 ### P1.5 — Revisar catálogo de Projetos e normalizar os dados
 
-**Estado:** fonte de dados compartilhada e primeira integração implementadas; validação técnica e revisão dos links pendentes.
+**Estado:** fonte de dados compartilhada e integração inicial implementadas; testes, lint e build aprovados pela CI. Auditorias visuais adicionais e revisão dos links pendentes.
 
 O catálogo possui 42 registros: Full-stack (4), Front-end (23), Back-end (5), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4). A fonte canônica está em `src/data/projetos.js`; `src/pages/projetos/data/projetosCatalogo.js` preserva os imports antigos por reexport. A Home deriva metadados dos seis destaques por ID e mantém seus assets lazy.
 
 O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto foi incluído no número 19; projetos incompletos mantêm status explícito; valores sem confirmação permanecem como `a-confirmar`. O mapa de tecnologias recebeu aliases para JavaScript e Tailwind CSS, com fallback textual para as tecnologias sem ícone.
 
-**Plano restante:** executar testes, lint e build; validar os filtros/contagens/paginação e os layouts Home desktop/mobile; completar a verificação dos links; resolver confirmações pontuais. Não alterar a URL CAFENA, conforme decisão do usuário.
+**Plano restante:** conferir os relatórios Route UI/UX, Lighthouse e Accessibility/SEO da revisão testada; validar filtros/contagens/paginação e layouts Home desktop/mobile; completar a verificação dos links; resolver confirmações pontuais. Não alterar a URL CAFENA, conforme decisão do usuário.
 
 **Critério:** 42 registros sem perda, IDs/números únicos, dados coerentes, categorias técnicas consistentes, Home/catálogo alinhados, filtros e paginação operantes e checks automatizados aprovados.
 
