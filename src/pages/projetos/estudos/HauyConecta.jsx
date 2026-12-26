@@ -1,16 +1,10 @@
 import { useEffect } from "react";
 import {
-    ArrowDown,
     ArrowLeft,
     ArrowRight,
     ArrowUpRight,
-    BookOpen,
-    BrainCircuit,
     CheckCircle2,
     CloudDownload,
-    GraduationCap,
-    Layers3,
-    Search,
     ShieldCheck,
     Users,
     Wifi,
@@ -77,25 +71,6 @@ function CaseMetric({ value, label, description }) {
             <p className="mt-2 max-w-xs text-xs leading-5 text-steel">
                 {description}
             </p>
-        </div>
-    );
-}
-
-function FlowStep({ number, title, description, last = false }) {
-    return (
-        <div className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4">
-            <div className="relative flex flex-col items-center">
-                <span className="z-10 flex h-10 w-10 items-center justify-center border border-bronze/60 bg-obsidian font-bebas text-sm tracking-wider text-champagne">
-                    {number}
-                </span>
-                {!last && (
-                    <span aria-hidden="true" className="absolute bottom-[-1.5rem] top-10 w-px bg-graphite" />
-                )}
-            </div>
-            <div className="pb-8">
-                <h3 className="font-space text-lg font-semibold text-ivory">{title}</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-steel">{description}</p>
-            </div>
         </div>
     );
 }
