@@ -44,9 +44,12 @@ describe("dados da página Currículo", () => {
         expect(formacaoBackEnd.cargaHoraria).toBeUndefined();
     });
 
-    it("separa cursos complementares dos módulos das formações", () => {
+    it("separa os cinco cursos complementares dos módulos das formações", () => {
         expect(cursosComplementares.map((curso) => curso.id)).toEqual([
+            "introducao-nodejs",
             "arquitetura-software",
+            "jornada-orientacao-carreira",
+            "preparatorio-para-mercado",
             "acelerador-carreiras",
         ]);
     });
@@ -58,28 +61,31 @@ describe("dados da página Currículo", () => {
         expect(projetosPraticos[0].arquivo.nomeArquivo).toBe("Comprovante-Projeto-Salve-Vet.pdf");
     });
 
-    it("mantém os documentos configuráveis e reconhece o PDF adicionado para teste", () => {
-        const certificadoTeste = formacaoFrontEnd.modulos.find(
+    it("mantém o currículo e os documentos com PDF e prévia configurados", () => {
+        const certificadoIntroducao = formacaoFrontEnd.modulos.find(
             (modulo) => modulo.id === "introducao-web-2025",
         );
 
-        const documentosAindaSemPdf = [
+        const arquivos = [
             curriculoPdf,
             formacaoFrontEnd.arquivo,
-            ...formacaoFrontEnd.modulos.filter((modulo) => modulo.id !== "introducao-web-2025").map((modulo) => modulo.arquivo),
+            ...formacaoFrontEnd.modulos.map((modulo) => modulo.arquivo),
             ...formacaoBackEnd.modulos.map((modulo) => modulo.arquivo),
-            ...cursosComplementares,
-            ...projetosPraticos,
-        ].map((item) => item.arquivo ?? item);
+            ...cursosComplementares.map((curso) => curso.arquivo),
+            ...projetosPraticos.map((projeto) => projeto.arquivo),
+        ];
 
-        expect(curriculoPdf.url).toBe("");
-        expect(certificadoTeste.arquivo.url).toBe(
+        expect(curriculoPdf.url).toBe("/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf");
+        expect(curriculoPdf.previewUrl).toBe("/documentos/curriculo/preview/Curriculo-Kleber-Goncalves.webp");
+        expect(certificadoIntroducao.arquivo.url).toBe(
             "/documentos/certificados/frontend/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.pdf",
         );
-        expect(certificadoTeste.arquivo.previewUrl).toBe(
+        expect(certificadoIntroducao.arquivo.previewUrl).toBe(
             "/documentos/certificados/frontend/preview/Certificado-introducao-dev-web-CERT-MMKZ4B93-25280.png",
         );
-        expect(documentosAindaSemPdf.every((documento) => documento?.url === "")).toBe(true);
-        expect(documentosAindaSemPdf.every((documento) => documento?.nomeArquivo?.endsWith(".pdf"))).toBe(true);
+
+        expect(arquivos).toHaveLength(16);
+        expect(arquivos.every((arquivo) => arquivo?.url?.endsWith(".pdf"))).toBe(true);
+        expect(arquivos.every((arquivo) => Boolean(arquivo?.previewUrl))).toBe(true);
     });
 });
