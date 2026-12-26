@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c4d4133b2db63e067a91f1bcb4294f8e6e545875`
-- **Data do commit analisado:** 2026-12-26T16:39:40-03:00
-- **Mensagem do commit:** test(projects): alinhar natureza do repositório Wallaby
+- **Commit de código analisado:** `d7efaf7f185629189dd13f684ebf7ada6306b11f`
+- **Data do commit analisado:** 2026-12-26T16:41:36-03:00
+- **Mensagem do commit:** docs(backlog): registrar validação CI do catálogo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d7efaf7` | 2026-12-26 | docs(backlog): registrar validação CI do catálogo |
+| `fa9174b` | 2026-12-26 | docs(projects): registrar evidência CI da curadoria |
+| `3b0d133` | 2026-12-26 | docs(ai-context): registrar sucesso de testes e build do catálogo |
+| `47cc712` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
+| `2e43812` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `c4d4133` | 2026-12-26 | test(projects): alinhar natureza do repositório Wallaby |
 | `89f2bca` | 2026-12-26 | fix(projects): classificar Wallaby como estudo pessoal |
 | `71c637d` | 2026-12-26 | docs(ai-context): alinhar referências históricas à fonte compartilhada |
-| `89a7ee4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `c404aaa` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `6664913` | 2026-12-26 | docs(readme): descrever catálogo compartilhado de 42 projetos |
-| `0c7b816` | 2026-12-26 | docs(backlog): atualizar status da curadoria e estudos de caso |
-| `bc488a5` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
