@@ -567,9 +567,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `aa051021679226c9dde1a4d6b207376132972506`
-- **Data do commit analisado:** 2026-12-26T17:30:32-03:00
-- **Mensagem do commit:** test(performance): incluir estudo Hauy na matriz Lighthouse
+- **Commit de código analisado:** `c362ede451784fe83453bbf61d39e761d778b84b`
+- **Data do commit analisado:** 2026-12-26T17:31:37-03:00
+- **Mensagem do commit:** docs(backlog): registrar auditorias A11y e Lighthouse da página Hauy
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -691,13 +691,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c362ede` | 2026-12-26 | docs(backlog): registrar auditorias A11y e Lighthouse da página Hauy |
+| `16b1d0e` | 2026-12-26 | docs(projects): registrar resultados de acessibilidade e Lighthouse |
+| `8b79b86` | 2026-12-26 | docs(ai-context): registrar resultados Axe e Lighthouse |
+| `30f7955` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
+| `6217223` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `aa05102` | 2026-12-26 | test(performance): incluir estudo Hauy na matriz Lighthouse |
 | `512fe41` | 2026-12-26 | test(performance): incluir estudo Hauy na matriz Lighthouse |
 | `61974f9` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `087e10d` | 2026-12-26 | docs(projects): registrar resultado de UIUX do estudo Hauy |
-| `0e2b3e3` | 2026-12-26 | docs(ai-context): registrar resultado da auditoria UIUX Hauy |
-| `872171a` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `2304eb2` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `c5911f3` | 2026-12-26 | docs(backlog): atualizar inventário das rotas públicas |
 
 <!-- END AUTO-GENERATED SECTION -->
