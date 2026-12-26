@@ -176,17 +176,24 @@ O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto
 
 ### P2.1 — Estudos de caso para projetos selecionados
 
-**Estado:** candidatos priorizados; nenhum estudo de caso foi publicado.
+**Estado:** primeiro estudo de caso implementado na branch `feat/pagina-curriculo`; preview READY na Vercel. Ainda não integrado à produção.
 
-Candidatos:
-1. **Hauy Conecta:** prioridade alta; README e código oferecem base para documentar contexto escolar, tutoriais, busca, assistente, PWA/offline, acessibilidade e arquitetura.
-2. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets/Drive e controles de segurança documentados. Explicitar limitações e que a demanda local ainda é hipótese.
-3. **My Sales:** prioridade intermediária; confirmar implementação e cobertura real dos testes.
-4. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP.
+**Hauy Conecta — primeiro caso:**
+- Rota `/projetos/hauy-conecta`, carregada sob demanda.
+- Conteúdo em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
+- Inclui contexto e pesquisa inicial, jornada, tutoriais, busca, Assistente com IA, integrações, arquitetura, PWA offline, acessibilidade, equipe, contribuições rastreáveis por PRs e limitações.
+- O texto diferencia trabalho em equipe de contribuições individuais; não afirma adoção em escala nem impacto de aprendizagem.
+- SEO da rota está configurado em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com seis URLs.
+- Testes dedicados: seis; suíte completa no run `52003281636` passou com 121 testes em 17 arquivos, zero erros de ESLint (seis avisos) e build aprovado; auditorias npm completa/produção sem vulnerabilidades.
+- Preview Vercel: deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`, state READY.
+- UI/UX run `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` permaneciam em execução na última consulta. Conferir relatórios antes do aceite final.
+
+**Próximos candidatos:**
+1. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico, explicitar limitações e hipótese de demanda não validada.
+2. **My Sales:** prioridade intermediária; confirmar implementação e cobertura real dos testes.
+3. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP.
 
 **Techshed:** a branch `feat/dashboard-admin` foi examinada no commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`. Painel de produtos e APIs administrativas já existem, com verificação server-side de `requireAdmin`. Antes de promovê-lo a estudo de caso, tratar validação de upload, sincronização de roles, atualizar README e decidir se/como migrar Route Handlers complexos para camadas de domínio. A arquitetura Controller/Service/Repository ainda é proposta, não realidade. Ver [relatório da revisão](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
-
-**Plano:** adotar template reutilizável com contexto, escopo, papel, solução, arquitetura efetiva, decisões técnicas, desafios, validação, resultados e limitações. Começar pelo Hauy Conecta. As rotas dedicadas sob `/projetos/<slug>` continuam preliminares até revisar React Router, SEO, sitemap e carregamento lazy.
 
 **Critério:** estudo compreensível sem abrir o GitHub, alegações rastreáveis, participação individual fiel e nenhuma métrica ou funcionalidade inventada.
 
