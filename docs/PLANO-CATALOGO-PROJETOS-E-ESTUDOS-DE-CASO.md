@@ -4,9 +4,9 @@
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
-**Estado:** Fase 0 concluída; fonte compartilhada, inclusão do AgiPerto, normalização inicial e integração Home/catálogo implementadas. Testes, lint e build ainda precisam ser executados.
+**Estado:** catálogo de 42 projetos implementado e testado; primeiro estudo de caso Hauy Conecta implementado na branch, com rota lazy, SEO e pré-render. Unit tests, lint e build passaram; auditorias de UI/UX, Lighthouse e Accessibility/SEO ainda precisam concluir.
 
-> **Objetivo para o próximo chat:** ler este documento, `docs/AI_CONTEXT.md`, `docs/PLANO-MELHORIAS-FUTURAS.md` e `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`. Não repetir a auditoria inicial. Primeiro validar os commits já realizados com testes, lint e build; depois completar os pontos que dependem de confirmação e avançar para o estudo de caso do Hauy Conecta.
+> **Objetivo para o próximo chat:** ler este documento, `docs/AI_CONTEXT.md`, `docs/PLANO-MELHORIAS-FUTURAS.md` e `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`. Não repetir a auditoria inicial. Conferir os relatórios de UI/UX, Lighthouse e Accessibility/SEO do estudo de caso Hauy, fazer revisão visual no Preview e corrigir eventuais pendências antes de iniciar o próximo caso.
 
 ---
 
@@ -185,20 +185,32 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Só mudar a seleção depois de decisão editorial.
 
 ### Fase 5 — Primeiro estudo de caso
+**Estado: implementação concluída na branch; auditorias complementares pendentes.**
 
-- Começar pelo Hauy Conecta.
-- Definir o template reutilizável e validar cada afirmação com código/documentação.
-- Não apresentar objetivos como resultados nem métricas sem evidência.
+- Conteúdo factual criado em `src/pages/projetos/data/hauyConectaCase.js`.
+- Página criada em `src/pages/projetos/estudos/HauyConecta.jsx`.
+- Rota lazy `/projetos/hauy-conecta` adicionada ao `src/App.jsx`.
+- SEO da rota adicionado em `src/data/seoRoutes.json`; build gera `dist/projetos/hauy-conecta/index.html` e sitemap com seis URLs.
+- Registro do catálogo aponta para `rotaEstudoDeCaso`; o cartão do Hauy exibe o link “Estudo de caso”.
+- Navegação preserva Projetos como item ativo e o `RouteTransitionPreloader` tem copy específico para a rota.
+- Seis testes dedicados validam vínculo com catálogo, pesquisa/tutoriais, equipe, PRs, limitações e evidências.
+- O texto distingue projeto em equipe de contribuições individuais e registra limitações sem alegar impacto pedagógico ou adoção em escala.
+- Validação CI run `52003281636`: 17 arquivos/121 testes, zero erros de ESLint (seis avisos), build aprovado e zero vulnerabilidades em auditorias npm.
+- Preview da Vercel READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
+- Route UI/UX `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` permanecem pendentes na última consulta; consultar os estados antes de declarar a fase completamente validada.
 
 ### Fase 6 — Estudos seguintes
 
 Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA VI. Techshed somente após README, revisão de upload e sincronização de roles.
 
 ### Fase 7 — Rotas, SEO e validação final
+**Estado: implementação da primeira rota e configuração SEO concluídas; revisão automatizada e manual pendentes.**
 
-- Implementar rotas após aprovar modelo e conteúdo.
-- Definir metadados individuais, canonical e sitemap.
-- Validar navegação direta, SPA, desktop/mobile, Full/Reduced, teclado, acessibilidade e impacto de JS/imagens.
+- A rota `/projetos/hauy-conecta` está integrada ao React Router e é carregada sob demanda.
+- Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com seis URLs.
+- A página usa o `InteriorPageLayout`, mantém Projetos ativo no cabeçalho, apresenta retorno ao catálogo e respeita o preloader da rota.
+- Conferir Playwright direto/SPA, responsividade, teclado, Axe, Lighthouse, Full/Reduced e experiência real no Preview.
+- Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ## 7. Critérios de qualidade e aceite
 
@@ -270,20 +282,26 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 ## 10. Ponto exato de retomada no próximo chat
 
 - Inventário atual: 42 projetos, números contínuos de 01 a 42.
-- Fonte canônica: `src/data/projetos.js`; compatibilidade antiga e índice `projetosPorId` já implementados.
-- Home conectada à fonte compartilhada, preservando layout, seleção e imports lazy de imagens.
-- Catálogo conectado e exibindo natureza/status confirmados.
-- Testes de integridade adicionados, mas ainda sem evidência de execução nesta etapa.
-- Revisão da branch Techshed documentada; nenhum arquivo externo do Techshed foi alterado.
+- Fonte canônica: `src/data/projetos.js`; Home e catálogo consomem os mesmos metadados.
+- Natureza, status e tipo foram separados da categoria técnica; valores `a-confirmar` não são exibidos como fatos.
+- Techshed foi analisado na branch `feat/dashboard-admin`; relatório em `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`.
+- O primeiro estudo de caso, Hauy Conecta, está implementado em `/projetos/hauy-conecta`, com conteúdo e testes dedicados, metadados SEO e link a partir do cartão do catálogo.
+- Unit Tests run `52003281636`: 17 arquivos/121 testes aprovados; ESLint zero erros e seis avisos; build aprovado; auditorias npm completa e de produção sem vulnerabilidades.
+- Vercel Preview READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
+- Os relatórios UI/UX `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` estavam em execução na última consulta. Conferir antes de considerar a entrega validada.
+- `main` e `dev` não foram alteradas e o estudo de caso ainda não está publicado em produção.
 
-**Próxima ação obrigatória:** executar `npm test`, `npm run lint` e `npm run build` em checkout de `feat/pagina-curriculo`; corrigir erros e revisar o diff. Depois, validar filtros/contagens/paginação e os seis destaques da Home em desktop/mobile e Full/Reduced.
+**Próxima ação obrigatória:** conferir o resultado das três auditorias; abrir o Preview em desktop/mobile, navegar direto e via catálogo, testar Full/Reduced, foco e retorno ao catálogo; corrigir qualquer falha antes de marcar a Fase 5/7 como completamente aceita.
 
-Em seguida, concluir confirmações pontuais e a verificação de links. A URL da CAFENA fica intocada até o usuário ajustar. O primeiro estudo de caso permanece Hauy Conecta. Não alterar `main`, `dev` ou o repositório externo Techshed nesta frente.
+Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de concluir a revisão dos links externos e os campos `a-confirmar`. A URL da CAFENA fica intocada até o usuário ajustar.
 
 ## Referências úteis
 
 - [Fonte canônica do catálogo](../src/data/projetos.js)
 - [Testes de integridade do catálogo](../src/pages/projetos/data/projetosCatalogo.test.js)
+- [Página do estudo de caso Hauy Conecta](../src/pages/projetos/estudos/HauyConecta.jsx)
+- [Conteúdo e evidências do Hauy Conecta](../src/pages/projetos/data/hauyConectaCase.js)
+- [Testes do estudo de caso Hauy Conecta](../src/pages/projetos/data/hauyConectaCase.test.js)
 - [Revisão da branch administrativa Techshed](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md)
 - [Destaques atuais da Home](../src/pages/home/layouts/ProjetosTeste2.jsx)
 - [Mapa de tecnologias](../src/data/tecnologias.js)
