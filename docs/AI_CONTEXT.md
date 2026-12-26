@@ -586,8 +586,8 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2e670f6c4b831b86a02f2707ebf5a368d397d814`
-- **Data do commit analisado:** 2026-12-26T17:53:34-03:00
+- **Commit de código analisado:** `476aaa02731296d5c61366b67ca759bf0c923dbf`
+- **Data do commit analisado:** 2026-12-26T17:53:37-03:00
 - **Mensagem do commit:** test(performance): include AgiPerto in Lighthouse matrix
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
@@ -710,6 +710,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `476aaa0` | 2026-12-26 | test(performance): include AgiPerto in Lighthouse matrix |
 | `2e670f6` | 2026-12-26 | test(performance): include AgiPerto in Lighthouse matrix |
 | `bff1652` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `15eda50` | 2026-12-26 | docs(readme): align sitemap route count |
@@ -717,6 +718,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `519fd74` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `de91d3a` | 2026-12-26 | docs(backlog): update current route inventory |
 | `c339fa6` | 2026-12-26 | docs(plan): update AgiPerto validation steps |
-| `59bf3b7` | 2026-12-26 | docs(ai-context): update route inventory for AgiPerto |
 
 <!-- END AUTO-GENERATED SECTION -->
