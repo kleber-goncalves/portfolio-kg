@@ -197,7 +197,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - O texto distingue projeto em equipe de contribuições individuais e registra limitações sem alegar impacto pedagógico ou adoção em escala.
 - Validação CI run `52003281636`: 17 arquivos/121 testes, zero erros de ESLint (seis avisos), build aprovado e zero vulnerabilidades em auditorias npm.
 - Preview da Vercel READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
-- Route UI/UX `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` permanecem pendentes na última consulta; consultar os estados antes de declarar a fase completamente validada.
+- Route UI/UX `52003281677` terminou com falha apenas no retry do formulário Contato em desktop/mobile (timeout de 10 s), pendência preexistente e separada deste caso. Hauy passou em Desktop 1365×900, Mobile 390×844 e compacto 360×800: largura do documento igual ao viewport, 1 H1, main visível, nenhuma imagem sem alt e nenhum controle abaixo de 24 px. As 10 navegações SPA passaram. Lighthouse `52003281584` e Accessibility/SEO `52003281598` permaneciam em execução na última consulta.
 
 ### Fase 6 — Estudos seguintes
 
@@ -209,7 +209,7 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 - A rota `/projetos/hauy-conecta` está integrada ao React Router e é carregada sob demanda.
 - Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com seis URLs.
 - A página usa o `InteriorPageLayout`, mantém Projetos ativo no cabeçalho, apresenta retorno ao catálogo e respeita o preloader da rota.
-- Conferir Playwright direto/SPA, responsividade, teclado, Axe, Lighthouse, Full/Reduced e experiência real no Preview.
+- Playwright direto/SPA e geometria responsiva foram executados; Hauy passou nos três viewports e as 10 navegações SPA passaram. A falha de retry do Contato é independente deste caso. Aguardar Lighthouse e Axe/SEO, depois revisar teclado, Full/Reduced e experiência real no Preview.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ## 7. Critérios de qualidade e aceite
@@ -288,7 +288,7 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 - O primeiro estudo de caso, Hauy Conecta, está implementado em `/projetos/hauy-conecta`, com conteúdo e testes dedicados, metadados SEO e link a partir do cartão do catálogo.
 - Unit Tests run `52003281636`: 17 arquivos/121 testes aprovados; ESLint zero erros e seis avisos; build aprovado; auditorias npm completa e de produção sem vulnerabilidades.
 - Vercel Preview READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
-- Os relatórios UI/UX `52003281677`, Lighthouse `52003281584` e Accessibility/SEO `52003281598` estavam em execução na última consulta. Conferir antes de considerar a entrega validada.
+- UI/UX `52003281677`: terminou com falha no retry do formulário Contato após sucesso em desktop/mobile; a rota Hauy passou nos três viewports e as 10 navegações SPA passaram. Lighthouse `52003281584` e Accessibility/SEO `52003281598` estavam em execução na última consulta.
 - `main` e `dev` não foram alteradas e o estudo de caso ainda não está publicado em produção.
 
 **Próxima ação obrigatória:** conferir o resultado das três auditorias; abrir o Preview em desktop/mobile, navegar direto e via catálogo, testar Full/Reduced, foco e retorno ao catálogo; corrigir qualquer falha antes de marcar a Fase 5/7 como completamente aceita.
