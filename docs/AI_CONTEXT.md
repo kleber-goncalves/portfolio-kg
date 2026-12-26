@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `d7efaf7f185629189dd13f684ebf7ada6306b11f`
-- **Data do commit analisado:** 2026-12-26T16:41:36-03:00
-- **Mensagem do commit:** docs(backlog): registrar validação CI do catálogo
+- **Commit de código analisado:** `eb5225e3fc7f907f07ca7d6e2eed117d01d7d147`
+- **Data do commit analisado:** 2026-12-26T17:12:49-03:00
+- **Mensagem do commit:** feat(case-study): adicionar conteúdo factual do Hauy Conecta
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `eb5225e` | 2026-12-26 | feat(case-study): adicionar conteúdo factual do Hauy Conecta |
+| `43e1f9b` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `d7efaf7` | 2026-12-26 | docs(backlog): registrar validação CI do catálogo |
 | `fa9174b` | 2026-12-26 | docs(projects): registrar evidência CI da curadoria |
 | `3b0d133` | 2026-12-26 | docs(ai-context): registrar sucesso de testes e build do catálogo |
 | `47cc712` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `2e43812` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `c4d4133` | 2026-12-26 | test(projects): alinhar natureza do repositório Wallaby |
-| `89f2bca` | 2026-12-26 | fix(projects): classificar Wallaby como estudo pessoal |
-| `71c637d` | 2026-12-26 | docs(ai-context): alinhar referências históricas à fonte compartilhada |
 
 <!-- END AUTO-GENERATED SECTION -->
