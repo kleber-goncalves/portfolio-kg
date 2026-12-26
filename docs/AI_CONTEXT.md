@@ -548,9 +548,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `a450c1b1a8649485b2fe0353e44858f2b29e3919`
-- **Data do commit analisado:** 2026-12-26T16:02:46-03:00
-- **Mensagem do commit:** docs: registrar continuidade do catálogo e estudos de caso
+- **Commit de código analisado:** `4a78bdbc41c9619a2646fc822f23ef03ccaeda19`
+- **Data do commit analisado:** 2026-12-26T16:02:53-03:00
+- **Mensagem do commit:** docs: apontar plano de catálogo e estudos de caso
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -672,6 +672,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `4a78bdb` | 2026-12-26 | docs: apontar plano de catálogo e estudos de caso |
 | `a450c1b` | 2026-12-26 | docs: registrar continuidade do catálogo e estudos de caso |
 | `1ccdc43` | 2026-12-26 | docs: atualizar backlog de catálogo e estudos de caso |
 | `3584519` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
@@ -679,6 +680,5 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `430c535` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `e0abc82` | 2026-12-26 | docs(contato): registrar causa da falha de auditoria |
 | `d3760d4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `1f0adf8` | 2026-12-26 | test(contato): validar retry e localizar toast no portal |
 
 <!-- END AUTO-GENERATED SECTION -->
