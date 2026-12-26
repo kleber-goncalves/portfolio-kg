@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
 
@@ -789,6 +790,16 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                                         <MagneticExternalLinkHover href={projeto.github} px="px-3" py="py-2" accent="transparent" borderColor="#242424" hoverBorderColor="#F2F0EC" textColor="#8B8B8B" hoverTextColor="#F2F0EC" Icon={ArrowUpRight} isGroupHoverActive={isCursorHovered}>
                                             GitHub
                                         </MagneticExternalLinkHover>
+                                    )}
+
+                                    {projeto.rotaEstudoDeCaso && (
+                                        <Link
+                                            to={projeto.rotaEstudoDeCaso}
+                                            className="inline-flex min-h-10 items-center gap-1.5 border border-bronze/50 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.12em] text-champagne transition-colors duration-300 hover:border-champagne hover:bg-bronze/10"
+                                        >
+                                            Estudo de caso
+                                            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                                        </Link>
                                     )}
                                 </div>
                             </div>
