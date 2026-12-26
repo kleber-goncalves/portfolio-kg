@@ -112,6 +112,14 @@ A rota `/projetos` reúne **42 projetos** organizados por área técnica, com fi
 
 A Home mantém seus layouts desktop/mobile e as imagens carregadas sob demanda. O inventário inclui projetos acadêmicos, exercícios, estudos pessoais, protótipos e projetos em desenvolvimento; a presença no catálogo não significa, por si só, que todo projeto esteja concluído ou que todos os links externos tenham sido testados.
 
+O catálogo também pode encaminhar a estudos de caso individuais. O primeiro, **[Hauy Conecta](/projetos/hauy-conecta)**, descreve o contexto escolar, a solução, as decisões técnicas, a arquitetura, a participação da equipe, as contribuições registradas e as limitações do projeto. Essa rota está implementada na branch `feat/pagina-curriculo` e disponível no Preview da Vercel; ainda não foi integrada à produção.
+
+### Estudo de caso — Hauy Conecta
+
+A rota `/projetos/hauy-conecta` é carregada sob demanda e utiliza o `InteriorPageLayout` compartilhado. Seu conteúdo está separado em `src/pages/projetos/data/hauyConectaCase.js` e a apresentação em `src/pages/projetos/estudos/HauyConecta.jsx`. O registro do projeto em `src/data/projetos.js` fornece o caminho do estudo; o cartão correspondente no catálogo apresenta o link interno.
+
+O caso documenta um projeto acadêmico em equipe. Ele apresenta pesquisa diagnóstica, tutoriais, busca, assistente contextual, integrações, PWA/offline, acessibilidade, arquitetura e limitações. As contribuições individuais de Kleber são identificadas por Pull Requests públicos, sem atribuir a ele a autoria exclusiva de todo o sistema.
+
 ### Modos de experiência: Full e Reduced
 
 O portfólio oferece dois modos com objetivos diferentes:
@@ -169,8 +177,10 @@ flowchart TD
     H --> R3["/sobre — pages/sobre/Sobre.jsx"]
     H --> R4["/contato — pages/contato/Contato.jsx"]
     H --> R5["/curriculo — pages/curriculo/Curriculo.jsx"]
+    R2 --> R6["/projetos/hauy-conecta — estudos/HauyConecta.jsx"]
     R1 --> P1["Hero, Stack e projetos em destaque"]
     R2 --> P2["Catálogo, filtros e paginação"]
+    R6 --> P6["Estudo de caso: Hauy Conecta"]
     R3 --> P3["Hero editorial, competências e trajetória"]
     R4 --> P4["Hero responsivo e formulário Basin/Zod"]
     R5 --> P5["Currículo, certificados e documentos"]
@@ -184,11 +194,11 @@ flowchart TD
 | Rota | Entrada da página | Conteúdo principal |
 |---|---|---|
 | `/` | `src/pages/home/Home.jsx` | Hero/Stack, projetos em destaque e footer compartilhado. |
-| `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo independente, filtros por categoria e paginação. |
+| `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo de 42 projetos, filtros por categoria e paginação. |\n| `/projetos/hauy-conecta` | `src/pages/projetos/estudos/HauyConecta.jsx` | Estudo de caso com conteúdo factual, arquitetura, equipe, contribuições e limitações. |
 | `/sobre` | `src/pages/sobre/Sobre.jsx` | Hero editorial, competências, diferenciais, formação e trajetória. |
 | `/contato` | `src/pages/contato/Contato.jsx` | Hero próprio e responsivo, formulário Basin/Zod e links alternativos. |
 | `/curriculo` | `src/pages/curriculo/Curriculo.jsx` | Currículo profissional, certificados, comprovantes e prévias de documentos. |
-| **404** | `src/pages/not-found/NotFound.jsx` | Página de endereço não encontrado para caminhos fora das cinco rotas públicas. |
+| **404** | `src/pages/not-found/NotFound.jsx` | Página de endereço não encontrado para caminhos fora das seis rotas públicas. |
 
 ### Responsabilidades compartilhadas
 
@@ -278,10 +288,10 @@ A configuração de SEO por rota fica em `src/data/seoRoutes.json`. O hook `src/
 | Recurso | Implementação |
 |---|---|
 | **Idioma** | `pt-BR`. |
-| **Título e descrição** | Valores próprios para as cinco rotas públicas: Home, Projetos, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
+| **Título e descrição** | Valores próprios para as seis rotas públicas: Home, Projetos, estudo de caso Hauy Conecta, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
 | **URL canônica** | Domínio em `src/data/seoRoutes.json`: `https://kleber-goncalves-dev.vercel.app/`. |
 | **Robots** | Rotas públicas com `index,follow`; página 404 com `noindex,nofollow`; arquivo `public/robots.txt`. |
-| **Sitemap** | Gerado no build com as cinco rotas públicas; a página 404 não é listada. |
+| **Sitemap** | Gerado no build com as seis rotas públicas; a página 404 não é listada. |
 | **Open Graph / Twitter Cards** | Título, descrição, URL canônica e imagem adequados à rota. |
 | **Dados estruturados** | Dados globais de pessoa/site e JSON-LD `WebPage` específico da rota. |
 | **Auditoria** | Workflow de acessibilidade/SEO com Lighthouse, verificações estáticas e Axe/Playwright. |
@@ -347,7 +357,7 @@ portfolio-kg/
 │   ├── layouts/                   # Layouts internos e Footer compartilhado
 │   ├── pages/
 │   │   ├── home/                  # Componentes, layouts, dados, estilos e assets da Home
-│   │   ├── projetos/              # Catálogo, dados e layouts de Projetos
+│   │   ├── projetos/              # Catálogo, dados, estudos de caso e layouts de Projetos
 │   │   ├── sobre/                 # Hero, trajetória, componentes e estilos de Sobre
 │   │   ├── contato/               # Página, Hero, formulário, utils e __tests__
 │   │   ├── curriculo/             # Currículo, certificados, documentos, modal e prévias
