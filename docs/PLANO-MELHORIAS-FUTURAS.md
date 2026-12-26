@@ -147,7 +147,7 @@ Investigar import lazy, commit React, `onRouteReady`, `RouteTransitionPreloader`
 ### P1.3 — Validação física no Samsung Galaxy A14 4G
 
 **Estado:** pendente; Lighthouse mobile não substitui teste físico.  
-**Percurso recomendado:** abrir diretamente as cinco rotas públicas; testar o endereço inexistente/404; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
+**Percurso recomendado:** abrir diretamente as seis rotas públicas; testar o endereço inexistente/404; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
 
 Registrar versão do navegador, viewport, modo de experiência, comportamento visual, travamentos perceptíveis, erros de console e rede. Não afirmar FPS real sem ferramenta de medição adequada.
 
@@ -207,7 +207,7 @@ A rota `/curriculo` apresenta o currículo profissional e quatro pastas com 15 d
 
 ### P2.3 — Página 404 (implementada nesta branch; status HTTP a confirmar)
 
-**Estado:** a experiência React e a geração de `dist/404.html` estão implementadas em `feat/pagina-curriculo`. O objeto `notFound` de `src/data/seoRoutes.json` define título, descrição e `noindex,nofollow`; o sitemap lista somente as cinco rotas públicas. Os links internos da tela 404 usam `target="_self"` e o workflow UI/UX verifica os destinos e o retorno à Home na mesma aba.
+**Estado:** a experiência React e a geração de `dist/404.html` estão implementadas em `feat/pagina-curriculo`. O objeto `notFound` de `src/data/seoRoutes.json` define título, descrição e `noindex,nofollow`; o sitemap lista somente as seis rotas públicas. Os links internos da tela 404 usam `target="_self"` e o workflow UI/UX verifica os destinos e o retorno à Home na mesma aba.
 
 **Pendência:** confirmar no Preview da Vercel se um caminho inexistente responde com HTTP 404, além de exibir a interface correta. Uma renderização React de 404 não comprova sozinha o status HTTP.
 
@@ -248,7 +248,7 @@ Uma tarefa só deve ser marcada como **concluída** quando:
 
 - **Header responsivo do Contato:** implementado em `src/pages/contato/layouts/ContatoHero.jsx`. Desktop: título à esquerda e retrato circular à direita; mobile: retrato à esquerda e título à direita. Utiliza `OptimizedImage`, variantes WebP, `clamp(4.5em, 6.5vw, 8em)` e texto alternativo. A auditoria responsiva passou nos dois viewports.
 - **Contraste dos números do formulário:** corrigido ao remover a opacidade de `text-steel/70`; a auditoria Axe mais recente não encontrou violações.
-- **Metadados SEO por rota e sitemap:** cinco rotas públicas configuradas, com sitemap alinhado; página 404 separada com metadados próprios e `noindex,nofollow`. O build gera `dist/404.html`; a confirmação do status HTTP 404 no Preview permanece registrada em P2.3.
+- **Metadados SEO por rota e sitemap:** seis rotas públicas configuradas, com sitemap alinhado; página 404 separada com metadados próprios e `noindex,nofollow`. O build gera `dist/404.html`; a confirmação do status HTTP 404 no Preview permanece registrada em P2.3.
 - **Currículo e certificados:** rota `/curriculo`, currículo principal e 15 documentos nas quatro pastas, com PDFs e prévias versionados/configurados em `public/documentos/`.
 - **Página 404:** rota curinga renderiza `NotFound.jsx`; links internos permanecem na mesma aba e o workflow UI/UX cobre esse comportamento.
 - **Correções de dependências:** auditoria completa e de produção sem vulnerabilidades no run Unit Tests `51987616144`; CI inclui relatório detalhado do `npm audit`.
