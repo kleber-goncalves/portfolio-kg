@@ -567,9 +567,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `23caafa3309a53b2188be0f8c795b0685f528a6f`
-- **Data do commit analisado:** 2026-12-26T17:48:15-03:00
-- **Mensagem do commit:** feat(case-study): add AgiPerto case study content
+- **Commit de código analisado:** `8a4e0a50127f3a8baeade577253fdd8bff400f63`
+- **Data do commit analisado:** 2026-12-26T17:48:58-03:00
+- **Mensagem do commit:** test(case-study): cover AgiPerto case evidence
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -691,13 +691,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `8a4e0a5` | 2026-12-26 | test(case-study): cover AgiPerto case evidence |
+| `354f54f` | 2026-12-26 | feat(case-study): add AgiPerto case study page |
+| `b26afd6` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `23caafa` | 2026-12-26 | feat(case-study): add AgiPerto case study content |
 | `3974c70` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `b924fe5` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `33b4aa5` | 2026-12-26 | docs(backlog): precisar warning do botão menu A11y |
 | `7423828` | 2026-12-26 | docs(projects): precisar aviso Axe em estado desktop |
-| `63cf375` | 2026-12-26 | docs(projects): precisar aviso A11y na Home desktop |
-| `6bff0c3` | 2026-12-26 | docs(ai-context): precisar aviso de menu no relatório Axe |
-| `9a339d7` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
