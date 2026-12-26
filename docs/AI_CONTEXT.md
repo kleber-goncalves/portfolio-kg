@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `11959ee38059a6d6429bf48462633c41e69cbeef`
-- **Data do commit analisado:** 2026-12-26T15:06:23-03:00
-- **Mensagem do commit:** ci(security): detalhar advisories npm no workflow
+- **Commit de código analisado:** `90b9691244f89b477a3a9a1c27e648b0ecb6d2e1`
+- **Data do commit analisado:** 2026-12-26T15:09:44-03:00
+- **Mensagem do commit:** fix(deps): corrigir advisories das dependências
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -534,7 +534,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `motion` | `^13.3.0` |
 | `react` | `^19.2.8` |
 | `react-dom` | `^19.2.8` |
-| `react-router-dom` | `^7.18.4` |
+| `react-router-dom` | `^7.18.5` |
 | `swiper` | `^14.2.0` |
 | `tailwindcss` | `^4.3.3` |
 | `thesvg` | `^3.3.1` |
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `90b9691` | 2026-12-26 | fix(deps): corrigir advisories das dependências |
+| `cae0e70` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `11959ee` | 2026-12-26 | ci(security): detalhar advisories npm no workflow |
 | `8a7ac98` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `48cd335` | 2026-12-26 | fix(404): evitar estado síncrono em efeito Scramble |
 | `294f674` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `1a8de25` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `56f27ee` | 2026-12-26 | fix(deps): atualizar minimatch e flatted |
-| `5c6efd9` | 2026-12-26 | fix(deps): sobrescrever minimatch vulnerável |
-| `73bf322` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
