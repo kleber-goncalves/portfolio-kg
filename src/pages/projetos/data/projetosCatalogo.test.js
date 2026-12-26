@@ -84,7 +84,7 @@ describe("catálogo compartilhado de projetos", () => {
     it("identifica Wallaby como repositório pessoal de estudos, sem reivindicar autoria do tutorial", () => {
         const wallaby = projetosPorId["wallaby-tutorial"];
 
-        expect(wallaby.natureza).toBe("referencia-de-estudo");
+        expect(wallaby.natureza).toBe("estudo-pessoal");
         expect(wallaby.descricao).toMatch(/repositório pessoal/i);
         expect(wallaby.descricao).toMatch(/tutorial oficial/i);
         expect(wallaby.descricao).toMatch(/não se trata de um tutorial original/i);
