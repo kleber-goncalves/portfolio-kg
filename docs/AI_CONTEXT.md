@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `4aa9afa621920accbb140db00e7d1a47f2f789cf`
-- **Data do commit analisado:** 2026-12-26T17:17:14-03:00
-- **Mensagem do commit:** fix(case-study): remover índice não utilizado
+- **Commit de código analisado:** `69b661ef28268e287e2ed558aaf0571bf2932052`
+- **Data do commit analisado:** 2026-12-26T17:20:16-03:00
+- **Mensagem do commit:** fix(navigation): adicionar estado de preloader do caso Hauy
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `69b661e` | 2026-12-26 | fix(navigation): adicionar estado de preloader do caso Hauy |
+| `d5a1fe9` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `4aa9afa` | 2026-12-26 | fix(case-study): remover índice não utilizado |
 | `1dd5a4a` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `06f6c3a` | 2026-12-26 | chore(case-study): remover propriedade de seção não utilizada |
 | `8ca77f5` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `e094216` | 2026-12-26 | fix(test): corrigir import da fonte do catálogo |
 | `378ae87` | 2026-12-26 | test(case-study): validar dados e evidências do Hauy Conecta |
-| `dd2bac8` | 2026-12-26 | feat(projects): linkar projeto Hauy ao estudo de caso |
-| `b5b57f0` | 2026-12-26 | feat(projects): vincular Hauy Conecta ao estudo de caso |
 
 <!-- END AUTO-GENERATED SECTION -->
