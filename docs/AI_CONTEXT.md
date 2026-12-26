@@ -83,15 +83,16 @@
 - Build: aprovado; chunk lazy da página Hauy ~29,99 KB bruto / 9,24 KB gzip.
 - Auditorias npm completa e de produção: zero vulnerabilidades.
 - O build gerou HTML próprio para a rota Hauy e sitemap com seis URLs.
-- No momento desta atualização, Route UI/UX, Lighthouse e Accessibility/SEO ainda estavam em execução para o mesmo commit. **Não declarar esses três relatórios aprovados até consultar a conclusão dos runs**:
-  - Route UI/UX: `52003281677`
-  - Lighthouse Performance Route Matrix: `52003281584`
-  - Accessibility and SEO Audit: `52003281598`
-- A prévia da Vercel foi marcada READY; a ferramenta web externa não conseguiu abrir a URL nessa sessão, portanto usar o resultado de Playwright para comprovar acesso direto/SPA quando disponível.
+- **Route UI/UX run `52003281677`:** terminou com falha geral apenas porque o passo `form-interaction-execution` do formulário Contato excedeu 10 s após envio bem-sucedido em desktop e mobile. A primeira submissão simulada, feedback de sucesso e reset dos quatro campos passaram. Essa pendência já era conhecida antes do estudo de caso e não é atribuída à rota Hauy.
+- **Rotas e breakpoints:** o relatório percorreu seis rotas em Desktop 1365×900, Mobile 390×844 e Mobile compacto 360×800. Hauy Conecta passou nos três: largura do documento igual ao viewport, 1 H1, main visível, zero imagens sem alt e zero controles abaixo de 24 px.
+- **Navegação SPA:** 10 verificações passaram, cinco em desktop e cinco no menu mobile; os metadados foram sincronizados nas rotas de destino.
+- **404 e skip link:** verificações de apresentação, metadados noindex, links internos na mesma aba, retorno à Home e foco do skip link passaram nos viewports examinados.
+- **Lighthouse Performance Route Matrix run `52003281584`** e **Accessibility/SEO run `52003281598`** ainda estavam em execução na última consulta. Consultar seus resultados antes do aceite final.
+- **Preview Vercel:** deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, state READY, branch `feat/pagina-curriculo`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`. A rota está acessível no Preview; não foi integrada à produção.
 
 ### Próximas ações
 
-1. Conferir as conclusões e os relatórios de UI/UX, Lighthouse e Accessibility/SEO no commit validado; corrigir qualquer regressão da rota.
+1. Conferir os resultados Lighthouse e Accessibility/SEO pendentes. Manter a falha de retry do Contato como pendência separada; não atribuí-la à rota Hauy.
 2. Fazer revisão visual manual do Preview em desktop/mobile e Full/Reduced, incluindo transição/preloader, foco/teclado, links e conteúdo.
 3. Depois de aceitar a primeira página, iniciar o estudo de caso AgiPerto, preservando a distinção entre protótipo acadêmico e produto validado.
 4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
