@@ -5,8 +5,6 @@ import {
     ArrowUpRight,
     Database,
     LockKeyhole,
-    MapPin,
-    MessageCircle,
     Search,
     ShieldCheck,
 } from "lucide-react";
