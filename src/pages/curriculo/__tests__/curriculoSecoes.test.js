@@ -7,7 +7,7 @@ describe("organização das pastas da página Currículo", () => {
             ["frontend", 7],
             ["backend", 2],
             ["projetos", 1],
-            ["complementares", 2],
+            ["complementares", 5],
         ]);
     });
 
@@ -34,7 +34,10 @@ describe("organização das pastas da página Currículo", () => {
 
         expect(projetos.documentos.map((documento) => documento.id)).toEqual(["salve-vet"]);
         expect(complementares.documentos.map((documento) => documento.id)).toEqual([
+            "introducao-nodejs",
             "arquitetura-software",
+            "jornada-orientacao-carreira",
+            "preparatorio-para-mercado",
             "acelerador-carreiras",
         ]);
     });
@@ -45,6 +48,6 @@ describe("organização das pastas da página Currículo", () => {
         );
 
         expect(new Set(identificadores).size).toBe(identificadores.length);
-        expect(identificadores).toHaveLength(12);
+        expect(identificadores).toHaveLength(15);
     });
 });
