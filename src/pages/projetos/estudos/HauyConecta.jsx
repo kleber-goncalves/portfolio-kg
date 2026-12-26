@@ -290,7 +290,7 @@ function HauyConectaCaseStudy({
                         description="Acessibilidade não aparece como um recurso isolado: ela influencia escala de conteúdo, movimento, foco e comportamento dos controles."
                     />
                     <div className="grid gap-4 b-md:grid-cols-2">
-                        {study.accessibilityDecisions.map((decision, index) => (
+                        {study.accessibilityDecisions.map((decision) => (
                             <div key={decision} className="flex gap-4 border-b border-graphite py-4">
                                 <ShieldCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-bronze" />
                                 <p className="text-sm leading-6 text-steel">{decision}</p>
