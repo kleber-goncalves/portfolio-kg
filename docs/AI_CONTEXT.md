@@ -586,9 +586,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `de91d3a9390e2918d7b467bc06e6e41ea890bd5c`
-- **Data do commit analisado:** 2026-12-26T17:52:23-03:00
-- **Mensagem do commit:** docs(backlog): update current route inventory
+- **Commit de código analisado:** `15eda509a52282c331b6c5c94d49e7c4ab0265a5`
+- **Data do commit analisado:** 2026-12-26T17:52:54-03:00
+- **Mensagem do commit:** docs(readme): align sitemap route count
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -710,13 +710,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `15eda50` | 2026-12-26 | docs(readme): align sitemap route count |
+| `9f4ad3d` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
+| `519fd74` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `de91d3a` | 2026-12-26 | docs(backlog): update current route inventory |
 | `c339fa6` | 2026-12-26 | docs(plan): update AgiPerto validation steps |
 | `59bf3b7` | 2026-12-26 | docs(ai-context): update route inventory for AgiPerto |
 | `d6c8706` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `d34489a` | 2026-12-26 | docs(ai-context): document AgiPerto case study |
-| `efe3433` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `2d0993d` | 2026-12-26 | docs(plan): clarify case study validation phases |
-| `865e0ab` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
