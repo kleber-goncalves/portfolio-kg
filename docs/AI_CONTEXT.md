@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `71c637d2705837e1bbeba9af5bd7f68aaac7c827`
-- **Data do commit analisado:** 2026-12-26T16:39:17-03:00
-- **Mensagem do commit:** docs(ai-context): alinhar referências históricas à fonte compartilhada
+- **Commit de código analisado:** `c4d4133b2db63e067a91f1bcb4294f8e6e545875`
+- **Data do commit analisado:** 2026-12-26T16:39:40-03:00
+- **Mensagem do commit:** test(projects): alinhar natureza do repositório Wallaby
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c4d4133` | 2026-12-26 | test(projects): alinhar natureza do repositório Wallaby |
+| `89f2bca` | 2026-12-26 | fix(projects): classificar Wallaby como estudo pessoal |
 | `71c637d` | 2026-12-26 | docs(ai-context): alinhar referências históricas à fonte compartilhada |
 | `89a7ee4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `c404aaa` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `6664913` | 2026-12-26 | docs(readme): descrever catálogo compartilhado de 42 projetos |
 | `0c7b816` | 2026-12-26 | docs(backlog): atualizar status da curadoria e estudos de caso |
 | `bc488a5` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `1c4548a` | 2026-12-26 | docs(projects): atualizar plano e fases da curadoria de 42 projetos |
-| `afb0a7f` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
