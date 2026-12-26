@@ -12,6 +12,21 @@ import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit } from "../../../
 
 const PROJECTS_PAGE_SIZE = 10;
 
+const NATUREZA_LABELS = {
+    academico: "Acadêmico",
+    "exercicio-curso": "Exercício de curso",
+    "estudo-pessoal": "Estudo pessoal",
+    "projeto-pessoal": "Projeto pessoal",
+    "referencia-de-estudo": "Referência de estudo",
+};
+
+const STATUS_LABELS = {
+    concluido: "Concluído",
+    "em-desenvolvimento": "Em desenvolvimento",
+    "nao-concluido": "Não concluído",
+    prototipo: "Protótipo",
+};
+
 function CategoriaFilterButton({ categoria, quantidade, ativa, onClick, isMobileLayout }) {
     const [isHovered, setIsHovered] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
@@ -746,12 +761,18 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
                                         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-steel">
                                             <span>{projeto.categoria}</span>
+                                            {NATUREZA_LABELS[projeto.natureza] && (
+                                                <span>{NATUREZA_LABELS[projeto.natureza]}</span>
+                                            )}
+                                            {STATUS_LABELS[projeto.status] && (
+                                                <span>{STATUS_LABELS[projeto.status]}</span>
+                                            )}
                                             <span
                                                 className="inline-flex items-center gap-1.5"
                                                 title="Ano de criação do repositório no GitHub"
                                             >
                                                 <span aria-hidden="true" className="h-1 w-1 rounded-full bg-bronze/70" />
-                                                GitHub · {projeto.anoCriacaoRepositorio}
+                                                Repositório · {projeto.anoCriacaoRepositorio}
                                             </span>
                                         </div>
                                     </div>
