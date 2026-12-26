@@ -153,7 +153,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Confirmações registradas: AgiPerto incluído como #19; 42 projetos; projetos incompletos permanecem com status explícito; usuário corrige CAFENA; Wallaby é repositório pessoal para estudos JavaScript com referência ao tutorial oficial.
 
 ### Fase 1 — Curadoria factual e normalização inicial
-**Estado: implementação inicial realizada; validação e confirmações pontuais pendentes.**
+**Estado: implementação inicial realizada; testes, lint e build aprovados. Confirmações pontuais e validação visual/link ainda pendentes.**
 
 - Fonte canônica criada em `src/data/projetos.js`.
 - Separados categoria, natureza, status e tipo.
@@ -163,12 +163,12 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Valores `a-confirmar` e verificação completa de URLs permanecem pendentes.
 
 ### Fase 2 — Modelo de dados e testes
-**Estado: implementada; executar os checks.**
+**Estado: implementada e validada pela CI.**
 
 - Fonte compartilhada e índice `projetosPorId` criados.
 - Arquivo antigo do catálogo mantido como reexport compatível.
 - Testes adicionados em `src/pages/projetos/data/projetosCatalogo.test.js`.
-- Executar Vitest, ESLint e build antes de declarar esta fase validada.
+- Unit Tests run `51998482081` passou com 16 arquivos/115 testes, incluindo 8 testes de catálogo; ESLint passou com 0 erros e 6 avisos; build de produção aprovado; auditoria completa e de produção reportaram zero vulnerabilidades.
 
 ### Fase 3 — Integração Home e catálogo
 **Estado: implementada; validação visual pendente.**
