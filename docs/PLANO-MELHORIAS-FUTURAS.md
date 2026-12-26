@@ -1,21 +1,33 @@
 # Plano de melhorias futuras — KLEBER DEV
 
 **Atualizado em:** 26/12/2026  
-**Branch de referência da release:** `main` (produção em `bd53540`).  
-**Branch recomendada para novas implementações:** `dev`, salvo instrução explícita diferente.  
-**Estado:** backlog técnico e de produto — as propostas abaixo não estão implementadas, salvo quando identificadas como concluídas.
+**Branch de referência da release:** `main` (produção histórica em `bd53540`; confirmar o deploy atual antes de usar como evidência).  
+**Branch de trabalho da frente atual:** `feat/pagina-curriculo`.  
+**Estado:** backlog técnico e de produto. A frente de revisão do catálogo e estudos de caso está planejada e documentada, mas ainda não foi implementada.
 
 Este documento transforma os achados da auditoria multirrota e as oportunidades de produto em um plano de trabalho. Ele não autoriza mudanças em lote: cada item deve ser investigado, implementado isoladamente e validado antes de avançar.
 
 ## 1. Regras para trabalhar neste backlog
 
-1. Confirmar HEAD e branch antes de cada etapa. Usar `dev` para novas implementações por padrão. `main` é produção e só deve ser alterada diretamente quando o usuário autorizar de forma explícita; integrações normais seguem por PR.
+1. Confirmar HEAD e branch antes de cada etapa. Para a frente atual de catálogo/estudos de caso, trabalhar em `feat/pagina-curriculo`, mantendo `main` e `dev` intactas. Não abrir PR, fazer merge ou publicar sem autorização explícita. Para trabalhos futuros fora desta frente, confirmar com o usuário a branch adequada; não presumir que o branch padrão é o mesmo desta tarefa.
 2. Distinguir evidência de hipótese. Um relatório de laboratório orienta a investigação, mas não comprova sozinho a causa-raiz.
 3. Não remover animações, dependências ou recursos apenas porque aparecem como não executados em um percurso de cobertura. Primeiro verificar referências, estados não percorridos e impacto real.
 4. Preservar a identidade visual e os comportamentos existentes. Evitar otimizações que apenas transfiram custo ou prejudiquem acessibilidade, fluidez ou UX.
 5. Executar testes unitários, lint, build e workflows relevantes em cada mudança. Comparar Lighthouse com o mesmo viewport, configuração e número de execuções.
 6. Separar resultados de Chromium/Lighthouse de testes manuais em dispositivos físicos.
 7. Atualizar `docs/AI_CONTEXT.md` e `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md` quando a evidência ou o estado de uma tarefa mudar.
+
+## 1.1 Frente ativa — Catálogo de Projetos e estudos de caso (26/12/2026)
+
+**Estado:** análise inicial concluída; plano documentado; implementação de código ainda não iniciada.
+
+- **Documento de continuidade obrigatório:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md). O próximo chat deve lê-lo por inteiro antes de editar.
+- **Escopo:** revisar os 41 projetos, reconciliar os seis destaques da Home, corrigir metadados/links/tecnologias/categorias e planejar estudos de caso selecionados.
+- **Pontos confirmados:** Home e catálogo mantêm metadados duplicados; o botão GitHub do Dashboard de Vendas na Home aponta para a demo; as tecnologias divergem entre Home e catálogo; o mapa visual de tecnologias não cobre 13 nomes usados no catálogo; a categoria “Estudos” mistura natureza e área técnica; falta o número 19; a validade HTTP dos 41 links ainda não foi verificada.
+- **Candidatos iniciais:** Hauy Conecta e AgiPerto (prioridade alta); My Sales e GTA VI (prioridade intermediária). Techshed fica fora da primeira rodada até validar o estado implementado e atualizar o README, pois a documentação da branch analisada distingue código existente de arquitetura proposta.
+- **Próximo passo obrigatório:** Fase 0 do documento dedicado — inventariar integralmente os 41 objetos e reconciliar os seis destaques, sem editar código. Depois apresentar matriz de divergências e proposta de schema/curadoria para aprovação.
+- **Preservação:** manter a composição desktop/mobile, lazy loading, animações e comportamento atuais da Home; não transformar todos os projetos em estudos de caso; não afirmar métricas, status, tecnologias ou resultados sem evidência.
+- **Branch:** permanecer em `feat/pagina-curriculo`; não alterar `main` ou `dev`.
 
 ## 2. Estado conhecido na auditoria pós-merge de 09/12/2026
 
@@ -55,11 +67,11 @@ Os resultados são medianas de laboratório, não dados de campo nem garantia de
 
 ### P0.1 — Recuperação do formulário após uma tentativa
 
-**Estado:** causa da falha automatizada identificada; correção dos testes implementada; validação Playwright em andamento.
+**Estado:** correção do seletor do toast implementada; teste unitário de nova tentativa aprovado; auditoria Playwright mais recente concluída com falha no passo de habilitação da segunda tentativa. A causa final ainda não foi comprovada.
 
 **Evidência:** a reanálise de [Route UI/UX Audit — run 51988680910](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51988680910) mostrou timeout de 12 segundos ao aguardar a notificação de sucesso, antes de o teste tentar preencher novamente o formulário. `ContactToast` é renderizado por `createPortal` em `document.body`, fora de `form`; a automação procurava a notificação por role dentro do formulário. O timeout não era evidência de que o botão de nova tentativa permanecia desabilitado.
 
-**Correção:** o script passou a localizar `[data-contact-toast="success"]` e `[data-contact-toast="error"]` a partir da página, verificar que os quatro campos foram resetados e percorrer uma segunda tentativa. O teste unitário de Contato cobre sucesso, limpeza dos campos, preenchimento novo, segundo POST e resposta de erro simulada. [Unit Tests — run 51989343587](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343587) passou com 107 testes; [Route UI/UX Audit — run 51989343630](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343630) ainda está em andamento.
+**Correção e evidência atual (26/12/2026):** o script localiza `[data-contact-toast="success"]` e `[data-contact-toast="error"]` no escopo da página, confirma o reset dos quatro campos e tenta percorrer uma segunda submissão. [Unit Tests — run 51989343587](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343587) terminou com sucesso: 107 testes, ESLint com 0 erros e 6 avisos, build concluído e `npm audit` completo/de produção com 0 vulnerabilidades. Porém, [Route UI/UX Audit — run 51989343630](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343630) terminou com falha em desktop e mobile no passo `form-retry-enabled-after-reset`, depois de preencher novamente os campos. A execução não confirmou a segunda requisição/alerta de erro no navegador. O teste unitário usa valores diferentes na segunda tentativa, enquanto o Playwright reaproveita os mesmos valores; isso é uma diferença a investigar, não uma causa comprovada. A falha anterior de escopo do portal foi corrigida, mas a nova execução ainda não validou a recuperação do formulário.
 
 **Arquivos para investigar:**
 - `src/pages/contato/Contato.jsx`
@@ -73,7 +85,7 @@ Os resultados são medianas de laboratório, não dados de campo nem garantia de
 2. **Concluído na auditoria:** inclusão de checagem explícita de reset dos quatro campos, estado do botão e contagem de requisições.
 3. **Concluído:** separada a falha de seletor do teste de qualquer suposta falha no estado React. Não houve alteração desnecessária em `Contato.jsx`, no contrato do Basin ou nos estados visuais do formulário.
 4. **Concluído em teste unitário:** cenário de sucesso seguido por uma nova tentativa, com segundo POST e erro simulado.
-5. **Mantido:** verificar no Playwright desktop/mobile que o estado de erro/sucesso é anunciado, que as duas requisições são contabilizadas e que a proteção contra envio duplicado continua ativa.
+5. **Pendente:** reproduzir no navegador a segunda tentativa com valores diferentes e com os mesmos valores da primeira tentativa; comparar React state, validação nativa, valores dos campos, `disabled` do botão e contagem de requisições. Não alterar `Contato.jsx` antes de localizar a causa.
 
 **Critério de conclusão:** o Playwright deve confirmar, em desktop e mobile, a primeira resposta de sucesso, reset dos quatro campos, reabilitação do botão, uma segunda requisição simulada e a notificação correspondente. A suíte unitária já cobre esse fluxo; a tarefa só pode ser considerada validada após o run UI/UX terminar com sucesso.
 
@@ -144,20 +156,33 @@ Registrar versão do navegador, viewport, modo de experiência, comportamento vi
 
 **Critério:** percurso completo operável por teclado, foco previsível e anúncios compreensíveis por tecnologia assistiva; candidatos manuais resolvidos ou documentados com justificativa.
 
-### P1.5 — Revisar precisão do catálogo de Projetos
+### P1.5 — Revisar catálogo de Projetos e normalizar os dados
 
-**Estado:** manutenção de conteúdo.  
-Verificar descrições, tecnologias, status e links de demonstração/repositório, principalmente nos projetos com documentação externa limitada. Não inventar resultados, métricas ou participação individual.
+**Estado:** análise inicial concluída; implementação pendente. Consulte [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
 
-**Critério:** cada registro tem descrição fiel, tecnologias consistentes e links válidos; a listagem paginada continua independente dos destaques da Home.
+A primeira leitura encontrou 41 registros: Front-end (17), Back-end (7), Dados & redes (5), Full-stack (3), Mobile (1) e Estudos (8). A Home mantém seis entradas duplicadas em `src/pages/home/layouts/ProjetosTeste2.jsx`; o catálogo vive em `src/pages/projetos/data/projetosCatalogo.js`. Foram identificados: link GitHub errado no destaque Dashboard de Vendas; divergências de tecnologias em GTA VI, iPhone 17 Pro, Arquitetura DNC e Dashboard; 13 tecnologias sem mapeamento de ícone; categoria “Estudos” misturando natureza e área técnica; lacuna na numeração (19); campos separados de natureza/status ausentes; links ainda não verificados por HTTP.
+
+**Plano:** inventariar os 41 registros integralmente; conferir READMEs/código e URLs; confirmar natureza/status com evidência; propor fonte de metadados compartilhada sem prejudicar assets/lazy loading; separar área técnica, natureza e status; revisar tecnologias e metadados temporais; preservar a aparência e os comportamentos da Home e os filtros/paginação do catálogo.
+
+**Critério:** 41 registros revisados sem perda; IDs únicos; conteúdo e tecnologias fiéis; categorias semanticamente consistentes; links testados ou explicitamente marcados como ausentes/indisponíveis; Home e catálogo sem divergência de metadados essenciais; testes para dados, filtros, contagens e paginação.
 
 ## 5. Prioridade P2 — evolução do produto
 
 ### P2.1 — Estudos de caso para projetos selecionados
 
-Criar páginas ou seções de estudo de caso para os projetos mais relevantes. Cada caso pode apresentar contexto, problema, objetivo, papel desempenhado, decisões de arquitetura, tecnologias, dificuldades, cuidados de segurança/acessibilidade, resultado verificável, imagens e links.
+**Estado:** seleção preliminar e plano editorial registrados; nenhum estudo de caso foi implementado.
 
-**Critério:** cada estudo de caso diferencia fatos comprovados de objetivos e aprendizados; não publica métricas ou alegações sem evidência.
+Candidatos iniciais:
+1. **Hauy Conecta:** prioridade alta; README detalha problema escolar, levantamento de necessidades, tutoriais, busca, assistente contextual, PWA/offline, acessibilidade, arquitetura, privacidade e limitações.
+2. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets/Drive e controles documentados de segurança. Explicitar que a demanda comunitária ainda é hipótese, que os dados devem ser fictícios e que não há contratação, pagamento ou agendamento interno.
+3. **My Sales:** prioridade intermediária; API Node.js/TypeScript com módulos de usuários, clientes, produtos e pedidos; validar no código a implementação e a cobertura de testes antes de escrever o caso.
+4. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP, storytelling visual, scroll, parallax, mídia e carregamento de assets.
+
+**Techshed:** não selecionar na primeira rodada. O README da raiz ainda é o boilerplate do Next.js e a documentação da branch `feat/dashboard-admin` diferencia arquitetura proposta de arquitetura efetivamente implementada. Retomar somente após nova inspeção do HEAD e revisão factual da documentação.
+
+**Plano:** adotar um template reutilizável (contexto, problema, objetivo/escopo, participação, solução, arquitetura/fluxos, decisões técnicas, desafios, segurança/acessibilidade/testes/desempenho quando houver evidência, resultados, limitações, imagens/diagramas e links). Começar pelo Hauy Conecta. A proposta de rotas dedicadas sob `/projetos/<slug>` é preliminar; decidir o padrão depois de conferir React Router, SEO, sitemap e carregamento lazy.
+
+**Critério:** estudo compreensível sem abrir o GitHub, com alegações rastreáveis a README/código/relatórios, limitações explícitas, participação individual fiel e nenhuma métrica ou funcionalidade inventada.
 
 ### P2.2 — Currículo e certificados (implementado nesta branch)
 
