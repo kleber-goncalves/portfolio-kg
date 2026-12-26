@@ -308,7 +308,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Lighthouse `52003281584`: a matriz antiga não incluía Hauy. Mobile passou nas cinco rotas antigas (medianas 79/76/70/74/82); desktop falhou o gate de 60 em Home (58), Projetos (59), Sobre (58) e Currículo (57). As configurações mobile/desktop foram atualizadas para incluir Hauy; run `52004492276` está em andamento.
 - `main` e `dev` não foram alteradas e o estudo de caso ainda não está publicado em produção.
 
-**Próxima ação obrigatória:** conferir o Lighthouse run `52004492276`, que agora coleta seis rotas, inclusive Hauy. Manter as reprovações desktop das rotas antigas como trabalho global de performance e o retry do Contato como pendência separada. Depois fazer revisão manual do Preview em desktop/mobile, Full/Reduced, foco e retorno ao catálogo.
+**Próxima ação obrigatória:** conferir o resultado final do Lighthouse run `52004492276`, então abrir uma nova matriz com as sete rotas, incluindo AgiPerto. Executar os workflows de Unit Tests, Route UI/UX e Accessibility/SEO na nova revisão. Manter as reprovações desktop antigas e o retry do Contato como pendências globais separadas. Depois revisar o Preview de AgiPerto em desktop/mobile/compacto, Full/Reduced, teclado, foco e retorno ao catálogo.
 
 Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de concluir a revisão dos links externos e os campos `a-confirmar`. A URL da CAFENA fica intocada até o usuário ajustar.
 
