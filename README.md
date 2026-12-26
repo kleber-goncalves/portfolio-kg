@@ -202,7 +202,7 @@ flowchart TD
 
 ### Responsabilidades compartilhadas
 
-- `src/App.jsx`: declara as cinco rotas públicas e a rota curinga da página 404, importa as páginas com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
+- `src/App.jsx`: declara as seis rotas públicas e a rota curinga da página 404, importa as páginas com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
 - `src/components/`: componentes reutilizáveis, menus, preloaders, imagens otimizadas, navegação e efeitos.
 - `src/layouts/InteriorPageLayout.jsx`: estrutura compartilhada das páginas internas.
 - `src/layouts/Footer.jsx`: instância compartilhada do rodapé, carregada sob demanda.
@@ -423,7 +423,7 @@ A automação em `.github/workflows/` combina build de produção, testes unitá
 |---|---|
 | [Unit Tests](.github/workflows/unit-tests.yml) | Vitest, ESLint e build de produção. |
 | [AI Context — Synchronize](.github/workflows/ai-context.yml) | Atualiza o snapshot técnico em `docs/AI_CONTEXT.md`. |
-| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas cinco rotas, mobile e desktop. |
+| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas seis rotas, mobile e desktop. |
 | [Lighthouse Experience Modes](.github/workflows/lighthouse-experience-modes.yml) | Compara Full e Reduced. |
 | [Accessibility and SEO Audit](.github/workflows/accessibility-seo.yml) | SEO estático, Lighthouse e Axe/Playwright. |
 | [Route UI/UX Audit](.github/workflows/route-uiux-audit.yml) | Navegação direta/SPA, responsividade, geometria e fluxos funcionais. |
