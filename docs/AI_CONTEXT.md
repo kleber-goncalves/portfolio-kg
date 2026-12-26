@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2e50863c357e0b631262e8e5b12eabec65beeb6d`
-- **Data do commit analisado:** 2026-12-26T15:00:22-03:00
-- **Mensagem do commit:** test(curriculo): atualizar expectativas dos documentos
+- **Commit de código analisado:** `ef6a08667e9c145a10a935832cd462e831248a98`
+- **Data do commit analisado:** 2026-12-26T15:00:26-03:00
+- **Mensagem do commit:** test(curriculo): acompanhar prévias disponíveis nas pastas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ef6a086` | 2026-12-26 | test(curriculo): acompanhar prévias disponíveis nas pastas |
+| `50ec93c` | 2026-12-26 | test(curriculo): validar as quinze folhas das pastas |
 | `2e50863` | 2026-12-26 | test(curriculo): atualizar expectativas dos documentos |
 | `a5a8d93` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `5feb10e` | 2026-12-26 | feat(404): adicionar links magnéticos e simplificar estrutura do componente NotFound |
 | `db8bd91` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `cc8ae05` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 | `20e2f55` | 2026-12-25 | refactor(404): liberar magnetismo por digito |
-| `93f012c` | 2026-12-25 | feat(404): aplicar magnetismo individual aos caracteres |
-| `05dc1af` | 2026-12-25 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
