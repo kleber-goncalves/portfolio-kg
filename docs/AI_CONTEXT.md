@@ -471,8 +471,8 @@ A auditoria Axe não encontrou grupos de violações. Permaneceram avisos de rev
 - **404:** existe página dedicada no React e o build gera `dist/404.html`; os links internos da 404 usam `target="_self"` para permanecer na mesma aba. O workflow UI/UX cobre esses destinos.
 - **SEO:** a configuração e o sitemap contemplam cinco rotas públicas. A página 404 usa metadados próprios e `noindex,nofollow`, ficando fora do sitemap.
 - **Dependências:** a auditoria completa e a auditoria de produção retornaram zero vulnerabilidades no run Unit Tests `51987616144`. O CI imprime os detalhes de advisories para facilitar futuras triagens.
-- **Validação automatizada:** Unit Tests run `51987616144` passou em 106 testes, lint (0 erros; 6 avisos) e build. As auditorias UI/UX, Lighthouse e Acessibilidade/SEO da mesma revisão devem ser consultadas novamente antes de atualizar seus resultados. A revisão atual da branch e o estado do Preview precisam ser conferidos antes de qualquer integração.
-- **Preview anterior à correção 404:** `https://portfolio-8lyunj9gk-kleber-goncalves-s-projects.vercel.app`. Não tratar esse endereço como confirmação do último commit até consultar o deployment mais recente.
+- **Validação automatizada:** Unit Tests run `51988680985` passou em 106 testes, lint (0 erros; 6 avisos), build e auditorias npm completa/produção com zero vulnerabilidades. Os resultados finais de UI/UX, Lighthouse e Acessibilidade/SEO devem ser consultados pelos runs vinculados aos commits testados; ainda não foram confirmados como concluídos nesta atualização.
+- **Preview Vercel:** deployment `dpl_9aVjnYxNqt2v3v2TXN2JdbXZJsHs` estava READY no commit `f68a6c1f7b5b014c88014a942d6755af62f01432`; use o alias da branch `https://portfolio-kg-git-feat-pagina-16a68a-kleber-goncalves-s-projects.vercel.app` para abrir a versão mais recente. O status HTTP de uma URL inexistente ainda precisa de confirmação direta no deploy.
 
 ## 15. Prioridades de continuidade
 
