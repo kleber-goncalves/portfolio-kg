@@ -55,8 +55,11 @@ Os resultados são medianas de laboratório, não dados de campo nem garantia de
 
 ### P0.1 — Recuperação do formulário após uma tentativa
 
-**Estado:** investigação pendente.  
-**Evidência:** no run [Route UI UX Audit 48382980170](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/48382980170), validação de nome/e-mail, habilitação do botão, resposta de sucesso simulada e layout do header passaram. A sequência falhou ao preencher novamente o formulário após o sucesso: o teste aguardou até 10 segundos pelo botão habilitado e expirou no desktop e no mobile.
+**Estado:** causa da falha automatizada identificada; correção dos testes implementada; validação Playwright em andamento.
+
+**Evidência:** a reanálise de [Route UI/UX Audit — run 51988680910](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51988680910) mostrou timeout de 12 segundos ao aguardar a notificação de sucesso, antes de o teste tentar preencher novamente o formulário. `ContactToast` é renderizado por `createPortal` em `document.body`, fora de `form`; a automação procurava a notificação por role dentro do formulário. O timeout não era evidência de que o botão de nova tentativa permanecia desabilitado.
+
+**Correção:** o script passou a localizar `[data-contact-toast="success"]` e `[data-contact-toast="error"]` a partir da página, verificar que os quatro campos foram resetados e percorrer uma segunda tentativa. O teste unitário de Contato cobre sucesso, limpeza dos campos, preenchimento novo, segundo POST e resposta de erro simulada. [Unit Tests — run 51989343587](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343587) passou com 107 testes; [Route UI/UX Audit — run 51989343630](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/51989343630) ainda está em andamento.
 
 **Arquivos para investigar:**
 - `src/pages/contato/Contato.jsx`
@@ -65,14 +68,14 @@ Os resultados são medianas de laboratório, não dados de campo nem garantia de
 - `scripts/audit-route-uiux.mjs`
 - testes em `src/pages/contato/__tests__/`
 
-**Plano:**
-1. Reproduzir o envio de sucesso e o preenchimento subsequente sem requisição real ao Basin.
-2. Registrar os valores dos quatro campos, `form.checkValidity()`, estado visual/DOM de `disabled`, texto do botão, estados de validação e quantidade de POSTs.
-3. Separar eventual falha do estado React de uma corrida/sincronização do Playwright. Não resolver apenas aumentando o timeout.
-4. Cobrir três percursos: primeiro envio com sucesso, primeiro envio com falha e nova tentativa após sucesso/falha.
-5. Garantir que um envio pendente não gere requisições duplicadas e que a mensagem de erro/sucesso seja anunciada corretamente.
+**Plano e estado:**
+1. **Concluído:** reproduzido o timeout no log; identificada a divergência entre o local do portal e o escopo do seletor.
+2. **Concluído na auditoria:** inclusão de checagem explícita de reset dos quatro campos, estado do botão e contagem de requisições.
+3. **Concluído:** separada a falha de seletor do teste de qualquer suposta falha no estado React. Não houve alteração desnecessária em `Contato.jsx`, no contrato do Basin ou nos estados visuais do formulário.
+4. **Concluído em teste unitário:** cenário de sucesso seguido por uma nova tentativa, com segundo POST e erro simulado.
+5. **Mantido:** verificar no Playwright desktop/mobile que o estado de erro/sucesso é anunciado, que as duas requisições são contabilizadas e que a proteção contra envio duplicado continua ativa.
 
-**Critério de conclusão:** a nova tentativa com dados válidos habilita o botão, executa exatamente uma segunda requisição simulada e apresenta o estado de erro/sucesso correspondente; testes, lint, build e UI/UX aprovados em desktop e mobile.
+**Critério de conclusão:** o Playwright deve confirmar, em desktop e mobile, a primeira resposta de sucesso, reset dos quatro campos, reabilitação do botão, uma segunda requisição simulada e a notificação correspondente. A suíte unitária já cobre esse fluxo; a tarefa só pode ser considerada validada após o run UI/UX terminar com sucesso.
 
 ### P0.2 — Descoberta e renderização do LCP da Home no desktop
 
