@@ -548,9 +548,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `8cf6d081d6f8db01618ff2e128d05ae9781766c8`
-- **Data do commit analisado:** 2026-12-26T16:34:41-03:00
-- **Mensagem do commit:** refactor(projects): apontar catálogo para fonte compartilhada
+- **Commit de código analisado:** `cec8c727784728d2ad8650a782b6036ded3dd7d0`
+- **Data do commit analisado:** 2026-12-26T16:35:32-03:00
+- **Mensagem do commit:** refactor(home): consumir metadados compartilhados dos destaques
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -672,13 +672,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `cec8c72` | 2026-12-26 | refactor(home): consumir metadados compartilhados dos destaques |
+| `7482a68` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
+| `89a5ad4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `8cf6d08` | 2026-12-26 | refactor(projects): apontar catálogo para fonte compartilhada |
 | `f73edf5` | 2026-12-26 | refactor(projects): centralizar catálogo e normalizar metadados |
 | `9c78add` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `1decd18` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `4a78bdb` | 2026-12-26 | docs: apontar plano de catálogo e estudos de caso |
-| `a450c1b` | 2026-12-26 | docs: registrar continuidade do catálogo e estudos de caso |
-| `1ccdc43` | 2026-12-26 | docs: atualizar backlog de catálogo e estudos de caso |
-| `3584519` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
