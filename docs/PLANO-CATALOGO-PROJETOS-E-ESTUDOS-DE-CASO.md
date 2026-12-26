@@ -208,7 +208,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Testes dedicados: sete. A CI do repositório AgiPerto, no commit de referência `03acb17`, passou com 346 testes em 12 suítes; essa evidência pertence ao repositório do projeto, não valida a página do portfólio.
 - **Pendente:** Unit Tests, lint/build, UI/UX nos viewports, Accessibility/SEO/Axe e Lighthouse na branch do portfólio; conferir Preview e links.
 
-### Fase 7 — Próximos estudos e validação das rotas
+### Fase 7 — Próximos estudos
 **Estado: planejado.**
 
 - Próximo candidato: My Sales, após conferir código, estado funcional e testes antes de escrever o caso.
@@ -218,13 +218,13 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Comparar Lighthouse pela mesma matriz e mediana. Manter o problema de retry do Contato e as reprovações desktop globais como itens separados.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
-### Fase 7 — Rotas, SEO e validação final
-**Estado: implementação da primeira rota e configuração SEO concluídas; revisão automatizada e manual pendentes.**
+### Fase 8 — Rotas, SEO e validação final
+**Estado: rotas Hauy e AgiPerto implementadas; validação automatizada específica do AgiPerto e revisão manual pendentes.**
 
-- A rota `/projetos/hauy-conecta` está integrada ao React Router e é carregada sob demanda.
+- As rotas `/projetos/hauy-conecta` e `/projetos/agiperto` estão integradas ao React Router e são carregadas sob demanda.
 - Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com sete URLs.
-- A página usa o `InteriorPageLayout`, mantém Projetos ativo no cabeçalho, apresenta retorno ao catálogo e respeita o preloader da rota.
-- Playwright direto/SPA e geometria responsiva foram executados; Hauy passou nos três viewports e as 10 navegações SPA passaram. A falha de retry do Contato é independente deste caso. Aguardar Lighthouse e Axe/SEO, depois revisar teclado, Full/Reduced e experiência real no Preview.
+- As duas páginas usam `InteriorPageLayout`, mantêm Projetos ativo no cabeçalho, apresentam retorno ao catálogo e possuem copy específico no preloader.
+- Playwright direto/SPA, geometria responsiva, Axe/SEO e Lighthouse devem ser executados novamente para a matriz atualizada com sete rotas. Hauy possui evidência anterior em três viewports; AgiPerto ainda não foi auditado na branch do portfólio. A falha de retry do Contato é independente deste caso. Depois revisar teclado, Full/Reduced e experiência real no Preview.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ## 7. Critérios de qualidade e aceite
