@@ -38,6 +38,47 @@
 - **Direção:** experiência visual própria, interações cuidadas, responsividade, acessibilidade, SEO técnico e investigação contínua de desempenho. O site não deve ser tratado como um template genérico.
 - **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre`, `/contato` e `/curriculo`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos oferece catálogo independente com filtros e paginação. Contato possui header específico (`src/pages/contato/layouts/ContatoHero.jsx`) com retrato otimizado e composição responsiva: no desktop, título à esquerda e imagem circular à direita; no mobile, imagem à esquerda e título à direita. O formulário usa Basin, validação nativa e Zod, estados de sucesso/erro e links alternativos. A configuração inicial do Basin e o envio de teste foram confirmados em 29/10/2026.
 
+
+## Frente ativa em 26/12/2026 — catálogo de Projetos e estudos de caso
+
+**Branch obrigatória desta frente:** `feat/pagina-curriculo`. O HEAD era `430c5352623150c47b6dd8a850cef6e59d489b97` antes dos commits documentais iniciados nesta data. Confirmar o novo HEAD ao retomar. Não alterar `main` ou `dev` nem fazer merge/PR sem autorização explícita.
+
+**Documento de continuidade obrigatório:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md). Ele contém inventário inicial, achados, decisões, proposta arquitetural, fases, critérios de aceite, candidatos e o ponto exato de retomada. Ler por inteiro antes de editar código. Consultar também `docs/PLANO-MELHORIAS-FUTURAS.md`.
+
+### Estado da investigação inicial
+
+- `src/pages/projetos/data/projetosCatalogo.js` contém 41 projetos e categorias atuais: Front-end 17, Back-end 7, Dados & redes 5, Full-stack 3, Mobile 1, Estudos 8.
+- `src/pages/projetos/layouts/ProjetoCatalogo.jsx` apresenta filtros, contagens, dez projetos por página, descrição, tecnologias, categoria, ano de criação do repositório e links Preview/GitHub.
+- A Home mantém seis objetos separados em `src/pages/home/layouts/ProjetosTeste2.jsx`; a seção é carregada por `DeferredProjects.jsx` e usa composições próprias em `ProjetoDesktop.jsx` e `ProjetoCarouselMobile.jsx`. O mobile usa `ProjetoCard.jsx`. Assets dos destaques ficam em `src/pages/home/assets/projetos/`.
+- `src/data/tecnologias.js` tem 12 tecnologias mapeadas. O catálogo utiliza 13 nomes sem correspondência visual: Next.js, PostgreSQL, Redis, SQL, Flutter, Dart, Firebase, PHP, Redes, Python, Dados, Jupyter Notebook e AWS.
+- Problemas confirmados: duplicação dos metadados Home/catálogo; o link GitHub do Dashboard de Vendas na Home aponta para a URL da demo; tecnologias divergentes entre Home e catálogo (GTA VI, iPhone 17 Pro, Arquitetura DNC, Dashboard); categoria “Estudos” mistura natureza e área técnica; não há campos separados de natureza/status; falta o número 19.
+- O catálogo possui 19 demos preenchidas e 22 sem demo. Nenhum dos 41 links foi submetido a uma verificação HTTP completa durante a análise inicial; valores presentes não provam disponibilidade.
+- `anoCriacaoRepositorio` vem da criação do repositório no GitHub e não comprova a data de desenvolvimento/conclusão. Manter o rótulo semântico correto.
+- Não foi implementado ainda um campo de imagem/capa, status ou referência de estudo de caso nos objetos do catálogo.
+
+### Candidatos iniciais a estudo de caso
+
+- **Hauy Conecta:** primeira escolha, documentação técnica pública mais completa. https://github.com/kleber-goncalves/helpe-center
+- **AgiPerto / Conecta Local:** candidato forte para modelagem, integração e segurança; projeto acadêmico e com limitações explícitas. https://github.com/kleber-goncalves/home-service
+- **My Sales:** candidato Back-end; verificar funcionalidades/testes diretamente no código. https://github.com/kleber-goncalves/my_sales
+- **GTA VI:** candidato Front-end/motion; README descreve GSAP, scroll storytelling, parallax, vídeo e assets. https://github.com/kleber-goncalves/GTA-VI
+- **Techshed:** não priorizar na primeira rodada; README é boilerplate e a documentação da branch `feat/dashboard-admin` separa arquitetura planejada da implementada.
+
+### Ponto exato de retomada
+
+Próxima ação: executar a **Fase 0** do plano dedicado. Inventariar integralmente os 41 registros e reconciliar os seis objetos da Home. Produzir uma matriz com ID, número, título, categoria, descrição, stack, demo, GitHub, ano, natureza/status propostos, divergências e evidências. Conferir READMEs/código e URLs; não editar código durante a auditoria. Depois apresentar schema e curadoria para aprovação.
+
+### Decisões de preservação
+
+- A arquitetura proposta de uma fonte compartilhada de metadados é uma hipótese a validar, não uma implementação existente.
+- Manter as composições desktop/mobile da Home e o carregamento lazy; não centralizar imports de imagens grandes de modo que aumente o bundle inicial.
+- Manter os 41 projetos no inventário; não remover projetos por não terem demo.
+- A rota de estudo de caso `/projetos/:slug` é proposta preliminar, ainda não implementada nem aprovada em detalhe. Conferir React Router, SEO, sitemap e code splitting antes de decidir.
+- Não transformar todos os projetos em estudos de caso e não inventar métricas, clientes, usuários, resultados, participação ou recursos.
+- Não criar CMS, backend ou novas dependências sem necessidade comprovada.
+
+**Modo de trabalho esperado:** primeiro analisar e relatar; só implementar após autorização explícita do usuário. O próximo chat não deve repetir o levantamento já documentado nem pedir novamente informações que já constam neste plano.
+
 ## 3. Estado atual versus plano futuro
 
 ### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
