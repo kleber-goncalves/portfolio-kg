@@ -147,7 +147,7 @@ Investigar import lazy, commit React, `onRouteReady`, `RouteTransitionPreloader`
 ### P1.3 — Validação física no Samsung Galaxy A14 4G
 
 **Estado:** pendente; Lighthouse mobile não substitui teste físico.  
-**Percurso recomendado:** abrir diretamente as seis rotas públicas; testar o endereço inexistente/404; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
+**Percurso recomendado:** abrir diretamente as sete rotas públicas; testar o endereço inexistente/404; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
 
 Registrar versão do navegador, viewport, modo de experiência, comportamento visual, travamentos perceptíveis, erros de console e rede. Não afirmar FPS real sem ferramenta de medição adequada.
 
@@ -168,7 +168,7 @@ O catálogo possui 42 registros: Full-stack (4), Front-end (23), Back-end (5), M
 
 O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto foi incluído no número 19; projetos incompletos mantêm status explícito; valores sem confirmação permanecem como `a-confirmar`. O mapa de tecnologias recebeu aliases para JavaScript e Tailwind CSS, com fallback textual para as tecnologias sem ícone.
 
-**Validação:** 121 testes, lint e build passaram; UI/UX percorreu seis rotas e três viewports. Hauy passou em desktop/mobile/compacto, sem overflow, e as 10 navegações SPA passaram. UI/UX reprova somente o retry do formulário Contato após sucesso (desktop/mobile), pendência preexistente e separada. Accessibility/SEO passou com 113 checks SEO, 1 aviso, 0 erros e 0 grupos de violações Axe nas seis rotas/estados examinados; avisos: o corpo React depende de JS e a Home em desktop não exibiu botão visível “Abrir menu”; a rota Hauy não apresentou esse aviso. Lighthouse móvel passou nas cinco rotas antigas (Home 79, Projetos 76, Sobre 70, Currículo 74, Contato 82). A matriz desktop antiga falhou o gate 60 em Home 58, Projetos 59, Sobre 58 e Currículo 57. Ela não incluía Hauy; os arquivos de configuração foram corrigidos para incluir a sexta rota e o novo run `52004492276` está em andamento.
+**Validação:** 121 testes, lint e build passaram; UI/UX percorreu seis rotas e três viewports. Hauy passou em desktop/mobile/compacto, sem overflow, e as 10 navegações SPA passaram. UI/UX reprova somente o retry do formulário Contato após sucesso (desktop/mobile), pendência preexistente e separada. Accessibility/SEO passou com 113 checks SEO, 1 aviso, 0 erros e 0 grupos de violações Axe nas seis rotas/estados examinados; avisos: o corpo React depende de JS e a Home em desktop não exibiu botão visível “Abrir menu”; a rota Hauy não apresentou esse aviso. Lighthouse móvel passou nas cinco rotas antigas (Home 79, Projetos 76, Sobre 70, Currículo 74, Contato 82). A matriz desktop antiga falhou o gate 60 em Home 58, Projetos 59, Sobre 58 e Currículo 57. Ela não incluía Hauy; os arquivos de configuração foram corrigidos para incluir Hauy como sexta rota; AgiPerto exige a sétima entrada e nova execução e o novo run `52004492276` está em andamento.
 
 **Plano restante:** conferir o novo Lighthouse, corrigir as reprovações desktop em um trabalho de performance separado; manter retry do Contato como pendência independente; validar filtros/contagens/paginação e layouts Home desktop/mobile; completar a verificação dos links e resolver confirmações pontuais. Não alterar a URL CAFENA.
 
@@ -212,7 +212,7 @@ A rota `/curriculo` apresenta o currículo profissional e quatro pastas com 15 d
 
 ### P2.3 — Página 404 (implementada nesta branch; status HTTP a confirmar)
 
-**Estado:** a experiência React e a geração de `dist/404.html` estão implementadas em `feat/pagina-curriculo`. O objeto `notFound` de `src/data/seoRoutes.json` define título, descrição e `noindex,nofollow`; o sitemap lista somente as seis rotas públicas. Os links internos da tela 404 usam `target="_self"` e o workflow UI/UX verifica os destinos e o retorno à Home na mesma aba.
+**Estado:** a experiência React e a geração de `dist/404.html` estão implementadas em `feat/pagina-curriculo`. O objeto `notFound` de `src/data/seoRoutes.json` define título, descrição e `noindex,nofollow`; o sitemap lista somente as sete rotas públicas. Os links internos da tela 404 usam `target="_self"` e o workflow UI/UX verifica os destinos e o retorno à Home na mesma aba.
 
 **Pendência:** confirmar no Preview da Vercel se um caminho inexistente responde com HTTP 404, além de exibir a interface correta. Uma renderização React de 404 não comprova sozinha o status HTTP.
 
@@ -253,7 +253,7 @@ Uma tarefa só deve ser marcada como **concluída** quando:
 
 - **Header responsivo do Contato:** implementado em `src/pages/contato/layouts/ContatoHero.jsx`. Desktop: título à esquerda e retrato circular à direita; mobile: retrato à esquerda e título à direita. Utiliza `OptimizedImage`, variantes WebP, `clamp(4.5em, 6.5vw, 8em)` e texto alternativo. A auditoria responsiva passou nos dois viewports.
 - **Contraste dos números do formulário:** corrigido ao remover a opacidade de `text-steel/70`; a auditoria Axe mais recente não encontrou violações.
-- **Metadados SEO por rota e sitemap:** seis rotas públicas configuradas, com sitemap alinhado; página 404 separada com metadados próprios e `noindex,nofollow`. O build gera `dist/404.html`; a confirmação do status HTTP 404 no Preview permanece registrada em P2.3.
+- **Metadados SEO por rota e sitemap:** sete rotas públicas configuradas, com sitemap alinhado; página 404 separada com metadados próprios e `noindex,nofollow`. O build gera `dist/404.html`; a confirmação do status HTTP 404 no Preview permanece registrada em P2.3.
 - **Currículo e certificados:** rota `/curriculo`, currículo principal e 15 documentos nas quatro pastas, com PDFs e prévias versionados/configurados em `public/documentos/`.
 - **Página 404:** rota curinga renderiza `NotFound.jsx`; links internos permanecem na mesma aba e o workflow UI/UX cobre esse comportamento.
 - **Correções de dependências:** auditoria completa e de produção sem vulnerabilidades no run Unit Tests `51987616144`; CI inclui relatório detalhado do `npm audit`.
