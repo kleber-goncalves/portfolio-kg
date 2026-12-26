@@ -564,9 +564,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c191cb286b7038155b9fd3bb5bee7e8b8c1f50ca`
-- **Data do commit analisado:** 2026-12-26T17:25:16-03:00
-- **Mensagem do commit:** docs(ai-context): atualizar rotas públicas do estudo Hauy
+- **Commit de código analisado:** `c5911f3b4c06b0d3ba1364fbfd9fe30b722ba1f4`
+- **Data do commit analisado:** 2026-12-26T17:25:22-03:00
+- **Mensagem do commit:** docs(backlog): atualizar inventário das rotas públicas
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -688,13 +688,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c5911f3` | 2026-12-26 | docs(backlog): atualizar inventário das rotas públicas |
+| `dfaf6a2` | 2026-12-26 | docs(readme): corrigir contagem das rotas públicas |
 | `c191cb2` | 2026-12-26 | docs(ai-context): atualizar rotas públicas do estudo Hauy |
 | `210a637` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `099a6c9` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `82b627f` | 2026-12-26 | docs(readme): documentar estudo de caso Hauy Conecta |
 | `182f947` | 2026-12-26 | docs(backlog): registrar primeiro estudo de caso |
 | `85ba8f5` | 2026-12-26 | docs(projects): registrar implementação do estudo Hauy Conecta |
-| `b5071a7` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `2d0cd88` | 2026-12-26 | docs(ai-context): registrar estudo de caso Hauy e validações |
 
 <!-- END AUTO-GENERATED SECTION -->
