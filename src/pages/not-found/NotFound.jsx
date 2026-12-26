@@ -60,11 +60,11 @@ function NotFound({
                             </p>
 
                             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" data-route-entrance="item">
-                                <MagneticExternalLink href="/" Icon={ArrowUpRight}>
+                                <MagneticExternalLink href="/" target="_self" Icon={ArrowUpRight}>
                                     Voltar ao início
                                 </MagneticExternalLink>
 
-                                <MagneticExternalLink href="/projetos" Icon={ArrowUpRight}>
+                                <MagneticExternalLink href="/projetos" target="_self" Icon={ArrowUpRight}>
                                    
                                     Explorar projetos
                                 </MagneticExternalLink>

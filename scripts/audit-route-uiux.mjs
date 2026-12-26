@@ -324,6 +324,101 @@ function recordInteraction(scope, id, passed, message) {
     else console.log("[PASS][" + scope + "][" + id + "] " + message);
 }
 
+async function auditNotFoundLinks(browser, viewport) {
+    const scope = "404 — " + viewport.label;
+    const context = await browser.newContext({
+        viewport: { width: viewport.width, height: viewport.height },
+        deviceScaleFactor: 1,
+        isMobile: viewport.mobile,
+        hasTouch: viewport.mobile,
+    });
+    const page = await context.newPage();
+
+    try {
+        await page.goto(new URL("/__route-uiux-not-found-check__", BASE_URL).href, {
+            waitUntil: "domcontentloaded",
+            timeout: 60000,
+        });
+        await page.locator("main#main-content").waitFor({ state: "visible", timeout: 25000 });
+        await waitForPreloaderToFinish(page, scope);
+        await page.locator("#not-found-title").waitFor({ state: "visible", timeout: 15000 });
+
+        const pageState = await page.evaluate(() => ({
+            title: document.title,
+            robots: document.querySelector('meta[name="robots"]')?.content ?? "",
+            homeLink: (() => {
+                const link = [...document.querySelectorAll("a")].find((item) =>
+                    item.textContent?.includes("Voltar ao início")
+                );
+                return link ? { href: link.getAttribute("href"), target: link.getAttribute("target") } : null;
+            })(),
+            projectsLink: (() => {
+                const link = [...document.querySelectorAll("a")].find((item) =>
+                    item.textContent?.includes("Explorar projetos")
+                );
+                return link ? { href: link.getAttribute("href"), target: link.getAttribute("target") } : null;
+            })(),
+        }));
+
+        const notFoundVisible = await page.locator("#not-found-title").isVisible();
+        const metadataValid = pageState.title === CONFIG.notFound.title
+            && pageState.robots.replace(/\\s/g, "") === (CONFIG.notFound.robots || "noindex,nofollow");
+        recordInteraction(
+            scope,
+            "not-found-page-and-metadata",
+            notFoundVisible && metadataValid,
+            notFoundVisible && metadataValid
+                ? "A página 404 é exibida e mantém metadados próprios/noindex."
+                : "A página 404 ou seus metadados não correspondem à configuração: " + JSON.stringify(pageState),
+        );
+
+        const homeLinkValid = pageState.homeLink?.href === "/" && pageState.homeLink?.target === "_self";
+        const projectsLinkValid = pageState.projectsLink?.href === "/projetos"
+            && pageState.projectsLink?.target === "_self";
+        recordInteraction(
+            scope,
+            "not-found-internal-links-same-tab",
+            homeLinkValid && projectsLinkValid,
+            homeLinkValid && projectsLinkValid
+                ? "Os dois destinos internos usam URLs locais e target=_self."
+                : "Os links internos da 404 estão ausentes ou podem abrir outra aba: " + JSON.stringify({
+                    home: pageState.homeLink,
+                    projects: pageState.projectsLink,
+                }),
+        );
+
+        if (homeLinkValid) {
+            const expectedHomeUrl = new URL("/", BASE_URL).href;
+            await Promise.all([
+                page.waitForURL(expectedHomeUrl, { timeout: 20000 }),
+                page.getByRole("link", { name: /Voltar ao início/ }).click(),
+            ]);
+            await waitForRoute(page, "/");
+            const samePageNavigation = new URL(page.url()).pathname === "/"
+                && page.context().pages().length === 1;
+            recordInteraction(
+                scope,
+                "not-found-home-navigation-same-tab",
+                samePageNavigation,
+                samePageNavigation
+                    ? "Voltar ao início navega para Home na mesma aba."
+                    : "A navegação para Home não permaneceu na aba original.",
+            );
+        } else {
+            recordInteraction(
+                scope,
+                "not-found-home-navigation-same-tab",
+                false,
+                "A navegação não foi executada porque o destino/target do link não está correto.",
+            );
+        }
+    } catch (error) {
+        recordInteraction(scope, "not-found-audit-execution", false, String(error?.message ?? error));
+    } finally {
+        await context.close();
+    }
+}
+
 async function auditSkipLink(browser, viewport) {
     const scope = "Skip link — " + viewport.label;
     const context = await browser.newContext({
@@ -611,6 +706,7 @@ async function main() {
                 console.log("Auditoria UI/UX: " + route + " — " + viewport.label);
                 await auditDirectRoute(browser, route, viewport);
             }
+            await auditNotFoundLinks(browser, viewport);
         }
 
         await auditSpaNavigation(browser, false);
