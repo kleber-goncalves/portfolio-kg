@@ -112,13 +112,21 @@ A rota `/projetos` reúne **42 projetos** organizados por área técnica, com fi
 
 A Home mantém seus layouts desktop/mobile e as imagens carregadas sob demanda. O inventário inclui projetos acadêmicos, exercícios, estudos pessoais, protótipos e projetos em desenvolvimento; a presença no catálogo não significa, por si só, que todo projeto esteja concluído ou que todos os links externos tenham sido testados.
 
-O catálogo também pode encaminhar a estudos de caso individuais. O primeiro, **[Hauy Conecta](/projetos/hauy-conecta)**, descreve o contexto escolar, a solução, as decisões técnicas, a arquitetura, a participação da equipe, as contribuições registradas e as limitações do projeto. Essa rota está implementada na branch `feat/pagina-curriculo` e disponível no Preview da Vercel; ainda não foi integrada à produção.
+O catálogo encaminha a estudos de caso individuais. Os dois primeiros são **[Hauy Conecta](/projetos/hauy-conecta)**, sobre educação e inclusão digital, e **[AgiPerto](/projetos/agiperto)**, sobre descoberta de serviços locais, arquitetura full-stack e controles de segurança. Ambos estão implementados na branch `feat/pagina-curriculo`, com rotas lazy, SEO e conteúdo factual; ainda não foram integrados à produção.
 
 ### Estudo de caso — Hauy Conecta
 
 A rota `/projetos/hauy-conecta` é carregada sob demanda e utiliza o `InteriorPageLayout` compartilhado. Seu conteúdo está separado em `src/pages/projetos/data/hauyConectaCase.js` e a apresentação em `src/pages/projetos/estudos/HauyConecta.jsx`. O registro do projeto em `src/data/projetos.js` fornece o caminho do estudo; o cartão correspondente no catálogo apresenta o link interno.
 
 O caso documenta um projeto acadêmico em equipe. Ele apresenta pesquisa diagnóstica, tutoriais, busca, assistente contextual, integrações, PWA/offline, acessibilidade, arquitetura e limitações. As contribuições individuais de Kleber são identificadas por Pull Requests públicos, sem atribuir a ele a autoria exclusiva de todo o sistema.
+
+### Estudo de caso — AgiPerto
+
+A rota `/projetos/agiperto` é carregada sob demanda e utiliza o `InteriorPageLayout` compartilhado. Seu conteúdo está em `src/pages/projetos/data/agipertoCase.js`, a apresentação em `src/pages/projetos/estudos/AgiPerto.jsx` e os testes em `src/pages/projetos/data/agipertoCase.test.js`.
+
+O estudo descreve o protótipo acadêmico de diretório regional: busca lexical, categorias e municípios, perfis públicos, gestão pelo profissional, imagens, modalidades de preço e contato iniciado no WhatsApp. Expõe a arquitetura React/Vercel Functions/Apps Script/Sheets/Drive, os controles de autenticação/autorização e os limites do protótipo. A hipótese de demanda regional permanece sem validação de campo; não há pagamentos, agendamentos, chat, contratação ou métricas de conversão.
+
+A URL pública `agiperto.vercel.app` apresenta a vitrine. O backend integrado de cadastro, sessão e gestão permanece restrito ao ambiente Preview com dados fictícios; não é habilitado em Production. O estudo distingue os 10 registros operacionais no Sheets da modelagem de referência, informa as limitações do armazenamento em Sheets/Drive e não apresenta os controles de segurança como certificação ou auditoria independente.
 
 ### Modos de experiência: Full e Reduced
 
@@ -178,9 +186,11 @@ flowchart TD
     H --> R4["/contato — pages/contato/Contato.jsx"]
     H --> R5["/curriculo — pages/curriculo/Curriculo.jsx"]
     R2 --> R6["/projetos/hauy-conecta — estudos/HauyConecta.jsx"]
+    R2 --> R7["/projetos/agiperto — estudos/AgiPerto.jsx"]
     R1 --> P1["Hero, Stack e projetos em destaque"]
     R2 --> P2["Catálogo, filtros e paginação"]
     R6 --> P6["Estudo de caso: Hauy Conecta"]
+    R7 --> P7["Estudo de caso: AgiPerto"]
     R3 --> P3["Hero editorial, competências e trajetória"]
     R4 --> P4["Hero responsivo e formulário Basin/Zod"]
     R5 --> P5["Currículo, certificados e documentos"]
@@ -194,15 +204,15 @@ flowchart TD
 | Rota | Entrada da página | Conteúdo principal |
 |---|---|---|
 | `/` | `src/pages/home/Home.jsx` | Hero/Stack, projetos em destaque e footer compartilhado. |
-| `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo de 42 projetos, filtros por categoria e paginação. |\n| `/projetos/hauy-conecta` | `src/pages/projetos/estudos/HauyConecta.jsx` | Estudo de caso com conteúdo factual, arquitetura, equipe, contribuições e limitações. |
+| `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo de 42 projetos, filtros por categoria e paginação. |\n| `/projetos/hauy-conecta` | `src/pages/projetos/estudos/HauyConecta.jsx` | Estudo de caso sobre educação, PWA offline, acessibilidade, equipe e contribuições. |\n| `/projetos/agiperto` | `src/pages/projetos/estudos/AgiPerto.jsx` | Estudo de caso sobre diretório regional, arquitetura full-stack, segurança e limites do protótipo. |
 | `/sobre` | `src/pages/sobre/Sobre.jsx` | Hero editorial, competências, diferenciais, formação e trajetória. |
 | `/contato` | `src/pages/contato/Contato.jsx` | Hero próprio e responsivo, formulário Basin/Zod e links alternativos. |
 | `/curriculo` | `src/pages/curriculo/Curriculo.jsx` | Currículo profissional, certificados, comprovantes e prévias de documentos. |
-| **404** | `src/pages/not-found/NotFound.jsx` | Página de endereço não encontrado para caminhos fora das seis rotas públicas. |
+| **404** | `src/pages/not-found/NotFound.jsx` | Página de endereço não encontrado para caminhos fora das sete rotas públicas. |
 
 ### Responsabilidades compartilhadas
 
-- `src/App.jsx`: declara as seis rotas públicas e a rota curinga da página 404, importa as páginas com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
+- `src/App.jsx`: declara as sete rotas públicas e a rota curinga da página 404, importa as páginas com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
 - `src/components/`: componentes reutilizáveis, menus, preloaders, imagens otimizadas, navegação e efeitos.
 - `src/layouts/InteriorPageLayout.jsx`: estrutura compartilhada das páginas internas.
 - `src/layouts/Footer.jsx`: instância compartilhada do rodapé, carregada sob demanda.
@@ -288,7 +298,7 @@ A configuração de SEO por rota fica em `src/data/seoRoutes.json`. O hook `src/
 | Recurso | Implementação |
 |---|---|
 | **Idioma** | `pt-BR`. |
-| **Título e descrição** | Valores próprios para as seis rotas públicas: Home, Projetos, estudo de caso Hauy Conecta, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
+| **Título e descrição** | Valores próprios para as sete rotas públicas: Home, Projetos, estudos de caso Hauy Conecta e AgiPerto, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
 | **URL canônica** | Domínio em `src/data/seoRoutes.json`: `https://kleber-goncalves-dev.vercel.app/`. |
 | **Robots** | Rotas públicas com `index,follow`; página 404 com `noindex,nofollow`; arquivo `public/robots.txt`. |
 | **Sitemap** | Gerado no build com as seis rotas públicas; a página 404 não é listada. |
@@ -423,7 +433,7 @@ A automação em `.github/workflows/` combina build de produção, testes unitá
 |---|---|
 | [Unit Tests](.github/workflows/unit-tests.yml) | Vitest, ESLint e build de produção. |
 | [AI Context — Synchronize](.github/workflows/ai-context.yml) | Atualiza o snapshot técnico em `docs/AI_CONTEXT.md`. |
-| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas seis rotas, mobile e desktop. |
+| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas sete rotas, mobile e desktop. |
 | [Lighthouse Experience Modes](.github/workflows/lighthouse-experience-modes.yml) | Compara Full e Reduced. |
 | [Accessibility and SEO Audit](.github/workflows/accessibility-seo.yml) | SEO estático, Lighthouse e Axe/Playwright. |
 | [Route UI/UX Audit](.github/workflows/route-uiux-audit.yml) | Navegação direta/SPA, responsividade, geometria e fluxos funcionais. |
