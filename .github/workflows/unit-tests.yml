@@ -46,6 +46,52 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Report full and production dependency advisories
+        if: always()
+        run: |
+          npm audit --json > /tmp/npm-audit-all.json || true
+          npm audit --omit=dev --json > /tmp/npm-audit-production.json || true
+
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+
+          function report(path, label) {
+              let audit;
+
+              try {
+                  audit = JSON.parse(readFileSync(path, "utf8"));
+              } catch {
+                  console.log(`\n${label}: npm audit did not return valid JSON.`);
+                  return;
+              }
+
+              const counts = audit.metadata?.vulnerabilities ?? {};
+              console.log(`\n${label}: ${JSON.stringify(counts)}`);
+
+              for (const [name, item] of Object.entries(audit.vulnerabilities ?? {})) {
+                  const advisories = (item.via ?? [])
+                      .filter((entry) => typeof entry === "object")
+                      .map((entry) => ({
+                          title: entry.title,
+                          url: entry.url,
+                          range: entry.range,
+                      }));
+
+                  console.log(JSON.stringify({
+                      package: name,
+                      severity: item.severity,
+                      direct: item.isDirect,
+                      range: item.range,
+                      fixAvailable: item.fixAvailable,
+                      advisories,
+                  }));
+              }
+          }
+
+          report("/tmp/npm-audit-all.json", "Full dependency audit");
+          report("/tmp/npm-audit-production.json", "Production dependency audit");
+          NODE
+
       - name: Run unit tests
         run: npm test
 
