@@ -14,9 +14,9 @@ import { Link } from "react-router-dom";
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
 import { hauyConectaCaseStudy as study } from "../data/hauyConectaCase";
 
-function SectionHeading({ eyebrow, title, description, id }) {
+function SectionHeading({ eyebrow, title, description }) {
     return (
-        <header id={id} className="mb-8 max-w-3xl scroll-mt-24">
+        <header className="mb-8 max-w-3xl">
             <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-bronze">
                 {eyebrow}
             </p>
