@@ -1,6 +1,6 @@
 # Plano de melhorias futuras — KLEBER DEV
 
-**Atualizado em:** 09/12/2026  
+**Atualizado em:** 26/12/2026  
 **Branch de referência da release:** `main` (produção em `bd53540`).  
 **Branch recomendada para novas implementações:** `dev`, salvo instrução explícita diferente.  
 **Estado:** backlog técnico e de produto — as propostas abaixo não estão implementadas, salvo quando identificadas como concluídas.
@@ -128,11 +128,11 @@ Investigar import lazy, commit React, `onRouteReady`, `RouteTransitionPreloader`
 ### P1.3 — Validação física no Samsung Galaxy A14 4G
 
 **Estado:** pendente; Lighthouse mobile não substitui teste físico.  
-**Percurso recomendado:** abrir diretamente cada rota; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
+**Percurso recomendado:** abrir diretamente as cinco rotas públicas; testar o endereço inexistente/404; navegar entre páginas; rolar Hero/Stack e catálogo; testar filtros/paginação; abrir/fechar menu; alternar Full/Reduced; testar envio e nova tentativa do formulário com endpoint interceptado quando em ambiente de teste.
 
 Registrar versão do navegador, viewport, modo de experiência, comportamento visual, travamentos perceptíveis, erros de console e rede. Não afirmar FPS real sem ferramenta de medição adequada.
 
-**Critério:** os quatro percursos principais funcionam, sem overflow, travamentos impeditivos, foco perdido ou falhas de navegação.
+**Critério:** os cinco percursos principais e a página 404 funcionam, sem overflow, travamentos impeditivos, foco perdido ou falhas de navegação.
 
 ### P1.4 — Revisão manual de acessibilidade
 
@@ -156,17 +156,21 @@ Criar páginas ou seções de estudo de caso para os projetos mais relevantes. C
 
 **Critério:** cada estudo de caso diferencia fatos comprovados de objetivos e aprendizados; não publica métricas ou alegações sem evidência.
 
-### P2.2 — Currículo em PDF
+### P2.2 — Currículo e certificados (implementado nesta branch)
 
-Adicionar acesso claro para visualizar/baixar um currículo consistente com o portfólio, com formação, competências, experiência, projetos e links. O conteúdo precisa ser revisado antes da diagramação. O PDF deve ter texto selecionável, ordem de leitura adequada, links funcionais e boa leitura em celular.
+**Estado:** implementado em `feat/pagina-curriculo`; ainda não integrado à produção.
 
-**Critério:** versão web e PDF mantêm informações consistentes; arquivo abre e pode ser baixado; documento é legível e acessível.
+A rota `/curriculo` apresenta o currículo profissional e quatro pastas com 15 documentos: Front-end (7), Back-end (2), Projetos práticos (1) e Formação complementar (5). O PDF principal e os certificados/comprovantes estão versionados em `public/documentos/`; os caminhos de PDF e prévia estão configurados em `src/pages/curriculo/data/curriculoData.js`. A interface oferece prévias, modal, abertura e download dos arquivos originais.
 
-### P2.3 — Página 404
+**Critério de conclusão da tarefa:** conteúdo revisado, arquivos acessíveis no Preview e coerência entre documento, metadados e prévias. A implementação está feita nesta branch; a validação final de navegação e acesso aos arquivos deve acompanhar o Preview correspondente.
 
-Substituir o redirecionamento genérico do wildcard de `src/App.jsx` por uma experiência de endereço não encontrado, com retorno para Home e navegação principal. Avaliar também o comportamento HTTP/rewrites na Vercel: uma tela React de 404 não garante, sozinha, status HTTP 404.
+### P2.3 — Página 404 (implementada nesta branch; status HTTP a confirmar)
 
-**Critério:** rota desconhecida apresenta página 404 útil, não é indexada como conteúdo válido e o comportamento de status/roteamento está documentado e testado no deploy.
+**Estado:** a experiência React e a geração de `dist/404.html` estão implementadas em `feat/pagina-curriculo`. O objeto `notFound` de `src/data/seoRoutes.json` define título, descrição e `noindex,nofollow`; o sitemap lista somente as cinco rotas públicas. Os links internos da tela 404 usam `target="_self"` e o workflow UI/UX verifica os destinos e o retorno à Home na mesma aba.
+
+**Pendência:** confirmar no Preview da Vercel se um caminho inexistente responde com HTTP 404, além de exibir a interface correta. Uma renderização React de 404 não comprova sozinha o status HTTP.
+
+**Critério:** rota desconhecida apresenta página útil e não indexável; os links internos permanecem na mesma aba; resposta HTTP 404 confirmada e documentada no deploy.
 
 ### P2.4 — Pré-renderização do conteúdo por rota
 
@@ -176,7 +180,7 @@ SEO por rota já fornece title, description, canonical, Open Graph/Twitter, JSON
 
 ### P2.5 — Segurança preventiva e cadeia de dependências
 
-Avaliar Dependabot ou mecanismo equivalente, auditoria periódica de dependências, política de correções, permissões mínimas nos workflows e revisão de actions/segredos usados pelo CI. A auditoria atual não comprovou vulnerabilidade específica; esta é uma iniciativa preventiva.
+A branch `feat/pagina-curriculo` foi atualizada para versões sem advisories conhecidos na auditoria atual: `npm audit` e `npm audit --omit=dev` retornaram zero vulnerabilidades no run Unit Tests `51987616144`. O workflow passou a imprimir resumo e detalhes dos advisories para triagem. Permanecem como prevenção a automação de atualizações (Dependabot ou equivalente), a revisão de permissões mínimas nos workflows e a política de atualização/rollback.
 
 **Critério:** alertas são triados, atualizações testadas e cada workflow solicita apenas permissões necessárias.
 
@@ -203,7 +207,10 @@ Uma tarefa só deve ser marcada como **concluída** quando:
 
 - **Header responsivo do Contato:** implementado em `src/pages/contato/layouts/ContatoHero.jsx`. Desktop: título à esquerda e retrato circular à direita; mobile: retrato à esquerda e título à direita. Utiliza `OptimizedImage`, variantes WebP, `clamp(4.5em, 6.5vw, 8em)` e texto alternativo. A auditoria responsiva passou nos dois viewports.
 - **Contraste dos números do formulário:** corrigido ao remover a opacidade de `text-steel/70`; a auditoria Axe mais recente não encontrou violações.
-- **Metadados SEO por rota e sitemap:** implementados e aprovados na auditoria estática, mantendo o aviso conhecido de conteúdo React dependente de JavaScript.
+- **Metadados SEO por rota e sitemap:** cinco rotas públicas configuradas, com sitemap alinhado; página 404 separada com metadados próprios e `noindex,nofollow`. O build gera `dist/404.html`; a confirmação do status HTTP 404 no Preview permanece registrada em P2.3.
+- **Currículo e certificados:** rota `/curriculo`, currículo principal e 15 documentos nas quatro pastas, com PDFs e prévias versionados/configurados em `public/documentos/`.
+- **Página 404:** rota curinga renderiza `NotFound.jsx`; links internos permanecem na mesma aba e o workflow UI/UX cobre esse comportamento.
+- **Correções de dependências:** auditoria completa e de produção sem vulnerabilidades no run Unit Tests `51987616144`; CI inclui relatório detalhado do `npm audit`.
 
 Não reimplementar esses itens sem nova evidência de regressão.
 
@@ -212,6 +219,7 @@ Não reimplementar esses itens sem nova evidência de regressão.
 - PR #39 integrou a branch de auditoria em `dev`; PR #40 promoveu `dev` para `main`. Ambos estão merged.
 - Produção Vercel: deployment `dpl_6pfYu3dpZV8s8D7LeeeHabwrKJzK`, READY, commit `bd53540afefe5987ce655413d89ea446ca1245bd`.
 - URL: https://portfolio-7qq3910i0-kleber-goncalves-s-projects.vercel.app/
+- A produção `main` continua no deployment da release de 09/12/2026. As implementações de Currículo/404 e as correções de dependências descritas neste documento estão na branch `feat/pagina-curriculo` e não devem ser tratadas como publicadas em produção antes de integração explícita.
 - O backlog continua ativo; a integração não significa que todos os itens P0/P1 estejam resolvidos.
 
 ## 9. Governança do backlog

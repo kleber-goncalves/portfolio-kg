@@ -362,7 +362,7 @@ async function auditNotFoundLinks(browser, viewport) {
 
         const notFoundVisible = await page.locator("#not-found-title").isVisible();
         const metadataValid = pageState.title === CONFIG.notFound.title
-            && pageState.robots.replace(/\\s/g, "") === (CONFIG.notFound.robots || "noindex,nofollow");
+            && pageState.robots === (CONFIG.notFound.robots || "noindex,nofollow");
         recordInteraction(
             scope,
             "not-found-page-and-metadata",

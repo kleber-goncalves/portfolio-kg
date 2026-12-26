@@ -5,9 +5,11 @@ A página /curriculo organiza a formação e os comprovantes em quatro pastas in
 - **Front-end:** certificado geral de 108 horas e seis certificados de módulos (7 folhas).
 - **Back-end:** dois certificados de módulos concluídos; a formação permanece em andamento.
 - **Projetos práticos:** comprovante do projeto Salve Vet.
-- **Formação complementar:** dois cursos adicionais.
+- **Formação complementar:** cinco cursos adicionais (16 horas).
 
-O currículo profissional fica em um card de destaque no início da página. O card combina uma prévia vertical A4 da primeira página, metadados do documento e os controles para abrir/baixar o PDF quando a URL original estiver configurada. No mobile, o card usa uma composição em coluna: prévia centralizada acima das informações, com largura máxima de 11rem; a partir do breakpoint desktop, retorna à composição horizontal.
+As quatro pastas reúnem **15 documentos**: 7 de Front-end, 2 de Back-end, 1 de projeto prático e 5 complementares. O currículo profissional é um documento separado, exibido em um card de destaque no início da página.
+
+O card combina uma prévia vertical A4 da primeira página, metadados do documento e os controles para abrir/baixar o PDF original. O PDF e a prévia WebP estão versionados em `public/documentos/curriculo/`, e os caminhos já estão configurados em `curriculoPdf`. No mobile, o card usa uma composição em coluna: prévia centralizada acima das informações, com largura máxima de 11rem; a partir do breakpoint desktop, retorna à composição horizontal.
 
 ## Como a interface funciona
 
@@ -73,9 +75,9 @@ O card do currículo utiliza o mesmo componente DocumentoPreview usado pelos cer
 - **Conteúdo:** imagem WebP renderizada diretamente da primeira página do PDF original, dimensionada para a miniatura e para a modal ampliada.
 - **Legenda:** informa que é a primeira página e que o documento completo contém duas páginas.
 - **Ampliação:** o botão da miniatura reutiliza a modal de prévia ampliada já existente, sem criar outro visualizador.
-- **Ações:** Abrir PDF e Baixar PDF continuam dependendo de `curriculoPdf.url`; enquanto o caminho original estiver vazio, o componente informa que o PDF ainda não está publicado.
+- **Ações:** Abrir PDF e Baixar PDF usam `curriculoPdf.url`, já configurado para `/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`.
 
-A prévia WebP da primeira página é carregada pelo campo `previewUrl` de `curriculoPdf` e não substitui o PDF original. Depois de publicar o PDF em `public/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`, configure `url` no objeto `curriculoPdf`. Não preencha esse campo com o caminho da imagem.
+A prévia WebP da primeira página é carregada pelo campo `previewUrl` de `curriculoPdf` e não substitui o PDF original. O PDF já está publicado no repositório em `public/documentos/curriculo/Curriculo-Kleber-Goncalves.pdf`, e os campos `url` e `previewUrl` estão configurados em `src/pages/curriculo/data/curriculoData.js`. Não preencha `url` com o caminho da imagem.
 
 ## Como configurar cada documento
 

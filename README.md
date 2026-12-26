@@ -162,10 +162,12 @@ flowchart TD
     H --> R2["/projetos — pages/projetos/Projetos.jsx"]
     H --> R3["/sobre — pages/sobre/Sobre.jsx"]
     H --> R4["/contato — pages/contato/Contato.jsx"]
+    H --> R5["/curriculo — pages/curriculo/Curriculo.jsx"]
     R1 --> P1["Hero, Stack e projetos em destaque"]
     R2 --> P2["Catálogo, filtros e paginação"]
     R3 --> P3["Hero editorial, competências e trajetória"]
     R4 --> P4["Hero responsivo e formulário Basin/Zod"]
+    R5 --> P5["Currículo, certificados e documentos"]
     R2 --> S["InteriorPageLayout / Footer compartilhados"]
     R3 --> S
     R4 --> S
@@ -179,15 +181,17 @@ flowchart TD
 | `/projetos` | `src/pages/projetos/Projetos.jsx` | Catálogo independente, filtros por categoria e paginação. |
 | `/sobre` | `src/pages/sobre/Sobre.jsx` | Hero editorial, competências, diferenciais, formação e trajetória. |
 | `/contato` | `src/pages/contato/Contato.jsx` | Hero próprio e responsivo, formulário Basin/Zod e links alternativos. |
+| `/curriculo` | `src/pages/curriculo/Curriculo.jsx` | Currículo profissional, certificados, comprovantes e prévias de documentos. |
+| **404** | `src/pages/not-found/NotFound.jsx` | Página de endereço não encontrado para caminhos fora das cinco rotas públicas. |
 
 ### Responsabilidades compartilhadas
 
-- `src/App.jsx`: declara as quatro rotas com React Router, importa cada página com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
+- `src/App.jsx`: declara as cinco rotas públicas e a rota curinga da página 404, importa as páginas com `React.lazy()` e coordena elementos globais, prontidão/transição de rota e SEO.
 - `src/components/`: componentes reutilizáveis, menus, preloaders, imagens otimizadas, navegação e efeitos.
 - `src/layouts/InteriorPageLayout.jsx`: estrutura compartilhada das páginas internas.
 - `src/layouts/Footer.jsx`: instância compartilhada do rodapé, carregada sob demanda.
 - `src/components/DeferredLayoutSection.jsx`: carrega seções e o footer de forma adiada.
-- `src/pages/`: módulos locais de Home, Projetos, Sobre e Contato, incluindo layouts, componentes, dados, estilos, assets e testes quando pertencem a uma página.
+- `src/pages/`: módulos locais de Home, Projetos, Sobre, Contato, Currículo e 404, incluindo layouts, componentes, dados, estilos, assets e testes quando pertencem a uma página.
 - `src/data/`, `src/hooks/` e `src/utils/`: configuração e lógica reutilizadas por mais de uma área.
 
 A regra é manter junto da página aquilo que é exclusivo dela e deixar nos diretórios globais somente o que é realmente compartilhado.
@@ -268,10 +272,10 @@ A configuração de SEO por rota fica em `src/data/seoRoutes.json`. O hook `src/
 | Recurso | Implementação |
 |---|---|
 | **Idioma** | `pt-BR`. |
-| **Título e descrição** | Valores próprios para Home, Projetos, Sobre e Contato. |
+| **Título e descrição** | Valores próprios para as cinco rotas públicas: Home, Projetos, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
 | **URL canônica** | Domínio em `src/data/seoRoutes.json`: `https://kleber-goncalves-dev.vercel.app/`. |
-| **Robots** | Diretiva `index,follow` e arquivo `public/robots.txt`. |
-| **Sitemap** | Gerado no build com as quatro rotas: `/`, `/projetos`, `/sobre` e `/contato`. |
+| **Robots** | Rotas públicas com `index,follow`; página 404 com `noindex,nofollow`; arquivo `public/robots.txt`. |
+| **Sitemap** | Gerado no build com as cinco rotas públicas; a página 404 não é listada. |
 | **Open Graph / Twitter Cards** | Título, descrição, URL canônica e imagem adequados à rota. |
 | **Dados estruturados** | Dados globais de pessoa/site e JSON-LD `WebPage` específico da rota. |
 | **Auditoria** | Workflow de acessibilidade/SEO com Lighthouse, verificações estáticas e Axe/Playwright. |
@@ -339,7 +343,9 @@ portfolio-kg/
 │   │   ├── home/                  # Componentes, layouts, dados, estilos e assets da Home
 │   │   ├── projetos/              # Catálogo, dados e layouts de Projetos
 │   │   ├── sobre/                 # Hero, trajetória, componentes e estilos de Sobre
-│   │   └── contato/               # Página, Hero, formulário, utils e __tests__
+│   │   ├── contato/               # Página, Hero, formulário, utils e __tests__
+│   │   ├── curriculo/             # Currículo, certificados, documentos, modal e prévias
+│   │   └── not-found/             # Página 404 e componentes da mensagem de erro
 │   ├── styles/                    # Estilos globais/compartilhados
 │   ├── utils/
 │   │   └── test/                  # Testes unitários de utilitários compartilhados
@@ -401,7 +407,7 @@ A automação em `.github/workflows/` combina build de produção, testes unitá
 |---|---|
 | [Unit Tests](.github/workflows/unit-tests.yml) | Vitest, ESLint e build de produção. |
 | [AI Context — Synchronize](.github/workflows/ai-context.yml) | Atualiza o snapshot técnico em `docs/AI_CONTEXT.md`. |
-| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas quatro rotas, mobile e desktop. |
+| [Lighthouse Performance](.github/workflows/lighthouse-performance.yml) | Matriz Lighthouse nas cinco rotas, mobile e desktop. |
 | [Lighthouse Experience Modes](.github/workflows/lighthouse-experience-modes.yml) | Compara Full e Reduced. |
 | [Accessibility and SEO Audit](.github/workflows/accessibility-seo.yml) | SEO estático, Lighthouse e Axe/Playwright. |
 | [Route UI/UX Audit](.github/workflows/route-uiux-audit.yml) | Navegação direta/SPA, responsividade, geometria e fluxos funcionais. |
