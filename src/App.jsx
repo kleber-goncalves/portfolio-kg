@@ -46,6 +46,7 @@ const Contato = lazy(() => import("./pages/contato/Contato"));
 const Curriculo = lazy(() => import("./pages/curriculo/Curriculo"));
 const NotFound = lazy(() => import("./pages/not-found/NotFound"));
 const HauyConectaCaseStudy = lazy(() => import("./pages/projetos/estudos/HauyConecta"));
+const AgiPertoCaseStudy = lazy(() => import("./pages/projetos/estudos/AgiPerto"));
 
 function RouteScrollReset() {
     const { pathname } = useLocation();
@@ -150,7 +151,7 @@ function App() {
     const [routeNavigationElement, setRouteNavigationElement] = useState(null);
     const [menuHasBeenShown, setMenuHasBeenShown] = useState(false);
     const normalizedPathname = location.pathname.replace(/\/+$/, "") || "/";
-    const isNotFoundPath = !["/", "/projetos", "/projetos/hauy-conecta", "/sobre", "/curriculo", "/contato"].includes(normalizedPathname);
+    const isNotFoundPath = !["/", "/projetos", "/projetos/hauy-conecta", "/projetos/agiperto", "/sobre", "/curriculo", "/contato"].includes(normalizedPathname);
     const isHomePath = normalizedPathname === "/";
     const isRouteTransitioning = (Boolean(routeTransition) && !routeTransition.entranceStarted) || lastRenderedRoutePathname !== pathname;
     const routeNavigationVisible = routeNavigationStatus.pathname === location.pathname ? routeNavigationStatus.visible : true;
@@ -218,6 +219,7 @@ function App() {
                             <Route path="/" element={<Home experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onMenuVisibilityChange={handleHomeMenuVisibilityChange} onRouteReady={handleRouteReady} />} />
                             <Route path="/projetos" element={<Projetos experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/projetos/hauy-conecta" element={<HauyConectaCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
+                            <Route path="/projetos/agiperto" element={<AgiPertoCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/sobre" element={<Sobre experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/curriculo" element={<Curriculo entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/contato" element={<Contato entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
