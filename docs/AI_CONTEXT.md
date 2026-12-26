@@ -588,9 +588,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `d8988a08e513555f5c4b5f332dfcabb10ff813ad`
-- **Data do commit analisado:** 2026-12-26T17:56:45-03:00
-- **Mensagem do commit:** docs(ai-context): record AgiPerto validation blocker
+- **Commit de código analisado:** `7665a27e5bd38397524de6277832baaaced4ec60`
+- **Data do commit analisado:** 2026-12-26T17:56:51-03:00
+- **Mensagem do commit:** docs(readme): note AgiPerto preview build limit
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -712,13 +712,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `7665a27` | 2026-12-26 | docs(readme): note AgiPerto preview build limit |
+| `4b49c96` | 2026-12-26 | docs(plan): record AgiPerto deployment and CI status |
 | `d8988a0` | 2026-12-26 | docs(ai-context): record AgiPerto validation blocker |
 | `1f8ba2f` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `da7e3fd` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `476aaa0` | 2026-12-26 | test(performance): include AgiPerto in Lighthouse matrix |
 | `2e670f6` | 2026-12-26 | test(performance): include AgiPerto in Lighthouse matrix |
 | `bff1652` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `15eda50` | 2026-12-26 | docs(readme): align sitemap route count |
-| `9f4ad3d` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
