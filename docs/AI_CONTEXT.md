@@ -41,43 +41,49 @@
 
 ## Frente ativa em 26/12/2026 — catálogo de Projetos e estudos de caso
 
-**Branch obrigatória desta frente:** `feat/pagina-curriculo`. O HEAD era `430c5352623150c47b6dd8a850cef6e59d489b97` antes dos commits documentais iniciados nesta data. Confirmar o novo HEAD ao retomar. Não alterar `main` ou `dev` nem fazer merge/PR sem autorização explícita.
+**Branch de trabalho obrigatória:** `feat/pagina-curriculo`. Confirmar o HEAD real antes de qualquer nova alteração. Não alterar `main` ou `dev`, nem abrir PR ou fazer merge sem autorização explícita.
 
-**Documento de continuidade obrigatório:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md). Ele contém inventário inicial, achados, decisões, proposta arquitetural, fases, critérios de aceite, candidatos e o ponto exato de retomada. Ler por inteiro antes de editar código. Consultar também `docs/PLANO-MELHORIAS-FUTURAS.md`.
+**Plano de continuidade:** [docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).  
+**Revisão externa Techshed:** [docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
 
-### Estado da investigação inicial
+### Estado implementado nesta frente
 
-- `src/pages/projetos/data/projetosCatalogo.js` contém 41 projetos e categorias atuais: Front-end 17, Back-end 7, Dados & redes 5, Full-stack 3, Mobile 1, Estudos 8.
-- `src/pages/projetos/layouts/ProjetoCatalogo.jsx` apresenta filtros, contagens, dez projetos por página, descrição, tecnologias, categoria, ano de criação do repositório e links Preview/GitHub.
-- A Home mantém seis objetos separados em `src/pages/home/layouts/ProjetosTeste2.jsx`; a seção é carregada por `DeferredProjects.jsx` e usa composições próprias em `ProjetoDesktop.jsx` e `ProjetoCarouselMobile.jsx`. O mobile usa `ProjetoCard.jsx`. Assets dos destaques ficam em `src/pages/home/assets/projetos/`.
-- `src/data/tecnologias.js` tem 12 tecnologias mapeadas. O catálogo utiliza 13 nomes sem correspondência visual: Next.js, PostgreSQL, Redis, SQL, Flutter, Dart, Firebase, PHP, Redes, Python, Dados, Jupyter Notebook e AWS.
-- Problemas confirmados: duplicação dos metadados Home/catálogo; o link GitHub do Dashboard de Vendas na Home aponta para a URL da demo; tecnologias divergentes entre Home e catálogo (GTA VI, iPhone 17 Pro, Arquitetura DNC, Dashboard); categoria “Estudos” mistura natureza e área técnica; não há campos separados de natureza/status; falta o número 19.
-- O catálogo possui 19 demos preenchidas e 22 sem demo. Nenhum dos 41 links foi submetido a uma verificação HTTP completa durante a análise inicial; valores presentes não provam disponibilidade.
-- `anoCriacaoRepositorio` vem da criação do repositório no GitHub e não comprova a data de desenvolvimento/conclusão. Manter o rótulo semântico correto.
-- Não foi implementado ainda um campo de imagem/capa, status ou referência de estudo de caso nos objetos do catálogo.
+- A fonte canônica dos metadados é `src/data/projetos.js`. Ela exporta `projetosCatalogo`, `CATEGORIAS_PROJETOS` e `projetosPorId`.
+- `src/pages/projetos/data/projetosCatalogo.js` foi preservado como camada de compatibilidade que reexporta a fonte canônica, mantendo os imports existentes do catálogo.
+- O inventário contém **42 projetos**, IDs únicos e numeração contínua de `01` a `42`. O projeto **AgiPerto** ocupa o número `19`.
+- As categorias técnicas atuais são: Full-stack (4), Back-end (5), Front-end (23), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4).
+- Cada projeto possui campos separados de `categoria`, `natureza`, `status` e `tipoProjeto`, além de `estudoDeCaso`. Valores `a-confirmar` são preservados nos dados, mas não apresentados como afirmações na interface.
+- Os projetos confirmados como não concluídos continuam no catálogo com `status: "nao-concluido"`. Não remover registros por falta de demo.
+- A Home continua com seis destaques e imagens próprias em `src/pages/home/layouts/ProjetosTeste2.jsx`, mas agora deriva título, descrição, tecnologias e links de `projetosPorId`. O array local guarda somente a seleção visual, a ordem da Home e os imports de imagem; isso preserva a estratégia lazy e corrige o link GitHub do Dashboard de Vendas.
+- O catálogo passou a exibir a área técnica, natureza e status quando confirmados. O ano continua identificado como ano de criação do repositório, e não como data de conclusão.
+- `src/data/tecnologias.js` mantém as chaves antigas e adiciona aliases canônicos para JavaScript e Tailwind CSS. Tecnologias sem ícone continuam com fallback textual; não instalar pacote de ícones por conveniência.
+- Foi criado `src/pages/projetos/data/projetosCatalogo.test.js` com verificações de quantidade, IDs, numeração, categorias, campos obrigatórios, AgiPerto, Wallaby, Techshed e status incompletos. **Os testes, lint e build ainda precisam ser executados antes de declarar validação concluída.**
+- A URL atual da demo CAFENA foi preservada por decisão do usuário; ele informou que fará o ajuste posteriormente. Não alterar sem nova instrução.
 
-### Candidatos iniciais a estudo de caso
+### Decisões e curadoria relevantes
 
-- **Hauy Conecta:** primeira escolha, documentação técnica pública mais completa. https://github.com/kleber-goncalves/helpe-center
-- **AgiPerto / Conecta Local:** candidato forte para modelagem, integração e segurança; projeto acadêmico e com limitações explícitas. https://github.com/kleber-goncalves/home-service
-- **My Sales:** candidato Back-end; verificar funcionalidades/testes diretamente no código. https://github.com/kleber-goncalves/my_sales
-- **GTA VI:** candidato Front-end/motion; README descreve GSAP, scroll storytelling, parallax, vídeo e assets. https://github.com/kleber-goncalves/GTA-VI
-- **Techshed:** não priorizar na primeira rodada; README é boilerplate e a documentação da branch `feat/dashboard-admin` separa arquitetura planejada da implementada.
+- **AgiPerto:** projeto #19, Full-stack, natureza acadêmica, status protótipo. Deve ser apresentado como protótipo acadêmico; a hipótese de demanda local não equivale a validação comercial.
+- **Wallaby Tutorial:** repositório pessoal utilizado pelo usuário para guardar estudos de JavaScript, com referência ao tutorial oficial do Wallaby.js. Não atribuir ao usuário a autoria do tutorial oficial.
+- **Techshed:** mantido como Full-stack e em desenvolvimento. O status de natureza ainda precisa de confirmação. A descrição reflete o painel e os fluxos de e-commerce implementados na branch auditada; o estudo de caso permanece como "avaliar".
+- A revisão do Techshed examinou a branch `feat/dashboard-admin`, commit `858827ae02e33ba25ca36b817ff3ae81c34b175c` (18/12/2026). O painel possui CRUD administrativo, categorias, KPIs, paginação incremental, variantes e imagens. A branch também possui rotas protegidas no backend com `requireAdmin`.
+- A revisão encontrou pendências antes de promover Techshed a estudo de caso: validação de tipo/tamanho no upload; divergência entre o fluxo normal `/api/syncUser` e o endpoint `/api/admin` que atribui roles; lógica de domínio e Prisma ainda concentradas em Route Handlers; README genérico; e oportunidades de acessibilidade/semântica dos KPIs. A arquitetura Controller/Service/Repository descrita nos documentos do Techshed é proposta, não uma migração concluída.
+- A revisão do Techshed foi somente leitura: não houve alteração naquele repositório, execução de testes ou pentest. Ver o relatório dedicado para evidências e recomendações.
 
-### Ponto exato de retomada
+### Estudos de caso — fila editorial
 
-Próxima ação: executar a **Fase 0** do plano dedicado. Inventariar integralmente os 41 registros e reconciliar os seis objetos da Home. Produzir uma matriz com ID, número, título, categoria, descrição, stack, demo, GitHub, ano, natureza/status propostos, divergências e evidências. Conferir READMEs/código e URLs; não editar código durante a auditoria. Depois apresentar schema e curadoria para aprovação.
+- **Hauy Conecta:** prioridade alta.
+- **AgiPerto / Conecta Local:** prioridade alta.
+- **My Sales:** prioridade intermediária; validar recursos e cobertura de testes antes de redigir resultados.
+- **GTA VI:** prioridade intermediária, com foco em Front-end e motion design.
+- **Techshed:** avaliar novamente depois de atualizar README e tratar as pendências de segurança e sincronização administrativa.
 
-### Decisões de preservação
+### Próximas ações
 
-- A arquitetura proposta de uma fonte compartilhada de metadados é uma hipótese a validar, não uma implementação existente.
-- Manter as composições desktop/mobile da Home e o carregamento lazy; não centralizar imports de imagens grandes de modo que aumente o bundle inicial.
-- Manter os 41 projetos no inventário; não remover projetos por não terem demo.
-- A rota de estudo de caso `/projetos/:slug` é proposta preliminar, ainda não implementada nem aprovada em detalhe. Conferir React Router, SEO, sitemap e code splitting antes de decidir.
-- Não transformar todos os projetos em estudos de caso e não inventar métricas, clientes, usuários, resultados, participação ou recursos.
-- Não criar CMS, backend ou novas dependências sem necessidade comprovada.
-
-**Modo de trabalho esperado:** primeiro analisar e relatar; só implementar após autorização explícita do usuário. O próximo chat não deve repetir o levantamento já documentado nem pedir novamente informações que já constam neste plano.
+1. Executar os testes Vitest adicionados, ESLint e build de produção; corrigir regressões encontradas.
+2. Conferir a integração Home/catálogo em desktop, mobile e nos modos Full/Reduced, sem alterar os layouts ou assets lazy.
+3. Completar a conferência dos links externos e marcar estados ausentes/indisponíveis sem inventar disponibilidade. A URL CAFENA permanece sob responsabilidade do usuário.
+4. Resolver valores de natureza/status ainda classificados como `a-confirmar` somente com evidência ou confirmação.
+5. Avançar para o conteúdo do primeiro estudo de caso, começando pelo Hauy Conecta, com revisão factual separada.
 
 ## 3. Estado atual versus plano futuro
 
