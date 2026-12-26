@@ -78,7 +78,7 @@
 
 ### Segundo estudo de caso — AgiPerto
 
-**Estado:** conteúdo, página, rota, catálogo, SEO e sete testes dedicados implementados em `feat/pagina-curriculo`. A validação da nova rota nos workflows do portfólio e o Preview correspondente ainda precisam ser conferidos.
+**Estado:** conteúdo, página, rota, catálogo, SEO e sete testes dedicados implementados em `feat/pagina-curriculo`. O build de produção do workflow Lighthouse passou. O Preview Vercel correspondente à página completa ainda não foi gerado: o check Vercel retornou falha por limite de builds da equipe (`build-rate-limit`).
 
 - **Rota:** `/projetos/agiperto`, registrada em `src/App.jsx` com `React.lazy`; também consta na lista de caminhos válidos para que não seja tratada como 404.
 - **Página:** `src/pages/projetos/estudos/AgiPerto.jsx`, baseada no `InteriorPageLayout` compartilhado. A navegação já mantém Projetos ativo por regra de prefixo; `RouteTransitionPreloader.jsx` possui copy específico para AgiPerto.
@@ -93,6 +93,8 @@
 - **Segurança:** Argon2id executado no runtime Node do gateway; HMAC-SHA-256 com timestamp/nonce/requestId/digest no fluxo Vercel–Apps Script; cookie HttpOnly/Secure/SameSite=Strict, CSRF derivado por HMAC e verificação server-side de papel/propriedade. POC-04 é experimento de sessão sintética independente e permanece desativado.
 - **Evolução rastreável:** PRs #15, #72, #74, #83, #84, #85 e #88 documentam autenticação/sessão, preços, perfis públicos, observabilidade, sanitização, índices de imagem e revalidação do catálogo.
 - **Validação do repositório AgiPerto:** workflow #1782 / run `49339132222`, commit `03acb17e215807fc8d1063d3c91196dfe44090de`: 346 testes em 12 suítes, zero erros e sete avisos de ESLint, build aprovado. `npm audit --omit=dev` reportou zero vulnerabilidades; o audit completo reportou quatro advisories na cadeia de desenvolvimento (3 moderadas e 1 crítica). PR #89 integrou a linha validada em `main`, mas não habilitou o backend em Production.
+- **Validação da branch do portfólio:** Lighthouse run `52007181721` (matriz mobile/desktop de sete rotas) está em andamento. Setup, instalação, build e servidor local passaram; a medição mobile estava em execução e a desktop/A-B ainda pendentes na última consulta. Os sete testes específicos do caso foram adicionados, mas ainda não há execução Unit Tests confirmada para eles.
+- **Preview do portfólio:** não existe deployment READY do commit que contém a página AgiPerto completa. O status Vercel do último commit consultado apontou `build-rate-limit`. Um deployment READY anterior corresponde somente ao commit de criação dos dados de conteúdo e não contém a rota/página pronta; não usar seu URL como Preview válido de AgiPerto.
 - **Segurança e produção:** não declarar sistema aprovado, auditado independentemente ou pronto para operação comercial. Sheets/Drive têm limites de quota, latência, concorrência e consistência; não há pagamentos, agendamentos, chat, avaliações ou analytics de conversão.
 
 ### Validação do portfólio nesta etapa
