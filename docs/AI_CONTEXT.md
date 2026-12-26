@@ -507,9 +507,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `f4b1a49e0b207931ddacbd56f451fd715c9a2280`
-- **Data do commit analisado:** 2026-12-26T15:15:54-03:00
-- **Mensagem do commit:** fix(404): manter links internos na mesma aba
+- **Commit de código analisado:** `edf10ff211445a518379954664236acfecc5dc6a`
+- **Data do commit analisado:** 2026-12-26T15:18:16-03:00
+- **Mensagem do commit:** docs: alinhar contexto às rotas e documentos atuais
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -631,13 +631,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `edf10ff` | 2026-12-26 | docs: alinhar contexto às rotas e documentos atuais |
+| `54d8b5c` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `f4b1a49` | 2026-12-26 | fix(404): manter links internos na mesma aba |
 | `6bb6466` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `eb6f0e3` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `32a7352` | 2026-12-26 | fix(deps): atualizar árvore transitiva vulnerável |
 | `90b9691` | 2026-12-26 | fix(deps): corrigir advisories das dependências |
 | `cae0e70` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `11959ee` | 2026-12-26 | ci(security): detalhar advisories npm no workflow |
-| `8a7ac98` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
