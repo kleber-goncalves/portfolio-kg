@@ -19,7 +19,7 @@
 1. Leia este documento por inteiro antes de editar o código.
 2. Confirme o estado atual na branch e no commit do repositório. A seção automatizada indica a revisão usada pelo processo de sincronização; commits posteriores podem existir.
 3. Trate o código atual como fonte de verdade para o comportamento implementado. Este documento ajuda a entender contexto, mas pode estar desatualizado entre atualizações.
-4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As cinco rotas principais continuam implementadas; a primeira rota pública de estudo de caso é `/projetos/hauy-conecta`. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
+4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As cinco rotas principais continuam implementadas; as duas rotas adicionais de estudo de caso são `/projetos/hauy-conecta` e `/projetos/agiperto`. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
 5. Preserve a identidade visual, o uso de JavaScript/JSX e os comportamentos do portfólio. Não introduza TypeScript sem solicitação explícita.
 6. Faça mudanças pequenas e coesas. Antes de refatorar GSAP, ScrollTrigger, Lenis, carregamento diferido ou UI SFX, estude os fluxos atuais e os testes associados.
 7. Não declare testes aprovados sem executar ou consultar as evidências correspondentes. Diferencie testes automatizados em Chromium de validação em dispositivos físicos.
@@ -66,7 +66,7 @@
 - **Página:** `src/pages/projetos/estudos/HauyConecta.jsx`.
 - **Conteúdo factual:** `src/pages/projetos/data/hauyConectaCase.js`.
 - **Testes:** `src/pages/projetos/data/hauyConectaCase.test.js` (6 testes).
-- **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; `scripts/generate-seo-routes.mjs` gerou `dist/projetos/hauy-conecta/index.html` e o sitemap agora contém seis URLs.
+- **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; `scripts/generate-seo-routes.mjs` gerou `dist/projetos/hauy-conecta/index.html` e o sitemap agora contém sete URLs.
 - **Navegação:** `InteriorPageLayout.jsx` mapeia subrotas de Projetos para manter o item Projetos ativo; `RouteTransitionPreloader.jsx` contém copy específico “Hauy Conecta / Preparando estudo de caso”.
 - **Catálogo:** o registro Hauy contém `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/hauy-conecta"`. O cartão mostra o link interno “Estudo de caso”.
 - **Conteúdo:** contexto da escola, pesquisa inicial com 19 respostas, oito tutoriais, jornada, busca local, FAQ, assistente com Gemini, fluxo de suporte, arquitetura, PWA offline, acessibilidade, equipe, contribuições individuais e limitações.
@@ -76,13 +76,32 @@
 - **Deployment Hauy:** Vercel `READY`, commit `0a4d6635d0a25e0b6b5866f296b308dc1c34b64d`; o workflow de validação foi executado em commit `78f23c9690f17892e788d9cb89cc8755cbf57165`. São referências distintas.
 - **Preview do portfólio:** Vercel deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, `READY`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`; URL de branch: `https://portfolio-kg-git-feat-pagina-16a68a-kleber-goncalves-s-projects.vercel.app`. A rota `/projetos/hauy-conecta` deve ser aberta nesse Preview. Não indicar o domínio de produção como contendo a rota ainda.
 
+### Segundo estudo de caso — AgiPerto
+
+**Estado:** conteúdo, página, rota, catálogo, SEO e sete testes dedicados implementados em `feat/pagina-curriculo`. A validação da nova rota nos workflows do portfólio e o Preview correspondente ainda precisam ser conferidos.
+
+- **Rota:** `/projetos/agiperto`, registrada em `src/App.jsx` com `React.lazy`; também consta na lista de caminhos válidos para que não seja tratada como 404.
+- **Página:** `src/pages/projetos/estudos/AgiPerto.jsx`, baseada no `InteriorPageLayout` compartilhado. A navegação já mantém Projetos ativo por regra de prefixo; `RouteTransitionPreloader.jsx` possui copy específico para AgiPerto.
+- **Conteúdo factual:** `src/pages/projetos/data/agipertoCase.js`.
+- **Testes:** `src/pages/projetos/data/agipertoCase.test.js` (7 testes), incluindo vínculo com catálogo, métricas, escopo de produto, arquitetura, controles de segurança, PRs e validação.
+- **Catálogo:** item 19 agora registra `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/agiperto"`; o cartão exibe o acesso interno.
+- **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; espera-se `dist/projetos/agiperto/index.html` e sitemap com sete URLs.
+- **Produto:** diretório público de serviços; pesquisa lexical, filtros por categoria/município, perfis públicos, painel demonstrativo para profissionais, gestão de serviços/imagens e contato iniciado no WhatsApp. Não é marketplace transacional.
+- **Contexto e limites:** protótipo acadêmico; Capelinha/MG é referência geográfica, não validação de demanda. Dados são fictícios. A URL pública `agiperto.vercel.app` apresenta a vitrine; o backend integrado de cadastro/sessão/gestão só é habilitado em Vercel Preview e não em Production.
+- **Arquitetura:** React 19/JavaScript/Vite 8/Tailwind 4 → Vercel Functions → Google Apps Script → Google Sheets e Drive. Dez abas são operacionais; o modelo de referência contém outras entidades não integradas.
+- **Métricas sem sobreinterpretação:** 5.571 municípios sincronizados via IBGE em 10/12/2026 (não representam cobertura profissional); intervalo de 15 segundos para revalidar o catálogo com aba visível (não é realtime).
+- **Segurança:** Argon2id executado no runtime Node do gateway; HMAC-SHA-256 com timestamp/nonce/requestId/digest no fluxo Vercel–Apps Script; cookie HttpOnly/Secure/SameSite=Strict, CSRF derivado por HMAC e verificação server-side de papel/propriedade. POC-04 é experimento de sessão sintética independente e permanece desativado.
+- **Evolução rastreável:** PRs #15, #72, #74, #83, #84, #85 e #88 documentam autenticação/sessão, preços, perfis públicos, observabilidade, sanitização, índices de imagem e revalidação do catálogo.
+- **Validação do repositório AgiPerto:** workflow #1782 / run `49339132222`, commit `03acb17e215807fc8d1063d3c91196dfe44090de`: 346 testes em 12 suítes, zero erros e sete avisos de ESLint, build aprovado. `npm audit --omit=dev` reportou zero vulnerabilidades; o audit completo reportou quatro advisories na cadeia de desenvolvimento (3 moderadas e 1 crítica). PR #89 integrou a linha validada em `main`, mas não habilitou o backend em Production.
+- **Segurança e produção:** não declarar sistema aprovado, auditado independentemente ou pronto para operação comercial. Sheets/Drive têm limites de quota, latência, concorrência e consistência; não há pagamentos, agendamentos, chat, avaliações ou analytics de conversão.
+
 ### Validação do portfólio nesta etapa
 
 - Unit Tests run `52003281636` no commit `69b661ef28268e287e2ed558aaf0571bf2932052`: 17 arquivos / 121 testes aprovados, incluindo os seis testes do estudo de caso.
 - ESLint: zero erros e seis avisos (avisos preexistentes).
 - Build: aprovado; chunk lazy da página Hauy ~29,99 KB bruto / 9,24 KB gzip.
 - Auditorias npm completa e de produção: zero vulnerabilidades.
-- O build gerou HTML próprio para a rota Hauy e sitemap com seis URLs.
+- O build passa a gerar HTML próprio para Hauy e AgiPerto e sitemap com sete URLs.
 - **Route UI/UX run `52003281677`:** terminou com falha geral apenas porque o passo `form-interaction-execution` do formulário Contato excedeu 10 s após envio bem-sucedido em desktop e mobile. A primeira submissão simulada, feedback de sucesso e reset dos quatro campos passaram. Essa pendência já era conhecida antes do estudo de caso e não é atribuída à rota Hauy.
 - **Rotas e breakpoints:** o relatório percorreu seis rotas em Desktop 1365×900, Mobile 390×844 e Mobile compacto 360×800. Hauy Conecta passou nos três: largura do documento igual ao viewport, 1 H1, main visível, zero imagens sem alt e zero controles abaixo de 24 px.
 - **Navegação SPA:** 10 verificações passaram, cinco em desktop e cinco no menu mobile; os metadados foram sincronizados nas rotas de destino.
@@ -94,9 +113,9 @@
 
 ### Próximas ações
 
-1. Conferir o Lighthouse run `52004492276`, que agora inclui a rota Hauy nas seis rotas. Manter as quatro reprovações desktop abaixo de 60 como pendência da matriz e o retry do Contato como pendência separada; não atribuí-las à rota Hauy.
+1. Conferir o estado final do Lighthouse run `52004492276` (matriz anterior com seis rotas) e abrir a nova matriz incluindo AgiPerto. Manter reprovações desktop globais e retry do Contato como pendências separadas; não atribuí-las ao estudo de caso.
 2. Fazer revisão visual manual do Preview em desktop/mobile e Full/Reduced, incluindo transição/preloader, foco/teclado, links e conteúdo.
-3. Depois de aceitar a primeira página, iniciar o estudo de caso AgiPerto, preservando a distinção entre protótipo acadêmico e produto validado.
+3. O estudo de caso AgiPerto foi implementado; validar sua nova rota no Preview, nos workflows UI/UX, Accessibility/SEO e Lighthouse antes de considerar a frente concluída.
 4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
 ## 3. Estado atual versus plano futuro
 
@@ -201,10 +220,10 @@
 - Revisar periodicamente descrições, categorias e links do catálogo de Projetos; manter `DeferredProjects` na Home como apresentação de destaque independente da listagem paginada da rota `/projetos`.
 - **Monitorar o formulário Basin após a configuração inicial:** verificar periodicamente a pasta Spam e a entrega das mensagens, observar o limite mensal do plano e só avaliar CAPTCHA/Turnstile ou outras camadas extras se houver spam recorrente ou mensagens legítimas sendo bloqueadas.
 - Refinar o conteúdo de Sobre, usando as seções legadas de competências, diferenciais e formação. Avaliar separadamente qualquer futura mudança na trajetória/Hero com testes de regressão GSAP/ScrollTrigger.
-- Validar build, lint, testes, navegação por teclado, foco, botão voltar/avançar, carregamento direto/reload das seis rotas públicas e da 404, além dos rewrites/status HTTP na Vercel.
-- Validar o `RouteTransitionPreloader` nas seis rotas públicas em desktop/mobile, incluindo retorno do navegador, links internos para `#hero`/`#stack`, preferência por movimento reduzido e falha no carregamento das imagens essenciais. A página 404 deve manter uma saída clara para rotas válidas.
+- Validar build, lint, testes, navegação por teclado, foco, botão voltar/avançar, carregamento direto/reload das sete rotas públicas e da 404, além dos rewrites/status HTTP na Vercel.
+- Validar o `RouteTransitionPreloader` nas sete rotas públicas em desktop/mobile, incluindo retorno do navegador, links internos para `#hero`/`#stack`, preferência por movimento reduzido e falha no carregamento das imagens essenciais. A página 404 deve manter uma saída clara para rotas válidas.
 - Validar visualmente o Preloader principal em reload e primeiro acesso (desktop/mobile), incluindo saída em cortina, barra de progresso, ausência de bloqueio de scroll após encerramento e comportamento com `prefers-reduced-motion`.
-- Verificar manualmente carregamento direto/reload das seis rotas públicas, página 404, canonical e aliases/rewrites na Vercel. Avaliar futuramente pré-renderização do corpo React (SSG/SSR): o build atual pré-gera metadados por URL, mas não o DOM completo das páginas.
+- Verificar manualmente carregamento direto/reload das sete rotas públicas, página 404, canonical e aliases/rewrites na Vercel. Avaliar futuramente pré-renderização do corpo React (SSG/SSR): o build atual pré-gera metadados por URL, mas não o DOM completo das páginas.
 
 ## 4. Stack tecnológica
 
@@ -233,7 +252,7 @@ Tecnologias principais observadas:
 Estrutura identificada no repositório:
 
 - `src/main.jsx`: inicializa React em `StrictMode` e `BrowserRouter`; inclui mensagem de boas-vindas no console do DevTools.
-- `src/App.jsx`: shell global, Preloader, CursorTrail, SmoothScroll, link para pular ao conteúdo, controles globais de UI SFX, chamada de `useRouteSeo(location.pathname)`, seis rotas públicas com carregamento sob demanda e rota curinga para `NotFound`. Caminhos desconhecidos não são redirecionados para Home.
+- `src/App.jsx`: shell global, Preloader, CursorTrail, SmoothScroll, link para pular ao conteúdo, controles globais de UI SFX, chamada de `useRouteSeo(location.pathname)`, sete rotas públicas com carregamento sob demanda e rota curinga para `NotFound`. Caminhos desconhecidos não são redirecionados para Home.
 - `src/pages/`: componentes de rota. `home/Home.jsx` contém Hero/Stack, `DeferredProjects` e footer; `sobre/Sobre.jsx` usa `SobreHero.jsx` antes das seções de competências, diferenciais e formação; `projetos/Projetos.jsx` apresenta o catálogo paginado; `contato/Contato.jsx` contém o formulário Basin; `curriculo/Curriculo.jsx` apresenta currículo, 15 comprovantes/certificados e prévias; `not-found/NotFound.jsx` apresenta a página de erro para caminhos desconhecidos. O formulário mantém links alternativos para GitHub/LinkedIn; em 29/10/2026, o usuário confirmou a configuração do destinatário/notificação e um envio de teste bem-sucedido. A variável `VITE_BASIN_FORM_ENDPOINT` continua necessária para conectar cada ambiente. O setup está em `docs/BASIN_FORM_SETUP.md`.
 - `src/layouts/InteriorPageLayout.jsx`: estrutura compartilhada das rotas internas e navegação principal; aceita `heroContent` opcional para trocar o cabeçalho textual padrão por um Hero específico. Os metadados pertencem ao hook global `src/hooks/useRouteSeo.js`, usado por `src/App.jsx`.
 - `src/layouts/Footer.jsx`: única implementação do footer, reutilizada pela Home e pelas rotas internas através de `DeferredLayoutSection`; o carregamento só ocorre quando a seção se aproxima da viewport.
@@ -252,7 +271,7 @@ Estrutura identificada no repositório:
 - `src/pages/sobre/layouts/SobreHero.jsx`: Hero editorial específico da página Sobre, com retrato, apresentação profissional e links para as seções de competências e formação. O retrato `/euNvEnvt.png` usa `OptimizedImage` e sinaliza prontidão quando carrega ou falha, evitando prender a transição indefinidamente.
 - `src/hooks/usePortfolioNavigation.js`: handler comum para navegação entre rotas e âncoras da Home, incluindo retorno à Home antes de rolar de uma página interna.
 - `src/data/navigation.js`: fonte única dos destinos e rótulos Início, Stack, Projetos, Sobre e Contato.
-- `src/data/seoRoutes.json`: fonte única dos títulos, descrições e alternativas da imagem social para as seis rotas públicas; o bloco `notFound` mantém título, descrição e `noindex,nofollow` para a página 404.
+- `src/data/seoRoutes.json`: fonte única dos títulos, descrições e alternativas da imagem social para as sete rotas públicas; o bloco `notFound` mantém título, descrição e `noindex,nofollow` para a página 404.
 - `src/hooks/useRouteSeo.js`: atualiza title, meta description, robots, canonical, Open Graph, Twitter Cards e JSON-LD `WebPage` durante navegação SPA.
 - `scripts/generate-seo-routes.mjs`: parte do build de produção; escreve HTML com metadados específicos em `dist/index.html` e `dist/{projetos,sobre,curriculo,contato}/index.html`, gera `dist/404.html` com metadados `noindex,nofollow` e atualiza `dist/sitemap.xml`.
 - `scripts/audit-accessibility-seo.mjs`: confere os metadados estáticos por rota e executa as checagens semânticas/Axe em desktop e mobile.
@@ -369,7 +388,7 @@ Esses recursos são uma base de implementação, não uma declaração de confor
 - **Fonte única de metadados:** `src/data/seoRoutes.json` mantém título, descrição, texto alternativo da imagem social e URLs-base para as seis rotas públicas: `/`, `/projetos`, `/sobre`, `/contato` e `/curriculo`. O objeto `notFound` define metadados de erro separados.
 - **SEO durante navegação SPA:** `src/hooks/useRouteSeo.js` atualiza título do documento, description, robots, canonical, Open Graph, Twitter Cards e JSON-LD `WebPage`; `src/App.jsx` aciona o hook a partir de `location.pathname`, sem depender de efeitos separados em cada página.
 - **Metadados estáticos por URL:** `scripts/generate-seo-routes.mjs` é executado ao fim de `npm run build`. Ele gera `dist/projetos/index.html`, `dist/sobre/index.html`, `dist/curriculo/index.html` e `dist/contato/index.html` com título, descrição, canonical, Open Graph/Twitter e JSON-LD específicos. Também gera `dist/404.html` com metadados próprios e diretiva `noindex,nofollow`. A imagem de preload do Hero é retirada das páginas internas para evitar download desnecessário.
-- **Sitemap:** a fonte versionada `public/sitemap.xml` e o arquivo `dist/sitemap.xml` gerado no build listam as seis rotas públicas. A página 404 não deve ser incluída.
+- **Sitemap:** a fonte versionada `public/sitemap.xml` e o arquivo `dist/sitemap.xml` gerado no build listam as sete rotas públicas. A página 404 não deve ser incluída.
 - **Escopo e limite atual:** o script gera HTML estático com metadados por rota, mas não pré-renderiza o DOM completo do React. O conteúdo da página continua dependendo da hidratação JavaScript; o auditor deve manter esse ponto como aviso até uma implementação SSG/SSR de conteúdo ser validada.
 - **Auditoria por rota:** `scripts/audit-accessibility-seo.mjs` valida metadados, canonical, JSON-LD e sitemap nas seis rotas públicas e executa checagens semânticas/Axe em desktop e mobile. O workflow UI/UX também percorre as seis rotas e inclui o fluxo da página 404. Os botões de paginação anterior, números e próxima página têm `title` descritivo além do nome acessível.
 - **Resultado registrado em 24/10/2026:** [Acessibilidade e SEO — Actions run 40140155543](https://github.com/kleber-goncalves/portfolio-kg/actions/runs/40140155543) terminou com sucesso. A auditoria estática contou 81 verificações aprovadas, 1 aviso e 0 erros; Axe encontrou 0 grupos de violações nas páginas e estados examinados. As checagens semânticas passaram para `/`, `/projetos`, `/sobre` e `/contato` em desktop 1440×900 e mobile 390×844: um `<main>`, um `<h1>` visível, botões/links com nome acessível, navegação rotulada, sem botão somente com ícone sem `title` e sem `div[role=button]`.
@@ -529,7 +548,7 @@ A auditoria Axe não encontrou grupos de violações. Permaneceram avisos de rev
 - **Escopo:** evolução da página Currículo, estabilização técnica e auditorias. `main` e `dev` não foram alteradas nesta execução.
 - **Currículo:** os 15 documentos das quatro pastas e o PDF principal estão versionados; os caminhos dos PDFs e prévias estão configurados no código.
 - **404:** existe página dedicada no React e o build gera `dist/404.html`; os links internos da 404 usam `target="_self"` para permanecer na mesma aba. O workflow UI/UX cobre esses destinos.
-- **SEO:** a configuração e o sitemap contemplam seis rotas públicas. A página 404 usa metadados próprios e `noindex,nofollow`, ficando fora do sitemap.
+- **SEO:** a configuração e o sitemap contemplam sete rotas públicas. A página 404 usa metadados próprios e `noindex,nofollow`, ficando fora do sitemap.
 - **Dependências:** a auditoria completa e a auditoria de produção retornaram zero vulnerabilidades no run Unit Tests `51987616144`. O CI imprime os detalhes de advisories para facilitar futuras triagens.
 - **Validação automatizada:** Unit Tests run `51988680985` passou em 106 testes, lint (0 erros; 6 avisos), build e auditorias npm completa/produção com zero vulnerabilidades. Os resultados finais de UI/UX, Lighthouse e Acessibilidade/SEO devem ser consultados pelos runs vinculados aos commits testados; ainda não foram confirmados como concluídos nesta atualização.
 - **Preview Vercel:** deployment `dpl_9aVjnYxNqt2v3v2TXN2JdbXZJsHs` estava READY no commit `f68a6c1f7b5b014c88014a942d6755af62f01432`; use o alias da branch `https://portfolio-kg-git-feat-pagina-16a68a-kleber-goncalves-s-projects.vercel.app` para abrir a versão mais recente. O status HTTP de uma URL inexistente ainda precisa de confirmação direta no deploy.
