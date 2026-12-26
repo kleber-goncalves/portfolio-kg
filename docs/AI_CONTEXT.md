@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `6664913bfe6316e77d65b7256d3da69ac6f0f064`
-- **Data do commit analisado:** 2026-12-26T16:38:33-03:00
-- **Mensagem do commit:** docs(readme): descrever catálogo compartilhado de 42 projetos
+- **Commit de código analisado:** `71c637d2705837e1bbeba9af5bd7f68aaac7c827`
+- **Data do commit analisado:** 2026-12-26T16:39:17-03:00
+- **Mensagem do commit:** docs(ai-context): alinhar referências históricas à fonte compartilhada
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `71c637d` | 2026-12-26 | docs(ai-context): alinhar referências históricas à fonte compartilhada |
+| `89a7ee4` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
+| `c404aaa` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `6664913` | 2026-12-26 | docs(readme): descrever catálogo compartilhado de 42 projetos |
 | `0c7b816` | 2026-12-26 | docs(backlog): atualizar status da curadoria e estudos de caso |
 | `bc488a5` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `1c4548a` | 2026-12-26 | docs(projects): atualizar plano e fases da curadoria de 42 projetos |
 | `afb0a7f` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `82aaef0` | 2026-12-26 | docs(ai-context): atualizar estado do catálogo e revisão Techshed |
-| `0729c9b` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `b8cac16` | 2026-12-26 | docs(projects): registrar revisão da branch administrativa do Techshed |
 
 <!-- END AUTO-GENERATED SECTION -->
