@@ -12,7 +12,6 @@ function NotFoundScramble({ text = "404", runKey = null, magneticActive = false 
 
     useEffect(() => {
         if (runKey === null || prefersReducedMotion) {
-            setDisplay(text);
             return undefined;
         }
 
@@ -56,9 +55,11 @@ function NotFoundScramble({ text = "404", runKey = null, magneticActive = false 
         };
     }, [text, runKey, prefersReducedMotion]);
 
+    const displayedText = runKey === null || prefersReducedMotion ? text : display;
+
     return (
         <span aria-hidden="true" className="tabular-nums">
-            {Array.from(display).map((character, index) => (
+            {Array.from(displayedText).map((character, index) => (
                 <NotFoundMagneticNumber key={index} active={magneticActive}>
                     {character}
                 </NotFoundMagneticNumber>
