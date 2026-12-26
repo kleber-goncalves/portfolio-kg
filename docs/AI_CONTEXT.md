@@ -87,12 +87,14 @@
 - **Rotas e breakpoints:** o relatório percorreu seis rotas em Desktop 1365×900, Mobile 390×844 e Mobile compacto 360×800. Hauy Conecta passou nos três: largura do documento igual ao viewport, 1 H1, main visível, zero imagens sem alt e zero controles abaixo de 24 px.
 - **Navegação SPA:** 10 verificações passaram, cinco em desktop e cinco no menu mobile; os metadados foram sincronizados nas rotas de destino.
 - **404 e skip link:** verificações de apresentação, metadados noindex, links internos na mesma aba, retorno à Home e foco do skip link passaram nos viewports examinados.
-- **Lighthouse Performance Route Matrix run `52003281584`** e **Accessibility/SEO run `52003281598`** ainda estavam em execução na última consulta. Consultar seus resultados antes do aceite final.
-- **Preview Vercel:** deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, state READY, branch `feat/pagina-curriculo`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`. A rota está acessível no Preview; não foi integrada à produção.
+- **Accessibility/SEO run `52003281598`:** concluiu com sucesso. SEO: 113 checks PASS, 1 aviso e 0 erros. Axe: 0 grupos de violações nas seis rotas e nos estados de menu aberto examinados, incluindo `/projetos/hauy-conecta` em desktop e mobile. Avisos: o HTML inicial contém metadados, mas o conteúdo React depende de JavaScript (`static-html-content`); um estado mobile não apresentou botão visível chamado “Abrir menu”. O relatório está no artifact `17934455344`.
+- **Lighthouse run `52003281584`:** concluiu com falha no gate desktop (mínimo 60). As três medições móveis das cinco rotas antigas passaram; medianas: Home 79, Projetos 76, Sobre 70, Currículo 74 e Contato 82. No desktop, valores medianos do gate: Home 58 (57/58/58), Projetos 59 (59/59/59), Sobre 58 (58/58/58) e Currículo 57 (57/57/57), abaixo de 60. Contato passou. Esses resultados não foram causados pela página Hauy: os dois arquivos de configuração Lighthouse ainda listavam apenas as cinco rotas antigas e não coletaram `/projetos/hauy-conecta`.
+- **Correção da matriz Lighthouse:** `lighthouserc-performance-mobile.json` e `lighthouserc-performance-desktop.json` agora incluem `/projetos/hauy-conecta`, sem reduzir o gate de 60. Nova execução em andamento: run `52004492276`, no commit `aa051021679226c9dde1a4d6b207376132972506`. Consultar os resultados antes do aceite final.
+- **Preview Vercel:** deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, state READY, branch `feat/pagina-curriculo`, commit de código `69b661ef28268e287e2ed558aaf0571bf2932052`. A rota está acessível no Preview; não foi integrada à produção.
 
 ### Próximas ações
 
-1. Conferir os resultados Lighthouse e Accessibility/SEO pendentes. Manter a falha de retry do Contato como pendência separada; não atribuí-la à rota Hauy.
+1. Conferir o Lighthouse run `52004492276`, que agora inclui a rota Hauy nas seis rotas. Manter as quatro reprovações desktop abaixo de 60 como pendência da matriz e o retry do Contato como pendência separada; não atribuí-las à rota Hauy.
 2. Fazer revisão visual manual do Preview em desktop/mobile e Full/Reduced, incluindo transição/preloader, foco/teclado, links e conteúdo.
 3. Depois de aceitar a primeira página, iniciar o estudo de caso AgiPerto, preservando a distinção entre protótipo acadêmico e produto validado.
 4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
