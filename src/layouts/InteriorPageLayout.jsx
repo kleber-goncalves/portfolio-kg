@@ -10,6 +10,7 @@ import useRouteEntrance from "../hooks/useRouteEntrance";
 
 function InteriorPageLayout({ title, description, heroContent = null, children, entranceKey = 0, isRouteTransitioning = false, onRouteNavigationElementChange }) {
     const { pathname } = useLocation();
+    const activeNavigationPath = pathname.startsWith("/projetos/") ? "/projetos" : pathname;
     const navigatePortfolio = usePortfolioNavigation();
     const pageRef = useRef(null);
     useRouteEntrance(pageRef, entranceKey, isRouteTransitioning);
@@ -19,7 +20,7 @@ function InteriorPageLayout({ title, description, heroContent = null, children, 
         <div ref={pageRef} className="min-h-screen w-full bg-obsidian text-ivory">
             <header ref={onRouteNavigationElementChange} data-route-navigation className="relative z-50 w-full">
                 <div className="hidden b-md:block">
-                    <PortfolioDesktopHeader placement="interior" items={NAVIGATION_ITEMS} activeHref={pathname} onNavigate={navigatePortfolio} logoHref="/" />
+                    <PortfolioDesktopHeader placement="interior" items={NAVIGATION_ITEMS} activeHref={activeNavigationPath} onNavigate={navigatePortfolio} logoHref="/" />
                 </div>
 
                 <div data-route-entrance="header" className="mx-auto flex w-full b-md:max-w-[1500px] items-center justify-between px-5 py-6 b-md:hidden">
