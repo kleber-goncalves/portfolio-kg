@@ -31,6 +31,11 @@
       "title": "Currículo e Certificações | Kleber Dev",
       "description": "Conheça a formação em Front-end, os módulos de Back-end em andamento, cursos complementares e projetos práticos de Kleber Gonçalves.",
       "socialImageAlt": "Currículo, certificações e trajetória profissional de Kleber Gonçalves."
+    },
+    "/projetos/hauy-conecta": {
+      "title": "Estudo de Caso: Hauy Conecta | Kleber Dev",
+      "description": "Estudo de caso do Hauy Conecta, uma Central de Ajuda Digital escolar construída em equipe, com tutoriais, busca contextual, assistente com IA, acessibilidade e PWA offline.",
+      "socialImageAlt": "Estudo de caso do Hauy Conecta, Central de Ajuda Digital escolar."
     }
   },
   "notFound": {
