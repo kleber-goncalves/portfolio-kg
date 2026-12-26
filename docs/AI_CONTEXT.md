@@ -41,50 +41,60 @@
 
 ## Frente ativa em 26/12/2026 — catálogo de Projetos e estudos de caso
 
-**Branch de trabalho obrigatória:** `feat/pagina-curriculo`. Confirmar o HEAD real antes de qualquer nova alteração. Não alterar `main` ou `dev`, nem abrir PR ou fazer merge sem autorização explícita.
+**Branch:** `feat/pagina-curriculo`. Confirmar HEAD antes de qualquer alteração. Não alterar `main` ou `dev`, nem abrir PR/merge sem autorização explícita.
 
 **Plano de continuidade:** [docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).  
-**Revisão externa Techshed:** [docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
+**Revisão Techshed:** [docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
 
-### Estado implementado nesta frente
+### Catálogo de 42 projetos
 
-- A fonte canônica dos metadados é `src/data/projetos.js`. Ela exporta `projetosCatalogo`, `CATEGORIAS_PROJETOS` e `projetosPorId`.
-- `src/pages/projetos/data/projetosCatalogo.js` foi preservado como camada de compatibilidade que reexporta a fonte canônica, mantendo os imports existentes do catálogo.
-- O inventário contém **42 projetos**, IDs únicos e numeração contínua de `01` a `42`. O projeto **AgiPerto** ocupa o número `19`.
-- As categorias técnicas atuais são: Full-stack (4), Back-end (5), Front-end (23), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4).
-- Cada projeto possui campos separados de `categoria`, `natureza`, `status` e `tipoProjeto`, além de `estudoDeCaso`. Valores `a-confirmar` são preservados nos dados, mas não apresentados como afirmações na interface.
-- Os projetos confirmados como não concluídos continuam no catálogo com `status: "nao-concluido"`. Não remover registros por falta de demo.
-- A Home continua com seis destaques e imagens próprias em `src/pages/home/layouts/ProjetosTeste2.jsx`, mas agora deriva título, descrição, tecnologias e links de `projetosPorId`. O array local guarda somente a seleção visual, a ordem da Home e os imports de imagem; isso preserva a estratégia lazy e corrige o link GitHub do Dashboard de Vendas.
-- O catálogo passou a exibir a área técnica, natureza e status quando confirmados. O ano continua identificado como ano de criação do repositório, e não como data de conclusão.
-- `src/data/tecnologias.js` mantém as chaves antigas e adiciona aliases canônicos para JavaScript e Tailwind CSS. Tecnologias sem ícone continuam com fallback textual; não instalar pacote de ícones por conveniência.
-- Foi criado `src/pages/projetos/data/projetosCatalogo.test.js` com verificações de quantidade, IDs, numeração, categorias, campos obrigatórios, AgiPerto, Wallaby, Techshed e status incompletos. **Validação CI concluída no commit `c4d4133b2db63e067a91f1bcb4294f8e6e545875` (run Unit Tests `51998482081`): 16 arquivos e 115 testes passaram, incluindo os 8 testes do catálogo; ESLint 0 erros e 6 avisos; build de produção aprovado; auditorias completa e de produção reportaram 0 vulnerabilidades. O HEAD atual recebeu depois apenas sincronização automática do `AI_CONTEXT.md`, sem alteração de código.**
-- A URL atual da demo CAFENA foi preservada por decisão do usuário; ele informou que fará o ajuste posteriormente. Não alterar sem nova instrução.
+- A fonte canônica é `src/data/projetos.js`, com exports `projetosCatalogo`, `CATEGORIAS_PROJETOS` e `projetosPorId`.
+- `src/pages/projetos/data/projetosCatalogo.js` é uma camada de compatibilidade que reexporta a fonte canônica.
+- O inventário possui 42 projetos, IDs únicos e numeração contínua de 01 a 42. AgiPerto ocupa o número 19.
+- Categorias técnicas: Full-stack (4), Back-end (5), Front-end (23), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4).
+- Os dados separam categoria, natureza, status e tipo de projeto. Valores `a-confirmar` ficam armazenados e não aparecem como afirmações na interface.
+- A Home deriva metadados dos seis destaques por ID, mantendo seleção visual e imagens lazy em `ProjetosTeste2.jsx`. O link GitHub do Dashboard de Vendas foi corrigido.
+- O catálogo exibe natureza e status quando confirmados, mantém paginação de dez itens e fallback textual para tecnologias sem ícone.
+- A URL CAFENA não foi alterada; o usuário fará essa correção.
+- Testes de integridade em `src/pages/projetos/data/projetosCatalogo.test.js` cobrem os 42 registros, IDs, numeração, campos e classificações.
 
-### Decisões e curadoria relevantes
+### Primeiro estudo de caso — Hauy Conecta
 
-- **AgiPerto:** projeto #19, Full-stack, natureza acadêmica, status protótipo. Deve ser apresentado como protótipo acadêmico; a hipótese de demanda local não equivale a validação comercial.
-- **Wallaby Tutorial:** repositório pessoal utilizado pelo usuário para guardar estudos de JavaScript, com referência ao tutorial oficial do Wallaby.js. Não atribuir ao usuário a autoria do tutorial oficial.
-- **Techshed:** mantido como Full-stack e em desenvolvimento. O status de natureza ainda precisa de confirmação. A descrição reflete o painel e os fluxos de e-commerce implementados na branch auditada; o estudo de caso permanece como "avaliar".
-- A revisão do Techshed examinou a branch `feat/dashboard-admin`, commit `858827ae02e33ba25ca36b817ff3ae81c34b175c` (18/12/2026). O painel possui CRUD administrativo, categorias, KPIs, paginação incremental, variantes e imagens. A branch também possui rotas protegidas no backend com `requireAdmin`.
-- A revisão encontrou pendências antes de promover Techshed a estudo de caso: validação de tipo/tamanho no upload; divergência entre o fluxo normal `/api/syncUser` e o endpoint `/api/admin` que atribui roles; lógica de domínio e Prisma ainda concentradas em Route Handlers; README genérico; e oportunidades de acessibilidade/semântica dos KPIs. A arquitetura Controller/Service/Repository descrita nos documentos do Techshed é proposta, não uma migração concluída.
-- A revisão do Techshed foi somente leitura: não houve alteração naquele repositório, execução de testes ou pentest. Ver o relatório dedicado para evidências e recomendações.
+**Estado:** página e rota implementadas em `feat/pagina-curriculo`; preview Vercel READY. Não foi integrada à produção.
 
-### Estudos de caso — fila editorial
+- **Rota:** `/projetos/hauy-conecta`, registrada em `src/App.jsx` com `React.lazy`.
+- **Página:** `src/pages/projetos/estudos/HauyConecta.jsx`.
+- **Conteúdo factual:** `src/pages/projetos/data/hauyConectaCase.js`.
+- **Testes:** `src/pages/projetos/data/hauyConectaCase.test.js` (6 testes).
+- **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; `scripts/generate-seo-routes.mjs` gerou `dist/projetos/hauy-conecta/index.html` e o sitemap agora contém seis URLs.
+- **Navegação:** `InteriorPageLayout.jsx` mapeia subrotas de Projetos para manter o item Projetos ativo; `RouteTransitionPreloader.jsx` contém copy específico “Hauy Conecta / Preparando estudo de caso”.
+- **Catálogo:** o registro Hauy contém `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/hauy-conecta"`. O cartão mostra o link interno “Estudo de caso”.
+- **Conteúdo:** contexto da escola, pesquisa inicial com 19 respostas, oito tutoriais, jornada, busca local, FAQ, assistente com Gemini, fluxo de suporte, arquitetura, PWA offline, acessibilidade, equipe, contribuições individuais e limitações.
+- **Participação:** o README do Hauy identifica cinco integrantes e acompanhamento de professores. Os PRs #16, #17 e #21–#24 foram abertos/mesclados pela conta Kleber Gonçalves e documentam PWA, offline, responsividade e acessibilidade. O caso evita atribuir a Kleber a autoria exclusiva do projeto.
+- **Limitações declaradas:** pesquisa não prova adoção ou impacto de aprendizagem; pacotes offline são locais ao dispositivo; assistente/serviços externos dependem de internet; rate limit serverless em memória é best-effort, não distribuído; iOS/Safari não está no escopo de validação relatado.
+- **Validação do repositório Hauy:** workflow consultado `41529815643` passou com 11 testes de busca/resposta, 16 testes unitários PWA e 12 E2E PWA; ESLint zero erros/dois avisos; build/pré-render e auditoria de imagens passaram (151 imagens em 27 HTMLs com dimensões e alt); 24 rotas pré-renderizadas e 40 itens no precache. Isso é evidência do projeto Hauy, não do portfólio.
+- **Deployment Hauy:** Vercel `READY`, commit `0a4d6635d0a25e0b6b5866f296b308dc1c34b64d`; o workflow de validação foi executado em commit `78f23c9690f17892e788d9cb89cc8755cbf57165`. São referências distintas.
+- **Preview do portfólio:** Vercel deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, `READY`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`; URL de branch: `https://portfolio-kg-git-feat-pagina-16a68a-kleber-goncalves-s-projects.vercel.app`. A rota `/projetos/hauy-conecta` deve ser aberta nesse Preview. Não indicar o domínio de produção como contendo a rota ainda.
 
-- **Hauy Conecta:** prioridade alta.
-- **AgiPerto / Conecta Local:** prioridade alta.
-- **My Sales:** prioridade intermediária; validar recursos e cobertura de testes antes de redigir resultados.
-- **GTA VI:** prioridade intermediária, com foco em Front-end e motion design.
-- **Techshed:** avaliar novamente depois de atualizar README e tratar as pendências de segurança e sincronização administrativa.
+### Validação do portfólio nesta etapa
+
+- Unit Tests run `52003281636` no commit `69b661ef28268e287e2ed558aaf0571bf2932052`: 17 arquivos / 121 testes aprovados, incluindo os seis testes do estudo de caso.
+- ESLint: zero erros e seis avisos (avisos preexistentes).
+- Build: aprovado; chunk lazy da página Hauy ~29,99 KB bruto / 9,24 KB gzip.
+- Auditorias npm completa e de produção: zero vulnerabilidades.
+- O build gerou HTML próprio para a rota Hauy e sitemap com seis URLs.
+- No momento desta atualização, Route UI/UX, Lighthouse e Accessibility/SEO ainda estavam em execução para o mesmo commit. **Não declarar esses três relatórios aprovados até consultar a conclusão dos runs**:
+  - Route UI/UX: `52003281677`
+  - Lighthouse Performance Route Matrix: `52003281584`
+  - Accessibility and SEO Audit: `52003281598`
+- A prévia da Vercel foi marcada READY; a ferramenta web externa não conseguiu abrir a URL nessa sessão, portanto usar o resultado de Playwright para comprovar acesso direto/SPA quando disponível.
 
 ### Próximas ações
 
-1. Conferir o resultado das auditorias Route UI/UX, Lighthouse e Accessibility/SEO iniciadas para o commit testado; concluir validação visual dos filtros e da Home em desktop/mobile e Full/Reduced.
-2. Conferir a integração Home/catálogo em desktop, mobile e nos modos Full/Reduced, sem alterar os layouts ou assets lazy.
-3. Completar a conferência dos links externos e marcar estados ausentes/indisponíveis sem inventar disponibilidade. A URL CAFENA permanece sob responsabilidade do usuário.
-4. Resolver valores de natureza/status ainda classificados como `a-confirmar` somente com evidência ou confirmação.
-5. Avançar para o conteúdo do primeiro estudo de caso, começando pelo Hauy Conecta, com revisão factual separada.
-
+1. Conferir as conclusões e os relatórios de UI/UX, Lighthouse e Accessibility/SEO no commit validado; corrigir qualquer regressão da rota.
+2. Fazer revisão visual manual do Preview em desktop/mobile e Full/Reduced, incluindo transição/preloader, foco/teclado, links e conteúdo.
+3. Depois de aceitar a primeira página, iniciar o estudo de caso AgiPerto, preservando a distinção entre protótipo acadêmico e produto validado.
+4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
 ## 3. Estado atual versus plano futuro
 
 ### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
