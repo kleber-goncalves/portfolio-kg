@@ -178,24 +178,27 @@ O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto
 
 ### P2.1 — Estudos de caso para projetos selecionados
 
-**Estado:** primeiro estudo de caso implementado na branch `feat/pagina-curriculo`; preview READY na Vercel. Ainda não integrado à produção.
+**Estado:** dois estudos de caso implementados em `feat/pagina-curriculo`; ainda não integrados à produção. As rotas são lazy, possuem metadados SEO específicos e estão ligadas aos registros do catálogo.
 
 **Hauy Conecta — primeiro caso:**
-- Rota `/projetos/hauy-conecta`, carregada sob demanda.
-- Conteúdo em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
-- Inclui contexto e pesquisa inicial, jornada, tutoriais, busca, Assistente com IA, integrações, arquitetura, PWA offline, acessibilidade, equipe, contribuições rastreáveis por PRs e limitações.
-- O texto diferencia trabalho em equipe de contribuições individuais; não afirma adoção em escala nem impacto de aprendizagem.
-- SEO da rota está configurado em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com seis URLs.
-- Testes dedicados: seis; suíte completa no run `52003281636` passou com 121 testes em 17 arquivos, zero erros de ESLint (seis avisos) e build aprovado; auditorias npm completa/produção sem vulnerabilidades.
-- Preview Vercel: deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`, state READY.
-- UI/UX run `52003281677`: falha exclusiva do retry do Contato em desktop/mobile; a rota Hauy passou nos três viewports e 10 navegações SPA. Accessibility/SEO run `52003281598`: sucesso, 113 checks SEO, zero erros e zero violações Axe, com os avisos documentados em P1.5. Lighthouse run `52003281584`: falha do gate desktop nas quatro rotas antigas (scores medianos 57–59); a matriz antiga não coletava Hauy. Os arquivos `lighthouserc-performance-mobile.json` e `lighthouserc-performance-desktop.json` agora incluem `/projetos/hauy-conecta`; nova execução `52004492276` está em andamento.
+- Rota `/projetos/hauy-conecta`; conteúdo em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
+- Documenta projeto escolar em equipe, 19 respostas na pesquisa diagnóstica, oito tutoriais, busca, assistente contextual, PWA offline, acessibilidade, equipe, contribuições por PR e limitações.
+- Não afirma adoção em escala nem impacto de aprendizagem medido.
+- Testes dedicados: seis; CI anterior: 121 testes em 17 arquivos, zero erros de ESLint e seis avisos.
+- Preview anterior: deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`.
+- UI/UX confirmou a rota nos três viewports; falha separada no retry do formulário Contato. Accessibility/SEO: 113 checks, um aviso, zero erros e zero grupos de violações Axe. Lighthouse desktop anterior falhou em quatro rotas antigas; a matriz atualizada estava em execução no momento do último registro.
 
-**Próximos candidatos:**
-1. **AgiPerto / Conecta Local:** prioridade alta; projeto acadêmico, explicitar limitações e hipótese de demanda não validada.
-2. **My Sales:** prioridade intermediária; confirmar implementação e cobertura real dos testes.
-3. **GTA VI:** prioridade intermediária; estudo de Front-end/motion design com GSAP.
+**AgiPerto — segundo caso:**
+- Rota `/projetos/agiperto`; conteúdo em `src/pages/projetos/data/agipertoCase.js`; página em `src/pages/projetos/estudos/AgiPerto.jsx`; testes em `src/pages/projetos/data/agipertoCase.test.js`.
+- O registro 19 do catálogo passou a usar `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/agiperto"`.
+- O conteúdo apresenta hipótese e contexto, jornada pública, recursos de visitante/profissional, arquitetura React/Vercel Functions/Apps Script/Sheets/Drive, controles de autenticação/autorização, PRs rastreáveis, evidências de CI e limitações.
+- Métricas identificadas corretamente: dez abas operacionais do Sheets; 5.571 municípios sincronizados pelo IBGE em 10/12/2026 (não representam oferta de serviços); atualização de catálogo com intervalo de 15 segundos (não é tempo real).
+- A URL pública `agiperto.vercel.app` é apresentada como vitrine. O backend integrado está limitado ao Preview com dados fictícios; a Production não habilita as operações.
+- Segurança: Argon2id no runtime Node do gateway, HMAC-SHA-256 e nonce na comunicação Vercel–Apps Script, cookie HttpOnly/Secure/SameSite, CSRF e validação de papel/propriedade. A POC-04 sintética continua separada e desativada; não é o login principal.
+- Validação de referência do repositório: workflow #1782 (run `49339132222`) passou com 346 testes em 12 suítes, zero erros e sete avisos de ESLint, build aprovado. `npm audit --omit=dev` reportou zero vulnerabilidades; o audit completo apontou quatro advisories em ferramentas de desenvolvimento (três moderados e um crítico). A PR #89 integrou a linha validada em `main`, sem habilitar backend em Production.
+- A nova rota ainda precisa passar pelos workflows do portfólio, revisão visual no Preview e conferência Lighthouse/Axe/UI-UX.
 
-**Techshed:** a branch `feat/dashboard-admin` foi examinada no commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`. Painel de produtos e APIs administrativas já existem, com verificação server-side de `requireAdmin`. Antes de promovê-lo a estudo de caso, tratar validação de upload, sincronização de roles, atualizar README e decidir se/como migrar Route Handlers complexos para camadas de domínio. A arquitetura Controller/Service/Repository ainda é proposta, não realidade. Ver [relatório da revisão](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
+**Próximos candidatos:** My Sales (prioridade intermediária; confirmar implementação e cobertura real dos testes) e GTA VI (estudo de Front-end/motion design com GSAP). Techshed permanece em avaliação após a revisão técnica.
 
 **Critério:** estudo compreensível sem abrir o GitHub, alegações rastreáveis, participação individual fiel e nenhuma métrica ou funcionalidade inventada.
 
