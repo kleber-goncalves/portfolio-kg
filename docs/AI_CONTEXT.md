@@ -497,9 +497,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `48cd33542fd42b7f8ab248402375b2455ca80534`
-- **Data do commit analisado:** 2026-12-26T15:05:01-03:00
-- **Mensagem do commit:** fix(404): evitar estado síncrono em efeito Scramble
+- **Commit de código analisado:** `11959ee38059a6d6429bf48462633c41e69cbeef`
+- **Data do commit analisado:** 2026-12-26T15:06:23-03:00
+- **Mensagem do commit:** ci(security): detalhar advisories npm no workflow
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -621,13 +621,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `11959ee` | 2026-12-26 | ci(security): detalhar advisories npm no workflow |
+| `8a7ac98` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `48cd335` | 2026-12-26 | fix(404): evitar estado síncrono em efeito Scramble |
 | `294f674` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `1a8de25` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `56f27ee` | 2026-12-26 | fix(deps): atualizar minimatch e flatted |
 | `5c6efd9` | 2026-12-26 | fix(deps): sobrescrever minimatch vulnerável |
 | `73bf322` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `8d3e3dc` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `ca6300c` | 2026-12-26 | fix(deps): atualizar Vite e Rolldown corrigidos |
 
 <!-- END AUTO-GENERATED SECTION -->
