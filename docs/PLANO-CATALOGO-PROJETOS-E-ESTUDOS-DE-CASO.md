@@ -289,7 +289,7 @@ Ordem candidata: AgiPerto; My Sales após conferir implementação/testes; GTA V
 - Unit Tests run `52003281636`: 17 arquivos/121 testes aprovados; ESLint zero erros e seis avisos; build aprovado; auditorias npm completa e de produção sem vulnerabilidades.
 - Vercel Preview READY no commit `69b661ef28268e287e2ed558aaf0571bf2932052`; deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`.
 - UI/UX `52003281677`: terminou com falha no retry do formulário Contato após sucesso em desktop/mobile; a rota Hauy passou nos três viewports e as 10 navegações SPA passaram.
-- Accessibility/SEO `52003281598`: sucesso; 113 verificações SEO aprovadas, 1 aviso, 0 erros e nenhum grupo de violações Axe nas seis rotas/estados examinados. Avisos: conteúdo principal depende de React/JS e um estado mobile não mostrou botão “Abrir menu”.
+- Accessibility/SEO `52003281598`: sucesso; 113 verificações SEO aprovadas, 1 aviso, 0 erros e nenhum grupo de violações Axe nas seis rotas/estados examinados. Avisos: conteúdo principal depende de React/JS e Home em desktop não mostrou botão “Abrir menu”; a rota Hauy não apresentou esse aviso.
 - Lighthouse `52003281584`: a matriz antiga não incluía Hauy. Mobile passou nas cinco rotas antigas (medianas 79/76/70/74/82); desktop falhou o gate de 60 em Home (58), Projetos (59), Sobre (58) e Currículo (57). As configurações mobile/desktop foram atualizadas para incluir Hauy; run `52004492276` está em andamento.
 - `main` e `dev` não foram alteradas e o estudo de caso ainda não está publicado em produção.
 
