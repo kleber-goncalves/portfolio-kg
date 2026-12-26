@@ -57,7 +57,7 @@
 - A Home continua com seis destaques e imagens próprias em `src/pages/home/layouts/ProjetosTeste2.jsx`, mas agora deriva título, descrição, tecnologias e links de `projetosPorId`. O array local guarda somente a seleção visual, a ordem da Home e os imports de imagem; isso preserva a estratégia lazy e corrige o link GitHub do Dashboard de Vendas.
 - O catálogo passou a exibir a área técnica, natureza e status quando confirmados. O ano continua identificado como ano de criação do repositório, e não como data de conclusão.
 - `src/data/tecnologias.js` mantém as chaves antigas e adiciona aliases canônicos para JavaScript e Tailwind CSS. Tecnologias sem ícone continuam com fallback textual; não instalar pacote de ícones por conveniência.
-- Foi criado `src/pages/projetos/data/projetosCatalogo.test.js` com verificações de quantidade, IDs, numeração, categorias, campos obrigatórios, AgiPerto, Wallaby, Techshed e status incompletos. **Os testes, lint e build ainda precisam ser executados antes de declarar validação concluída.**
+- Foi criado `src/pages/projetos/data/projetosCatalogo.test.js` com verificações de quantidade, IDs, numeração, categorias, campos obrigatórios, AgiPerto, Wallaby, Techshed e status incompletos. **Validação CI concluída no commit `c4d4133b2db63e067a91f1bcb4294f8e6e545875` (run Unit Tests `51998482081`): 16 arquivos e 115 testes passaram, incluindo os 8 testes do catálogo; ESLint 0 erros e 6 avisos; build de produção aprovado; auditorias completa e de produção reportaram 0 vulnerabilidades. O HEAD atual recebeu depois apenas sincronização automática do `AI_CONTEXT.md`, sem alteração de código.**
 - A URL atual da demo CAFENA foi preservada por decisão do usuário; ele informou que fará o ajuste posteriormente. Não alterar sem nova instrução.
 
 ### Decisões e curadoria relevantes
@@ -79,7 +79,7 @@
 
 ### Próximas ações
 
-1. Executar os testes Vitest adicionados, ESLint e build de produção; corrigir regressões encontradas.
+1. Conferir o resultado das auditorias Route UI/UX, Lighthouse e Accessibility/SEO iniciadas para o commit testado; concluir validação visual dos filtros e da Home em desktop/mobile e Full/Reduced.
 2. Conferir a integração Home/catálogo em desktop, mobile e nos modos Full/Reduced, sem alterar os layouts ou assets lazy.
 3. Completar a conferência dos links externos e marcar estados ausentes/indisponíveis sem inventar disponibilidade. A URL CAFENA permanece sob responsabilidade do usuário.
 4. Resolver valores de natureza/status ainda classificados como `a-confirmar` somente com evidência ou confirmação.
