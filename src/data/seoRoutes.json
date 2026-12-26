@@ -36,6 +36,11 @@
       "title": "Estudo de Caso: Hauy Conecta | Kleber Dev",
       "description": "Estudo de caso do Hauy Conecta, uma Central de Ajuda Digital escolar construída em equipe, com tutoriais, busca contextual, assistente com IA, acessibilidade e PWA offline.",
       "socialImageAlt": "Estudo de caso do Hauy Conecta, Central de Ajuda Digital escolar."
+    },
+    "/projetos/agiperto": {
+      "title": "Estudo de Caso: AgiPerto | Kleber Dev",
+      "description": "Estudo de caso do AgiPerto, protótipo acadêmico de diretório regional de serviços com catálogo, perfis profissionais, gateway serverless, Google Apps Script e controles de segurança.",
+      "socialImageAlt": "Estudo de caso do AgiPerto, protótipo de diretório regional de serviços."
     }
   },
   "notFound": {
