@@ -658,10 +658,28 @@ async function auditContactForm(browser, viewport) {
             enabled ? "Quatro campos válidos habilitam o envio." : "Envio permaneceu desabilitado com campos válidos.");
 
         await submit.click();
-        await form.locator('[role="status"]').filter({ hasText: "Mensagem enviada com sucesso." })
-            .waitFor({ state: "visible", timeout: 12000 });
-        recordInteraction(scope, "form-success-state", interceptedRequests === 1,
-            interceptedRequests === 1 ? "Resposta de sucesso simulada foi interceptada." : "Envio de sucesso não foi interceptado uma única vez.");
+        const successToast = page.locator('[data-contact-toast="success"]');
+        await successToast.waitFor({ state: "visible", timeout: 12000 });
+        const successToastText = await successToast.textContent();
+        recordInteraction(
+            scope,
+            "form-success-state",
+            interceptedRequests === 1 && successToastText?.includes("Mensagem enviada com sucesso"),
+            interceptedRequests === 1 && successToastText?.includes("Mensagem enviada com sucesso")
+                ? "Resposta de sucesso simulada foi interceptada e anunciada pela notificação."
+                : "A resposta de sucesso não foi interceptada uma única vez ou a notificação não foi exibida.",
+        );
+
+        const resetFields = await form.locator('input[name="nome"], input[name="email"], input[name="assunto"], textarea[name="mensagem"]')
+            .evaluateAll((fields) => fields.every((field) => field.value === ""));
+        recordInteraction(
+            scope,
+            "form-reset-after-success",
+            resetFields,
+            resetFields
+                ? "Os quatro campos foram limpos após o envio bem-sucedido."
+                : "Um ou mais campos permaneceram preenchidos após o sucesso.",
+        );
 
         mockMode = "failure";
         await fillValidContactForm(page);
@@ -679,7 +697,7 @@ async function auditContactForm(browser, viewport) {
                 ? "Após o reset, preencher novamente os campos válidos reabilita o envio."
                 : "Após o reset, o botão continuou desabilitado: " + retryButtonState.text);
         await submit.click();
-        const errorAlert = form.locator('[role="alert"]');
+        const errorAlert = page.locator('[data-contact-toast="error"]');
         await errorAlert.waitFor({ state: "visible", timeout: 12000 });
         const errorText = await errorAlert.textContent();
         recordInteraction(scope, "form-error-state", interceptedRequests === 2 && errorText?.includes("Não foi possível enviar a mensagem"),

@@ -270,6 +270,46 @@ describe("Contato", () => {
         expect(container.querySelector('[name="nome"]').value).toBe("");
     });
 
+    it("permite uma nova tentativa após um envio bem-sucedido", async () => {
+        globalThis.fetch
+            .mockResolvedValueOnce(successResponse())
+            .mockResolvedValueOnce({
+                ok: false,
+                json: vi.fn().mockResolvedValue({ success: false }),
+            });
+
+        fillValidForm();
+        await submitForm();
+
+        expect(globalThis.fetch).toHaveBeenCalledOnce();
+        expect(document.body.querySelector('[data-contact-toast="success"]')).not.toBeNull();
+
+        ["nome", "email", "assunto", "mensagem"].forEach((name) => {
+            expect(container.querySelector(`[name="${name}"]`).value).toBe("");
+        });
+
+        await changeField("nome", "Nova tentativa");
+        await changeField("email", "nova.tentativa@example.com");
+        await changeField("assunto", "Segundo envio");
+        await changeField("mensagem", "Esta é uma segunda tentativa válida para o formulário.");
+
+        const submitButton = container.querySelector('button[type="submit"]');
+        expect(submitButton.disabled).toBe(false);
+
+        await submitForm();
+
+        expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+        const secondRequest = globalThis.fetch.mock.calls[1][1];
+        expect(secondRequest.method).toBe("POST");
+        expect(secondRequest.body.get("nome")).toBe("Nova tentativa");
+        expect(secondRequest.body.get("email")).toBe("nova.tentativa@example.com");
+
+        const errorToast = document.body.querySelector('[data-contact-toast="error"]');
+        expect(errorToast).not.toBeNull();
+        expect(errorToast.getAttribute("role")).toBe("alert");
+        expect(errorToast.textContent).toContain("Não foi possível enviar a mensagem agora.");
+    });
+
     it("mostra uma mensagem acessível quando a requisição falha", async () => {
         globalThis.fetch.mockRejectedValueOnce(new TypeError("Network error"));
         fillValidForm();
