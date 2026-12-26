@@ -146,3 +146,11 @@ export const tecnologias = {
         icon: "text-purple-300",
     },
 };
+
+// Aliases canônicos usados pelo catálogo compartilhado.
+// As chaves antigas permanecem disponíveis para não quebrar outros componentes.
+tecnologias.JavaScript = tecnologias.Javascript;
+tecnologias["Tailwind CSS"] = {
+    ...tecnologias.Tailwind,
+    nome: "Tailwind CSS",
+};
