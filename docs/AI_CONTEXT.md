@@ -554,9 +554,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `b8cac1685484f0a19d73cb69de5cdeffd6695911`
-- **Data do commit analisado:** 2026-12-26T16:36:36-03:00
-- **Mensagem do commit:** docs(projects): registrar revisão da branch administrativa do Techshed
+- **Commit de código analisado:** `82aaef0c9cfc42a66bade5c3fa90f518bbcbec64`
+- **Data do commit analisado:** 2026-12-26T16:37:03-03:00
+- **Mensagem do commit:** docs(ai-context): atualizar estado do catálogo e revisão Techshed
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -678,13 +678,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `82aaef0` | 2026-12-26 | docs(ai-context): atualizar estado do catálogo e revisão Techshed |
+| `0729c9b` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `b8cac16` | 2026-12-26 | docs(projects): registrar revisão da branch administrativa do Techshed |
 | `cd1fdd8` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `412dac0` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `f728b36` | 2026-12-26 | chore(technologies): adicionar aliases canônicos |
 | `652439e` | 2026-12-26 | feat(projects): exibir natureza e status no catálogo |
 | `dcc3b41` | 2026-12-26 | test(projects): validar inventário e metadados normalizados |
-| `0a0db2d` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `cec8c72` | 2026-12-26 | refactor(home): consumir metadados compartilhados dos destaques |
 
 <!-- END AUTO-GENERATED SECTION -->
