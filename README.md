@@ -301,7 +301,7 @@ A configuração de SEO por rota fica em `src/data/seoRoutes.json`. O hook `src/
 | **Título e descrição** | Valores próprios para as sete rotas públicas: Home, Projetos, estudos de caso Hauy Conecta e AgiPerto, Sobre, Contato e Currículo. A página 404 tem metadados próprios. |
 | **URL canônica** | Domínio em `src/data/seoRoutes.json`: `https://kleber-goncalves-dev.vercel.app/`. |
 | **Robots** | Rotas públicas com `index,follow`; página 404 com `noindex,nofollow`; arquivo `public/robots.txt`. |
-| **Sitemap** | Gerado no build com as seis rotas públicas; a página 404 não é listada. |
+| **Sitemap** | Gerado no build com as sete rotas públicas; a página 404 não é listada. |
 | **Open Graph / Twitter Cards** | Título, descrição, URL canônica e imagem adequados à rota. |
 | **Dados estruturados** | Dados globais de pessoa/site e JSON-LD `WebPage` específico da rota. |
 | **Auditoria** | Workflow de acessibilidade/SEO com Lighthouse, verificações estáticas e Axe/Playwright. |
