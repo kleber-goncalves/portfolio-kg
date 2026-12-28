@@ -242,10 +242,10 @@ Regras:
 - O piloto Hauy utiliza blocos alternados de texto/imagem, sequência mobile em coluna única, seis recursos com descrições curtas e uma seção de transparência. O piloto AgiPerto apresenta duas jornadas (visitante e profissional), fluxo da arquitetura e segurança resumidos e limites do protótipo. Ambos reutilizam ImageFrame e ImageGallery; nenhuma dependência foi adicionada.
 
 ### Fase 8 — Próximos estudos
-**Estado: My Sales implementado; GTA VI selecionado como quarto estudo de caso.**
+**Estado: quatro estudos de caso implementados; Techshed permanece em avaliação.**
 
 - My Sales está apresentado em /projetos/my-sales como estudo de API REST, sem associá-lo ao Dashboard de Vendas.
-- Próximo candidato: GTA VI, estudo pessoal de Front-end e Motion Design, com demonstração e repositório próprios.
+- GTA VI está apresentado em /projetos/gta-vi como estudo pessoal de Front-end e Motion Design, com demonstração e repositório próprios.
 - Techshed só deve virar estudo de caso após tratar as pendências registradas no relatório técnico.
 - Validar as nove rotas públicas do portfólio, incluindo os quatro estudos de caso; confirmar que o sitemap não inclui a página 404.
 - Comparar Lighthouse pela mesma matriz e mediana. Manter o problema de retry do Contato e as reprovações desktop globais como itens separados.
