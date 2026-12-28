@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `cf502df02c74cd45fc351a5cfe70565d6dbd2acc`
-- **Data do commit analisado:** 2026-12-28T15:33:29-03:00
-- **Mensagem do commit:** ci(vercel): ignorar pasta test no deploy
+- **Commit de código analisado:** `b3ec08565263cd5ab58ef96a8a482d47866f2877`
+- **Data do commit analisado:** 2026-12-28T15:38:05-03:00
+- **Mensagem do commit:** test: tornar asserção de arquitetura case-insensitive
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,13 +721,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `b3ec085` | 2026-12-28 | test: tornar asserção de arquitetura case-insensitive |
+| `54c9043` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `cf502df` | 2026-12-28 | ci(vercel): ignorar pasta test no deploy |
 | `b4ca7df` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `f984e2c` | 2026-12-28 | test(ci): validar deploy preview via GitHub Actions |
 | `46fdaa4` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `986c33b` | 2026-12-28 | ci(vercel): ignorar alterações isoladas em testes |
 | `ff653ba` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `bd064f0` | 2026-12-28 | ci(vercel): fixar versões das GitHub Actions |
-| `c5f24f9` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
