@@ -27,13 +27,21 @@ Os identificadores não secretos da equipe e do projeto já estão definidos no 
 
 ## Validações registradas
 
-O secret `VERCEL_TOKEN` foi configurado e a autenticação foi validada em um Preview da branch `feat/pagina-curriculo` (commit `f984e2c`). Também foram validados os filtros para alterações exclusivamente documentais e para os padrões de teste em `src/`, sem criar deployments na Vercel.
+O secret `VERCEL_TOKEN` foi configurado e a autenticação foi validada em Preview e Production. Os filtros foram testados para alterações exclusivamente documentais e para os padrões de teste em `src/`, sem criar deployments. A alteração de `vercel.json` também acionou o workflow de deploy na branch de integração.
 
-A inclusão de `vercel.json` no filtro garante que mudanças nesse arquivo acionem o workflow; essa regra ainda deve ser observada em um push real de configuração. O deploy de Production continua pendente de integração controlada em `main` e validação explícita.
+A configuração foi integrada em `dev` pelo PR #41 e em `main` pelo PR #42, sempre isolando os três arquivos de CI/CD das alterações funcionais da página de currículo.
+
+A primeira publicação Production controlada foi validada em 28/12/2026:
+- Commit: `34ee712d3ae77ec425815f50f11c35e1f53395fb`.
+- GitHub Actions: execução #52362923600 concluída com `success`.
+- Vercel: deployment `dpl_473NG8erSGghiuxQb3xqF4fJQ5GN` em estado `READY`, com alias `kleber-goncalves-dev.vercel.app`.
+- Verificação HTTP do domínio de produção: `200 OK`.
+
+O workflow está ativo na branch padrão `main` e contém `workflow_dispatch`, habilitando o acionamento manual pela interface do GitHub Actions. O teste real de publicação manual permanece não executado; a publicação automática por push em `main` foi validada com sucesso.
 
 ## Observações
 
 - O Vercel CLI está fixado na versão `69.10.0`; atualizar essa versão deve ser uma mudança deliberada e validada.
 - O workflow usa `vercel pull`, `vercel build` e `vercel deploy --prebuilt`.
-- A desativação da integração Git está no arquivo versionado `vercel.json`. Quando esta configuração chegar a outras branches por merge, seus deployments Git automáticos também serão desativados.
-- O secret `VERCEL_TOKEN` já foi configurado e sua autenticação foi validada em Preview. O segredo é pré-validado e a execução falha com uma mensagem explícita quando está ausente; nunca o coloque no código ou na documentação.
+- A desativação da integração Git está no arquivo versionado `vercel.json`, já integrado em `dev` e `main`. As branches cobertas por essa configuração dependem do mesmo arquivo chegar a elas por merge.
+- O secret `VERCEL_TOKEN` já foi configurado e sua autenticação foi validada em Preview e Production. O segredo é pré-validado e a execução falha com uma mensagem explícita quando está ausente; nunca o coloque no código ou na documentação.
