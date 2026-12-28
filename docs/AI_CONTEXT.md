@@ -600,9 +600,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0c3d86144120bbd2242c9143b115d8b015f00a0b`
-- **Data do commit analisado:** 2026-12-28T19:30:00-03:00
-- **Mensagem do commit:** feat: destacar estudos de caso no portfolio
+- **Commit de código analisado:** `ab15765b216d3ad8d952b9909c315025855919f7`
+- **Data do commit analisado:** 2026-12-28T19:30:40-03:00
+- **Mensagem do commit:** fix: atualizar scroll ao filtrar estudos de caso
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -725,14 +725,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ab15765` | 2026-12-28 | fix: atualizar scroll ao filtrar estudos de caso |
+| `0c16f3a` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `0c3d861` | 2026-12-28 | feat: destacar estudos de caso no portfolio |
 | `3e13a3d` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `ffb291c` | 2026-12-28 | docs(projects): mark GTA VI case study implemented |
 | `ce0971b` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `3977742` | 2026-12-28 | docs(ai-context): record GTA VI validation evidence |
 | `193518a` | 2026-12-28 | docs(projects): update case study route validation matrix |
-| `6a76a6a` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `ccc420b` | 2026-12-28 | test(projects): include technique titles in GTA VI assertions |
 
 <!-- END AUTO-GENERATED SECTION -->
 
