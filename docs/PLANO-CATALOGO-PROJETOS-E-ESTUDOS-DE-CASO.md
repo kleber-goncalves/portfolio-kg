@@ -86,7 +86,7 @@ Fonte: `src/data/tecnologias.js`. As chaves antigas foram preservadas e aliases 
 
 - **Hauy Conecta:** prioridade alta; documentação e código fornecem base para um caso sobre necessidades escolares, tutoriais, busca, assistente, PWA/offline, acessibilidade e arquitetura.
 - **AgiPerto / Conecta Local:** prioridade alta; protótipo acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets e Drive. A hipótese de demanda local ainda depende de pesquisa de campo.
-- **My Sales:** prioridade intermediária; confirmar funcionalidades e cobertura de testes antes de publicar alegações.
+- **My Sales:** estudo de caso implementado em 28/12/2026 na branch feat/pagina-curriculo; narrativa de API backend sem telas fictícias. A página destaca fluxo de pedido, módulos, arquitetura, dados, controles e limites confirmados no código. Validação CI/Preview ainda pendente.
 - **GTA VI:** prioridade intermediária, com foco em Front-end, GSAP e narrativa visual.
 - **Techshed:** avaliar após atualização do README e tratamento de pendências de segurança/roles. A branch `feat/dashboard-admin`, commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`, contém painel administrativo implementado, mas não a arquitetura Controller/Service/Repository completa. Ver `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`.
 
@@ -472,3 +472,43 @@ Não remover nem suavizar:
 - Capturas reais ficam junto da explicação correspondente; placeholders não são confundidos com telas reais.
 - Desktop e mobile são coerentes, sem overflow ou colunas espremidas.
 - Workflows, Preview, UI/UX, Accessibility/SEO e Lighthouse precisam ser verificados no commit desta revisão.
+
+
+## 16. Estudo de caso — My Sales (28/12/2026)
+
+O My Sales é uma API REST de estudo pessoal em Node.js/TypeScript/Express. A apresentação não o trata como full-stack nem o associa ao Dashboard de Vendas (DNC), que é outro repositório React com dados mockados.
+
+### Narrativa pública
+
+1. Abertura: API REST para usuários, clientes, produtos e pedidos; link para o repositório, sem demo inexistente.
+2. A proposta: praticar gestão comercial e separação de responsabilidades.
+3. Fluxo de negócio: validar cliente/produtos, conferir estoque, registrar pedido/itens e atualizar quantidades.
+4. Módulos: usuários, clientes, produtos e pedidos, com exemplos reais de endpoints.
+5. Arquitetura: Express/middlewares → controllers → services → repositories/TypeORM → PostgreSQL; Redis é utilizado para cache e rate limiting.
+6. Modelo de dados: Customer → Order → OrdersProducts ← Product; User representa a conta de acesso e não deve ser confundido com Customer.
+7. Controles: bcrypt, JWT, Celebrate/Joi, Redis cache e rate limiting.
+8. Limites e próximos passos: política de acesso/CORS, atomicidade de pedido/estoque, invalidação de cache, validação de payload e cobertura de testes.
+
+### Evidência e honestidade técnica
+
+- O repositório My Sales é a fonte do backend; não foi encontrada demo pública da API nem especificação OpenAPI publicada.
+- dashboard-de-vendas permanece como projeto independente e didático; seu README informa uso de dados mockados e não evidencia integração com a API My Sales.
+- O código contém rotas de leitura de usuários, produtos e clientes sem AuthMiddleware e habilita CORS globalmente sem allowlist explícita.
+- CreateOrderService cria o pedido e atualiza o estoque em gravações sequenciais, sem transação explícita no serviço.
+- CreateOrderService altera quantidades mas não invalida a chave Redis da listagem de produtos; existe risco de leitura de estoque desatualizado no cache.
+- Os testes encontrados incluem cenários de cadastro de usuário/cliente e criação de usuário por integração; não representam cobertura completa dos módulos.
+- O schema de pedido exige products, mas não define a estrutura dos itens.
+- Não apresentar a API como auditada, pronta para produção ou integrada ao Dashboard.
+
+### Apresentação visual
+
+Como o projeto é backend, o estudo utiliza diagramas HTML/CSS, fluxo de pedido, cards de módulos, exemplos de endpoints e representação do modelo relacional. Não criar screenshots de interface. Desktop usa diagramas em linha e grids; mobile reorganiza diagramas em coluna única.
+
+### Critérios de aceite
+
+- Não inventar frontend ou demo.
+- Distinguir User de Customer.
+- Explicar a lógica de criação de pedido e atualização de estoque.
+- Mostrar a separação das camadas sem afirmar consistência arquitetural total onde os módulos divergem.
+- Manter os riscos de acesso, CORS, transação e cache explícitos.
+- Rodar testes, lint, build, UI/UX, acessibilidade/SEO e Lighthouse no Preview do commit do caso.

@@ -755,3 +755,18 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - Equipe, PRs, métricas de validação com data explícita e limitações essenciais permanecem identificados; não afirmar adoção ou impacto medido.
 - As capturas internas continuam pendentes e devem ser adicionadas em `src/pages/projetos/assets/hauy-conecta/` com os nomes do README; manter placeholders até lá.
 - Próximo passo: conferir Unit Tests, Route UI UX Audit, Accessibility/SEO e Lighthouse para o novo commit, depois revisar a página no Preview em desktop/mobile.
+
+
+### Terceiro estudo de caso — My Sales
+
+**Estado:** apresentação inicial implementada em feat/pagina-curriculo; validação de testes, lint, build, Preview e auditorias pendente.
+
+- **Rota:** /projetos/my-sales.
+- **Página:** src/pages/projetos/estudos/MySales.jsx; diagramas de fluxo/arquitetura e exemplos de endpoints, sem interface fictícia.
+- **Conteúdo factual:** src/pages/projetos/data/mySalesCase.js.
+- **Testes:** src/pages/projetos/data/mySalesCase.test.js.
+- **Catálogo:** projeto 03 com estudoDeCaso publicado e rota dedicada; status de desenvolvimento permanece a-confirmar.
+- **Repositório:** https://github.com/kleber-goncalves/my_sales; não há demo pública documentada.
+- **Escopo:** API REST com módulos de usuários, clientes, produtos e pedidos; Node.js, TypeScript, Express, TypeORM, PostgreSQL e Redis.
+- **Limites expostos:** rotas GET de usuários/produtos/clientes sem AuthMiddleware; CORS global sem allowlist; criação de pedido e redução de estoque sem transação explícita; falta de invalidação do cache de produtos no fluxo de pedido; schema de pedido sem validar estrutura interna dos itens; testes limitados.
+- **Projeto separado:** Dashboard de Vendas (DNC) continua outro repositório React com dados mockados; não declarar integração com My Sales.

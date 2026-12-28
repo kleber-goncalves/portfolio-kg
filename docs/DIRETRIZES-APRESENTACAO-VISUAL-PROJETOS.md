@@ -223,3 +223,33 @@ A imagem public/preview.png do repositório original serve como capa real de apr
 ### Apresentação
 
 Desktop pode usar composição em duas colunas, com imagens junto dos respectivos textos. Mobile deve reduzir para uma coluna. A arquitetura e a segurança ficam resumidas em blocos curtos, sem reproduzir a documentação de engenharia como se fosse o conteúdo principal.
+
+
+## 15. Piloto editorial — My Sales (28/12/2026)
+
+My Sales é uma API backend e exige uma linguagem visual diferente de projetos com interface própria. O estudo deve demonstrar engenharia de software através de fluxos e diagramas, não por screenshots fictícios.
+
+### Conteúdo central
+
+- Problema/proposta: organizar o fluxo comercial em usuários, clientes, produtos e pedidos.
+- Jornada: validar cliente e produtos, conferir estoque, gravar o pedido e reduzir as quantidades.
+- Módulos e endpoints reais por recurso.
+- Arquitetura em camadas e separação entre conta de acesso (User) e cadastro comercial (Customer).
+- Persistência PostgreSQL/TypeORM e uso de Redis para cache de produtos e rate limiting.
+- Controles presentes no código e limitações identificadas na revisão.
+
+### Composição
+
+- Diagramas de arquitetura e relacionamento feitos com HTML/CSS, acessíveis e responsivos.
+- Exemplos de endpoints e payloads retirados das rotas/controllers/services.
+- Cards para módulos, controles e pontos de evolução.
+- Não usar screenshots simuladas de dashboard nem associar My Sales ao Dashboard de Vendas (DNC).
+
+### Limites que precisam permanecer visíveis
+
+- Rotas GET de usuários, produtos e clientes sem AuthMiddleware e CORS global sem allowlist.
+- Pedido e atualização de estoque sem transação explícita no serviço.
+- Atualização de estoque do pedido sem invalidação da chave Redis da lista de produtos.
+- Schema de pedido com validação incompleta da estrutura interna de products.
+- Testes encontrados não equivalem a cobertura completa nem a CI de release.
+- Não existe demonstração pública da API registrada no projeto.

@@ -51,6 +51,8 @@ export const projetosCatalogo = [
         tecnologias: ["Node.js","TypeScript","Express.js","TypeORM","PostgreSQL","Redis"],
         demo: null,
         github: "https://github.com/kleber-goncalves/my_sales",
+        estudoDeCaso: "publicado",
+        rotaEstudoDeCaso: "/projetos/my-sales",
         anoCriacaoRepositorio: 2026,
     },
     {

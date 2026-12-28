@@ -24,6 +24,10 @@ const PAGE_COPY = {
         title: "AgiPerto",
         status: "Preparando estudo de caso",
     },
+    "/projetos/my-sales": {
+        title: "My Sales",
+        status: "Preparando estudo de caso",
+    },
     "/sobre": {
         title: "Sobre",
         status: "Preparando minha trajetória",
