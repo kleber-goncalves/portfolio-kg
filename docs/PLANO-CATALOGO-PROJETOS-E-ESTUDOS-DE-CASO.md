@@ -252,12 +252,14 @@ Regras:
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ### Fase 9 — Rotas, SEO e validação final
-**Estado: rotas Hauy e AgiPerto implementadas; validação automatizada específica do AgiPerto e revisão manual pendentes.**
+**Estado: quatro estudos de caso integrados; matriz de nove rotas em validação.**
 
-- As rotas `/projetos/hauy-conecta` e `/projetos/agiperto` estão integradas ao React Router e são carregadas sob demanda.
-- Metadados próprios foram adicionados ao `seoRoutes.json`; o build gerou HTML específico e sitemap com sete URLs.
-- As duas páginas usam `InteriorPageLayout`, mantêm Projetos ativo no cabeçalho, apresentam retorno ao catálogo e possuem copy específico no preloader.
-- Playwright direto/SPA, geometria responsiva, Axe/SEO e Lighthouse devem ser executados novamente para a matriz atualizada com sete rotas. Hauy possui evidência anterior em três viewports; AgiPerto ainda não foi auditado na branch do portfólio. A falha de retry do Contato é independente deste caso. Depois revisar teclado, Full/Reduced e experiência real no Preview.
+- As rotas `/projetos/hauy-conecta`, `/projetos/agiperto`, `/projetos/my-sales` e `/projetos/gta-vi` estão integradas ao React Router e carregadas sob demanda.
+- Metadados próprios estão registrados no `seoRoutes.json`; o build validado no commit GTA VI gerou HTML específico e sitemap com nove URLs.
+- As quatro páginas de estudo usam `InteriorPageLayout`, mantêm Projetos ativo no cabeçalho, possuem navegação de retorno e copy específico no preloader. My Sales e GTA VI fornecem Hero customizado e preservam um único H1.
+- Unit Tests, lint, build, sitemap e code splitting passaram no commit corrigido do GTA VI. UI/UX, Accessibility/SEO/Axe e Lighthouse seguem em execução; registrar suas conclusões somente após consultar os logs.
+- A falha de retry do formulário de Contato e as reprovações de performance desktop observadas em rotas anteriores são itens globais independentes dos estudos.
+- Fazer revisão manual de teclado, Full/Reduced e Preview depois das auditorias automatizadas. Não tratar Chromium automatizado como teste físico em dispositivos.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
 ## 7. Critérios de qualidade e aceite
