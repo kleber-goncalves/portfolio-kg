@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `986c33bb6fe68be4f722047fcbaf581bda6c2e6a`
-- **Data do commit analisado:** 2026-12-28T14:08:11-03:00
-- **Mensagem do commit:** ci(vercel): ignorar alterações isoladas em testes
+- **Commit de código analisado:** `f984e2c4b5b2e7c4df70c0424c011c1ec6d76f21`
+- **Data do commit analisado:** 2026-12-28T15:15:39-03:00
+- **Mensagem do commit:** test(ci): validar deploy preview via GitHub Actions
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,13 +721,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `f984e2c` | 2026-12-28 | test(ci): validar deploy preview via GitHub Actions |
+| `46fdaa4` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `986c33b` | 2026-12-28 | ci(vercel): ignorar alterações isoladas em testes |
 | `ff653ba` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `bd064f0` | 2026-12-28 | ci(vercel): fixar versões das GitHub Actions |
 | `c5f24f9` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `3345e21` | 2026-12-28 | ci(vercel): centralizar deploys no GitHub Actions |
 | `e057c0c` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `26d018a` | 2026-12-28 | docs(projects): planejar apresentação visual e conteúdo progressivo |
-| `f412717` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
