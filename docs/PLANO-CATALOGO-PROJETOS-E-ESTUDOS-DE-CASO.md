@@ -242,12 +242,12 @@ Regras:
 - O piloto Hauy utiliza blocos alternados de texto/imagem, sequência mobile em coluna única, seis recursos com descrições curtas e uma seção de transparência. O piloto AgiPerto apresenta duas jornadas (visitante e profissional), fluxo da arquitetura e segurança resumidos e limites do protótipo. Ambos reutilizam ImageFrame e ImageGallery; nenhuma dependência foi adicionada.
 
 ### Fase 8 — Próximos estudos
-**Estado: planejado.**
+**Estado: My Sales implementado; GTA VI selecionado como quarto estudo de caso.**
 
-- Próximo candidato: My Sales, após conferir código, estado funcional e testes antes de escrever o caso.
-- GTA VI permanece candidato intermediário de Front-end/motion design.
+- My Sales está apresentado em /projetos/my-sales como estudo de API REST, sem associá-lo ao Dashboard de Vendas.
+- Próximo candidato: GTA VI, estudo pessoal de Front-end e Motion Design, com demonstração e repositório próprios.
 - Techshed só deve virar estudo de caso após tratar as pendências registradas no relatório técnico.
-- Validar as sete rotas públicas do portfólio, incluindo Hauy e AgiPerto; confirmar que o sitemap não inclui a página 404.
+- Validar as nove rotas públicas do portfólio, incluindo os quatro estudos de caso; confirmar que o sitemap não inclui a página 404.
 - Comparar Lighthouse pela mesma matriz e mediana. Manter o problema de retry do Contato e as reprovações desktop globais como itens separados.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
@@ -521,3 +521,42 @@ Como o projeto é backend, o estudo utiliza diagramas HTML/CSS, fluxo de pedido,
 - Mostrar a separação das camadas sem afirmar consistência arquitetural total onde os módulos divergem.
 - Manter os riscos de acesso, CORS, transação e cache explícitos.
 - Rodar testes, lint, build, UI/UX, acessibilidade/SEO e Lighthouse no Preview do commit do caso.
+
+
+## 17. Quarto estudo de caso — GTA VI (28/12/2026)
+
+O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresentação promocional do jogo. O repositório original usa HTML, CSS, JavaScript e GSAP 3.12.5 com ScrollTrigger. Não possui backend, login, persistência ou relação oficial com a Rockstar Games.
+
+### Narrativa pública
+
+1. Abertura com frame real do repositório, resumo curto e links para demonstração e código.
+2. Jornada visual: abertura, Jason, Lucia, Leonida e encerramento, com navegação que acompanha a timeline.
+3. Motion design: ScrollTrigger, pin, scrub, timelines, parallax e animação do currentTime dos vídeos.
+4. Responsividade: desktop/tablet usam quatro vídeos MP4; mobile troca vídeos por quatro sequências de 263 frames WebP.
+5. Arquitetura: HTML, CSS, JavaScript, GSAP/ScrollTrigger via CDN e assets locais.
+6. Evolução: custo do preload mobile, comportamento com reduced motion, troca de breakpoint, textos alternativos/foco por teclado e ausência de pipeline automatizado no repositório original.
+
+### Evidência e limites
+
+- Repositório: https://github.com/kleber-goncalves/GTA-VI; demonstração: https://gtavi-kg.vercel.app/.
+- O README descreve explicitamente o projeto como recriação estilizada e estudo pessoal sem vínculo oficial com a Rockstar Games.
+- O modo mobile pré-carrega 263 frames (aprox. 6,28 MiB) e 12 imagens estáticas (aprox. 2,69 MiB), antes de ocultar o loader. O total aproximado de 8,97 MiB deriva do tamanho dos arquivos versionados, não de medição real de tráfego.
+- A detecção de reduced motion evita iniciar a timeline, mas ocorre depois da rotina de preload mobile.
+- O modo responsivo é escolhido na inicialização; a alteração de largura entre breakpoints não recria automaticamente a estratégia de mídia.
+- Algumas imagens de conteúdo e logos não possuem alt explícito; a regra CSS de até 480 px remove outline de links e botões e requer revisão de foco.
+- A pasta original não possui package.json, suíte automatizada ou workflow de build/teste identificado. Não afirmar que o projeto original possui validação automatizada.
+- Não afirmar associação, aprovação ou endosso da Rockstar Games.
+
+### Apresentação visual
+
+- A capa usa um frame WebP real \`frames/video1/frame_0001.webp\` do repositório GTA-VI, copiado para \`src/pages/projetos/assets/gta-vi/frame-0001.webp\`.
+- Não criar screenshots internos ou mockups fictícios. Os diagramas de timeline, arquitetura e estratégias de mídia são representações HTML/CSS da lógica lida no código.
+- A rota utiliza \`InteriorPageLayout\`, uma H1 própria, SEO dedicado e copy específico no preloader.
+- O projeto 06 do catálogo continua classificado como estudo pessoal concluído; o campo de estudo de caso passa a publicado.
+
+### Validação
+
+- A validação do portfólio deverá cobrir Unit Tests, lint, build, geração do sitemap com nove URLs, UI/UX, Accessibility/SEO/Axe e Lighthouse.
+- A revisão automatizada deve também confirmar um único H1 visível em My Sales; sua página customizada precisa suprimir o H1 padrão de \`InteriorPageLayout\`.
+- Revisão visual em Preview e testes em dispositivo físico permanecem distintos das checagens automatizadas.
+- Não integrar em \`main\` ou \`dev\`, nem publicar em produção sem autorização explícita.

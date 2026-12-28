@@ -48,6 +48,7 @@ const NotFound = lazy(() => import("./pages/not-found/NotFound"));
 const HauyConectaCaseStudy = lazy(() => import("./pages/projetos/estudos/HauyConecta"));
 const AgiPertoCaseStudy = lazy(() => import("./pages/projetos/estudos/AgiPerto"));
 const MySalesCaseStudy = lazy(() => import("./pages/projetos/estudos/MySales"));
+const GtaViCaseStudy = lazy(() => import("./pages/projetos/estudos/GtaVI"));
 
 function RouteScrollReset() {
     const { pathname } = useLocation();
@@ -152,7 +153,7 @@ function App() {
     const [routeNavigationElement, setRouteNavigationElement] = useState(null);
     const [menuHasBeenShown, setMenuHasBeenShown] = useState(false);
     const normalizedPathname = location.pathname.replace(/\/+$/, "") || "/";
-    const isNotFoundPath = !["/", "/projetos", "/projetos/hauy-conecta", "/projetos/agiperto", "/projetos/my-sales", "/sobre", "/curriculo", "/contato"].includes(normalizedPathname);
+    const isNotFoundPath = !["/", "/projetos", "/projetos/hauy-conecta", "/projetos/agiperto", "/projetos/my-sales", "/projetos/gta-vi", "/sobre", "/curriculo", "/contato"].includes(normalizedPathname);
     const isHomePath = normalizedPathname === "/";
     const isRouteTransitioning = (Boolean(routeTransition) && !routeTransition.entranceStarted) || lastRenderedRoutePathname !== pathname;
     const routeNavigationVisible = routeNavigationStatus.pathname === location.pathname ? routeNavigationStatus.visible : true;
@@ -222,6 +223,7 @@ function App() {
                             <Route path="/projetos/hauy-conecta" element={<HauyConectaCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/projetos/agiperto" element={<AgiPertoCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/projetos/my-sales" element={<MySalesCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
+                            <Route path="/projetos/gta-vi" element={<GtaViCaseStudy entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/sobre" element={<Sobre experienceMode={experienceMode} entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/curriculo" element={<Curriculo entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />
                             <Route path="/contato" element={<Contato entranceKey={routeEntranceKey} isRouteTransitioning={isRouteTransitioning} onRouteReady={handleRouteReady} onRouteNavigationElementChange={handleRouteNavigationElementChange} />} />

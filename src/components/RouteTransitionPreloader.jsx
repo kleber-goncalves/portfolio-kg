@@ -28,6 +28,10 @@ const PAGE_COPY = {
         title: "My Sales",
         status: "Preparando estudo de caso",
     },
+    "/projetos/gta-vi": {
+        title: "GTA VI",
+        status: "Preparando estudo de caso",
+    },
     "/sobre": {
         title: "Sobre",
         status: "Preparando minha trajetória",

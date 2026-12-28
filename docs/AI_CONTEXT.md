@@ -19,7 +19,7 @@
 1. Leia este documento por inteiro antes de editar o código.
 2. Confirme o estado atual na branch e no commit do repositório. A seção automatizada indica a revisão usada pelo processo de sincronização; commits posteriores podem existir.
 3. Trate o código atual como fonte de verdade para o comportamento implementado. Este documento ajuda a entender contexto, mas pode estar desatualizado entre atualizações.
-4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As cinco rotas principais continuam implementadas; as duas rotas adicionais de estudo de caso são `/projetos/hauy-conecta` e `/projetos/agiperto`. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
+4. Não confunda funcionalidade **implementada**, problema **observado**, decisão **vigente** e ideia **planejada**. As cinco rotas principais continuam implementadas; as rotas adicionais de estudo de caso são `/projetos/hauy-conecta`, `/projetos/agiperto`, `/projetos/my-sales` e `/projetos/gta-vi`. A Home foi preservada; Projetos já tem catálogo, filtros e paginação; Sobre tem Hero próprio e seções de conteúdo; Contato oferece formulário integrado ao Basin com validação individual por campo via Zod ao perder o foco e validação completa antes do envio, mantendo GitHub e LinkedIn como alternativas. Em 29/10/2026, o usuário confirmou que o destinatário e a notificação personalizada estão configurados, o filtro de duplicados (conteúdo idêntico em até 10 minutos) está ativo e o envio de teste funcionou. O estado das demais opções do painel não foi auditado; não presumir CAPTCHA, Turnstile, honeypot ou filtros opcionais como ativos. Sobre continua aberta a refinamento.
 5. Preserve a identidade visual, o uso de JavaScript/JSX e os comportamentos do portfólio. Não introduza TypeScript sem solicitação explícita.
 6. Faça mudanças pequenas e coesas. Antes de refatorar GSAP, ScrollTrigger, Lenis, carregamento diferido ou UI SFX, estude os fluxos atuais e os testes associados.
 7. Não declare testes aprovados sem executar ou consultar as evidências correspondentes. Diferencie testes automatizados em Chromium de validação em dispositivos físicos.
@@ -771,3 +771,18 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - **Limites expostos:** rotas GET de usuários/produtos/clientes sem AuthMiddleware; CORS global sem allowlist; criação de pedido e redução de estoque sem transação explícita; falta de invalidação do cache de produtos no fluxo de pedido; schema de pedido sem validar estrutura interna dos itens; testes limitados.
 - **Projeto separado:** Dashboard de Vendas (DNC) continua outro repositório React com dados mockados; não declarar integração com My Sales.
 - **Preview:** deployment dpl_Ce331vEuZWwD1KnHg8RK55kTyhZK READY, URL https://portfolio-3d8sor4t2-kleber-goncalves-s-projects.vercel.app; /projetos/my-sales respondeu HTTP 200 e entregou canonical/description/Open Graph próprios.
+
+
+## Continuidade — quarto estudo de caso GTA VI (28/12/2026)
+
+- A rota \`/projetos/gta-vi\` foi adicionada em \`feat/pagina-curriculo\`; não alterar \`main\` ou \`dev\` sem autorização.
+- Página: \`src/pages/projetos/estudos/GtaVI.jsx\`; dados: \`src/pages/projetos/data/gtaViCase.js\`; capa: \`src/pages/projetos/assets/gta-vi/frame-0001.webp\`; metadados visuais: \`src/pages/projetos/data/gtaViVisuals.js\`; teste: \`src/pages/projetos/data/gtaViCase.test.js\`.
+- O estudo apresenta o projeto como landing page estática de estudo pessoal, não como produto oficial ou full-stack. HTML/CSS/JavaScript e GSAP/ScrollTrigger via CDN; sem backend.
+- A capa usa um frame real da sequência mobile do repositório original; não são criados screenshots internos nem mockups fictícios.
+- A rotina mobile pré-carrega 263 frames WebP (aprox. 6,28 MiB) e 12 imagens estáticas (aprox. 2,69 MiB), cerca de 8,97 MiB pelos tamanhos versionados. Reduced motion só evita a timeline depois do preload.
+- Pontos de evolução documentados: preload inicial pesado, reduced motion, reconfiguração após resize, alt/foco visível e ausência de testes/workflow no repositório original.
+- O registro do projeto 06 em \`src/data/projetos.js\` passa a ter \`estudoDeCaso: "publicado"\` e \`rotaEstudoDeCaso: "/projetos/gta-vi"\`; status, natureza, links e tecnologias permanecem.
+- A rota foi adicionada ao App, whitelist, preloader e SEO; sitemap esperado passa a nove URLs.
+- O My Sales agora passa \`heroContent={<></>}\` ao \`InteriorPageLayout\`, removendo o H1 padrão duplicado e mantendo o H1 próprio do estudo.
+- Necessário executar Unit Tests, lint, build, Preview, UI/UX, Accessibility/SEO/Axe e Lighthouse. Não declarar validação concluída antes dos resultados.
+- A demonstração e o repositório originais são fontes externas; nenhuma alteração foi feita no repositório GTA-VI.

@@ -143,6 +143,7 @@ function MySalesCaseStudy({
             entranceKey={entranceKey}
             isRouteTransitioning={isRouteTransitioning}
             onRouteNavigationElementChange={onRouteNavigationElementChange}
+            heroContent={<></>}
         >
             <article className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
                 <header className="border-b border-graphite pb-12 pt-8 b-md:pb-16 b-md:pt-4">

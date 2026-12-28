@@ -46,6 +46,11 @@
       "title": "Estudo de Caso: My Sales | Kleber Dev",
       "description": "Estudo de caso do My Sales, API REST de gestão comercial com Node.js, TypeScript, Express, PostgreSQL e Redis. Explore módulos, fluxo de pedidos, arquitetura e pontos de evolução.",
       "socialImageAlt": "Estudo de caso My Sales, API backend modular para gestão de vendas."
+    },
+    "/projetos/gta-vi": {
+      "title": "Estudo de Caso: GTA VI — Landing page cinematográfica | Kleber Dev",
+      "description": "Estudo de caso de uma landing page de estudo inspirada na campanha visual de GTA VI, com storytelling, GSAP, ScrollTrigger, animações controladas pelo scroll e estratégias de mídia responsivas.",
+      "socialImageAlt": "Estudo de caso de uma landing page cinematográfica de estudo inspirada em GTA VI."
     }
   },
   "notFound": {
