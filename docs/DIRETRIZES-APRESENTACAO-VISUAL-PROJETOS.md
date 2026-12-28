@@ -198,3 +198,28 @@ A página /projetos/hauy-conecta aplica o modelo com uma narrativa reduzida e im
 Não expor na narrativa principal: arquitetura extensa, lista completa de tecnologias, relação de pull requests, lista nominal de equipe, métricas internas de CI/pré-renderização e detalhes de implementação offline. Esses registros continuam preservados nas fontes técnicas. A página deve manter contexto acadêmico/em equipe e limites que alteram a interpretação dos resultados.
 
 O piloto só pode ser considerado validado após conferir os workflows do commit, o Preview atualizado e os layouts desktop/mobile.
+
+
+## 14. Piloto editorial — AgiPerto (28/12/2026)
+
+AgiPerto tem uma estrutura de produto diferente de Hauy Conecta e não deve receber uma cópia literal do estudo anterior.
+
+### Narrativa
+
+- **A proposta:** aproximar a descoberta de serviços e profissionais por meio de um diretório organizado. Capelinha/MG é referência do protótipo; a hipótese de demanda continua não validada.
+- **Jornada do visitante:** descobrir, conhecer, comparar e iniciar contato externo pelo WhatsApp.
+- **Dois públicos:** quem procura um serviço e quem administra seu próprio perfil/serviços.
+- **Camada técnica:** mostrar o fluxo React → Vercel Functions → Apps Script → Sheets/Drive e resumir os controles implementados de senha, comunicação assinada e autorização server-side.
+- **Limites:** deixar claro que o projeto é acadêmico, utiliza dados fictícios, não realiza contratação e não possui auditoria independente de segurança.
+
+### Produção versus Preview
+
+A URL pública apresenta a vitrine. A área profissional com cadastro, sessão e gestão integrada foi preparada no ambiente Preview e com dados fictícios. A página de estudo de caso não deve sugerir que essas operações estejam ativas na vitrine de produção.
+
+### Imagens
+
+A imagem public/preview.png do repositório original serve como capa real de apresentação. Não foram identificadas capturas das telas internas no inventário do repositório; portanto, catálogo, filtros, detalhes, perfil, contato e painel permanecem placeholders até que as capturas reais sejam fornecidas.
+
+### Apresentação
+
+Desktop pode usar composição em duas colunas, com imagens junto dos respectivos textos. Mobile deve reduzir para uma coluna. A arquitetura e a segurança ficam resumidas em blocos curtos, sem reproduzir a documentação de engenharia como se fosse o conteúdo principal.

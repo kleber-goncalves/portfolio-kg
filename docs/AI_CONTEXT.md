@@ -86,15 +86,15 @@
 
 ### Segundo estudo de caso — AgiPerto
 
-**Estado:** conteúdo, página, rota, catálogo, SEO e sete testes dedicados implementados em `feat/pagina-curriculo`. O build de produção do workflow Lighthouse passou. O Preview Vercel correspondente à página completa ainda não foi gerado: o check Vercel retornou falha por limite de builds da equipe (`build-rate-limit`).
+**Estado:** conteúdo, rota, catálogo, SEO e sete testes dedicados preservados; apresentação editorial reconstruída em `feat/pagina-curriculo`. A nova versão usa a capa pública existente e slots identificados para capturas internas. Testes, lint, build, Preview e auditorias desta revisão ainda precisam ser conferidos.
 
 - **Rota:** `/projetos/agiperto`, registrada em `src/App.jsx` com `React.lazy`; também consta na lista de caminhos válidos para que não seja tratada como 404.
-- **Página:** `src/pages/projetos/estudos/AgiPerto.jsx`, baseada no `InteriorPageLayout` compartilhado. A navegação já mantém Projetos ativo por regra de prefixo; `RouteTransitionPreloader.jsx` possui copy específico para AgiPerto.
+- **Página:** `src/pages/projetos/estudos/AgiPerto.jsx`, baseada no `InteriorPageLayout` compartilhado e nos componentes `ImageFrame`/`ImageGallery`. A narrativa apresenta a hipótese local, a jornada do visitante, os caminhos de visitante/profissional, arquitetura/segurança resumidas e limites do protótipo. A navegação mantém Projetos ativo por regra de prefixo; `RouteTransitionPreloader.jsx` possui copy específico para AgiPerto.
 - **Conteúdo factual:** `src/pages/projetos/data/agipertoCase.js`.
 - **Testes:** `src/pages/projetos/data/agipertoCase.test.js` (7 testes), incluindo vínculo com catálogo, métricas, escopo de produto, arquitetura, controles de segurança, PRs e validação.
 - **Catálogo:** item 19 agora registra `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/agiperto"`; o cartão exibe o acesso interno.
 - **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; espera-se `dist/projetos/agiperto/index.html` e sitemap com sete URLs.
-- **Produto:** diretório público de serviços; pesquisa lexical, filtros por categoria/município, perfis públicos, painel demonstrativo para profissionais, gestão de serviços/imagens e contato iniciado no WhatsApp. Não é marketplace transacional.
+- **Produto:** diretório público de serviços; pesquisa lexical, filtros por categoria/município, perfis públicos, painel demonstrativo para profissionais, gestão de serviços/imagens e contato iniciado no WhatsApp. Não é marketplace transacional. A página diferencia visualmente a vitrine de produção das funções profissionais preparadas no ambiente Preview com dados fictícios.
 - **Contexto e limites:** protótipo acadêmico; Capelinha/MG é referência geográfica, não validação de demanda. Dados são fictícios. A URL pública `agiperto.vercel.app` apresenta a vitrine; o backend integrado de cadastro/sessão/gestão só é habilitado em Vercel Preview e não em Production.
 - **Arquitetura:** React 19/JavaScript/Vite 8/Tailwind 4 → Vercel Functions → Google Apps Script → Google Sheets e Drive. Dez abas são operacionais; o modelo de referência contém outras entidades não integradas.
 - **Métricas sem sobreinterpretação:** 5.571 municípios sincronizados via IBGE em 10/12/2026 (não representam cobertura profissional); intervalo de 15 segundos para revalidar o catálogo com aba visível (não é realtime).
@@ -102,7 +102,7 @@
 - **Evolução rastreável:** PRs #15, #72, #74, #83, #84, #85 e #88 documentam autenticação/sessão, preços, perfis públicos, observabilidade, sanitização, índices de imagem e revalidação do catálogo.
 - **Validação do repositório AgiPerto:** workflow #1782 / run `49339132222`, commit `03acb17e215807fc8d1063d3c91196dfe44090de`: 346 testes em 12 suítes, zero erros e sete avisos de ESLint, build aprovado. `npm audit --omit=dev` reportou zero vulnerabilidades; o audit completo reportou quatro advisories na cadeia de desenvolvimento (3 moderadas e 1 crítica). PR #89 integrou a linha validada em `main`, mas não habilitou o backend em Production.
 - **Validação da branch do portfólio:** Lighthouse run `52007181721` (matriz mobile/desktop de sete rotas) está em andamento. Setup, instalação, build e servidor local passaram; a medição mobile estava em execução e a desktop/A-B ainda pendentes na última consulta. Os sete testes específicos do caso foram adicionados, mas ainda não há execução Unit Tests confirmada para eles.
-- **Preview do portfólio:** não existe deployment READY do commit que contém a página AgiPerto completa. O status Vercel do último commit consultado apontou `build-rate-limit`. Um deployment READY anterior corresponde somente ao commit de criação dos dados de conteúdo e não contém a rota/página pronta; não usar seu URL como Preview válido de AgiPerto.
+- **Preview do portfólio:** registrar somente o deployment READY gerado pelo commit da reconstrução editorial. Não reutilizar deployments anteriores nem apresentar o backend de negócio como disponível na vitrine pública.
 - **Segurança e produção:** não declarar sistema aprovado, auditado independentemente ou pronto para operação comercial. Sheets/Drive têm limites de quota, latência, concorrência e consistência; não há pagamentos, agendamentos, chat, avaliações ou analytics de conversão.
 
 ### Validação do portfólio nesta etapa

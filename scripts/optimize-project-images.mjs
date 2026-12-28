@@ -124,6 +124,14 @@ const imageSources = [
         fallbackWidth: 960,
         label: "Hauy Conecta case study",
     },
+    {
+        inputRoot: path.join(root, "src/pages/projetos/assets/agiperto"),
+        outputDirectory: path.join("projetos", "agiperto"),
+        publicDirectory: "projetos/agiperto",
+        sizes: "(max-width: 640px) 92vw, (max-width: 1280px) 48vw, 760px",
+        fallbackWidth: 960,
+        label: "AgiPerto case study",
+    },
 ];
 
 for (const source of imageSources) {

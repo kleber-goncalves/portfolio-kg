@@ -217,29 +217,29 @@ Regras:
 - Auditoria do portfólio: Hauy passou em três viewports e nas navegações SPA examinadas. A falha de retry do formulário Contato é independente. Accessibility/SEO anterior passou; Lighthouse desktop antigo reprovou quatro rotas anteriores ao caso.
 
 ### Fase 6 — Segundo estudo de caso: AgiPerto
-**Estado: conteúdo, página, rota, catálogo, SEO, testes e documentação implementados em `feat/pagina-curriculo`; validação específica do portfólio pendente.**
+**Estado: conteúdo, rota, catálogo, SEO e testes preservados; apresentação editorial reconstruída em 28/12/2026. Validação específica do novo layout pendente.**
 
 - Conteúdo factual em `src/pages/projetos/data/agipertoCase.js`; página em `src/pages/projetos/estudos/AgiPerto.jsx`; testes em `src/pages/projetos/data/agipertoCase.test.js`.
 - Rota lazy `/projetos/agiperto` adicionada ao `src/App.jsx`; incluída no whitelist de rotas válidas e no `RouteTransitionPreloader`.
 - SEO próprio em `src/data/seoRoutes.json`; o build deve gerar `dist/projetos/agiperto/index.html` e sitemap com sete URLs.
 - Projeto 19 no catálogo agora aponta para a rota do estudo e exibe o link interno “Estudo de caso”.
-- Conteúdo inclui contexto e hipótese ainda não validada, jornada, recursos públicos/profissionais, arquitetura, 10 abas operacionais do Sheets, 5.571 municípios de referência, intervalo de 15 s, controles de segurança, PRs de evolução, validação e limitações.
-- O texto diferencia a vitrine pública do backend integrado: autenticação/gestão só foram preparadas no Preview com dados fictícios; Production mantém o backend de negócio desativado.
+- A narrativa pública prioriza a hipótese local, a jornada do visitante, as experiências para quem procura e para quem oferece serviços, arquitetura/segurança em resumo e limites do protótipo. Métricas operacionais, lista extensa de PRs, tecnologias completas e detalhes internos deixam de ocupar a leitura principal.
+- A página diferencia explicitamente a vitrine pública do backend integrado: autenticação/gestão foram preparadas somente no Preview com dados fictícios; Production mantém o backend de negócio desativado.
 - A página registra limitações do protótipo e da cadeia de dependências; não afirma marketplace, disponibilidade nacional de profissionais, validação de mercado, auditoria independente ou segurança certificada.
 - Testes dedicados: sete. A CI do repositório AgiPerto, no commit de referência `03acb17`, passou com 346 testes em 12 suítes; essa evidência pertence ao repositório do projeto, não valida a página do portfólio.
 - **Build no portfólio:** o workflow Lighthouse `52007181721` concluiu setup, instalação, build de produção e servidor local. A medição mobile está em execução; desktop e A/B ainda aguardam.
 - **Unit Tests do portfólio:** os sete testes do caso foram criados, mas ainda não há execução de CI confirmada para esta nova suíte.
-- **Preview Vercel:** o check de deploy retornou `build-rate-limit`; ainda não há deployment READY que contenha a página AgiPerto completa. O deployment READY anterior pertence apenas ao commit que adicionou os dados do caso e não deve ser usado como Preview da rota.
-- **Pendente:** obter build Preview após liberação do limite da equipe e então executar/revisar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
+- **Preview Vercel:** registrar somente o deployment READY gerado pelo commit da reconstrução editorial. Deployments anteriores não representam o novo layout.
+- **Pendente:** confirmar testes, lint e build; revisar Preview e executar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
 
 ### Fase 7 — Modelo visual e editorial das páginas de projeto
-**Estado: diretrizes registradas e primeiro piloto aplicado ao Hauy Conecta; auditorias e revisão visual pendentes.**
+**Estado: diretrizes registradas e pilotos editoriais aplicados ao Hauy Conecta e AgiPerto; auditorias e revisão visual pendentes.**
 
 - Antes de novas páginas de projeto, revisar a experiência atual do catálogo e das páginas individuais à luz de docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md.
 - Definir uma hierarquia visual que apresente primeiro o projeto por imagens, resumo curto, metadados e ações.
 - Planejar uma camada técnica progressiva para detalhes, sem remover conteúdo factual relevante.
 - Classificar cada projeto como demonstrativo ou candidato a estudo de caso com base em profundidade, evidências e valor profissional.
-- O piloto Hauy utiliza blocos alternados de texto/imagem, sequência mobile em coluna única, seis recursos com descrições curtas e uma seção de transparência. Componentes existentes ImageFrame e ImageGallery foram reutilizados; nenhuma dependência foi adicionada.
+- O piloto Hauy utiliza blocos alternados de texto/imagem, sequência mobile em coluna única, seis recursos com descrições curtas e uma seção de transparência. O piloto AgiPerto apresenta duas jornadas (visitante e profissional), fluxo da arquitetura e segurança resumidos e limites do protótipo. Ambos reutilizam ImageFrame e ImageGallery; nenhuma dependência foi adicionada.
 
 ### Fase 8 — Próximos estudos
 **Estado: planejado.**
@@ -430,3 +430,45 @@ A página mantém o contexto acadêmico/em equipe, a distinção entre pesquisa 
 - Desktop e mobile têm hierarquia própria, sem duas colunas espremidas no mobile.
 - Nenhum resultado, autoria, recurso ou impacto é apresentado sem evidência.
 - Testes, lint, build, UI/UX, acessibilidade/SEO e Lighthouse devem ser conferidos no commit do redesign antes de considerar a etapa validada.
+
+
+## 15. Redesign editorial do AgiPerto — 28/12/2026
+
+A página anterior estava organizada como um relatório técnico extenso: hipótese, jornada, sete funcionalidades, cinco camadas de arquitetura, cinco controles de segurança, sete PRs, métricas de validação e dez limitações apareciam como grandes blocos independentes.
+
+A nova composição preserva o que diferencia o projeto, mas prioriza o entendimento do produto:
+
+1. **Abertura:** marca, resumo objetivo, status de protótipo, ações e captura real de apresentação em \`https://agiperto.vercel.app/preview.png\`.
+2. **A proposta:** hipótese de descoberta local, sem afirmar demanda comprovada; Capelinha/MG permanece referência geográfica do protótipo.
+3. **Jornada do visitante:** descobrir, conhecer, comparar e iniciar contato pelo WhatsApp, sem intermediar a contratação.
+4. **Duas experiências:** recursos para quem procura serviços e para o profissional que administra sua própria oferta. A área profissional é identificada como ambiente Preview/dados fictícios, não como função da vitrine pública.
+5. **Por trás da experiência:** fluxo compacto React → Vercel Functions → Apps Script → Sheets/Drive e três destaques de segurança: Argon2id, HMAC-SHA-256 e verificação server-side de sessão/papel/propriedade.
+6. **O que o protótipo ainda não comprova:** demanda regional, dados reais, contratação dentro da plataforma ou segurança certificada.
+7. **Encerramento:** demo pública e repositório.
+
+### Capturas
+
+O repositório original contém uma imagem de apresentação da Home (\`public/preview.png\`), mas não foram encontradas capturas das telas internas. A capa usa a URL pública dessa imagem; as demais composições permanecem como placeholders identificados até a inclusão de capturas reais.
+
+Os nomes e instruções estão em \`src/pages/projetos/assets/agiperto/README.md\`. O pipeline de otimização passa a gerar variantes WebP para essa pasta, sem misturar os ativos do Hauy Conecta.
+
+### Curadoria
+
+Saem da narrativa principal: lista completa de tecnologias, números de abas/municípios/intervalo de revalidação, sete PRs, 346 testes, tabela completa de arquitetura e dez limitações em parágrafos. Esses dados continuam no arquivo de conteúdo, README e documentação técnica.
+
+Não remover nem suavizar:
+- a hipótese de demanda local não validada;
+- a natureza acadêmica e os dados fictícios;
+- a separação entre produção pública e backend de Preview;
+- o fato de que o contato é externo via WhatsApp;
+- a ausência de auditoria independente e certificação de segurança.
+
+### Critérios de aceite
+
+- O visitante entende em poucas frases o que o AgiPerto oferece.
+- As jornadas de visitante e profissional são apresentadas separadamente.
+- O painel profissional não é representado como funcionalidade disponível na produção.
+- O fluxo técnico e os controles de segurança aparecem sem dominar a narrativa.
+- Capturas reais ficam junto da explicação correspondente; placeholders não são confundidos com telas reais.
+- Desktop e mobile são coerentes, sem overflow ou colunas espremidas.
+- Workflows, Preview, UI/UX, Accessibility/SEO e Lighthouse precisam ser verificados no commit desta revisão.
