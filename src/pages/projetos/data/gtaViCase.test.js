@@ -27,7 +27,7 @@ describe("estudo de caso GTA VI", () => {
             "Leonida e final",
         ]);
         const motionText = gtaViCaseStudy.motionTechniques
-            .map((item) => item.description)
+            .map((item) => item.title + " " + item.description)
             .join(" ")
             .toLowerCase();
 
