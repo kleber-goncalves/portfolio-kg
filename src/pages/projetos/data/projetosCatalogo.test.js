@@ -4,6 +4,11 @@ import {
     projetosCatalogo,
     projetosPorId,
 } from "./projetosCatalogo";
+import {
+    ESTUDOS_DE_CASO_IDS,
+    getEstudosDeCaso,
+    isEstudoDeCasoPublicado,
+} from "./estudosDeCaso";
 
 const categoriasTecnicas = CATEGORIAS_PROJETOS.filter(
     (categoria) => categoria !== "Todos",
@@ -98,6 +103,28 @@ describe("catálogo compartilhado de projetos", () => {
             "api-gerenciamento-tarefas",
         ]) {
             expect(projetosPorId[id].status).toBe("nao-concluido");
+        }
+    });
+
+    it("mantém os quatro estudos de caso publicados ligados aos projetos corretos", () => {
+        const estudos = getEstudosDeCaso();
+        const idsPublicados = projetosCatalogo
+            .filter(isEstudoDeCasoPublicado)
+            .map((projeto) => projeto.id)
+            .sort();
+
+        expect(ESTUDOS_DE_CASO_IDS).toEqual([
+            "hauy-conecta",
+            "agiperto",
+            "my-sales",
+            "gta-vi",
+        ]);
+        expect(estudos.map((projeto) => projeto.id)).toEqual(ESTUDOS_DE_CASO_IDS);
+        expect(idsPublicados).toEqual([...ESTUDOS_DE_CASO_IDS].sort());
+
+        for (const projeto of estudos) {
+            expect(projeto.estudoDeCaso).toBe("publicado");
+            expect(projeto.rotaEstudoDeCaso).toMatch(/^\/projetos\//);
         }
     });
 

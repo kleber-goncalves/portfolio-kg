@@ -51,7 +51,7 @@
 - O catálogo e as páginas de projeto devem priorizar compreensão rápida: imagem demonstrativa, identificação, resumo curto e ações claras antes de blocos extensos de texto.
 - Adotar uma experiência híbrida: **vitrine visual** para apresentar o resultado e **camada técnica progressiva** para quem quiser entender decisões, arquitetura, desafios e validações.
 - Não eliminar conteúdo técnico relevante; resumir primeiro e organizar o aprofundamento em seções curtas, diagramas, indicadores e detalhes expansíveis quando apropriado.
-- Nem todo projeto precisa de estudo de caso. Projetos demonstrativos podem ter páginas enxutas; Hauy Conecta e AgiPerto permanecem estudos de caso selecionados, com evidências e limitações.
+- Nem todo projeto precisa de estudo de caso. Projetos demonstrativos podem ter páginas enxutas. Os quatro estudos publicados na branch são Hauy Conecta, AgiPerto, My Sales e GTA VI, cada um com evidências, escopo e limitações próprias.
 - Documento de diretrizes: [docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md](./DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md). Plano operacional: [docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
 
 ### Catálogo de 42 projetos
@@ -63,6 +63,9 @@
 - Os dados separam categoria, natureza, status e tipo de projeto. Valores `a-confirmar` ficam armazenados e não aparecem como afirmações na interface.
 - A Home deriva metadados dos seis destaques por ID, mantendo seleção visual e imagens lazy em `ProjetosTeste2.jsx`. O link GitHub do Dashboard de Vendas foi corrigido.
 - O catálogo exibe natureza e status quando confirmados, mantém paginação de dez itens e fallback textual para tecnologias sem ícone.
+- A página `/projetos` começa com uma coleção visual dos quatro estudos de caso; um filtro independente permite listar somente os estudos publicados e combinar essa seleção com categorias técnicas.
+- A Home inclui uma chamada visual para os quatro estudos abaixo dos projetos selecionados, com links individuais e acesso à coleção em `/projetos#estudos-de-caso`.
+- A numeração do catálogo permanece inalterada: AgiPerto continua como projeto 19; a ordem da coleção é editorial e não substitui o inventário.
 - A URL CAFENA não foi alterada; o usuário fará essa correção.
 - Testes de integridade em `src/pages/projetos/data/projetosCatalogo.test.js` cobrem os 42 registros, IDs, numeração, campos e classificações.
 

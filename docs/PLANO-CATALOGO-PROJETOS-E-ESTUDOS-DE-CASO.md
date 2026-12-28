@@ -4,7 +4,7 @@
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
-**Estado:** catálogo de 42 projetos e dois estudos de caso (Hauy Conecta e AgiPerto) implementados na branch, com rotas lazy, metadados SEO e ligação com os respectivos registros do catálogo. O caso AgiPerto tem sete testes dedicados. A nova rota ainda precisa ser validada pelos workflows do portfólio e revisada visualmente no Preview. As pendências globais de Lighthouse desktop e retry do Contato permanecem independentes.
+**Estado:** catálogo de 42 projetos e quatro estudos de caso publicados (Hauy Conecta, AgiPerto, My Sales e GTA VI). A Home apresenta uma chamada própria para os estudos; `/projetos` começa com uma coleção visual de quatro cartões e oferece um filtro independente, combinável com categorias técnicas. As alterações estão na branch `feat/pagina-curriculo`; testes, workflows e revisão visual do novo fluxo ainda precisam ser confirmados no Preview. As pendências globais de Lighthouse desktop e retry do Contato permanecem independentes.
 
 > **Objetivo para o próximo chat:** ler este documento e `docs/AI_CONTEXT.md`. Não repetir a auditoria dos repositórios Hauy/AgiPerto. Conferir os workflows desencadeados pelas alterações de AgiPerto, revisar o Preview da nova rota em desktop/mobile/compacto e confirmar SEO, Axe, UI/UX e Lighthouse. Tratar retry do Contato e performance desktop como pendências globais separadas. Não integrar à produção sem autorização.
 
@@ -82,12 +82,13 @@ Os seis destaques permanecem Autono, GTA VI, iPhone 17 Pro, Portfólio de Arquit
 
 Fonte: `src/data/tecnologias.js`. As chaves antigas foram preservadas e aliases canônicos para `JavaScript` e `Tailwind CSS` foram adicionados. Tecnologias sem ícone continuam com fallback textual; não foi instalada dependência nova.
 
-### 3.4 Estudos de caso e repositórios examinados
+### 3.4 Estudos de caso publicados e repositórios examinados
 
-- **Hauy Conecta:** prioridade alta; documentação e código fornecem base para um caso sobre necessidades escolares, tutoriais, busca, assistente, PWA/offline, acessibilidade e arquitetura.
-- **AgiPerto / Conecta Local:** prioridade alta; protótipo acadêmico com React/Vite, Vercel Functions, Apps Script, Sheets e Drive. A hipótese de demanda local ainda depende de pesquisa de campo.
-- **My Sales:** estudo de caso implementado em 28/12/2026 na branch feat/pagina-curriculo; narrativa de API backend sem telas fictícias. A página destaca fluxo de pedido, módulos, arquitetura, dados, controles e limites confirmados no código. Validação CI/Preview ainda pendente.
-- **GTA VI:** prioridade intermediária, com foco em Front-end, GSAP e narrativa visual.
+- **Hauy Conecta:** estudo de caso publicado sobre orientação tecnológica escolar, tutoriais, busca, assistente contextual, PWA/offline e acessibilidade.
+- **AgiPerto / Conecta Local:** estudo de caso publicado sobre um protótipo acadêmico de diretório regional, com React/Vite, Vercel Functions, Apps Script, Sheets e Drive. A hipótese de demanda local continua sem validação de campo.
+- **My Sales:** estudo de caso publicado sobre API REST de back-end, sem apresentar telas fictícias. A página aborda fluxo de pedidos, módulos, arquitetura, dados, controles e limitações identificadas no código.
+- **GTA VI:** estudo de caso publicado com foco em front-end, GSAP, ScrollTrigger, sequência visual e comportamento responsivo.
+- **Techshed:** candidato futuro, a avaliar somente após conclusão e revisão técnica.
 - **Techshed:** avaliar após atualização do README e tratamento de pendências de segurança/roles. A branch `feat/dashboard-admin`, commit `858827ae02e33ba25ca36b817ff3ae81c34b175c`, contém painel administrativo implementado, mas não a arquitetura Controller/Service/Repository completa. Ver `docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md`.
 
 ## 4. Estado dos achados e pendências
@@ -137,7 +138,11 @@ Natureza e status aparecem como metadados complementares, não categorias concor
 
 ### 5.3 Home e catálogo
 
-A Home deriva os metadados dos seis IDs selecionados e mantém sua apresentação desktop/mobile própria. O catálogo utiliza a mesma fonte, preservando filtros, dez itens por página, contagens e links.
+A Home deriva os metadados dos seis IDs selecionados e mantém sua apresentação desktop/mobile própria. Abaixo da seleção principal há uma chamada visual para os quatro estudos de caso, com links individuais e uma ação para abrir a coleção na página Projetos.
+
+O catálogo começa com a coleção visual dos quatro estudos, em ordem editorial: Hauy Conecta, AgiPerto, My Sales e GTA VI. Cada cartão leva diretamente à rota do estudo correspondente. Em seguida, o inventário de 42 projetos mantém a numeração original, filtros técnicos e paginação de dez itens.
+
+O filtro independente **Estudos de caso (04)** limita a lista aos registros com `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso` válida. Ele pode ser combinado com as categorias técnicas; as contagens das categorias acompanham a interseção ativa. AgiPerto permanece como projeto #19 no catálogo completo.
 
 ### 5.4 Modelo editorial híbrido: vitrine visual + aprofundamento técnico
 
@@ -562,3 +567,22 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 - A revisão automatizada deve também confirmar um único H1 visível em My Sales; sua página customizada precisa suprimir o H1 padrão de \`InteriorPageLayout\`.
 - Revisão visual em Preview e testes em dispositivo físico permanecem distintos das checagens automatizadas.
 - Não integrar em \`main\` ou \`dev\`, nem publicar em produção sem autorização explícita.
+
+
+## 18. Descoberta e apresentação dos quatro estudos de caso — 28/12/2026
+
+### Experiência implementada na branch
+
+1. **Home:** chamada visual abaixo da seção de projetos selecionados. Apresenta os quatro trabalhos documentados e liga cada nome à sua página de estudo, além de oferecer acesso à coleção completa.
+2. **Página `/projetos`:** coleção visual no início do conteúdo, antes dos filtros e da lista dos 42 registros. Os cartões mostram imagem/representação visual, nome, área técnica, resumo e acesso direto ao estudo.
+3. **Filtro independente:** controle `Estudos de caso (04)`, separado das categorias técnicas. Os dois filtros podem ser combinados; as contagens das categorias são atualizadas conforme a seleção.
+4. **Numeração preservada:** a ordem editorial da coleção não altera a numeração do inventário. AgiPerto continua como projeto #19 no catálogo completo.
+5. **Representação visual:** Hauy Conecta e AgiPerto usam imagens de apresentação previstas nos estudos; GTA VI usa um frame WebP real do repositório; My Sales usa um diagrama próprio da arquitetura documentada, não uma captura fictícia de interface.
+
+### Integridade e validação pendente
+
+- `src/pages/projetos/data/estudosDeCaso.js` centraliza a curadoria editorial dos IDs e a regra que identifica um estudo publicado.
+- O teste do catálogo confirma os quatro IDs, as rotas e a correspondência com os registros publicados.
+- Confirmar no Preview que as imagens remotas estão disponíveis, que o diagrama de My Sales é legível, e que a coleção funciona em desktop, mobile e modo Reduced.
+- Validar a navegação da Home para a âncora `/projetos#estudos-de-caso`, os filtros combinados, o estado vazio e a paginação.
+- Executar Unit Tests, lint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no commit desta implementação. Não considerar o fluxo validado somente pela existência do commit.

@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
 
 import { CATEGORIAS_PROJETOS, projetosCatalogo } from "../data/projetosCatalogo";
+import EstudosDeCaso from "./EstudosDeCaso";
+import { ESTUDOS_DE_CASO_IDS, isEstudoDeCasoPublicado } from "../data/estudosDeCaso";
 import { tecnologias } from "../../../data/tecnologias";
 import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkHover";
 import { scrollToTarget } from "../../../utils/lenisControl";
@@ -274,7 +276,9 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
 }
 
 function ProjetoCatalogo({ experienceMode = "full" }) {
+    const location = useLocation();
     const [categoriaAtiva, setCategoriaAtiva] = useState("Todos");
+    const [somenteEstudosDeCaso, setSomenteEstudosDeCaso] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [hoveredPaginationControl, setHoveredPaginationControl] = useState(null);
     const [projetoSobCursor, setProjetoSobCursor] = useState(null);
@@ -284,6 +288,27 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
     const projetoSobCursorRef = useRef(null);
     const animateProjectsOnScroll = experienceMode !== "reduced";
     const { isMobileLayout } = useResponsive();
+
+    useEffect(() => {
+        if (location.hash !== "#estudos-de-caso") return undefined;
+
+        let firstFrame = 0;
+        let secondFrame = 0;
+
+        firstFrame = window.requestAnimationFrame(() => {
+            secondFrame = window.requestAnimationFrame(() => {
+                scrollToTarget("#estudos-de-caso", {
+                    duration: 0.75,
+                    offset: -12,
+                });
+            });
+        });
+
+        return () => {
+            window.cancelAnimationFrame(firstFrame);
+            window.cancelAnimationFrame(secondFrame);
+        };
+    }, [location.hash]);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -369,7 +394,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 window.cancelAnimationFrame(frameId);
             }
         };
-    }, [categoriaAtiva, currentPage]);
+    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage]);
 
     // No mobile, replica a entrada dos cards de Competências com GSAP/ScrollTrigger.
     // O desktop mantém a animação de escala em ProjectViewportReveal.
@@ -486,13 +511,16 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 card.style.removeProperty("transform");
             });
         };
-    }, [categoriaAtiva, currentPage, isMobileLayout, animateProjectsOnScroll]);
+    }, [categoriaAtiva, currentPage, somenteEstudosDeCaso, isMobileLayout, animateProjectsOnScroll]);
 
-    const projetosFiltrados = categoriaAtiva === "Todos"
-        ? projetosCatalogo
-        : projetosCatalogo.filter(
-            (projeto) => projeto.categoria === categoriaAtiva,
-        );
+    const projetosFiltrados = projetosCatalogo.filter((projeto) => {
+        const correspondeCategoria =
+            categoriaAtiva === "Todos" || projeto.categoria === categoriaAtiva;
+        const correspondeEstudo =
+            !somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto);
+
+        return correspondeCategoria && correspondeEstudo;
+    });
     const totalPages = Math.ceil(projetosFiltrados.length / PROJECTS_PAGE_SIZE);
     const primeiroIndiceVisivel = (currentPage - 1) * PROJECTS_PAGE_SIZE;
     const projetosVisiveis = projetosFiltrados.slice(
@@ -516,11 +544,12 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             totalProjectsInMemory: projetosCatalogo.length,
             totalCategories: CATEGORIAS_PROJETOS.length,
             currentCategory: categoriaAtiva,
+            onlyCaseStudies: somenteEstudosDeCaso,
             currentPage,
             mountedCards,
             expectedPageSize: PROJECTS_PAGE_SIZE,
         });
-    }, [categoriaAtiva, currentPage, projetosVisiveis.length]);
+    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage, projetosVisiveis.length]);
 
     const pageChangeSequenceRef = useRef(0);
 
@@ -593,21 +622,59 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
     return (
         <section ref={sectionRef} className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
+            <EstudosDeCaso />
+
             {/* FILTROS DO CATÁLOGO */}
             <div data-route-entrance="content" className="mb-8 border-b border-graphite pb-6">
-                <p
-                    id="catalogo-resultado-status"
-                    role="status"
-                    aria-live="polite"
-                    aria-atomic="true"
-                    className="mb-4 text-xs uppercase tracking-[0.18em] text-steel"
-                >
-                    {primeiroProjetoVisivel}–{ultimoProjetoVisivel} de {projetosFiltrados.length} projetos
-                </p>
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <p
+                        id="catalogo-resultado-status"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        className="text-xs uppercase tracking-[0.18em] text-steel"
+                    >
+                        {primeiroProjetoVisivel}–{ultimoProjetoVisivel} de {projetosFiltrados.length} projetos
+                    </p>
 
+                    <motion.button
+                        type="button"
+                        aria-pressed={somenteEstudosDeCaso}
+                        aria-controls="lista-projetos"
+                        onPointerDown={() => playUiSound("press")}
+                        onClick={() => {
+                            pageChangeSequenceRef.current += 1;
+                            setSomenteEstudosDeCaso((current) => !current);
+                            setCurrentPage(1);
+                            setHoveredPaginationControl(null);
+                        }}
+                        whileTap={{ scale: 0.97 }}
+                        className={`
+                            control-size-standard inline-flex items-center justify-center gap-2 border px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300
+                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne
+                            ${somenteEstudosDeCaso
+                                ? "border-bronze bg-bronze/10 text-champagne"
+                                : "border-graphite text-steel hover:border-bronze/60 hover:text-ivory"
+                            }
+                        `}
+                    >
+                        <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
+                        <span>Estudos de caso</span>
+                        <span className="font-bebas text-sm">
+                            {String(ESTUDOS_DE_CASO_IDS.length).padStart(2, "0")}
+                        </span>
+                    </motion.button>
+                </div>
+
+                <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
+                    Filtrar por categoria técnica
+                </p>
                 <div aria-label="Filtrar projetos por categoria" className="flex flex-wrap gap-2" role="group">
                     {CATEGORIAS_PROJETOS.map((categoria) => {
-                        const quantidade = categoria === "Todos" ? projetosCatalogo.length : projetosCatalogo.filter((projeto) => projeto.categoria === categoria).length;
+                        const quantidade = projetosCatalogo.filter((projeto) => (
+                            (categoria === "Todos" || projeto.categoria === categoria)
+                            && (!somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto))
+                        )).length;
                         const ativa = categoriaAtiva === categoria;
 
                         return <CategoriaFilterButton
@@ -808,6 +875,27 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     );
                 })}
             </div>
+
+            {projetosVisiveis.length === 0 && (
+                <div
+                    role="status"
+                    className="mt-6 flex flex-col items-start gap-3 border border-graphite bg-carbon/30 p-5 b-md:flex-row b-md:items-center b-md:justify-between b-md:p-6"
+                >
+                    <p className="text-sm leading-6 text-steel">
+                        Não há estudos de caso publicados nesta categoria. Escolha outra área ou limpe o filtro de categoria.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setCategoriaAtiva("Todos");
+                            setCurrentPage(1);
+                        }}
+                        className="inline-flex min-h-10 items-center border border-bronze/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-colors hover:border-champagne hover:bg-bronze/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+                    >
+                        Limpar categoria
+                    </button>
+                </div>
+            )}
 
             {totalPages > 1 && (
                 <nav

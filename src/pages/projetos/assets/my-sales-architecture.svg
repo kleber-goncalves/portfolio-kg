@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura da API My Sales</title>
+  <desc id="desc">Fluxo das requisições HTTP pelo Express e controllers, serviços, repositórios e banco PostgreSQL, com Redis apoiando cache e rate limiting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#202020"/><stop offset="1" stop-color="#090909"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A87852" stop-opacity=".95"/><stop offset="1" stop-color="#D8C2AA" stop-opacity=".9"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10Z" fill="#A87852"/>
+    </marker>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1280" cy="140" r="280" fill="#A87852" opacity=".10" filter="url(#glow)"/>
+  <g fill="none" stroke="#A87852" stroke-opacity=".2">
+    <path d="M0 175H1600M0 720H1600" stroke-dasharray="5 12"/><path d="M90 0V900M1510 0V900" stroke-dasharray="3 13"/>
+  </g>
+  <text x="100" y="100" fill="#D8C2AA" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">BACK-END / ARQUITETURA</text>
+  <text x="100" y="150" fill="#F2F0EC" font-family="Arial,sans-serif" font-size="46" font-weight="700">MY SALES API</text>
+  <text x="1500" y="112" fill="#8B8B8B" font-family="Arial,sans-serif" font-size="18" text-anchor="end">FLUXO DE REQUISIÇÃO</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="95" y="300" width="210" height="210" rx="12" fill="#171717" stroke="#A87852" stroke-width="2"/>
+    <text x="200" y="375" fill="#A87852" font-size="18" text-anchor="middle" letter-spacing="3">ENTRADA</text><text x="200" y="425" fill="#F2F0EC" font-size="28" font-weight="700" text-anchor="middle">HTTP</text><text x="200" y="464" fill="#8B8B8B" font-size="17" text-anchor="middle">Express</text>
+    <path d="M310 405H365" stroke="url(#accent)" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="380" y="300" width="235" height="210" rx="12" fill="#171717" stroke="#4a4038" stroke-width="2"/>
+    <text x="497" y="375" fill="#A87852" font-size="18" text-anchor="middle" letter-spacing="3">CAMADA WEB</text><text x="497" y="425" fill="#F2F0EC" font-size="27" font-weight="700" text-anchor="middle">Controllers</text><text x="497" y="464" fill="#8B8B8B" font-size="17" text-anchor="middle">Middlewares</text>
+    <path d="M620 405H675" stroke="url(#accent)" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="690" y="300" width="235" height="210" rx="12" fill="#171717" stroke="#4a4038" stroke-width="2"/>
+    <text x="807" y="375" fill="#A87852" font-size="18" text-anchor="middle" letter-spacing="3">DOMÍNIO</text><text x="807" y="425" fill="#F2F0EC" font-size="28" font-weight="700" text-anchor="middle">Services</text><text x="807" y="464" fill="#8B8B8B" font-size="17" text-anchor="middle">Regras de negócio</text>
+    <path d="M930 405H985" stroke="url(#accent)" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="1000" y="300" width="235" height="210" rx="12" fill="#171717" stroke="#4a4038" stroke-width="2"/>
+    <text x="1117" y="375" fill="#A87852" font-size="18" text-anchor="middle" letter-spacing="3">PERSISTÊNCIA</text><text x="1117" y="425" fill="#F2F0EC" font-size="28" font-weight="700" text-anchor="middle">Repositories</text><text x="1117" y="464" fill="#8B8B8B" font-size="17" text-anchor="middle">TypeORM</text>
+    <path d="M1240 405H1295" stroke="url(#accent)" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="1310" y="300" width="195" height="210" rx="12" fill="#171717" stroke="#A87852" stroke-width="2"/>
+    <text x="1407" y="375" fill="#A87852" font-size="18" text-anchor="middle" letter-spacing="3">DADOS</text><text x="1407" y="425" fill="#F2F0EC" font-size="25" font-weight="700" text-anchor="middle">PostgreSQL</text><text x="1407" y="464" fill="#8B8B8B" font-size="17" text-anchor="middle">Banco relacional</text>
+    <path d="M807 520V620H1115V540" fill="none" stroke="#A87852" stroke-width="2" stroke-dasharray="8 10"/>
+    <rect x="690" y="640" width="545" height="92" rx="10" fill="#A87852" fill-opacity=".08" stroke="#A87852" stroke-opacity=".65"/>
+    <text x="745" y="680" fill="#D8C2AA" font-size="19" letter-spacing="2">REDIS</text><text x="745" y="710" fill="#8B8B8B" font-size="17">Cache da listagem de produtos e rate limiting</text>
+    <text x="1500" y="810" fill="#6d6d6d" font-size="16" text-anchor="end" letter-spacing="2">REPRESENTAÇÃO DA ARQUITETURA DOCUMENTADA</text>
+  </g>
+</svg>
