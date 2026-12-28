@@ -786,3 +786,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - O My Sales agora passa \`heroContent={<></>}\` ao \`InteriorPageLayout\`, removendo o H1 padrão duplicado e mantendo o H1 próprio do estudo.
 - Necessário executar Unit Tests, lint, build, Preview, UI/UX, Accessibility/SEO/Axe e Lighthouse. Não declarar validação concluída antes dos resultados.
 - A demonstração e o repositório originais são fontes externas; nenhuma alteração foi feita no repositório GTA-VI.
+
+
+### Validação CI — GTA VI e matriz atualizada (28/12/2026)
+
+- Commit de implementação: \`5da562b3f603d9a0d5c6e7ead109d7f30c76683c\`; correção de teste: \`ccc420bddb78af4c98dc838f86011753931ea2af\`.
+- Preview Vercel: \`https://portfolio-1ua0dnzro-kleber-goncalves-s-projects.vercel.app/projetos/gta-vi\`; deployment READY; a rota respondeu HTTP 200 com metadados específicos. O HTML retornado pelo fetch é a shell SPA, portanto não equivale a inspeção visual renderizada.
+- Unit Tests run \`52393374237\`: 23 arquivos e 143 testes aprovados; ESLint zero erros e seis avisos; build aprovado; sitemap com nove URLs.
+- Code splitting run \`52393230761\`: concluído com sucesso no commit de implementação.
+- A implementação de GTA VI não modifica o repositório original do estudo nem \`main\`/\`dev\`.
+- UI/UX run \`52393374153\`, Accessibility/SEO run \`52393374240\` e Lighthouse run \`52393374188\` precisam ter o estado atualizado consultado; não registrar aprovação enquanto estiverem em execução.
+- Antes do estudo GTA VI, auditorias no commit My Sales \`1f96d92021fe0d71d07b8d14447d28c99afa2a1f\` apontaram dois H1 visíveis no My Sales (corrigido com Hero customizado) e o retry de Contato expirando em desktop/mobile. Lighthouse mobile passou; o gate desktop falhou em Home, Hauy, AgiPerto, Sobre e Currículo. Estes itens não devem ser atribuídos automaticamente ao GTA VI.
