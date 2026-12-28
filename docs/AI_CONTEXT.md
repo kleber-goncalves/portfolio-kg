@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `ed92a5c931150fb48b0fe6e2a4ff073934436308`
-- **Data do commit analisado:** 2026-12-28T16:49:01-03:00
-- **Mensagem do commit:** feat(projects): simplify Hauy case study presentation
+- **Commit de código analisado:** `37c5465dc3ceb0633ae719415717d283730127ff`
+- **Data do commit analisado:** 2026-12-28T16:50:08-03:00
+- **Mensagem do commit:** fix(projects): remove unused icon import
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,14 +721,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `37c5465` | 2026-12-28 | fix(projects): remove unused icon import |
+| `a997d46` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `ed92a5c` | 2026-12-28 | feat(projects): simplify Hauy case study presentation |
 | `d19b74e` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `5432621` | 2026-12-28 | feat(projects): prepare reusable image gallery components |
 | `df72f88` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `9abf3e1` | 2026-12-28 | docs(ci): documentar filtro para vercel.json |
 | `ab775f5` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `92bac6e` | 2026-12-28 | ci: incluir vercel.json no filtro de deploy |
-| `091cff7` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
