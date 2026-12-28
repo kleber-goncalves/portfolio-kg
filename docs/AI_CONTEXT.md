@@ -46,6 +46,14 @@
 **Plano de continuidade:** [docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).  
 **Revisão Techshed:** [docs/REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md).
 
+### Diretriz editorial ativa — apresentação visual + conteúdo técnico progressivo
+
+- O catálogo e as páginas de projeto devem priorizar compreensão rápida: imagem demonstrativa, identificação, resumo curto e ações claras antes de blocos extensos de texto.
+- Adotar uma experiência híbrida: **vitrine visual** para apresentar o resultado e **camada técnica progressiva** para quem quiser entender decisões, arquitetura, desafios e validações.
+- Não eliminar conteúdo técnico relevante; resumir primeiro e organizar o aprofundamento em seções curtas, diagramas, indicadores e detalhes expansíveis quando apropriado.
+- Nem todo projeto precisa de estudo de caso. Projetos demonstrativos podem ter páginas enxutas; Hauy Conecta e AgiPerto permanecem estudos de caso selecionados, com evidências e limitações.
+- Documento de diretrizes: [docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md](./DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md). Plano operacional: [docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
+
 ### Catálogo de 42 projetos
 
 - A fonte canônica é `src/data/projetos.js`, com exports `projetosCatalogo`, `CATEGORIAS_PROJETOS` e `projetosPorId`.

@@ -1,6 +1,6 @@
 # Plano de melhorias futuras — KLEBER DEV
 
-**Atualizado em:** 26/12/2026  
+**Atualizado em:** 28/12/2026  
 **Branch de referência da release:** `main` (produção histórica em `bd53540`; confirmar o deploy atual antes de usar como evidência).  
 **Branch de trabalho da frente atual:** `feat/pagina-curriculo`.  
 **Estado:** backlog técnico e de produto. A frente de revisão do catálogo e estudos de caso está planejada e documentada, mas ainda não foi implementada.
@@ -17,11 +17,12 @@ Este documento transforma os achados da auditoria multirrota e as oportunidades 
 6. Separar resultados de Chromium/Lighthouse de testes manuais em dispositivos físicos.
 7. Atualizar `docs/AI_CONTEXT.md` e `docs/PLANO-AUDITORIA-QUALIDADE-MULTIRROTA.md` quando a evidência ou o estado de uma tarefa mudar.
 
-## 1.1 Frente ativa — Catálogo de Projetos e estudos de caso (26/12/2026)
+## 1.1 Frente ativa — Catálogo de Projetos e estudos de caso (28/12/2026)
 
 **Estado:** Fase 0 concluída; fonte compartilhada de dados e integração inicial Home/catálogo implementadas em `feat/pagina-curriculo`. Testes, lint e build ainda precisam ser executados.
 
 - **Plano de continuidade:** [Plano de Catálogo e Estudos de Caso](./PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md).
+- **Diretriz editorial nova:** [Apresentação visual + conteúdo técnico progressivo](./DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md). O objetivo é reduzir a carga de leitura inicial sem eliminar profundidade: imagens e resumo primeiro; detalhes técnicos organizados em uma segunda camada.
 - **Fonte canônica:** `src/data/projetos.js`, com 42 registros, IDs únicos, numeração 01–42, `projetosPorId` e campos separados de categoria, natureza, status e tipo.
 - **Categorias atuais:** Full-stack (4), Front-end (23), Back-end (5), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1), Ferramentas & Bibliotecas (4).
 - **Home:** os seis destaques derivam metadados da fonte compartilhada; imagens e seleção visual continuam isoladas no módulo lazy. O link GitHub do Dashboard de Vendas foi corrigido pela fonte canônica.
@@ -176,7 +177,15 @@ O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto
 
 ## 5. Prioridade P2 — evolução do produto
 
-### P2.1 — Estudos de caso para projetos selecionados
+### P2.1 — Apresentação visual do catálogo e profundidade progressiva nas páginas de projeto
+
+**Estado:** planejado em 28/12/2026; diretrizes registradas em docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md. A inspiração é o formato de vitrine visual observado em FABRIC, adaptado ao KLEBER DEV: mostrar o resultado rapidamente e oferecer aprofundamento técnico sem obrigar todos os visitantes a percorrer textos longos. Não é um redesign já implementado.
+
+**Escopo previsto:** revisar cartões do catálogo, hierarquia das páginas individuais, galeria de imagens, metadados, resumo, ações Preview/GitHub e organização dos detalhes técnicos. Projetos demonstrativos terão apresentação enxuta; estudos de caso selecionados manterão contexto, arquitetura, decisões, evidências e limitações em uma camada organizada e fácil de percorrer.
+
+**Critério de aceite:** o visitante consegue identificar e visualizar o projeto rapidamente; o conteúdo técnico continua acessível, escaneável e correto; nenhuma informação essencial de autoria, escopo ou limitações é omitida; responsividade, acessibilidade e performance permanecem preservadas.
+
+### P2.2 — Estudos de caso para projetos selecionados
 
 **Estado:** dois estudos de caso implementados em `feat/pagina-curriculo`; ainda não integrados à produção. As rotas são lazy, possuem metadados SEO específicos e estão ligadas aos registros do catálogo.
 

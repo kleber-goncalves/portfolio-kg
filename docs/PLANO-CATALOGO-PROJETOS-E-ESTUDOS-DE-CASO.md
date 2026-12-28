@@ -1,6 +1,6 @@
 # Plano de continuidade — Catálogo de Projetos e Estudos de Caso
 
-**Atualizado em:** 26/12/2026  
+**Atualizado em:** 28/12/2026  
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
@@ -17,7 +17,7 @@ Trabalhar em duas frentes relacionadas:
 1. **Revisar o catálogo de Projetos:** garantir que os 42 registros tenham informações corretas, coerentes, consistentes e úteis para quem avalia o portfólio.
 2. **Criar estudos de caso selecionados:** aprofundar projetos que demonstrem contexto, decisões técnicas, arquitetura, desafios, qualidade e resultados verificáveis.
 
-O catálogo deve continuar sendo o inventário amplo de projetos. Os estudos de caso devem ser uma camada editorial/técnica mais profunda para uma seleção pequena de trabalhos. Não transformar todos os 42 itens em páginas longas.
+O catálogo deve continuar sendo o inventário amplo de projetos. As páginas individuais devem combinar apresentação visual imediata com informação textual objetiva e aprofundamento técnico progressivo. Projetos demonstrativos podem ser enxutos; estudos de caso devem aprofundar apenas uma seleção pequena de trabalhos. Não transformar todos os 42 itens em páginas longas.
 
 ### Resultado esperado
 
@@ -26,7 +26,8 @@ O catálogo deve continuar sendo o inventário amplo de projetos. Os estudos de 
 - Descrições, tecnologias, anos e links revisados.
 - Destaques da Home selecionados com intenção editorial.
 - Um padrão consistente para estudos de caso.
-- Um padrão editorial de estudos de caso, já aplicado ao Hauy Conecta e ao AgiPerto, com dados, limites e evidências rastreáveis.
+- Um padrão editorial híbrido: vitrine visual para leitura rápida e camada técnica progressiva, planejado para orientar a evolução do catálogo e das páginas individuais.
+- Estudos de caso selecionados, como Hauy Conecta e AgiPerto, com dados, limites e evidências rastreáveis.
 - Testes para impedir que as inconsistências atuais reapareçam.
 
 ## 2. Regras obrigatórias de continuidade
@@ -138,9 +139,27 @@ Natureza e status aparecem como metadados complementares, não categorias concor
 
 A Home deriva os metadados dos seis IDs selecionados e mantém sua apresentação desktop/mobile própria. O catálogo utiliza a mesma fonte, preservando filtros, dez itens por página, contagens e links.
 
-### 5.4 Estudos de caso
+### 5.4 Modelo editorial híbrido: vitrine visual + aprofundamento técnico
 
-As rotas de estudo de caso ainda não foram implementadas. A proposta é um template reutilizável com conteúdo factual específico por projeto. Cada caso deve cobrir contexto, objetivo, papel do autor, solução entregue, arquitetura implementada, decisões, desafios, tecnologias, validação, resultados comprovados e limitações.
+A referência analisada foi a página [FABRIC — Dennis Snellenberg](https://dennissnellenberg.com/work/fabric), que apresenta o trabalho principalmente por imagens demonstrativas e metadados concisos, sem transformar a página em um estudo de caso textual. A decisão para o KLEBER DEV é adaptar o princípio de comunicação visual, não copiar o layout.
+
+A experiência deve atender dois perfis de leitura sem sacrificar conteúdo:
+
+- **Leitura rápida:** identificar o projeto, observar o resultado, entender em poucas frases o que foi feito e encontrar Preview/GitHub.
+- **Leitura aprofundada:** consultar contexto, papel individual, arquitetura, decisões, desafios, validações, evidências e limitações quando houver interesse.
+
+Diretrizes completas em [docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md](./DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md).
+
+Regras:
+1. Priorizar imagens reais do projeto e capturas representativas, sem mockups que escondam o produto ou induzam a uma impressão incorreta.
+2. Colocar identificação, resumo curto, metadados essenciais e ações principais no início.
+3. Usar galerias, composições responsivas, legendas curtas e diagramas quando explicarem melhor que parágrafos.
+4. Organizar o texto em blocos curtos, títulos informativos, listas e cartões de evidência.
+5. Deixar detalhes secundários em seções expansíveis ou subseções claramente identificadas; não esconder informações essenciais de escopo, autoria ou limitações.
+6. Não exigir estudo de caso para todo projeto. A profundidade da página deve ser proporcional à relevância e à evidência disponível.
+7. Preservar acessibilidade, navegação por teclado, movimento reduzido, performance e responsividade.
+
+**Decisão:** o formato visual demonstrativo e o estudo de caso não são alternativas excludentes. São dois níveis de profundidade dentro de uma mesma estratégia editorial.
 
 ## 6. Plano de execução em fases
 
@@ -211,7 +230,16 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - **Preview Vercel:** o check de deploy retornou `build-rate-limit`; ainda não há deployment READY que contenha a página AgiPerto completa. O deployment READY anterior pertence apenas ao commit que adicionou os dados do caso e não deve ser usado como Preview da rota.
 - **Pendente:** obter build Preview após liberação do limite da equipe e então executar/revisar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
 
-### Fase 7 — Próximos estudos
+### Fase 7 — Modelo visual e editorial das páginas de projeto
+**Estado: planejado; diretrizes registradas em 28/12/2026.**
+
+- Antes de novas páginas de projeto, revisar a experiência atual do catálogo e das páginas individuais à luz de docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md.
+- Definir uma hierarquia visual que apresente primeiro o projeto por imagens, resumo curto, metadados e ações.
+- Planejar uma camada técnica progressiva para detalhes, sem remover conteúdo factual relevante.
+- Classificar cada projeto como demonstrativo ou candidato a estudo de caso com base em profundidade, evidências e valor profissional.
+- Não implementar o redesign nesta etapa documental. Primeiro analisar a estrutura atual, componentes, imagens, conteúdo e impacto em performance/acessibilidade.
+
+### Fase 8 — Próximos estudos
 **Estado: planejado.**
 
 - Próximo candidato: My Sales, após conferir código, estado funcional e testes antes de escrever o caso.
@@ -221,7 +249,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 - Comparar Lighthouse pela mesma matriz e mediana. Manter o problema de retry do Contato e as reprovações desktop globais como itens separados.
 - Não integrar em `main` nem publicar em produção sem autorização explícita.
 
-### Fase 8 — Rotas, SEO e validação final
+### Fase 9 — Rotas, SEO e validação final
 **Estado: rotas Hauy e AgiPerto implementadas; validação automatizada específica do AgiPerto e revisão manual pendentes.**
 
 - As rotas `/projetos/hauy-conecta` e `/projetos/agiperto` estão integradas ao React Router e são carregadas sob demanda.
@@ -267,6 +295,9 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 ## 8. O que não fazer
 
 - Não transformar os 42 projetos em estudos de caso.
+- Não obrigar o visitante a ler grandes blocos de texto para descobrir o que o projeto entrega.
+- Não reduzir estudos de caso a galerias sem contexto, autoria, escopo ou evidências.
+- Não esconder limitações importantes em elementos expansíveis pouco perceptíveis.
 - Não remover projetos só porque não possuem demo.
 - Não inventar status, métricas, tecnologias, participação, usuários ou resultados.
 - Não afirmar que uma tecnologia foi usada na aplicação só porque aparece em dependências de desenvolvimento.
@@ -313,7 +344,7 @@ As rotas de estudo de caso ainda não foram implementadas. A proposta é um temp
 
 **Próxima ação obrigatória:** conferir o resultado final do Lighthouse run `52004492276`, então abrir uma nova matriz com as sete rotas, incluindo AgiPerto. Executar os workflows de Unit Tests, Route UI/UX e Accessibility/SEO na nova revisão. Manter as reprovações desktop antigas e o retry do Contato como pendências globais separadas. Depois revisar o Preview de AgiPerto em desktop/mobile/compacto, Full/Reduced, teclado, foco e retorno ao catálogo.
 
-Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de concluir a revisão dos links externos e os campos `a-confirmar`. A URL da CAFENA fica intocada até o usuário ajustar.
+Depois da validação do AgiPerto, executar a análise da experiência visual do catálogo e das páginas individuais conforme as diretrizes editoriais. Em paralelo, concluir a revisão dos links externos e os campos `a-confirmar`. A URL da CAFENA fica intocada até o usuário ajustar.
 
 ## Referências úteis
 
@@ -328,6 +359,7 @@ Depois da validação, avançar para o estudo de caso AgiPerto, sem deixar de co
 - [Revisão da branch administrativa Techshed](./REVISAO-TECHSHED-FEAT-DASHBOARD-ADMIN.md)
 - [Destaques atuais da Home](../src/pages/home/layouts/ProjetosTeste2.jsx)
 - [Mapa de tecnologias](../src/data/tecnologias.js)
+- [Diretrizes de apresentação visual dos projetos](./DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md)
 - [Backlog geral](./PLANO-MELHORIAS-FUTURAS.md)
 - [Contexto técnico para IA](./AI_CONTEXT.md)
 - [README do Hauy Conecta](https://github.com/kleber-goncalves/helpe-center)
