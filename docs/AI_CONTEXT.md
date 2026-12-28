@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3345e21ea122fbbad1de1951bda4cf676945537b`
-- **Data do commit analisado:** 2026-12-28T14:06:26-03:00
-- **Mensagem do commit:** ci(vercel): centralizar deploys no GitHub Actions
+- **Commit de código analisado:** `bd064f06e9fdd1d34b0fbcfa8ce36ff1d32bb08f`
+- **Data do commit analisado:** 2026-12-28T14:07:27-03:00
+- **Mensagem do commit:** ci(vercel): fixar versões das GitHub Actions
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,13 +721,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `bd064f0` | 2026-12-28 | ci(vercel): fixar versões das GitHub Actions |
+| `c5f24f9` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `3345e21` | 2026-12-28 | ci(vercel): centralizar deploys no GitHub Actions |
 | `e057c0c` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `26d018a` | 2026-12-28 | docs(projects): planejar apresentação visual e conteúdo progressivo |
 | `f412717` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `9ef2eaa` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `7665a27` | 2026-12-26 | docs(readme): note AgiPerto preview build limit |
-| `4b49c96` | 2026-12-26 | docs(plan): record AgiPerto deployment and CI status |
-| `d8988a0` | 2026-12-26 | docs(ai-context): record AgiPerto validation blocker |
 
 <!-- END AUTO-GENERATED SECTION -->
