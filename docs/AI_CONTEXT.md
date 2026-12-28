@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `e8f2455c0b8b85a5f4fe9bb56ff435b455058557`
-- **Data do commit analisado:** 2026-12-28T17:40:58-03:00
-- **Mensagem do commit:** feat(projects): redesign Hauy case study presentation
+- **Commit de código analisado:** `1d83b7851ab97e3987773c3c66c81aadabeea6ff`
+- **Data do commit analisado:** 2026-12-28T17:43:14-03:00
+- **Mensagem do commit:** docs(projects): registrar preview do redesign Hauy
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,14 +721,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `1d83b78` | 2026-12-28 | docs(projects): registrar preview do redesign Hauy |
+| `798d5e7` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `e8f2455` | 2026-12-28 | feat(projects): redesign Hauy case study presentation |
 | `2358c85` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `37c5465` | 2026-12-28 | fix(projects): remove unused icon import |
 | `a997d46` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `ed92a5c` | 2026-12-28 | feat(projects): simplify Hauy case study presentation |
 | `d19b74e` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `5432621` | 2026-12-28 | feat(projects): prepare reusable image gallery components |
-| `df72f88` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
