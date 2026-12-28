@@ -3,7 +3,7 @@
 **Atualizado em:** 28/12/2026  
 **Projeto:** KLEBER DEV — portfolio-kg  
 **Branch de referência:** feat/pagina-curriculo  
-**Estado:** diretriz editorial planejada; nenhuma alteração de interface foi implementada por este documento.
+**Estado:** diretriz editorial aplicada como piloto ao estudo de caso Hauy Conecta; auditorias do redesign pendentes.
 
 ## 1. Objetivo
 
@@ -172,3 +172,29 @@ Evitar acumular descrição longa, muitas tags, status redundantes e múltiplas 
 - Não eliminar os estudos Hauy Conecta e AgiPerto nem reduzir seu conteúdo técnico a uma galeria.
 - Não copiar literalmente o layout ou a identidade do portfólio de referência.
 - Não adicionar dependências, bibliotecas ou sistemas de conteúdo sem necessidade demonstrada.
+
+
+## 13. Piloto editorial — Hauy Conecta (28/12/2026)
+
+A página /projetos/hauy-conecta aplica o modelo com uma narrativa reduzida e imagens contextualizadas. A intenção não é exibir todos os dados existentes sobre o projeto, mas responder rapidamente às perguntas que importam ao visitante.
+
+### Mensagens preservadas como eixo da página
+
+- **Por que ele foi criado?** Contexto escolar e necessidade de apoio digital claro e acessível.
+- **Da dúvida à solução.** O percurso que a pessoa realiza dentro do portal.
+- **Uma central. Seis recursos.** O que a pessoa encontra ao acessar o produto.
+- **O que os resultados não significam.** Transparência sobre a pesquisa inicial e limites da solução.
+
+### Composição
+
+- Desktop: texto e imagem lado a lado, alternando sua posição nos blocos narrativos.
+- Mobile: fluxo de uma coluna, com texto, imagem e legenda agrupados.
+- A seção de recursos usa uma lista concisa ao lado de capturas da biblioteca, do Assistente e do uso offline.
+- Abertura e encerramento apresentam as ações principais sem repetir uma lista de metadados ao longo da página.
+- Placeholders são permitidos enquanto as capturas reais não forem fornecidas, desde que não sejam apresentados como imagens reais do produto.
+
+### Curadoria
+
+Não expor na narrativa principal: arquitetura extensa, lista completa de tecnologias, relação de pull requests, lista nominal de equipe, métricas internas de CI/pré-renderização e detalhes de implementação offline. Esses registros continuam preservados nas fontes técnicas. A página deve manter contexto acadêmico/em equipe e limites que alteram a interpretação dos resultados.
+
+O piloto só pode ser considerado validado após conferir os workflows do commit, o Preview atualizado e os layouts desktop/mobile.

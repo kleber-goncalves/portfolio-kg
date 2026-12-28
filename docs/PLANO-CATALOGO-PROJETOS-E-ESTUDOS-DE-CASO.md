@@ -204,13 +204,15 @@ Regras:
 - Só mudar a seleção depois de decisão editorial.
 
 ### Fase 5 — Primeiro estudo de caso: Hauy Conecta
-**Estado: implementado e validado na branch em auditorias anteriores; não integrado à produção.**
+**Estado: conteúdo e rota implementados; apresentação visual reconstruída em 28/12/2026. Workflows e Preview da nova composição pendentes; não integrado à produção.**
 
 - Conteúdo factual em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
 - Rota lazy `/projetos/hauy-conecta` em `src/App.jsx`; metadata SEO em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com sete URLs após inclusão do novo caso.
 - O cartão do projeto aponta para a rota interna. `InteriorPageLayout` mantém Projetos ativo e o preloader tem copy próprio.
 - Seis testes dedicados cobrem associação ao catálogo, pesquisa/tutoriais, equipe, PRs, limitações e validação.
-- O conteúdo separa projeto em equipe de contribuições individuais; não afirma impacto pedagógico ou adoção em escala.
+- A página pública prioriza quatro mensagens: por que o projeto foi criado, como a pessoa percorre a jornada, quais recursos encontra e o que os resultados não significam. O texto foi reduzido e associado visualmente às capturas correspondentes.
+- A autoria em equipe e as limitações essenciais permanecem visíveis. A lista de integrantes, relação extensa de PRs, arquitetura/stack, métricas de CI e detalhes internos de implementação foram retirados da narrativa pública; continuam disponíveis no histórico e na documentação técnica.
+- As imagens e textos agora formam blocos editoriais alternados no desktop. No mobile, a composição vira uma coluna e mantém imagem e explicação juntas.
 - Validação do projeto Hauy: workflow `41529815643` com 11 testes de busca/resposta, 16 testes unitários PWA e 12 E2E PWA; ESLint zero erros/dois avisos; build/pré-render e auditoria de imagens aprovados.
 - Auditoria do portfólio: Hauy passou em três viewports e nas navegações SPA examinadas. A falha de retry do formulário Contato é independente. Accessibility/SEO anterior passou; Lighthouse desktop antigo reprovou quatro rotas anteriores ao caso.
 
@@ -231,13 +233,13 @@ Regras:
 - **Pendente:** obter build Preview após liberação do limite da equipe e então executar/revisar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
 
 ### Fase 7 — Modelo visual e editorial das páginas de projeto
-**Estado: planejado; diretrizes registradas em 28/12/2026.**
+**Estado: diretrizes registradas e primeiro piloto aplicado ao Hauy Conecta; auditorias e revisão visual pendentes.**
 
 - Antes de novas páginas de projeto, revisar a experiência atual do catálogo e das páginas individuais à luz de docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md.
 - Definir uma hierarquia visual que apresente primeiro o projeto por imagens, resumo curto, metadados e ações.
 - Planejar uma camada técnica progressiva para detalhes, sem remover conteúdo factual relevante.
 - Classificar cada projeto como demonstrativo ou candidato a estudo de caso com base em profundidade, evidências e valor profissional.
-- Não implementar o redesign nesta etapa documental. Primeiro analisar a estrutura atual, componentes, imagens, conteúdo e impacto em performance/acessibilidade.
+- O piloto Hauy utiliza blocos alternados de texto/imagem, sequência mobile em coluna única, seis recursos com descrições curtas e uma seção de transparência. Componentes existentes ImageFrame e ImageGallery foram reutilizados; nenhuma dependência foi adicionada.
 
 ### Fase 8 — Próximos estudos
 **Estado: planejado.**
@@ -391,3 +393,40 @@ Depois da validação do AgiPerto, executar a análise da experiência visual do
 - Jornada, recursos, estatísticas, equipe, contribuições e validação foram condensados em elementos escaneáveis.
 - Detalhes de IA, PWA, acessibilidade, arquitetura/stack e limitações técnicas completas ficam em disclosures acessíveis; limitações essenciais e natureza acadêmica permanecem resumidas e visíveis.
 - Princípio: reduzir o custo da leitura inicial sem omitir autoria em equipe, evidências, limitações ou detalhes técnicos importantes.
+
+
+## 14. Reconstrução editorial do Hauy Conecta — 28/12/2026
+
+A revisão após análise do usuário concluiu que a tentativa anterior ainda parecia uma documentação técnica fragmentada: os textos ficavam em uma seção e as imagens em outra, havia blocos secundários demais e a página não conduzia claramente a pessoa pela motivação e pela experiência do produto.
+
+### Estrutura pública adotada
+
+1. **Abertura:** nome, resumo em uma frase, natureza acadêmica/em equipe, metadados essenciais, ações e imagem principal.
+2. **Por que ele foi criado?** contexto escolar e necessidade de orientações tecnológicas mais simples, ao lado da captura de categorias.
+3. **Da dúvida à solução.** jornada curta de pesquisar, encontrar, aprender e resolver, junto da captura de um tutorial.
+4. **Uma central. Seis recursos.** seis capacidades explicadas em uma frase cada, com capturas da biblioteca, do assistente e do acesso offline na mesma composição.
+5. **O que os resultados não significam.** pesquisa de 19 respostas sem inferir adoção ou impacto, mais duas limitações operacionais essenciais.
+6. **Encerramento:** acesso ao projeto e ao repositório.
+
+### Direção de layout
+
+- Desktop: blocos editoriais de duas colunas, alternando o lado de texto e imagem nas seções narrativas.
+- Mobile: uma coluna, mantendo cada imagem próxima da explicação que contextualiza.
+- Funcionalidades: lista curta ao lado de imagens demonstrativas, em vez de uma grade isolada de cartões sem contexto.
+- Imagens ainda ausentes continuam como placeholders com proporção reservada e texto acessível; não criar telas fictícias.
+- Reutilizar ImageFrame, ImageGallery e OptimizedImage; não adicionar bibliotecas nem mecanismos de galeria paralelos.
+
+### Conteúdo retirado da narrativa pública
+
+Foram removidos da página a lista de tecnologias completa, arquitetura em camadas, relação de PRs, lista nominal da equipe, métricas de testes/rotas, estatísticas de cache e disclosures de implementação detalhados. Esses dados continuam nas fontes técnicas e no repositório de origem, mas não são necessários para explicar o produto ao visitante.
+
+A página mantém o contexto acadêmico/em equipe, a distinção entre pesquisa inicial e resultado comprovado, a dependência de internet do Assistente e o limite local do armazenamento offline.
+
+### Critérios de aceite do piloto
+
+- A pessoa entende por que o portal foi criado sem ler um bloco extenso.
+- A jornada mostra o que acontece ao acessar o produto.
+- Cada imagem demonstra uma parte real do portal e permanece próxima do texto correspondente.
+- Desktop e mobile têm hierarquia própria, sem duas colunas espremidas no mobile.
+- Nenhum resultado, autoria, recurso ou impacto é apresentado sem evidência.
+- Testes, lint, build, UI/UX, acessibilidade/SEO e Lighthouse devem ser conferidos no commit do redesign antes de considerar a etapa validada.

@@ -68,7 +68,7 @@
 
 ### Primeiro estudo de caso — Hauy Conecta
 
-**Estado:** página e rota implementadas em `feat/pagina-curriculo`; preview Vercel READY. Não foi integrada à produção.
+**Estado:** página e rota implementadas em `feat/pagina-curriculo`; a apresentação editorial foi reconstruída para priorizar contexto, jornada, recursos e imagens. A nova versão aguarda validação dos workflows e Preview atualizado. Não foi integrada à produção.
 
 - **Rota:** `/projetos/hauy-conecta`, registrada em `src/App.jsx` com `React.lazy`.
 - **Página:** `src/pages/projetos/estudos/HauyConecta.jsx`.
@@ -77,12 +77,12 @@
 - **SEO/pré-render:** `src/data/seoRoutes.json` contém título, descrição e social alt próprios; `scripts/generate-seo-routes.mjs` gerou `dist/projetos/hauy-conecta/index.html` e o sitemap agora contém sete URLs.
 - **Navegação:** `InteriorPageLayout.jsx` mapeia subrotas de Projetos para manter o item Projetos ativo; `RouteTransitionPreloader.jsx` contém copy específico “Hauy Conecta / Preparando estudo de caso”.
 - **Catálogo:** o registro Hauy contém `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso: "/projetos/hauy-conecta"`. O cartão mostra o link interno “Estudo de caso”.
-- **Conteúdo:** contexto da escola, pesquisa inicial com 19 respostas, oito tutoriais, jornada, busca local, FAQ, assistente com Gemini, fluxo de suporte, arquitetura, PWA offline, acessibilidade, equipe, contribuições individuais e limitações.
-- **Participação:** o README do Hauy identifica cinco integrantes e acompanhamento de professores. Os PRs #16, #17 e #21–#24 foram abertos/mesclados pela conta Kleber Gonçalves e documentam PWA, offline, responsividade e acessibilidade. O caso evita atribuir a Kleber a autoria exclusiva do projeto.
-- **Limitações declaradas:** pesquisa não prova adoção ou impacto de aprendizagem; pacotes offline são locais ao dispositivo; assistente/serviços externos dependem de internet; rate limit serverless em memória é best-effort, não distribuído; iOS/Safari não está no escopo de validação relatado.
+- **Apresentação pública atual:** abertura visual com resumo e ações; motivação do projeto junto da captura de categorias; seção “Da dúvida à solução.” com jornada e captura de tutorial; seção “Uma central. Seis recursos.” com descrições curtas e capturas da biblioteca, assistente e uso offline; seção “O que os resultados não significam.” com contexto e limites essenciais. Texto e imagens ficam próximos, em composição alternada no desktop e coluna única no mobile.
+- **Participação:** o projeto é identificado na página como acadêmico e desenvolvido em equipe. A apresentação pública não lista os integrantes nem enumera PRs; a documentação e o histórico do repositório continuam sendo as fontes para rastrear contribuições. Não atribuir autoria exclusiva.
+- **Limitações na página:** as 19 respostas da pesquisa inicial orientaram prioridades, mas não comprovam adoção em escala nem impacto de aprendizagem; o Assistente depende de internet/Gemini; pacotes offline permanecem no dispositivo e dependem do armazenamento do navegador. Limitações técnicas adicionais continuam documentadas no conteúdo de referência e no repositório Hauy, sem ocupar a narrativa pública.
 - **Validação do repositório Hauy:** workflow consultado `41529815643` passou com 11 testes de busca/resposta, 16 testes unitários PWA e 12 E2E PWA; ESLint zero erros/dois avisos; build/pré-render e auditoria de imagens passaram (151 imagens em 27 HTMLs com dimensões e alt); 24 rotas pré-renderizadas e 40 itens no precache. Isso é evidência do projeto Hauy, não do portfólio.
 - **Deployment Hauy:** Vercel `READY`, commit `0a4d6635d0a25e0b6b5866f296b308dc1c34b64d`; o workflow de validação foi executado em commit `78f23c9690f17892e788d9cb89cc8755cbf57165`. São referências distintas.
-- **Preview do portfólio:** Vercel deployment `dpl_CcQ3qz4dsUmcgerdYtsA2iAs7T3X`, `READY`, commit `69b661ef28268e287e2ed558aaf0571bf2932052`; URL de branch: `https://portfolio-kg-git-feat-pagina-16a68a-kleber-goncalves-s-projects.vercel.app`. A rota `/projetos/hauy-conecta` deve ser aberta nesse Preview. Não indicar o domínio de produção como contendo a rota ainda.
+- **Preview do portfólio:** o deployment anteriormente registrado corresponde a uma versão anterior do layout e não serve para validar o redesign atual. Aguardar e registrar o Preview gerado pelo commit que contém esta reconstrução. Não indicar o domínio de produção como contendo a rota ainda.
 
 ### Segundo estudo de caso — AgiPerto
 
