@@ -12,7 +12,10 @@ import {
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
+import ImageFrame from "../../../components/ui/image-frame";
+import ImageGallery from "../../../components/ui/image-gallery";
 import { hauyConectaCaseStudy as study } from "../data/hauyConectaCase";
+import { hauyConectaVisuals } from "../data/hauyConectaVisuals";
 
 function SectionHeading({ eyebrow, title, description }) {
     return (
@@ -138,6 +141,18 @@ function HauyConectaCaseStudy({
                             Voltar ao catálogo
                         </Link>
                     </div>
+
+                    <div className="mt-10 max-w-5xl">
+                        <ImageFrame
+                            src={hauyConectaVisuals.cover.src ?? study.coverUrl}
+                            alt={hauyConectaVisuals.cover.alt}
+                            caption={hauyConectaVisuals.cover.caption}
+                            aspectRatio="16 / 9"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1500px) 88vw, 1280px"
+                            loading="eager"
+                            fetchPriority="high"
+                        />
+                    </div>
                 </header>
             }
         >
@@ -149,6 +164,28 @@ function HauyConectaCaseStudy({
                     <CaseMetric {...study.research} />
                     <CaseMetric {...study.tutorialCount} />
                     <CaseMetric {...study.offlineStrategyCount} />
+                </section>
+
+                <section className="py-14 b-md:py-20" aria-label="Capturas da experiência do Hauy Conecta">
+                    <SectionHeading
+                        eyebrow="Galeria visual"
+                        title="Como a Central organiza a experiência de aprendizagem."
+                        description="As capturas mostram a navegação real do portal, da descoberta do conteúdo ao uso do Assistente e dos recursos offline."
+                    />
+                    <ImageGallery label="Capturas da experiência do Hauy Conecta" columns={2} className="mt-8">
+                        {hauyConectaVisuals.gallery.map((image) => (
+                            <ImageFrame
+                                key={image.id}
+                                src={image.src}
+                                alt={image.alt}
+                                caption={image.caption}
+                                aspectRatio="16 / 10"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 720px"
+                                placeholderLabel="Captura aguardando inclusão"
+                                className={image.id === "categorias" ? "sm:col-span-2" : ""}
+                            />
+                        ))}
+                    </ImageGallery>
                 </section>
 
                 <section className="grid gap-8 py-14 b-md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] b-md:gap-16 b-md:py-20">

@@ -179,7 +179,7 @@ O modelo separa categoria técnica, natureza, status e tipo de projeto. AgiPerto
 
 ### P2.1 — Apresentação visual do catálogo e profundidade progressiva nas páginas de projeto
 
-**Estado:** planejado em 28/12/2026; diretrizes registradas em docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md. A inspiração é o formato de vitrine visual observado em FABRIC, adaptado ao KLEBER DEV: mostrar o resultado rapidamente e oferecer aprofundamento técnico sem obrigar todos os visitantes a percorrer textos longos. Não é um redesign já implementado.
+**Estado:** em andamento em 28/12/2026; diretrizes registradas em docs/DIRETRIZES-APRESENTACAO-VISUAL-PROJETOS.md. A base reutilizável de imagens foi preparada em `src/components/ui/` na branch `feat/pagina-curriculo`. A inspiração é o formato de vitrine visual observado em FABRIC, adaptado ao KLEBER DEV: mostrar o resultado rapidamente e oferecer aprofundamento técnico sem obrigar todos os visitantes a percorrer textos longos. Não é um redesign já implementado.
 
 **Escopo previsto:** revisar cartões do catálogo, hierarquia das páginas individuais, galeria de imagens, metadados, resumo, ações Preview/GitHub e organização dos detalhes técnicos. Projetos demonstrativos terão apresentação enxuta; estudos de caso selecionados manterão contexto, arquitetura, decisões, evidências e limitações em uma camada organizada e fácil de percorrer.
 
@@ -280,3 +280,13 @@ Não reimplementar esses itens sem nova evidência de regressão.
 ## 9. Governança do backlog
 
 Atualize o estado de cada item para **planejado**, **em investigação**, **implementado**, **validado**, **bloqueado** ou **descartado**. Ao finalizar um item, registre commit, run de validação, métricas, preview e limitações. Não acumule alterações de várias prioridades em um único commit sem uma razão técnica clara.
+
+### Registro de implementação — base de imagens dos estudos de caso (28/12/2026)
+
+- Criados `src/components/ui/image-frame.jsx` e `src/components/ui/image-gallery.jsx`, com composição inspirada no shadcn e identidade visual KLEBER DEV.
+- `ImageFrame` usa o `OptimizedImage` existente, mantém proporção/placeholder quando não há arquivo e suporta `alt`, legenda, `sizes`, `loading`, `fetchPriority` e ajuste de object-fit.
+- `ImageGallery` fornece grade responsiva composável, sem dependência nova, carrossel ou estado desnecessário.
+- O Hauy Conecta recebeu uma capa com fallback para `study.coverUrl` e cinco posições nomeadas para capturas internas.
+- `src/pages/projetos/data/hauyConectaVisuals.js` descobre automaticamente imagens adicionadas à pasta `src/pages/projetos/assets/hauy-conecta/` pelos nomes documentados no README da pasta.
+- O pipeline `scripts/optimize-project-images.mjs` e o workflow `Optimize project images` foram estendidos para as capturas do Hauy; o commit gerado não usa mais `[skip ci]`, permitindo que a Vercel publique os artefatos otimizados.
+- As capturas internas ainda não foram adicionadas. Os placeholders devem permanecer até receberem imagens reais; não substituí-los por mockups.

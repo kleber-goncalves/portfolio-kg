@@ -7,8 +7,10 @@ on:
       - dev
       - feat/responsividadeFull
       - feat/separacao-paginas
+      - feat/pagina-curriculo
     paths:
       - "src/pages/home/assets/projetos/**"
+      - "src/pages/projetos/assets/hauy-conecta/**"
       - "public/euNv.png"
       - "public/euNvEnvt.png"
       - "src/pages/sobre/layouts/SobreHero.jsx"
@@ -72,5 +74,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore(images): generate responsive WebP variants [skip ci]"
+          # O push dos artefatos precisa disparar o deploy para publicar os WebP.
+          # O workflow Unit Tests já ignora pushes feitos pelo github-actions[bot].
+          git commit -m "chore(images): generate responsive WebP variants"
           git push origin "HEAD:${GITHUB_REF_NAME}"

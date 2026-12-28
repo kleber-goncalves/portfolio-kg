@@ -367,3 +367,17 @@ Depois da validação do AgiPerto, executar a análise da experiência visual do
 - [README do My Sales](https://github.com/kleber-goncalves/my_sales)
 - [README do GTA VI](https://github.com/kleber-goncalves/GTA-VI)
 - [Branch feat/dashboard-admin do Techshed](https://github.com/kleber-goncalves/techshed/tree/feat/dashboard-admin)
+
+
+## 12. Implementação inicial — componentes reutilizáveis de imagem (28/12/2026)
+
+**Branch:** `feat/pagina-curriculo`.
+
+- A pasta `src/components/ui/` permanece como destino dos componentes genéricos, seguindo composição inspirada no shadcn e os tokens já existentes no KLEBER DEV.
+- `image-frame.jsx` apresenta uma imagem otimizada ou um placeholder acessível com proporção reservada, alt e legenda.
+- `image-gallery.jsx` compõe os frames em grade responsiva; não adiciona carrossel, lightbox ou dependências.
+- Os componentes reaproveitam `src/components/OptimizedImage.jsx`; não criam um segundo sistema de imagens.
+- O Hauy Conecta usa a capa oficial como fallback e possui cinco slots para capturas internas reais.
+- As imagens serão adicionadas em `src/pages/projetos/assets/hauy-conecta/`, com os nomes descritos no README da pasta. `import.meta.glob` resolve os arquivos automaticamente.
+- O pipeline e o workflow de otimização passaram a incluir essa pasta e a branch `feat/pagina-curriculo`; o commit de imagens geradas poderá acionar o deploy para publicar variantes e metadados.
+- Pendência: inserir as capturas reais, verificar execução dos workflows, revisar desktop/mobile e confirmar que os recursos otimizados são servidos pelo Preview.

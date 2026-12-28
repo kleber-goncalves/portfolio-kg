@@ -731,3 +731,15 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 | `54c9043` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
+
+
+## Continuidade — apresentação visual dos projetos (28/12/2026)
+
+- A frente continua em `feat/pagina-curriculo`; não alterar `main` ou `dev` sem autorização.
+- Foram preparados `src/components/ui/image-frame.jsx` e `src/components/ui/image-gallery.jsx`, reutilizando `OptimizedImage` e os tokens visuais existentes. Ambos têm testes de renderização server-side.
+- O estudo de caso Hauy Conecta possui uma capa com fallback para `study.coverUrl` e uma galeria com cinco slots: categorias, biblioteca de tutoriais, detalhe de tutorial, Assistente e estado offline.
+- As imagens são descobertas automaticamente em `src/pages/projetos/assets/hauy-conecta/` por `src/pages/projetos/data/hauyConectaVisuals.js`. Consultar o README da pasta para nomes-base e extensões aceitas. Basta colocar a captura com o nome esperado; não editar os imports da página.
+- `scripts/optimize-project-images.mjs` agora percorre também os assets do Hauy e grava variantes em `public/_optimized/projetos/hauy-conecta/` com metadados em `src/generated/imageMetadata.json`.
+- `.github/workflows/optimize-project-images.yml` inclui a branch `feat/pagina-curriculo` e a pasta de assets. O commit de artefatos não usa `[skip ci]`, para disparar o deploy que publica os WebP; Unit Tests ignora pushes do bot.
+- As quatro capturas internas e a captura offline ainda estão pendentes. Manter placeholders até que imagens reais sejam adicionadas; não criar mockups para preencher a galeria.
+- Próximo passo após esta implementação: conferir Unit Tests, Optimize project images e Deploy Preview; depois o usuário adicionará as capturas reais e será feita revisão visual/responsiva.

@@ -4,6 +4,7 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const inputRoot = path.join(root, "src/pages/home/assets/projetos");
+const caseStudyAssetsRoot = path.join(root, "src/pages/projetos/assets/hauy-conecta");
 const optimizedRoot = path.join(root, "public/_optimized");
 const metadataPath = path.join(root, "src/generated/imageMetadata.json");
 const heroProfileUrl = "https://github.com/kleber-goncalves.png";
@@ -106,29 +107,57 @@ async function optimizeImage({
     console.log(`Otimizadas: ${label} (${info.width}×${info.height})`);
 }
 
-const projectFiles = await walk(inputRoot);
-
-if (projectFiles.length === 0) {
-    console.log("Nenhuma imagem encontrada em src/assets/projetos; etapa ignorada.");
-}
-
-for (const file of projectFiles) {
-    const relative = path.relative(inputRoot, file);
-    const parsed = path.parse(relative);
-    const relativeDirectory = parsed.dir.split(path.sep).filter(Boolean);
-    const outputDirectory = path.join("projetos", ...relativeDirectory);
-    const publicDirectory = ["projetos", ...relativeDirectory].join("/");
-
-    await optimizeImage({
-        input: file,
-        key: parsed.base,
-        baseName: parsed.name,
-        outputDirectory,
-        publicDirectory,
+const imageSources = [
+    {
+        inputRoot,
+        outputDirectory: "projetos",
+        publicDirectory: "projetos",
         sizes: "(max-width: 640px) 89vw, (max-width: 1024px) 70vw, 560px",
         fallbackWidth: 640,
-        label: relative,
-    });
+        label: "Home projects",
+    },
+    {
+        inputRoot: caseStudyAssetsRoot,
+        outputDirectory: path.join("projetos", "hauy-conecta"),
+        publicDirectory: "projetos/hauy-conecta",
+        sizes: "(max-width: 640px) 92vw, (max-width: 1280px) 48vw, 760px",
+        fallbackWidth: 960,
+        label: "Hauy Conecta case study",
+    },
+];
+
+for (const source of imageSources) {
+    const files = await walk(source.inputRoot);
+
+    if (files.length === 0) {
+        console.log("Nenhuma imagem encontrada em " + source.inputRoot + "; etapa ignorada.");
+        continue;
+    }
+
+    for (const file of files) {
+        const relative = path.relative(source.inputRoot, file);
+        const parsed = path.parse(relative);
+        const relativeDirectory = parsed.dir.split(path.sep).filter(Boolean);
+        const outputDirectory = path.join(
+            source.outputDirectory,
+            ...relativeDirectory
+        );
+        const publicDirectory = [
+            source.publicDirectory,
+            ...relativeDirectory,
+        ].filter(Boolean).join("/");
+
+        await optimizeImage({
+            input: file,
+            key: parsed.base,
+            baseName: parsed.name,
+            outputDirectory,
+            publicDirectory,
+            sizes: source.sizes,
+            fallbackWidth: source.fallbackWidth,
+            label: source.label + ": " + relative,
+        });
+    }
 }
 
 // HeroDesktop é opcional em branches que ainda não têm a imagem local.
