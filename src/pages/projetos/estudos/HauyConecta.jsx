@@ -6,7 +6,6 @@ import {
     CheckCircle2,
     CloudDownload,
     ShieldCheck,
-    Users,
     Wifi,
 } from "lucide-react";
 import { Link } from "react-router-dom";
