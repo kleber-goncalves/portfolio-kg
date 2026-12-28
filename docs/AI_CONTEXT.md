@@ -596,15 +596,15 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `26d018acaa764d00bd373366a0954c4b54b2f368`
-- **Data do commit analisado:** 2026-12-28T13:49:07-03:00
-- **Mensagem do commit:** docs(projects): planejar apresentação visual e conteúdo progressivo
+- **Commit de código analisado:** `3345e21ea122fbbad1de1951bda4cf676945537b`
+- **Data do commit analisado:** 2026-12-28T14:06:26-03:00
+- **Mensagem do commit:** ci(vercel): centralizar deploys no GitHub Actions
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
 - **Dependências de desenvolvimento:** 12
-- **Workflows encontrados:** 20
+- **Workflows encontrados:** 21
 - **Scripts de automação encontrados:** 21
 
 ### Scripts npm
@@ -663,6 +663,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - `.github/workflows/ai-context.yml` — AI Context — Synchronize
 - `.github/workflows/analyze-js-performance.yml` — Analyze JavaScript Bundle
 - `.github/workflows/analyze-js-runtime-coverage.yml` — Analyze Unused JavaScript
+- `.github/workflows/deploy-vercel.yml` — Deploy application to Vercel
 - `.github/workflows/desktop-scroll-performance.yml` — Desktop Scroll Interaction Performance
 - `.github/workflows/lighthouse-experience-modes.yml` — Lighthouse Experience Mode Comparison
 - `.github/workflows/lighthouse-performance.yml` — Lighthouse Performance Route Matrix
@@ -720,13 +721,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `3345e21` | 2026-12-28 | ci(vercel): centralizar deploys no GitHub Actions |
+| `e057c0c` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `26d018a` | 2026-12-28 | docs(projects): planejar apresentação visual e conteúdo progressivo |
 | `f412717` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `9ef2eaa` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 | `7665a27` | 2026-12-26 | docs(readme): note AgiPerto preview build limit |
 | `4b49c96` | 2026-12-26 | docs(plan): record AgiPerto deployment and CI status |
 | `d8988a0` | 2026-12-26 | docs(ai-context): record AgiPerto validation blocker |
-| `1f8ba2f` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
-| `da7e3fd` | 2026-12-26 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
