@@ -618,7 +618,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             window.cancelAnimationFrame(firstFrame);
             window.cancelAnimationFrame(secondFrame);
         };
-    }, [categoriaAtiva, currentPage]);
+    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage]);
 
     return (
         <section ref={sectionRef} className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
