@@ -290,3 +290,11 @@ Atualize o estado de cada item para **planejado**, **em investigação**, **impl
 - `src/pages/projetos/data/hauyConectaVisuals.js` descobre automaticamente imagens adicionadas à pasta `src/pages/projetos/assets/hauy-conecta/` pelos nomes documentados no README da pasta.
 - O pipeline `scripts/optimize-project-images.mjs` e o workflow `Optimize project images` foram estendidos para as capturas do Hauy; o commit gerado não usa mais `[skip ci]`, permitindo que a Vercel publique os artefatos otimizados.
 - As capturas internas ainda não foram adicionadas. Os placeholders devem permanecer até receberem imagens reais; não substituí-los por mockups.
+
+
+### Registro — redução de densidade textual no estudo Hauy (28/12/2026)
+
+- Estado: implementado na branch `feat/pagina-curriculo`, sujeito à validação visual e aos workflows.
+- A página adota abertura curta, foco na capa/galeria, números com rótulos concisos, jornada sem parágrafos e cartões de recursos sem descrições longas.
+- Detalhes técnicos extensos foram agrupados em disclosures nativos e acessíveis; natureza acadêmica, equipe, PRs, validação datada e limitações centrais continuam encontráveis na página.
+- Não substituir evidências por textos promocionais nem remover as limitações documentadas.

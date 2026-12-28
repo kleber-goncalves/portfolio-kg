@@ -743,3 +743,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - `.github/workflows/optimize-project-images.yml` inclui a branch `feat/pagina-curriculo` e a pasta de assets. O commit de artefatos não usa `[skip ci]`, para disparar o deploy que publica os WebP; Unit Tests ignora pushes do bot.
 - As quatro capturas internas e a captura offline ainda estão pendentes. Manter placeholders até que imagens reais sejam adicionadas; não criar mockups para preencher a galeria.
 - Próximo passo após esta implementação: conferir Unit Tests, Optimize project images e Deploy Preview; depois o usuário adicionará as capturas reais e será feita revisão visual/responsiva.
+
+
+## Continuidade — ajuste editorial do estudo Hauy (28/12/2026)
+
+- Após revisar o Preview e a referência FABRIC de Dennis Snellenberg, a página `src/pages/projetos/estudos/HauyConecta.jsx` foi condensada para leitura visual rápida.
+- Hero: frase curta, metadados e ações; a capa fica em destaque. Galeria usa legendas curtas.
+- Jornada e seis recursos são escaneáveis, sem parágrafos explicativos repetidos.
+- IA, detalhes de PWA/offline, acessibilidade, arquitetura/stack e limitações completas usam disclosures nativos acessíveis.
+- Equipe, PRs, métricas de validação com data explícita e limitações essenciais permanecem identificados; não afirmar adoção ou impacto medido.
+- As capturas internas continuam pendentes e devem ser adicionadas em `src/pages/projetos/assets/hauy-conecta/` com os nomes do README; manter placeholders até lá.
+- Próximo passo: conferir Unit Tests, Route UI UX Audit, Accessibility/SEO e Lighthouse para o novo commit, depois revisar a página no Preview em desktop/mobile.

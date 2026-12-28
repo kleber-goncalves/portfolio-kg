@@ -29,38 +29,38 @@ export const hauyConectaVisuals = {
     cover: {
         src: getImage("hauy-conecta-cover"),
         alt: "Página inicial do Hauy Conecta, com busca de orientações digitais.",
-        caption: "Página inicial da Central de Ajuda Digital.",
+        caption: "Página inicial",
     },
     gallery: [
         {
             id: "categorias",
             src: getImage("hauy-conecta-categorias"),
             alt: "Página de categorias do Hauy Conecta.",
-            caption: "Categorias — organização dos assuntos e ferramentas.",
+            caption: "Categorias",
         },
         {
             id: "tutoriais",
             src: getImage("hauy-conecta-tutoriais"),
             alt: "Biblioteca de tutoriais do Hauy Conecta.",
-            caption: "Tutoriais — busca e descoberta de orientações.",
+            caption: "Biblioteca de tutoriais",
         },
         {
             id: "tutorial-detalhe",
             src: getImage("hauy-conecta-tutorial-detalhe"),
             alt: "Tutorial aberto com instruções, etapas e navegação.",
-            caption: "Tutorial — conteúdo organizado em etapas.",
+            caption: "Tutorial passo a passo",
         },
         {
             id: "assistente",
             src: getImage("hauy-conecta-assistente"),
             alt: "Conversa real com o Assistente Hauy e seus conteúdos relacionados.",
-            caption: "Assistente — orientação contextual baseada na biblioteca.",
+            caption: "Assistente Hauy",
         },
         {
             id: "offline",
             src: getImage("hauy-conecta-offline"),
             alt: "Estado real de um tutorial salvo para uso offline.",
-            caption: "PWA — estado após salvar um tutorial para uso offline.",
+            caption: "Salvamento offline",
         },
     ],
 };

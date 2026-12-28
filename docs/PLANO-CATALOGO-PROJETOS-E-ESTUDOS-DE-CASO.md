@@ -381,3 +381,13 @@ Depois da validação do AgiPerto, executar a análise da experiência visual do
 - As imagens serão adicionadas em `src/pages/projetos/assets/hauy-conecta/`, com os nomes descritos no README da pasta. `import.meta.glob` resolve os arquivos automaticamente.
 - O pipeline e o workflow de otimização passaram a incluir essa pasta e a branch `feat/pagina-curriculo`; o commit de imagens geradas poderá acionar o deploy para publicar variantes e metadados.
 - Pendência: inserir as capturas reais, verificar execução dos workflows, revisar desktop/mobile e confirmar que os recursos otimizados são servidos pelo Preview.
+
+
+## 13. Ajuste editorial após revisão do Preview — 28/12/2026
+
+- Feedback observado no Preview do estudo Hauy: a página tinha blocos introdutórios e explicações concorrentes demais para uma primeira leitura.
+- Referência editorial: FABRIC, de Dennis Snellenberg — identificação do trabalho e metadados curtos, chamada para o site e imagens como conteúdo principal.
+- A abertura do Hauy passa a usar uma frase curta, metadados compactos, ações e capa. A galeria recebe título direto e legendas breves.
+- Jornada, recursos, estatísticas, equipe, contribuições e validação foram condensados em elementos escaneáveis.
+- Detalhes de IA, PWA, acessibilidade, arquitetura/stack e limitações técnicas completas ficam em disclosures acessíveis; limitações essenciais e natureza acadêmica permanecem resumidas e visíveis.
+- Princípio: reduzir o custo da leitura inicial sem omitir autoria em equipe, evidências, limitações ou detalhes técnicos importantes.
