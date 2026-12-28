@@ -597,9 +597,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2ae9b284fabb9e78980e37fdde9a793d3a477664`
-- **Data do commit analisado:** 2026-12-28T18:09:14-03:00
-- **Mensagem do commit:** feat(projects): add My Sales backend case study
+- **Commit de código analisado:** `1f96d92021fe0d71d07b8d14447d28c99afa2a1f`
+- **Data do commit analisado:** 2026-12-28T18:10:17-03:00
+- **Mensagem do commit:** fix(projects): replace My Sales case study status
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -722,14 +722,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `1f96d92` | 2026-12-28 | fix(projects): replace My Sales case study status |
+| `9dedb91` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `2ae9b28` | 2026-12-28 | feat(projects): add My Sales backend case study |
 | `840ef1a` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `7a6826b` | 2026-12-28 | docs(projects): record AgiPerto preview and validation |
 | `d6f3a2b` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `14f3e56` | 2026-12-28 | fix(ci): correct project image optimizer checkout ref |
 | `4f5bcdf` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `8b443a1` | 2026-12-28 | feat(projects): redesign AgiPerto case study |
-| `9513ae2` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
