@@ -204,7 +204,7 @@ Regras:
 - Só mudar a seleção depois de decisão editorial.
 
 ### Fase 5 — Primeiro estudo de caso: Hauy Conecta
-**Estado: conteúdo e rota implementados; apresentação visual reconstruída em 28/12/2026. Workflows e Preview da nova composição pendentes; não integrado à produção.**
+**Estado: conteúdo e rota implementados; apresentação visual reconstruída em 28/12/2026. Preview Vercel READY; testes, lint e build passaram. Auditorias UI/UX, Accessibility/SEO e Lighthouse em execução; não integrado à produção.**
 
 - Conteúdo factual em `src/pages/projetos/data/hauyConectaCase.js`; página em `src/pages/projetos/estudos/HauyConecta.jsx`.
 - Rota lazy `/projetos/hauy-conecta` em `src/App.jsx`; metadata SEO em `src/data/seoRoutes.json`; build gera HTML específico e sitemap com sete URLs após inclusão do novo caso.

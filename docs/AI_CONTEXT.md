@@ -68,7 +68,7 @@
 
 ### Primeiro estudo de caso — Hauy Conecta
 
-**Estado:** página e rota implementadas em `feat/pagina-curriculo`; a apresentação editorial foi reconstruída para priorizar contexto, jornada, recursos e imagens. A nova versão aguarda validação dos workflows e Preview atualizado. Não foi integrada à produção.
+**Estado:** página e rota implementadas em `feat/pagina-curriculo`; a apresentação editorial foi reconstruída para priorizar contexto, jornada, recursos e imagens. A nova versão está no Preview Vercel READY; testes, lint e build passaram. As auditorias UI/UX, acessibilidade/SEO e Lighthouse continuam em execução. Não foi integrada à produção.
 
 - **Rota:** `/projetos/hauy-conecta`, registrada em `src/App.jsx` com `React.lazy`.
 - **Página:** `src/pages/projetos/estudos/HauyConecta.jsx`.
@@ -82,7 +82,7 @@
 - **Limitações na página:** as 19 respostas da pesquisa inicial orientaram prioridades, mas não comprovam adoção em escala nem impacto de aprendizagem; o Assistente depende de internet/Gemini; pacotes offline permanecem no dispositivo e dependem do armazenamento do navegador. Limitações técnicas adicionais continuam documentadas no conteúdo de referência e no repositório Hauy, sem ocupar a narrativa pública.
 - **Validação do repositório Hauy:** workflow consultado `41529815643` passou com 11 testes de busca/resposta, 16 testes unitários PWA e 12 E2E PWA; ESLint zero erros/dois avisos; build/pré-render e auditoria de imagens passaram (151 imagens em 27 HTMLs com dimensões e alt); 24 rotas pré-renderizadas e 40 itens no precache. Isso é evidência do projeto Hauy, não do portfólio.
 - **Deployment Hauy:** Vercel `READY`, commit `0a4d6635d0a25e0b6b5866f296b308dc1c34b64d`; o workflow de validação foi executado em commit `78f23c9690f17892e788d9cb89cc8755cbf57165`. São referências distintas.
-- **Preview do portfólio:** o deployment anteriormente registrado corresponde a uma versão anterior do layout e não serve para validar o redesign atual. Aguardar e registrar o Preview gerado pelo commit que contém esta reconstrução. Não indicar o domínio de produção como contendo a rota ainda.
+- **Preview atual do portfólio:** Vercel deployment `dpl_AuA1wnixxqBFb3oAKdGRkibn6zfv`, `READY`, commit `e8f2455c0b8b85a5f4fe9bb56ff435b455058557`; URL: `https://portfolio-j7jxtvptv-kleber-goncalves-s-projects.vercel.app`. A rota `/projetos/hauy-conecta` respondeu HTTP 200. A página permanece apenas no Preview; não foi integrada à produção.
 
 ### Segundo estudo de caso — AgiPerto
 
