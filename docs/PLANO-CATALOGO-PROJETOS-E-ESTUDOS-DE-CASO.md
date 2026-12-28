@@ -217,7 +217,7 @@ Regras:
 - Auditoria do portfólio: Hauy passou em três viewports e nas navegações SPA examinadas. A falha de retry do formulário Contato é independente. Accessibility/SEO anterior passou; Lighthouse desktop antigo reprovou quatro rotas anteriores ao caso.
 
 ### Fase 6 — Segundo estudo de caso: AgiPerto
-**Estado: conteúdo, rota, catálogo, SEO e testes preservados; apresentação editorial reconstruída em 28/12/2026. Validação específica do novo layout pendente.**
+**Estado: conteúdo, rota, catálogo, SEO e testes preservados; apresentação editorial reconstruída em 28/12/2026. Preview READY, 134 testes aprovados, lint sem erros e build aprovado. UI/UX, Accessibility/SEO e Lighthouse ainda em execução.**
 
 - Conteúdo factual em `src/pages/projetos/data/agipertoCase.js`; página em `src/pages/projetos/estudos/AgiPerto.jsx`; testes em `src/pages/projetos/data/agipertoCase.test.js`.
 - Rota lazy `/projetos/agiperto` adicionada ao `src/App.jsx`; incluída no whitelist de rotas válidas e no `RouteTransitionPreloader`.
@@ -229,7 +229,7 @@ Regras:
 - Testes dedicados: sete. A CI do repositório AgiPerto, no commit de referência `03acb17`, passou com 346 testes em 12 suítes; essa evidência pertence ao repositório do projeto, não valida a página do portfólio.
 - **Build no portfólio:** o workflow Lighthouse `52007181721` concluiu setup, instalação, build de produção e servidor local. A medição mobile está em execução; desktop e A/B ainda aguardam.
 - **Unit Tests do portfólio:** os sete testes do caso foram criados, mas ainda não há execução de CI confirmada para esta nova suíte.
-- **Preview Vercel:** registrar somente o deployment READY gerado pelo commit da reconstrução editorial. Deployments anteriores não representam o novo layout.
+- **Preview Vercel:** deployment `dpl_788CLJ51Xp9aDbVn8Tc337VRSLaR`, READY, commit `8b443a17e8d0c901da5d00def791cf230975033b`; URL `https://portfolio-k0ibk4irn-kleber-goncalves-s-projects.vercel.app`. A rota respondeu HTTP 200.
 - **Pendente:** confirmar testes, lint e build; revisar Preview e executar UI/UX, Accessibility/SEO/Axe, Lighthouse e navegação visual em desktop/mobile/compacto.
 
 ### Fase 7 — Modelo visual e editorial das páginas de projeto
