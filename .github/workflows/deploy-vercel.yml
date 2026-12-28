@@ -10,6 +10,10 @@ on:
       - "hotfix/**"
     paths:
       - "src/**"
+      - "!src/**/*.test.*"
+      - "!src/**/*.spec.*"
+      - "!src/**/__tests__/**"
+      - "!src/**/tests/**"
       - "public/**"
       - "index.html"
       - "package.json"

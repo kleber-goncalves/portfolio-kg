@@ -10,7 +10,7 @@ Evitar que commits exclusivamente documentais, de testes ou de automações gere
 - `.github/workflows/deploy-vercel.yml` publica via Vercel CLI apenas quando arquivos que afetam a aplicação ou o build são alterados.
 - `main` publica em Production.
 - `dev` e branches de trabalho (`feat/**`, `fix/**`, `hotfix/**`) publicam em Preview.
-- Alterações em `docs/**`, arquivos Markdown, workflows, relatórios e configurações exclusivas de auditoria não acionam o workflow de publicação.
+- Alterações em `docs/**`, arquivos Markdown, workflows, relatórios e configurações exclusivas de auditoria não acionam o workflow de publicação. Arquivos `*.test.*`, `*.spec.*` e diretórios `__tests__`/`tests` dentro de `src/` também são excluídos; se o mesmo push alterar código da aplicação, o Preview será publicado.
 - Os workflows de testes existentes continuam independentes. Seus `vite preview` executados em `127.0.0.1` são locais ao runner e não são deployments da Vercel.
 
 ## Pré-requisito de credencial
