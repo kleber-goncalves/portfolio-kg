@@ -479,9 +479,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `34ee712d3ae77ec425815f50f11c35e1f53395fb`
-- **Data do commit analisado:** 2026-12-28T15:55:08-03:00
-- **Mensagem do commit:** ci: habilitar deploy controlado da Vercel em Production
+- **Commit de código analisado:** `ac5109c86a7f460768e93a569f558a711a3d1d65`
+- **Data do commit analisado:** 2026-12-28T15:56:35-03:00
+- **Mensagem do commit:** docs(ci): registrar validacao do deploy production
 - **Branch de referência desta execução:** main
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -604,13 +604,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ac5109c` | 2026-12-28 | docs(ci): registrar validacao do deploy production |
+| `6ae20ec` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `34ee712` | 2026-12-28 | ci: habilitar deploy controlado da Vercel em Production |
 | `736b049` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5a6a42e` | 2026-12-09 | docs: sinalizar registros históricos pós-integração |
 | `8c70d36` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dd464a4` | 2026-12-09 | docs: registrar validações pós-merge e atualizar contexto técnico |
 | `90c4a1b` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
-| `c0d11e7` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
