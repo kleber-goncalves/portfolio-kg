@@ -10,7 +10,7 @@ Evitar que commits exclusivamente documentais, de testes ou de automações gere
 - `.github/workflows/deploy-vercel.yml` publica via Vercel CLI apenas quando arquivos que afetam a aplicação ou o build são alterados.
 - `main` publica em Production.
 - `dev` e branches de trabalho (`feat/**`, `fix/**`, `hotfix/**`) publicam em Preview.
-- Alterações em `docs/**`, arquivos Markdown, workflows, relatórios e configurações exclusivas de auditoria não acionam o workflow de publicação. Arquivos `*.test.*`, `*.spec.*` e diretórios `__tests__`/`tests` dentro de `src/` também são excluídos; se o mesmo push alterar código da aplicação, o Preview será publicado.
+- Alterações em `docs/**`, arquivos Markdown, workflows, relatórios e configurações exclusivas de auditoria não acionam o workflow de publicação. Arquivos `*.test.*`, `*.spec.*` e diretórios `__tests__`, `tests` e `test` dentro de `src/` também são excluídos; se o mesmo push alterar código da aplicação fora desses caminhos, o Preview será publicado.
 - Os workflows de testes existentes continuam independentes. Seus `vite preview` executados em `127.0.0.1` são locais ao runner e não são deployments da Vercel.
 
 ## Pré-requisito de credencial
@@ -30,7 +30,7 @@ Os identificadores não secretos da equipe e do projeto já estão definidos no 
 Executar manualmente o workflow `Deploy application to Vercel` na branch `feat/pagina-curriculo`. O resultado esperado é um Preview correspondente ao SHA selecionado.
 
 Depois, validar:
-1. Um push que altere `src/**` cria um Preview.
+1. Um push que altere `src/**` fora dos padrões excluídos cria um Preview.
 2. Um commit exclusivamente documental não cria deployment.
 3. Um commit exclusivamente de testes/auditorias não cria deployment.
 4. Um push em `main` publica em Production apenas quando a branch receber essas alterações após o fluxo normal de integração.
