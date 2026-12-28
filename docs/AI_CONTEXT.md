@@ -479,10 +479,10 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `30cc9ffacc7bccda493887533d2a4d408f218e14`
-- **Data do commit analisado:** 2026-12-28T15:47:48-03:00
-- **Mensagem do commit:** ci: desativar deploy Git automático da Vercel
-- **Branch de referência desta execução:** feat/ci-vercel-integration
+- **Commit de código analisado:** `e47d4c0b625a9e02a47e1bcad0c555a831b9c0fd`
+- **Data do commit analisado:** 2026-12-28T15:49:25-03:00
+- **Mensagem do commit:** ci: integrar deploy controlado da Vercel em dev
+- **Branch de referência desta execução:** dev
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
@@ -604,13 +604,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `30cc9ff` | 2026-12-28 | ci: desativar deploy Git automático da Vercel |
-| `775ffc9` | 2026-12-28 | docs(ci): documentar pipeline de deploy Vercel |
-| `87fceb0` | 2026-12-28 | ci: adicionar deploy controlado pela Vercel |
+| `e47d4c0` | 2026-12-28 | ci: integrar deploy controlado da Vercel em dev |
 | `f031258` | 2026-12-21 | docs(ai-context): atualizar snapshot automaticamente |
 | `736b049` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5a6a42e` | 2026-12-09 | docs: sinalizar registros históricos pós-integração |
 | `8c70d36` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dd464a4` | 2026-12-09 | docs: registrar validações pós-merge e atualizar contexto técnico |
+| `90c4a1b` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
+| `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
 
 <!-- END AUTO-GENERATED SECTION -->
