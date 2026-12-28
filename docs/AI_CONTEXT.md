@@ -759,14 +759,15 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 ### Terceiro estudo de caso — My Sales
 
-**Estado:** apresentação inicial implementada em feat/pagina-curriculo; validação de testes, lint, build, Preview e auditorias pendente.
+**Estado:** apresentação inicial implementada em feat/pagina-curriculo e Preview READY. No commit 1f96d92021fe0d71d07b8d14447d28c99afa2a1f: 22 arquivos/138 testes aprovados, ESLint com zero erros e seis avisos preexistentes, build aprovado e sitemap com oito URLs. UI/UX, Accessibility/SEO e Lighthouse continuam pendentes.
 
 - **Rota:** /projetos/my-sales.
 - **Página:** src/pages/projetos/estudos/MySales.jsx; diagramas de fluxo/arquitetura e exemplos de endpoints, sem interface fictícia.
 - **Conteúdo factual:** src/pages/projetos/data/mySalesCase.js.
 - **Testes:** src/pages/projetos/data/mySalesCase.test.js.
-- **Catálogo:** projeto 03 com estudoDeCaso publicado e rota dedicada; status de desenvolvimento permanece a-confirmar.
+- **Catálogo:** projeto 03 com estudoDeCaso publicado e rota dedicada; status de desenvolvimento permanece a-confirmar. Dashboard de Vendas segue independente.
 - **Repositório:** https://github.com/kleber-goncalves/my_sales; não há demo pública documentada.
 - **Escopo:** API REST com módulos de usuários, clientes, produtos e pedidos; Node.js, TypeScript, Express, TypeORM, PostgreSQL e Redis.
 - **Limites expostos:** rotas GET de usuários/produtos/clientes sem AuthMiddleware; CORS global sem allowlist; criação de pedido e redução de estoque sem transação explícita; falta de invalidação do cache de produtos no fluxo de pedido; schema de pedido sem validar estrutura interna dos itens; testes limitados.
 - **Projeto separado:** Dashboard de Vendas (DNC) continua outro repositório React com dados mockados; não declarar integração com My Sales.
+- **Preview:** deployment dpl_Ce331vEuZWwD1KnHg8RK55kTyhZK READY, URL https://portfolio-3d8sor4t2-kleber-goncalves-s-projects.vercel.app; /projetos/my-sales respondeu HTTP 200 e entregou canonical/description/Open Graph próprios.

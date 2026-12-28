@@ -478,6 +478,8 @@ Não remover nem suavizar:
 
 O My Sales é uma API REST de estudo pessoal em Node.js/TypeScript/Express. A apresentação não o trata como full-stack nem o associa ao Dashboard de Vendas (DNC), que é outro repositório React com dados mockados.
 
+**Estado da implementação:** Preview Vercel READY; 22 arquivos/138 testes aprovados; ESLint com zero erros e seis avisos preexistentes; build aprovado e sitemap com oito URLs. UI/UX, Accessibility/SEO e Lighthouse seguem pendentes no commit 1f96d92021fe0d71d07b8d14447d28c99afa2a1f.
+
 ### Narrativa pública
 
 1. Abertura: API REST para usuários, clientes, produtos e pedidos; link para o repositório, sem demo inexistente.
@@ -503,6 +505,13 @@ O My Sales é uma API REST de estudo pessoal em Node.js/TypeScript/Express. A ap
 ### Apresentação visual
 
 Como o projeto é backend, o estudo utiliza diagramas HTML/CSS, fluxo de pedido, cards de módulos, exemplos de endpoints e representação do modelo relacional. Não criar screenshots de interface. Desktop usa diagramas em linha e grids; mobile reorganiza diagramas em coluna única.
+
+### Preview e validação
+
+- Deployment: dpl_Ce331vEuZWwD1KnHg8RK55kTyhZK (READY), URL https://portfolio-3d8sor4t2-kleber-goncalves-s-projects.vercel.app.
+- A rota /projetos/my-sales respondeu HTTP 200; o HTML pré-renderizado contém title, canonical, description e Open Graph específicos.
+- Unit Tests: 22 arquivos / 138 testes aprovados; ESLint zero erros e seis avisos preexistentes; build aprovado; sitemap com oito URLs.
+- UI/UX, Accessibility/SEO e Lighthouse ainda precisam concluir no commit corrigido.
 
 ### Critérios de aceite
 
