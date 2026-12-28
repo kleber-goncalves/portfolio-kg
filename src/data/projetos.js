@@ -44,7 +44,6 @@ export const projetosCatalogo = [
         natureza: "estudo-pessoal",
         status: "a-confirmar",
         tipoProjeto: "api-rest",
-        estudoDeCaso: "prioridade-media",
         titulo: "My Sales — API de gestão de vendas",
         descricao: "API de estudo para operações comerciais, com usuários, clientes, produtos, pedidos, autenticação, validação e estrutura modular.",
         categoria: "Back-end",
