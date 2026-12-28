@@ -1,0 +1,92 @@
+name: Deploy application to Vercel
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - "feat/**"
+      - "fix/**"
+      - "hotfix/**"
+    paths:
+      - "src/**"
+      - "!src/**/*.test.*"
+      - "!src/**/*.spec.*"
+      - "!src/**/__tests__/**"
+      - "!src/**/tests/**"
+      - "!src/**/test/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vercel.json"
+      - "vite.config.js"
+      - "vite.analysis.config.js"
+      - "scripts/generate-seo-routes.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy reviewed application changes
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the exact commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install pinned Vercel CLI
+        run: npm install --global vercel@69.10.0
+
+      - name: Deploy feature and development branches as Preview
+        if: github.ref != 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_wBicBTeQZw5FnhJ78xP6bks5
+          VERCEL_PROJECT_ID: prj_rX5y8kUMeAONqqLBzdN60y1v8Ksu
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing GitHub Actions secret VERCEL_TOKEN. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+          vercel pull --yes --environment=preview --git-branch="$GITHUB_REF_NAME"
+          vercel build
+          vercel deploy --prebuilt --yes \
+            --meta githubDeployment=1 \
+            --meta githubCommitRef="$GITHUB_REF_NAME" \
+            --meta githubCommitSha="$GITHUB_SHA"
+
+      - name: Deploy main as Production
+        if: github.ref == 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_wBicBTeQZw5FnhJ78xP6bks5
+          VERCEL_PROJECT_ID: prj_rX5y8kUMeAONqqLBzdN60y1v8Ksu
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing GitHub Actions secret VERCEL_TOKEN. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+          vercel pull --yes --environment=production
+          vercel build --prod
+          vercel deploy --prebuilt --prod --yes \
+            --meta githubDeployment=1 \
+            --meta githubCommitRef="$GITHUB_REF_NAME" \
+            --meta githubCommitSha="$GITHUB_SHA"
