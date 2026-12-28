@@ -5,8 +5,6 @@ import { Link } from "react-router-dom";
 import { getEstudosDeCaso } from "../data/estudosDeCaso";
 import { hauyConectaCaseStudy } from "../data/hauyConectaCase";
 import { agipertoCaseStudy } from "../data/agipertoCase";
-import { mySalesCaseStudy } from "../data/mySalesCase";
-import { gtaViCaseStudy } from "../data/gtaViCase";
 import { agipertoVisuals } from "../data/agipertoVisuals";
 import { gtaViVisuals } from "../data/gtaViVisuals";
 import { hauyConectaVisuals } from "../data/hauyConectaVisuals";
