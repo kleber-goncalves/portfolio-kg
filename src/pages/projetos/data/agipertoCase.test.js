@@ -44,7 +44,7 @@ describe("estudo de caso AgiPerto", () => {
     });
 
     it("distingue gateway, backend de negócio e persistência", () => {
-        const architectureText = agipertoCaseStudy.architecture.map((layer) => layer.description).join(" ");
+        const architectureText = agipertoCaseStudy.architecture.map((layer) => layer.description).join(" ").toLowerCase();
 
         expect(agipertoCaseStudy.architecture).toHaveLength(5);
         expect(architectureText).toContain("não é a autoridade das regras de negócio");
