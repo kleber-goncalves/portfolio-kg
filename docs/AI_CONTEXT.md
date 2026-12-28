@@ -596,9 +596,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `8b443a17e8d0c901da5d00def791cf230975033b`
-- **Data do commit analisado:** 2026-12-28T17:50:08-03:00
-- **Mensagem do commit:** feat(projects): redesign AgiPerto case study
+- **Commit de código analisado:** `14f3e56aedbe9007899c18a0f4665a3465bc1dbb`
+- **Data do commit analisado:** 2026-12-28T17:51:23-03:00
+- **Mensagem do commit:** fix(ci): correct project image optimizer checkout ref
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -721,14 +721,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `14f3e56` | 2026-12-28 | fix(ci): correct project image optimizer checkout ref |
+| `4f5bcdf` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `8b443a1` | 2026-12-28 | feat(projects): redesign AgiPerto case study |
 | `9513ae2` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `1d83b78` | 2026-12-28 | docs(projects): registrar preview do redesign Hauy |
 | `798d5e7` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `e8f2455` | 2026-12-28 | feat(projects): redesign Hauy case study presentation |
 | `2358c85` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
-| `37c5465` | 2026-12-28 | fix(projects): remove unused icon import |
-| `a997d46` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
