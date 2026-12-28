@@ -479,15 +479,15 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5a6a42ee43173d493b4a85d513260a080d71075d`
-- **Data do commit analisado:** 2026-12-09T16:36:33-03:00
-- **Mensagem do commit:** docs: sinalizar registros históricos pós-integração
-- **Branch de referência desta execução:** main
+- **Commit de código analisado:** `7114d1c7b05ff4461c527b0bd9b8d346d3442302`
+- **Data do commit analisado:** 2026-12-28T15:53:17-03:00
+- **Mensagem do commit:** ci: desativar deploy Git automático em Production
+- **Branch de referência desta execução:** feat/ci-vercel-production
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
 - **Dependências de runtime:** 16
 - **Dependências de desenvolvimento:** 12
-- **Workflows encontrados:** 20
+- **Workflows encontrados:** 21
 - **Scripts de automação encontrados:** 21
 
 ### Scripts npm
@@ -546,6 +546,7 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - `.github/workflows/ai-context.yml` — AI Context — Synchronize
 - `.github/workflows/analyze-js-performance.yml` — Analyze JavaScript Bundle
 - `.github/workflows/analyze-js-runtime-coverage.yml` — Analyze Unused JavaScript
+- `.github/workflows/deploy-vercel.yml` — Deploy application to Vercel
 - `.github/workflows/desktop-scroll-performance.yml` — Desktop Scroll Interaction Performance
 - `.github/workflows/lighthouse-experience-modes.yml` — Lighthouse Experience Mode Comparison
 - `.github/workflows/lighthouse-performance.yml` — Lighthouse Performance Route Matrix
@@ -603,13 +604,13 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `7114d1c` | 2026-12-28 | ci: desativar deploy Git automático em Production |
+| `4ba4703` | 2026-12-28 | docs(ci): documentar publicação controlada em Production |
+| `6a4bba9` | 2026-12-28 | ci: adicionar deploy controlado da Vercel em main |
+| `736b049` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `5a6a42e` | 2026-12-09 | docs: sinalizar registros históricos pós-integração |
 | `8c70d36` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | `dd464a4` | 2026-12-09 | docs: registrar validações pós-merge e atualizar contexto técnico |
 | `90c4a1b` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `e9a7660` | 2026-12-09 | docs: atualizar README e planos de continuidade |
-| `c0d11e7` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| `bd53540` | 2026-12-09 | release: integrar dev em main (#40) |
-| `f2c8e4f` | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
