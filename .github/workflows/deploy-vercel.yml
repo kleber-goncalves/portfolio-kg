@@ -19,6 +19,7 @@ on:
       - "index.html"
       - "package.json"
       - "package-lock.json"
+      - "vercel.json"
       - "vite.config.js"
       - "vite.analysis.config.js"
       - "scripts/generate-seo-routes.mjs"
