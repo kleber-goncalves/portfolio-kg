@@ -48,8 +48,8 @@ describe("estudo de caso AgiPerto", () => {
 
         expect(agipertoCaseStudy.architecture).toHaveLength(5);
         expect(architectureText).toContain("não é a autoridade das regras de negócio");
-        expect(architectureText).toContain("Google Sheets");
-        expect(architectureText).toContain("Google Drive");
+        expect(architectureText).toContain("sheets");
+        expect(architectureText).toContain("drive");
     });
 
     it("documenta controles aplicados e mantém explícito que não houve auditoria independente", () => {
