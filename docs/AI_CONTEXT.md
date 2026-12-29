@@ -600,9 +600,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `3938bcd8e6c312c5ba945e112d1627175ccb3ab9`
-- **Data do commit analisado:** 2026-12-29T14:39:31-03:00
-- **Mensagem do commit:** fix(projects): remove filtro duplicado de estudos
+- **Commit de código analisado:** `b210f92889432b19cc042f64eb5d4e37a187fbb8`
+- **Data do commit analisado:** 2026-12-29T14:56:39-03:00
+- **Mensagem do commit:** fix(projects): preserve accessible filter group label
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -725,14 +725,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `b210f92` | 2026-12-29 | fix(projects): preserve accessible filter group label |
+| `f8c5e30` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `3938bcd` | 2026-12-29 | fix(projects): remove filtro duplicado de estudos |
 | `b9fbebc` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `b19e5fe` | 2026-12-29 | refactor(projects): integrar estudos ao catálogo e destaques |
 | `24224f5` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `f83512b` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 | `c8085f6` | 2026-12-28 | chore: remover imports não utilizados |
-| `ab15765` | 2026-12-28 | fix: atualizar scroll ao filtrar estudos de caso |
-| `0c16f3a` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
