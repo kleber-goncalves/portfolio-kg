@@ -600,9 +600,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `e9f0d248ae5bc77ebe7493d925733b53203ee658`
-- **Data do commit analisado:** 2026-12-29T16:39:32-03:00
-- **Mensagem do commit:** fix(projects): make catalog filters mutually exclusive
+- **Commit de código analisado:** `d87a9d0f981fa8159ad829ee99385400f6fa0f00`
+- **Data do commit analisado:** 2026-12-29T16:39:58-03:00
+- **Mensagem do commit:** test(projects): preserve catalog order in study filter
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -725,14 +725,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d87a9d0` | 2026-12-29 | test(projects): preserve catalog order in study filter |
+| `26da957` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `e9f0d24` | 2026-12-29 | fix(projects): make catalog filters mutually exclusive |
 | `ffcab52` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `b210f92` | 2026-12-29 | fix(projects): preserve accessible filter group label |
 | `f8c5e30` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `3938bcd` | 2026-12-29 | fix(projects): remove filtro duplicado de estudos |
 | `b9fbebc` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `b19e5fe` | 2026-12-29 | refactor(projects): integrar estudos ao catálogo e destaques |
-| `24224f5` | 2026-12-28 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
