@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
 
-import { CATEGORIAS_PROJETOS, projetosCatalogo } from "../data/projetosCatalogo";
+import { CATEGORIAS_PROJETOS, FILTRO_ESTUDOS_DE_CASO, filtrarProjetosCatalogo, projetosCatalogo } from "../data/projetosCatalogo";
 import { isEstudoDeCasoPublicado } from "../data/estudosDeCaso";
 import { tecnologias } from "../../../data/tecnologias";
 import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkHover";
@@ -275,8 +275,7 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
 }
 
 function ProjetoCatalogo({ experienceMode = "full" }) {
-    const [categoriaAtiva, setCategoriaAtiva] = useState("Todos");
-    const [somenteEstudosDeCaso, setSomenteEstudosDeCaso] = useState(false);
+    const [filtroAtivo, setFiltroAtivo] = useState("Todos");
     const [currentPage, setCurrentPage] = useState(1);
     const [hoveredPaginationControl, setHoveredPaginationControl] = useState(null);
     const [projetoSobCursor, setProjetoSobCursor] = useState(null);
@@ -371,7 +370,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 window.cancelAnimationFrame(frameId);
             }
         };
-    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage]);
+    }, [filtroAtivo, currentPage]);
 
     // No mobile, replica a entrada dos cards de Competências com GSAP/ScrollTrigger.
     // O desktop mantém a animação de escala em ProjectViewportReveal.
@@ -488,16 +487,9 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 card.style.removeProperty("transform");
             });
         };
-    }, [categoriaAtiva, currentPage, somenteEstudosDeCaso, isMobileLayout, animateProjectsOnScroll]);
+    }, [filtroAtivo, currentPage, isMobileLayout, animateProjectsOnScroll]);
 
-    const projetosFiltrados = projetosCatalogo.filter((projeto) => {
-        const correspondeCategoria =
-            categoriaAtiva === "Todos" || projeto.categoria === categoriaAtiva;
-        const correspondeEstudo =
-            !somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto);
-
-        return correspondeCategoria && correspondeEstudo;
-    });
+    const projetosFiltrados = filtrarProjetosCatalogo(projetosCatalogo, filtroAtivo);
     const totalPages = Math.ceil(projetosFiltrados.length / PROJECTS_PAGE_SIZE);
     const primeiroIndiceVisivel = (currentPage - 1) * PROJECTS_PAGE_SIZE;
     const projetosVisiveis = projetosFiltrados.slice(
@@ -520,13 +512,14 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             commitTimestampMs: Math.round(performance.now() * 100) / 100,
             totalProjectsInMemory: projetosCatalogo.length,
             totalCategories: CATEGORIAS_PROJETOS.length,
-            currentCategory: categoriaAtiva,
-            onlyCaseStudies: somenteEstudosDeCaso,
+            currentFilter: filtroAtivo,
+            currentCategory: filtroAtivo,
+            onlyCaseStudies: filtroAtivo === FILTRO_ESTUDOS_DE_CASO,
             currentPage,
             mountedCards,
             expectedPageSize: PROJECTS_PAGE_SIZE,
         });
-    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage, projetosVisiveis.length]);
+    }, [filtroAtivo, currentPage, projetosVisiveis.length]);
 
     const pageChangeSequenceRef = useRef(0);
 
@@ -564,7 +557,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 try {
                     const importStartedAt = performance.now();
                     markProjectsRuntimeAudit("projects-catalog:refresh-import-start", {
-                        category: categoriaAtiva,
+                        category: filtroAtivo,
                         page: currentPage,
                     });
 
@@ -577,7 +570,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     measureProjectsRuntimeAudit(
                         "projects-catalog:state-change-refresh",
                         () => ScrollTrigger.refresh(true),
-                        { category: categoriaAtiva, page: currentPage },
+                        { category: filtroAtivo, page: currentPage },
                     );
                 } catch (error) {
                     if (!cancelled) {
@@ -595,7 +588,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
             window.cancelAnimationFrame(firstFrame);
             window.cancelAnimationFrame(secondFrame);
         };
-    }, [categoriaAtiva, somenteEstudosDeCaso, currentPage]);
+    }, [filtroAtivo, currentPage]);
 
     return (
         <section ref={sectionRef} className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
@@ -619,32 +612,27 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
                     Filtrar por tipo ou categoria
                 </p>
-                <div aria-label="Filtrar projetos por categoria" className="flex flex-wrap gap-2" role="group">
+                <div aria-label="Filtrar projetos por tipo ou categoria" className="flex flex-wrap gap-2" role="group">
                     <CategoriaFilterButton
                         categoria="Todos"
-                        quantidade={projetosCatalogo.filter((projeto) => (
-                            !somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto)
-                        )).length}
-                        ativa={categoriaAtiva === "Todos"}
+                        quantidade={projetosCatalogo.length}
+                        ativa={filtroAtivo === "Todos"}
                         isMobileLayout={isMobileLayout}
                         onClick={() => {
                             pageChangeSequenceRef.current += 1;
-                            setCategoriaAtiva("Todos");
+                            setFiltroAtivo("Todos");
                             setCurrentPage(1);
                             setHoveredPaginationControl(null);
                         }}
                     />
                     <CategoriaFilterButton
-                        categoria="Projetos de estudo"
-                        quantidade={projetosCatalogo.filter((projeto) => (
-                            isEstudoDeCasoPublicado(projeto)
-                            && (categoriaAtiva === "Todos" || projeto.categoria === categoriaAtiva)
-                        )).length}
-                        ativa={somenteEstudosDeCaso}
+                        categoria={FILTRO_ESTUDOS_DE_CASO}
+                        quantidade={projetosCatalogo.filter(isEstudoDeCasoPublicado).length}
+                        ativa={filtroAtivo === FILTRO_ESTUDOS_DE_CASO}
                         isMobileLayout={isMobileLayout}
                         onClick={() => {
                             pageChangeSequenceRef.current += 1;
-                            setSomenteEstudosDeCaso((current) => !current);
+                            setFiltroAtivo(FILTRO_ESTUDOS_DE_CASO);
                             setCurrentPage(1);
                             setHoveredPaginationControl(null);
                         }}
@@ -652,9 +640,8 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     {CATEGORIAS_PROJETOS.filter((categoria) => categoria !== "Todos").map((categoria) => {
                         const quantidade = projetosCatalogo.filter((projeto) => (
                             projeto.categoria === categoria
-                            && (!somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto))
                         )).length;
-                        const ativa = categoriaAtiva === categoria;
+                        const ativa = filtroAtivo === categoria;
 
                         return <CategoriaFilterButton
                             key={categoria}
@@ -664,7 +651,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                             isMobileLayout={isMobileLayout}
                             onClick={() => {
                                 pageChangeSequenceRef.current += 1;
-                                setCategoriaAtiva(categoria);
+                                setFiltroAtivo(categoria);
                                 setCurrentPage(1);
                                 setHoveredPaginationControl(null);
                             }}
@@ -680,7 +667,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
                     return (
                         <ProjectViewportReveal
-                            key={`${categoriaAtiva}:${projeto.id}`}
+                            key={`${filtroAtivo}:${projeto.id}`}
                             projectId={projeto.id}
                             animate={animateProjectsOnScroll}
                             isMobileLayout={isMobileLayout}
@@ -861,17 +848,19 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                     className="mt-6 flex flex-col items-start gap-3 border border-graphite bg-carbon/30 p-5 b-md:flex-row b-md:items-center b-md:justify-between b-md:p-6"
                 >
                     <p className="text-sm leading-6 text-steel">
-                        Não há estudos de caso publicados nesta categoria. Escolha outra área ou limpe o filtro de categoria.
+                        Não há projetos para este filtro. Selecione outra opção ou volte para todos os projetos.
                     </p>
                     <button
                         type="button"
                         onClick={() => {
-                            setCategoriaAtiva("Todos");
+                            pageChangeSequenceRef.current += 1;
+                            setFiltroAtivo("Todos");
                             setCurrentPage(1);
+                            setHoveredPaginationControl(null);
                         }}
                         className="inline-flex min-h-10 items-center border border-bronze/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-colors hover:border-champagne hover:bg-bronze/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
                     >
-                        Limpar categoria
+                        Ver todos os projetos
                     </button>
                 </div>
             )}

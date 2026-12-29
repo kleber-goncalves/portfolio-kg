@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
     CATEGORIAS_PROJETOS,
+    FILTRO_ESTUDOS_DE_CASO,
+    filtrarProjetosCatalogo,
     projetosCatalogo,
     projetosPorId,
 } from "./projetosCatalogo";
@@ -104,6 +106,32 @@ describe("catálogo compartilhado de projetos", () => {
         ]) {
             expect(projetosPorId[id].status).toBe("nao-concluido");
         }
+    });
+
+    it("trata Todos, Projetos de estudo e categorias como filtros independentes", () => {
+        const todos = filtrarProjetosCatalogo(projetosCatalogo, "Todos");
+        const estudos = filtrarProjetosCatalogo(projetosCatalogo, FILTRO_ESTUDOS_DE_CASO);
+        const frontEnd = filtrarProjetosCatalogo(projetosCatalogo, "Front-end");
+        const backEnd = filtrarProjetosCatalogo(projetosCatalogo, "Back-end");
+
+        expect(todos).toBe(projetosCatalogo);
+        expect(estudos.map((projeto) => projeto.id)).toEqual([
+            "hauy-conecta",
+            "agiperto",
+            "my-sales",
+            "gta-vi",
+        ]);
+        expect(frontEnd).toEqual(
+            projetosCatalogo.filter((projeto) => projeto.categoria === "Front-end"),
+        );
+        expect(backEnd).toEqual(
+            projetosCatalogo.filter((projeto) => projeto.categoria === "Back-end"),
+        );
+        expect(estudos).toHaveLength(4);
+        expect(frontEnd).toContainEqual(projetosPorId["gta-vi"]);
+        expect(backEnd).toContainEqual(projetosPorId["my-sales"]);
+        expect(frontEnd).not.toContainEqual(projetosPorId["hauy-conecta"]);
+        expect(backEnd).not.toContainEqual(projetosPorId["agiperto"]);
     });
 
     it("mantém os quatro estudos de caso publicados ligados aos projetos corretos", () => {

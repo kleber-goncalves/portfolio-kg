@@ -1,10 +1,10 @@
 # Plano de continuidade — Catálogo de Projetos e Estudos de Caso
 
-**Atualizado em:** 28/12/2026  
+**Atualizado em:** 29/12/2026  
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
-**Estado:** catálogo de 42 projetos e quatro estudos de caso publicados (Hauy Conecta, AgiPerto, My Sales e GTA VI). A Home apresenta uma chamada própria para os estudos; `/projetos` começa com uma coleção visual de quatro cartões e oferece um filtro independente, combinável com categorias técnicas. As alterações estão na branch `feat/pagina-curriculo`; testes, workflows e revisão visual do novo fluxo ainda precisam ser confirmados no Preview. As pendências globais de Lighthouse desktop e retry do Contato permanecem independentes.
+**Estado:** catálogo de 42 projetos e quatro estudos de caso publicados (Hauy Conecta, AgiPerto, My Sales e GTA VI). A Home incorpora os quatro estudos à seção existente de projetos em destaque; `/projetos` apresenta os 42 projetos em um único catálogo. O grupo de filtros funciona por seleção única: `Todos`, `Projetos de estudo` ou uma categoria técnica. A opção `Projetos de estudo` exibe os quatro estudos publicados, sem depender de suas categorias, e os contadores permanecem independentes da seleção ativa. As alterações estão na branch `feat/pagina-curriculo`. As pendências globais de Lighthouse desktop e retry do Contato permanecem independentes.
 
 > **Objetivo para o próximo chat:** ler este documento e `docs/AI_CONTEXT.md`. Não repetir a auditoria dos repositórios Hauy/AgiPerto. Conferir os workflows desencadeados pelas alterações de AgiPerto, revisar o Preview da nova rota em desktop/mobile/compacto e confirmar SEO, Axe, UI/UX e Lighthouse. Tratar retry do Contato e performance desktop como pendências globais separadas. Não integrar à produção sem autorização.
 
@@ -142,7 +142,7 @@ Natureza e status aparecem como metadados complementares, não categorias concor
 
 A Home utiliza a seleção de nove projetos já suportada pelos componentes existentes. Os quatro estudos publicados estão contemplados: GTA VI permanece entre os seis destaques originais; Hauy Conecta, AgiPerto e My Sales são acrescentados, sem duplicar o GTA VI.
 
-O catálogo da rota `/projetos` exibe os 42 registros uma única vez, com a numeração original, filtros e paginação de dez itens. No mesmo grupo visual de filtros, a ordem inicia por `Todos`, `Projetos de estudo` e, em seguida, as categorias técnicas. O filtro de estudos usa os registros com `estudoDeCaso: "publicado"` e rota válida; ele pode ser combinado com uma categoria, e as contagens acompanham a interseção selecionada.
+O catálogo da rota `/projetos` exibe os 42 registros uma única vez, com a numeração original, filtros e paginação de dez itens. No mesmo grupo visual de filtros, a ordem inicia por `Todos`, `Projetos de estudo` e, em seguida, as categorias técnicas. Todos os botões são opções de seleção única: selecionar uma opção substitui a anterior. `Projetos de estudo` usa os registros com `estudoDeCaso: "publicado"` e rota válida, exibindo os quatro estudos independentemente das categorias técnicas. Os contadores de cada botão são calculados sobre o catálogo completo, sem depender da seleção ativa.
 
 Não há mais uma coleção de cartões separada antes do catálogo. Os quatro projetos continuam com suas páginas individuais de estudo de caso e a ação `Estudo de caso` permanece disponível no respectivo item da lista. AgiPerto continua como projeto #19 no catálogo completo.
 
@@ -600,7 +600,7 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 2. **Imagens:** Hauy Conecta e AgiPerto usam as imagens de apresentação referenciadas nos módulos de conteúdo dos estudos. My Sales usa o diagrama SVG da arquitetura documentada. A Home continua usando os componentes e o carrossel desktop/mobile existentes.
 3. **Destino desktop:** o item principal abre a demo quando existe; quando não há demo pública, abre o GitHub. Isso permite que My Sales tenha um destino válido sem inventar demonstração.
 4. **Catálogo:** os 42 projetos continuam em uma única lista, sem a coleção duplicada no topo. A numeração, a paginação e os metadados permanecem preservados.
-5. **Filtros:** `Todos` e `Projetos de estudo` aparecem no mesmo grupo visual das categorias técnicas. O filtro especial continua combinável com uma categoria, e as quantidades são recalculadas conforme a seleção.
+5. **Filtros:** `Todos`, `Projetos de estudo` e as categorias técnicas são opções de seleção única no mesmo grupo visual. Cada botão substitui o filtro anterior; os contadores são calculados sobre o catálogo completo.
 6. **Páginas aprofundadas:** as quatro rotas de estudos de caso e a ação individual `Estudo de caso` foram preservadas.
 7. **Remoções:** os componentes de coleção/chamada independentes foram removidos; não há link ou navegação residual para a antiga âncora `#estudos-de-caso`.
 
