@@ -39,7 +39,7 @@
 - **Forma atual:** aplicação React com `BrowserRouter` e rotas `/`, `/projetos`, `/sobre`, `/contato` e `/curriculo`. A Home reúne Hero/Stack, projetos em destaque e footer. Sobre reúne Hero editorial, competências, diferenciais, formação e footer. Projetos oferece catálogo independente com filtros e paginação. Contato possui header específico (`src/pages/contato/layouts/ContatoHero.jsx`) com retrato otimizado e composição responsiva: no desktop, título à esquerda e imagem circular à direita; no mobile, imagem à esquerda e título à direita. O formulário usa Basin, validação nativa e Zod, estados de sucesso/erro e links alternativos. A configuração inicial do Basin e o envio de teste foram confirmados em 29/10/2026.
 
 
-## Frente ativa em 26/12/2026 — catálogo de Projetos e estudos de caso
+## Frente ativa em 29/12/2026 — destaques, catálogo e estudos de caso
 
 **Branch:** `feat/pagina-curriculo`. Confirmar HEAD antes de qualquer alteração. Não alterar `main` ou `dev`, nem abrir PR/merge sem autorização explícita.
 
@@ -61,10 +61,10 @@
 - O inventário possui 42 projetos, IDs únicos e numeração contínua de 01 a 42. AgiPerto ocupa o número 19.
 - Categorias técnicas: Full-stack (4), Back-end (5), Front-end (23), Mobile (1), Dados & Banco de Dados (3), Redes & Infraestrutura (1), Cloud & DevOps (1) e Ferramentas & Bibliotecas (4).
 - Os dados separam categoria, natureza, status e tipo de projeto. Valores `a-confirmar` ficam armazenados e não aparecem como afirmações na interface.
-- A Home deriva metadados dos seis destaques por ID, mantendo seleção visual e imagens lazy em `ProjetosTeste2.jsx`. O link GitHub do Dashboard de Vendas foi corrigido.
+- A Home deriva metadados de nove destaques por ID em `ProjetosTeste2.jsx`: mantém os seis originais e acrescenta Hauy Conecta, AgiPerto e My Sales. GTA VI já está entre os seis e não é duplicado. Os layouts desktop e mobile existentes continuam compartilhando a mesma seleção.
 - O catálogo exibe natureza e status quando confirmados, mantém paginação de dez itens e fallback textual para tecnologias sem ícone.
-- A página `/projetos` começa com uma coleção visual dos quatro estudos de caso; um filtro independente permite listar somente os estudos publicados e combinar essa seleção com categorias técnicas.
-- A Home inclui uma chamada visual para os quatro estudos abaixo dos projetos selecionados, com links individuais e acesso à coleção em `/projetos#estudos-de-caso`.
+- A página `/projetos` mantém os 42 registros em uma única lista, sem coleção visual duplicada no topo. O grupo de filtros apresenta `Todos`, `Projetos de estudo` e as categorias técnicas; o filtro de estudos é combinável com uma categoria e atualiza as contagens conforme a interseção.
+- As quatro páginas de estudo de caso permanecem independentes e acessíveis pela ação `Estudo de caso` nos respectivos itens do catálogo. A chamada separada da Home e a coleção visual independente foram removidas.
 - A numeração do catálogo permanece inalterada: AgiPerto continua como projeto 19; a ordem da coleção é editorial e não substitui o inventário.
 - A URL CAFENA não foi alterada; o usuário fará essa correção.
 - Testes de integridade em `src/pages/projetos/data/projetosCatalogo.test.js` cobrem os 42 registros, IDs, numeração, campos e classificações.

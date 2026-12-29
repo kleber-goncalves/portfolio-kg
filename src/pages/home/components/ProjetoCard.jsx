@@ -152,7 +152,7 @@ function ProjetoCard({
                         trackLoadState={enableImageLoadState}
                         auditLabel="project-card"
                         src={imagemSelecionada}
-                        alt={"Captura de tela do projeto " + titulo}
+                        alt={"Imagem de apresentação do projeto " + titulo}
                         width={1600}
                         height={900}
                         loading="lazy"

@@ -71,12 +71,14 @@ Os dados separam `categoria`, `natureza`, `status` e `tipoProjeto`. Valores `a-c
 
 ### 3.2 Projetos destacados na Home
 
-Os seis destaques permanecem Autono, GTA VI, iPhone 17 Pro, Portfólio de Arquitetura (DNC), Dashboard de Vendas (DNC) e CAFENA.
+A Home mantém a seção de destaques existente e passa a apresentar nove projetos. Os seis destaques originais permanecem na mesma ordem; três estudos publicados são acrescentados ao final: Hauy Conecta, AgiPerto e My Sales. GTA VI já fazia parte da seleção original e não é duplicado.
 
-- `src/pages/home/layouts/ProjetosTeste2.jsx` guarda a seleção, a ordem visual e as referências das imagens.
-- Título, descrição, tecnologias e links são derivados de `projetosPorId`, exportado por `src/data/projetos.js`.
-- Imagens continuam importadas no módulo lazy da Home; não foram movidas para o catálogo compartilhado.
-- O link GitHub do Dashboard de Vendas agora vem da fonte correta.
+- `src/pages/home/layouts/ProjetosTeste2.jsx` continua sendo a fonte da seleção, da ordem visual e das referências de imagem.
+- Título, descrição, tecnologias e links continuam derivados de `projetosPorId`, exportado por `src/data/projetos.js`.
+- Os layouts desktop e mobile existentes recebem a mesma lista; não foi criado um segundo carrossel ou uma segunda seção na Home.
+- O preview do desktop usa o GitHub como destino alternativo quando o projeto não tem demonstração pública, como ocorre com My Sales.
+- A imagem do My Sales é um diagrama da arquitetura documentada, não uma captura de interface.
+- A seção separada de chamada/lista de estudos de caso foi removida para evitar repetição.
 
 ### 3.3 Mapa de tecnologias
 
@@ -138,11 +140,11 @@ Natureza e status aparecem como metadados complementares, não categorias concor
 
 ### 5.3 Home e catálogo
 
-A Home deriva os metadados dos seis IDs selecionados e mantém sua apresentação desktop/mobile própria. Abaixo da seleção principal há uma chamada visual para os quatro estudos de caso, com links individuais e uma ação para abrir a coleção na página Projetos.
+A Home utiliza a seleção de nove projetos já suportada pelos componentes existentes. Os quatro estudos publicados estão contemplados: GTA VI permanece entre os seis destaques originais; Hauy Conecta, AgiPerto e My Sales são acrescentados, sem duplicar o GTA VI.
 
-O catálogo começa com a coleção visual dos quatro estudos, em ordem editorial: Hauy Conecta, AgiPerto, My Sales e GTA VI. Cada cartão leva diretamente à rota do estudo correspondente. Em seguida, o inventário de 42 projetos mantém a numeração original, filtros técnicos e paginação de dez itens.
+O catálogo da rota `/projetos` exibe os 42 registros uma única vez, com a numeração original, filtros e paginação de dez itens. No mesmo grupo visual de filtros, a ordem inicia por `Todos`, `Projetos de estudo` e, em seguida, as categorias técnicas. O filtro de estudos usa os registros com `estudoDeCaso: "publicado"` e rota válida; ele pode ser combinado com uma categoria, e as contagens acompanham a interseção selecionada.
 
-O filtro independente **Estudos de caso (04)** limita a lista aos registros com `estudoDeCaso: "publicado"` e `rotaEstudoDeCaso` válida. Ele pode ser combinado com as categorias técnicas; as contagens das categorias acompanham a interseção ativa. AgiPerto permanece como projeto #19 no catálogo completo.
+Não há mais uma coleção de cartões separada antes do catálogo. Os quatro projetos continuam com suas páginas individuais de estudo de caso e a ação `Estudo de caso` permanece disponível no respectivo item da lista. AgiPerto continua como projeto #19 no catálogo completo.
 
 ### 5.4 Modelo editorial híbrido: vitrine visual + aprofundamento técnico
 
@@ -569,7 +571,9 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 - Não integrar em \`main\` ou \`dev\`, nem publicar em produção sem autorização explícita.
 
 
-## 18. Descoberta e apresentação dos quatro estudos de caso — 28/12/2026
+## 18. Descoberta e apresentação dos quatro estudos de caso — 28/12/2026 (composição original substituída em 29/12/2026)
+
+> **Registro histórico:** a chamada separada na Home e a coleção visual acima do catálogo descritas nesta seção foram removidas na reorganização de 29/12/2026. A seção 19 registra a estrutura vigente.
 
 ### Experiência implementada na branch
 
@@ -586,3 +590,24 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 - Confirmar no Preview que as imagens remotas estão disponíveis, que o diagrama de My Sales é legível, e que a coleção funciona em desktop, mobile e modo Reduced.
 - Validar a navegação da Home para a âncora `/projetos#estudos-de-caso`, os filtros combinados, o estado vazio e a paginação.
 - Executar Unit Tests, lint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no commit desta implementação. Não considerar o fluxo validado somente pela existência do commit.
+
+
+## 19. Reorganização dos destaques e filtros — 29/12/2026
+
+### Estrutura implementada
+
+1. **Home:** a seção de projetos em destaque passou de seis para nove itens. Os seis originais foram preservados; Hauy Conecta, AgiPerto e My Sales foram adicionados. GTA VI já estava presente e não foi duplicado.
+2. **Imagens:** Hauy Conecta e AgiPerto usam as imagens de apresentação referenciadas nos módulos de conteúdo dos estudos. My Sales usa o diagrama SVG da arquitetura documentada. A Home continua usando os componentes e o carrossel desktop/mobile existentes.
+3. **Destino desktop:** o item principal abre a demo quando existe; quando não há demo pública, abre o GitHub. Isso permite que My Sales tenha um destino válido sem inventar demonstração.
+4. **Catálogo:** os 42 projetos continuam em uma única lista, sem a coleção duplicada no topo. A numeração, a paginação e os metadados permanecem preservados.
+5. **Filtros:** `Todos` e `Projetos de estudo` aparecem no mesmo grupo visual das categorias técnicas. O filtro especial continua combinável com uma categoria, e as quantidades são recalculadas conforme a seleção.
+6. **Páginas aprofundadas:** as quatro rotas de estudos de caso e a ação individual `Estudo de caso` foram preservadas.
+7. **Remoções:** os componentes de coleção/chamada independentes foram removidos; não há link ou navegação residual para a antiga âncora `#estudos-de-caso`.
+
+### Validação
+
+- Confirmar que os nove destaques aparecem na ordem definida em desktop e mobile e que o contador acompanha nove itens.
+- Confirmar os destinos Demo/GitHub de cada cartão, com atenção ao My Sales, que não possui demo pública.
+- Verificar o grupo de filtros em desktop e mobile: `Todos`, `Projetos de estudo` e categorias técnicas; confirmar combinações, contagens, estado vazio e paginação.
+- Confirmar que cada projeto aparece uma única vez nos 42 registros e que as quatro ações individuais de estudo continuam levando às rotas corretas.
+- Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta reorganização. A validação automatizada não substitui a revisão visual em Preview e a checagem em dispositivo físico.

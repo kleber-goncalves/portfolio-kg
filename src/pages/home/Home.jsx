@@ -1,5 +1,4 @@
 import DeferredProjects from "./components/DeferredProjects";
-import CaseStudiesHighlight from "./components/CaseStudiesHighlight";
 import DeferredLayoutSection from "../../components/DeferredLayoutSection";
 import HeroSectionTransition from "./layouts/HeroSectionTransition";
 
@@ -15,7 +14,6 @@ function Home({ experienceMode = "full", entranceKey = 0, isRouteTransitioning =
                     onRouteReady={onRouteReady}
                 />
                 <DeferredProjects experienceMode={experienceMode} />
-                <CaseStudiesHighlight />
             </main>
 
             <DeferredLayoutSection section="footer" />

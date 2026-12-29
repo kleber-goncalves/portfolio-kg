@@ -15,6 +15,11 @@ import projeto04 from "../assets/projetos/projeto04/dnc-arq.png";
 import projeto05 from "../assets/projetos/projeto05/dashboard-de-vendas.png";
 import projeto06 from "../assets/projetos/projeto06/cafena.png";
 
+import { hauyConectaCaseStudy } from "../../projetos/data/hauyConectaCase";
+import { hauyConectaVisuals } from "../../projetos/data/hauyConectaVisuals";
+import { agipertoVisuals } from "../../projetos/data/agipertoVisuals";
+import mySalesArchitectureVisual from "../../projetos/assets/my-sales-architecture.svg";
+
 const ProjetoDesktop = lazy(() => {
     markHomePerformance("projects:desktop-chunk-requested");
     return import("./ProjetoDesktop").then((module) => {
@@ -71,6 +76,9 @@ function Projetos({ experienceMode = "full", onReady }) {
         { id: "dnc-arquitetura", numeroHome: "04", imagem: projeto04 },
         { id: "dashboard-vendas", numeroHome: "05", imagem: projeto05 },
         { id: "cafena", numeroHome: "06", imagem: projeto06 },
+        { id: "hauy-conecta", numeroHome: "07", imagem: hauyConectaVisuals.cover.src ?? hauyConectaCaseStudy.coverUrl },
+        { id: "agiperto", numeroHome: "08", imagem: agipertoVisuals.cover.src },
+        { id: "my-sales", numeroHome: "09", imagem: mySalesArchitectureVisual },
     ];
 
     const projetos = destaquesVisuais.map(({ id, numeroHome, imagem }) => {

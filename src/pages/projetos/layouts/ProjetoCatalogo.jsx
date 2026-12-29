@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
 
 import { CATEGORIAS_PROJETOS, projetosCatalogo } from "../data/projetosCatalogo";
-import EstudosDeCaso from "./EstudosDeCaso";
-import { ESTUDOS_DE_CASO_IDS, isEstudoDeCasoPublicado } from "../data/estudosDeCaso";
+import { isEstudoDeCasoPublicado } from "../data/estudosDeCaso";
 import { tecnologias } from "../../../data/tecnologias";
 import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkHover";
 import { scrollToTarget } from "../../../utils/lenisControl";
@@ -276,7 +275,6 @@ function ProjectViewportReveal({ projectId, animate, isMobileLayout, children })
 }
 
 function ProjetoCatalogo({ experienceMode = "full" }) {
-    const location = useLocation();
     const [categoriaAtiva, setCategoriaAtiva] = useState("Todos");
     const [somenteEstudosDeCaso, setSomenteEstudosDeCaso] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
@@ -288,27 +286,6 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
     const projetoSobCursorRef = useRef(null);
     const animateProjectsOnScroll = experienceMode !== "reduced";
     const { isMobileLayout } = useResponsive();
-
-    useEffect(() => {
-        if (location.hash !== "#estudos-de-caso") return undefined;
-
-        let firstFrame = 0;
-        let secondFrame = 0;
-
-        firstFrame = window.requestAnimationFrame(() => {
-            secondFrame = window.requestAnimationFrame(() => {
-                scrollToTarget("#estudos-de-caso", {
-                    duration: 0.75,
-                    offset: -12,
-                });
-            });
-        });
-
-        return () => {
-            window.cancelAnimationFrame(firstFrame);
-            window.cancelAnimationFrame(secondFrame);
-        };
-    }, [location.hash]);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -622,7 +599,6 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
     return (
         <section ref={sectionRef} className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
-            <EstudosDeCaso />
 
             {/* FILTROS DO CATÁLOGO */}
             <div data-route-entrance="content" className="mb-8 border-b border-graphite pb-6">
@@ -667,12 +643,41 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 </div>
 
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
-                    Filtrar por categoria técnica
+                    Filtrar por tipo ou categoria
                 </p>
-                <div aria-label="Filtrar projetos por categoria" className="flex flex-wrap gap-2" role="group">
-                    {CATEGORIAS_PROJETOS.map((categoria) => {
+                <div aria-label="Filtrar projetos por tipo ou categoria" className="flex flex-wrap gap-2" role="group">
+                    <CategoriaFilterButton
+                        categoria="Todos"
+                        quantidade={projetosCatalogo.filter((projeto) => (
+                            !somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto)
+                        )).length}
+                        ativa={categoriaAtiva === "Todos"}
+                        isMobileLayout={isMobileLayout}
+                        onClick={() => {
+                            pageChangeSequenceRef.current += 1;
+                            setCategoriaAtiva("Todos");
+                            setCurrentPage(1);
+                            setHoveredPaginationControl(null);
+                        }}
+                    />
+                    <CategoriaFilterButton
+                        categoria="Projetos de estudo"
+                        quantidade={projetosCatalogo.filter((projeto) => (
+                            isEstudoDeCasoPublicado(projeto)
+                            && (categoriaAtiva === "Todos" || projeto.categoria === categoriaAtiva)
+                        )).length}
+                        ativa={somenteEstudosDeCaso}
+                        isMobileLayout={isMobileLayout}
+                        onClick={() => {
+                            pageChangeSequenceRef.current += 1;
+                            setSomenteEstudosDeCaso((current) => !current);
+                            setCurrentPage(1);
+                            setHoveredPaginationControl(null);
+                        }}
+                    />
+                    {CATEGORIAS_PROJETOS.filter((categoria) => categoria !== "Todos").map((categoria) => {
                         const quantidade = projetosCatalogo.filter((projeto) => (
-                            (categoria === "Todos" || projeto.categoria === categoria)
+                            projeto.categoria === categoria
                             && (!somenteEstudosDeCaso || isEstudoDeCasoPublicado(projeto))
                         )).length;
                         const ativa = categoriaAtiva === categoria;

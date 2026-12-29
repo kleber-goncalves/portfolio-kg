@@ -747,7 +747,7 @@ function ProjetoDesktop({ projetos, experienceMode = "full", onReady }) {
                                             */
 
                                         {...(!isReducedExperience && {
-                                            href: projeto.demo,
+                                            href: projeto.demo || projeto.github,
 
                                             target: "_blank",
 
@@ -998,7 +998,7 @@ function ProjetoDesktop({ projetos, experienceMode = "full", onReady }) {
                                         shrink-0
                                     "
                             >
-                                <OptimizedImage src={projeto.preview || projeto.imagens?.[0]} alt={`Captura de tela do projeto ${projeto.titulo}`} width={560} height={360} loading="lazy" fetchPriority="low" wrapperClassName="h-full w-full" className="object-cover" />
+                                <OptimizedImage src={projeto.preview || projeto.imagens?.[0]} alt={`Imagem de apresentação do projeto ${projeto.titulo}`} width={560} height={360} loading="lazy" fetchPriority="low" wrapperClassName="h-full w-full" className="object-cover" />
                             </div>
                         ))}
                     </div>
