@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import { playUiSound } from "../../../utils/uiSfx";
 
 import { CATEGORIAS_PROJETOS, FILTRO_ESTUDOS_DE_CASO, filtrarProjetosCatalogo, projetosCatalogo } from "../data/projetosCatalogo";
@@ -11,8 +11,116 @@ import MagneticExternalLinkHover from "../../../components/MagneticExternalLinkH
 import { scrollToTarget } from "../../../utils/lenisControl";
 import useResponsive from "../../../hooks/useResponsive";
 import { markProjectsRuntimeAudit, measureProjectsRuntimeAudit } from "../../../utils/projectsRuntimeAudit";
+import { getMobileFilterLayout } from "../utils/mobileFilterLayout";
 
 const PROJECTS_PAGE_SIZE = 10;
+const MOBILE_FILTER_CHIP_CLASSES = `
+    inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border
+    px-3 font-space text-[10px] font-medium uppercase tracking-[0.09em]
+    transition-colors duration-200 focus-visible:outline focus-visible:outline-2
+    focus-visible:outline-offset-2 focus-visible:outline-champagne
+`;
+
+const MOBILE_FILTER_ITEMS = [
+    {
+        value: "Todos",
+        label: "Todos",
+        compactLabel: "Todos",
+        quantity: projetosCatalogo.length,
+    },
+    {
+        value: FILTRO_ESTUDOS_DE_CASO,
+        label: FILTRO_ESTUDOS_DE_CASO,
+        compactLabel: "Estudos",
+        quantity: projetosCatalogo.filter(isEstudoDeCasoPublicado).length,
+    },
+    ...CATEGORIAS_PROJETOS
+        .filter((categoria) => categoria !== "Todos")
+        .map((categoria) => ({
+            value: categoria,
+            label: categoria,
+            compactLabel: ({
+                "Dados & Banco de Dados": "Dados",
+                "Redes & Infraestrutura": "Redes",
+                "Cloud & DevOps": "Cloud",
+                "Ferramentas & Bibliotecas": "Ferramentas",
+            })[categoria] ?? categoria,
+            quantity: projetosCatalogo.filter((projeto) => (
+                projeto.categoria === categoria
+            )).length,
+        })),
+];
+
+function MobileFilterChip({ item, ativa, onClick }) {
+    return (
+        <button
+            type="button"
+            aria-pressed={ativa}
+            aria-controls="lista-projetos"
+            data-ui-sfx-hover
+            onPointerDown={() => playUiSound("press")}
+            onClick={(event) => {
+                onClick();
+                if (event.detail === 0) playUiSound("press");
+            }}
+            className={`
+                ${MOBILE_FILTER_CHIP_CLASSES}
+                ${ativa
+                    ? "border-bronze bg-bronze/10 text-warm-bronze"
+                    : "border-graphite bg-carbon/80 text-steel hover:border-steel/50 hover:text-ivory"
+                }
+            `}
+        >
+            <span>{item.compactLabel}</span>
+            <span className={`
+                rounded-[2px] px-1.5 py-0.5 text-[9px] tabular-nums
+                ${ativa ? "bg-bronze/20 text-warm-bronze" : "bg-obsidian/80 text-steel"}
+            `}>
+                {item.quantity.toString().padStart(2, "0")}
+            </span>
+        </button>
+    );
+}
+
+function MobileFilterMenuOption({ item, ativa, onClick }) {
+    return (
+        <button
+            type="button"
+            aria-pressed={ativa}
+            aria-controls="lista-projetos"
+            data-ui-sfx-hover
+            onPointerDown={() => playUiSound("press")}
+            onClick={(event) => {
+                onClick();
+                if (event.detail === 0) playUiSound("press");
+            }}
+            className={`
+                group flex min-h-12 w-full items-center justify-between gap-3
+                rounded-sm px-3 py-3 text-left transition-colors duration-200
+                focus-visible:outline focus-visible:outline-2
+                focus-visible:outline-offset-[-2px] focus-visible:outline-champagne
+                ${ativa ? "bg-obsidian text-ivory" : "text-steel hover:bg-obsidian/70 hover:text-ivory"}
+            `}
+        >
+            <span className="min-w-0 flex-1 font-space text-[10px] font-medium uppercase tracking-[0.1em]">
+                {item.label}
+            </span>
+            <span className="flex shrink-0 items-center gap-3">
+                <span className={`
+                    font-space text-[10px] tabular-nums
+                    ${ativa ? "text-warm-bronze" : "text-steel"}
+                `}>
+                    {item.quantity.toString().padStart(2, "0")}
+                </span>
+                {ativa ? (
+                    <Check aria-hidden="true" className="h-4 w-4 text-warm-bronze" />
+                ) : (
+                    <span aria-hidden="true" className="h-4 w-4" />
+                )}
+            </span>
+        </button>
+    );
+}
 
 const NATUREZA_LABELS = {
     academico: "Acadêmico",
@@ -286,6 +394,110 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
     const animateProjectsOnScroll = experienceMode !== "reduced";
     const { isMobileLayout } = useResponsive();
 
+    const mobileFilterContainerRef = useRef(null);
+    const mobileFilterMeasurementRef = useRef(null);
+    const mobileMoreMeasurementRef = useRef(null);
+    const mobileMoreButtonRef = useRef(null);
+    const [isMoreFiltersOpen, setIsMoreFiltersOpen] = useState(false);
+    const [visibleMobileFilterValues, setVisibleMobileFilterValues] = useState(
+        () => MOBILE_FILTER_ITEMS.slice(0, 2).map((item) => item.value),
+    );
+    const visibleMobileFilters = MOBILE_FILTER_ITEMS.filter((item) => (
+        visibleMobileFilterValues.includes(item.value)
+    ));
+    const overflowMobileFilters = MOBILE_FILTER_ITEMS.filter((item) => (
+        !visibleMobileFilterValues.includes(item.value)
+    ));
+
+    useEffect(() => {
+        if (!isMobileLayout) return undefined;
+
+        const container = mobileFilterContainerRef.current;
+        const measurement = mobileFilterMeasurementRef.current;
+        if (!container || !measurement) return undefined;
+
+        let cancelled = false;
+
+        const recalculateVisibleFilters = () => {
+            const availableWidth = container.clientWidth;
+            if (!availableWidth) return;
+
+            const itemWidths = {};
+            measurement.querySelectorAll("[data-filter-width]").forEach((element) => {
+                itemWidths[element.getAttribute("data-filter-width")] =
+                    element.getBoundingClientRect().width;
+            });
+
+            const overflowButtonWidth =
+                mobileMoreMeasurementRef.current?.getBoundingClientRect().width || 40;
+
+            const { visibleFilters } = getMobileFilterLayout({
+                filters: MOBILE_FILTER_ITEMS,
+                availableWidth,
+                itemWidths,
+                activeValue: filtroAtivo,
+                overflowButtonWidth,
+                gap: 8,
+            });
+
+            const nextValues = visibleFilters.map((item) => item.value);
+            setVisibleMobileFilterValues((currentValues) => (
+                currentValues.length === nextValues.length &&
+                currentValues.every((value, index) => value === nextValues[index])
+                    ? currentValues
+                    : nextValues
+            ));
+        };
+
+        recalculateVisibleFilters();
+
+        const resizeObserver = typeof ResizeObserver !== "undefined"
+            ? new ResizeObserver(recalculateVisibleFilters)
+            : null;
+
+        resizeObserver?.observe(container);
+        window.addEventListener("resize", recalculateVisibleFilters, { passive: true });
+
+        document.fonts?.ready.then(() => {
+            if (!cancelled) recalculateVisibleFilters();
+        });
+
+        return () => {
+            cancelled = true;
+            resizeObserver?.disconnect();
+            window.removeEventListener("resize", recalculateVisibleFilters);
+        };
+    }, [filtroAtivo, isMobileLayout]);
+
+    useEffect(() => {
+        if (!isMobileLayout) setIsMoreFiltersOpen(false);
+    }, [isMobileLayout]);
+
+    useEffect(() => {
+        if (!isMoreFiltersOpen) return undefined;
+
+        const handlePointerDown = (event) => {
+            if (!mobileFilterContainerRef.current?.contains(event.target)) {
+                setIsMoreFiltersOpen(false);
+            }
+        };
+
+        const handleKeyDown = (event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            setIsMoreFiltersOpen(false);
+            mobileMoreButtonRef.current?.focus();
+        };
+
+        document.addEventListener("pointerdown", handlePointerDown);
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("pointerdown", handlePointerDown);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isMoreFiltersOpen]);
+
     useEffect(() => {
         const section = sectionRef.current;
 
@@ -523,6 +735,15 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
 
     const pageChangeSequenceRef = useRef(0);
 
+
+    const handleFilterChange = (filterValue) => {
+        pageChangeSequenceRef.current += 1;
+        setFiltroAtivo(filterValue);
+        setCurrentPage(1);
+        setHoveredPaginationControl(null);
+        setIsMoreFiltersOpen(false);
+    };
+
     const handlePageChange = (page) => {
         if (page < 1 || page > totalPages) return;
 
@@ -612,52 +833,142 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
                     Filtrar por tipo ou categoria
                 </p>
-                <div aria-label="Filtrar projetos por tipo ou categoria" className="flex flex-wrap gap-2" role="group">
-                    <CategoriaFilterButton
-                        categoria="Todos"
-                        quantidade={projetosCatalogo.length}
-                        ativa={filtroAtivo === "Todos"}
-                        isMobileLayout={isMobileLayout}
-                        onClick={() => {
-                            pageChangeSequenceRef.current += 1;
-                            setFiltroAtivo("Todos");
-                            setCurrentPage(1);
-                            setHoveredPaginationControl(null);
-                        }}
-                    />
-                    <CategoriaFilterButton
-                        categoria={FILTRO_ESTUDOS_DE_CASO}
-                        quantidade={projetosCatalogo.filter(isEstudoDeCasoPublicado).length}
-                        ativa={filtroAtivo === FILTRO_ESTUDOS_DE_CASO}
-                        isMobileLayout={isMobileLayout}
-                        onClick={() => {
-                            pageChangeSequenceRef.current += 1;
-                            setFiltroAtivo(FILTRO_ESTUDOS_DE_CASO);
-                            setCurrentPage(1);
-                            setHoveredPaginationControl(null);
-                        }}
-                    />
-                    {CATEGORIAS_PROJETOS.filter((categoria) => categoria !== "Todos").map((categoria) => {
-                        const quantidade = projetosCatalogo.filter((projeto) => (
-                            projeto.categoria === categoria
-                        )).length;
-                        const ativa = filtroAtivo === categoria;
+                {isMobileLayout ? (
+                    <div ref={mobileFilterContainerRef} className="relative w-full">
+                        <div className="flex w-full items-center gap-2">
+                            <div
+                                aria-label="Filtrar projetos por tipo ou categoria"
+                                className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden"
+                                role="group"
+                            >
+                                {visibleMobileFilters.map((item) => (
+                                    <MobileFilterChip
+                                        key={item.value}
+                                        item={item}
+                                        ativa={filtroAtivo === item.value}
+                                        onClick={() => handleFilterChange(item.value)}
+                                    />
+                                ))}
+                            </div>
 
-                        return <CategoriaFilterButton
-                            key={categoria}
-                            categoria={categoria}
-                            quantidade={quantidade}
-                            ativa={ativa}
-                            isMobileLayout={isMobileLayout}
-                            onClick={() => {
-                                pageChangeSequenceRef.current += 1;
-                                setFiltroAtivo(categoria);
-                                setCurrentPage(1);
-                                setHoveredPaginationControl(null);
-                            }}
-                        />;
-                    })}
-                </div>
+                            {overflowMobileFilters.length > 0 && (
+                                <div className="relative z-20 shrink-0">
+                                    <motion.button
+                                        ref={mobileMoreButtonRef}
+                                        type="button"
+                                        aria-label={`Mais filtros, ${overflowMobileFilters.length} opções disponíveis`}
+                                        aria-expanded={isMoreFiltersOpen}
+                                        aria-haspopup="true"
+                                        aria-controls="mais-filtros-projetos"
+                                        data-ui-sfx-hover
+                                        onPointerDown={() => playUiSound(isMoreFiltersOpen ? "collapse" : "expand")}
+                                        onClick={() => setIsMoreFiltersOpen((current) => !current)}
+                                        whileTap={{ scale: 0.94 }}
+                                        animate={{
+                                            borderColor: isMoreFiltersOpen ? "#A87852" : "#242424",
+                                            color: isMoreFiltersOpen ? "#D8C2AA" : "#8B8B8B",
+                                            backgroundColor: isMoreFiltersOpen ? "rgba(168,120,82,0.12)" : "rgba(21,21,21,0.8)",
+                                        }}
+                                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                                        className="
+                                            flex h-10 w-10 shrink-0 items-center justify-center
+                                            rounded-sm border border-graphite bg-carbon/80 text-steel
+                                            outline-none focus-visible:outline focus-visible:outline-2
+                                            focus-visible:outline-offset-2 focus-visible:outline-champagne
+                                        "
+                                    >
+                                        <Ellipsis aria-hidden="true" className="h-5 w-5 stroke-[1.7]" />
+                                    </motion.button>
+
+                                    <AnimatePresence>
+                                        {isMoreFiltersOpen && (
+                                            <motion.div
+                                                id="mais-filtros-projetos"
+                                                role="group"
+                                                aria-label="Filtros adicionais"
+                                                initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                                                transition={{
+                                                    type: "spring",
+                                                    stiffness: 420,
+                                                    damping: 28,
+                                                    mass: 0.7,
+                                                }}
+                                                style={{ transformOrigin: "top right" }}
+                                                className="
+                                                    absolute right-0 top-full z-50 mt-2
+                                                    w-[min(288px,calc(100vw-2.5rem))]
+                                                    overflow-hidden rounded-sm border border-graphite/80
+                                                    bg-carbon/95 shadow-2xl shadow-black/60 backdrop-blur-xl
+                                                "
+                                            >
+                                                <div className="flex items-center justify-between border-b border-graphite/70 px-3 pb-2 pt-3">
+                                                    <span className="font-space text-[9px] font-medium uppercase tracking-[0.16em] text-steel">
+                                                        Mais filtros
+                                                    </span>
+                                                    <span className="font-space text-[9px] tabular-nums text-warm-bronze">
+                                                        {overflowMobileFilters.length.toString().padStart(2, "0")}
+                                                    </span>
+                                                </div>
+
+                                                <div className="max-h-[min(60vh,360px)] overflow-y-auto p-1.5">
+                                                    {overflowMobileFilters.map((item) => (
+                                                        <MobileFilterMenuOption
+                                                            key={item.value}
+                                                            item={item}
+                                                            ativa={filtroAtivo === item.value}
+                                                            onClick={() => {
+                                                                handleFilterChange(item.value);
+                                                                mobileMoreButtonRef.current?.focus();
+                                                            }}
+                                                        />
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+                            )}
+                        </div>
+
+                        <div
+                            ref={mobileFilterMeasurementRef}
+                            aria-hidden="true"
+                            className="pointer-events-none invisible absolute left-0 top-0 flex h-10 items-center gap-2 whitespace-nowrap"
+                        >
+                            {MOBILE_FILTER_ITEMS.map((item) => (
+                                <span
+                                    key={item.value}
+                                    data-filter-width={item.value}
+                                    className={`
+                                        ${MOBILE_FILTER_CHIP_CLASSES}
+                                        border-graphite bg-carbon/80 text-steel
+                                    `}
+                                >
+                                    <span>{item.compactLabel}</span>
+                                    <span className="rounded-[2px] bg-obsidian/80 px-1.5 py-0.5 font-space text-[9px] tabular-nums text-steel">
+                                        {item.quantity.toString().padStart(2, "0")}
+                                    </span>
+                                </span>
+                            ))}
+                            <span ref={mobileMoreMeasurementRef} className="h-10 w-10 shrink-0" />
+                        </div>
+                    </div>
+                ) : (
+                    <div aria-label="Filtrar projetos por tipo ou categoria" className="flex flex-wrap gap-2" role="group">
+                        {MOBILE_FILTER_ITEMS.map((item) => (
+                            <CategoriaFilterButton
+                                key={item.value}
+                                categoria={item.label}
+                                quantidade={item.quantity}
+                                ativa={filtroAtivo === item.value}
+                                isMobileLayout={false}
+                                onClick={() => handleFilterChange(item.value)}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
 
             {/* LISTA — MESMA LINGUAGEM VISUAL DO PROJETODESKTOP EM REDUCED */}
