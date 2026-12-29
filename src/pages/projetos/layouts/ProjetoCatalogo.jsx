@@ -470,10 +470,6 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
     }, [filtroAtivo, isMobileLayout]);
 
     useEffect(() => {
-        if (!isMobileLayout) setIsMoreFiltersOpen(false);
-    }, [isMobileLayout]);
-
-    useEffect(() => {
         if (!isMoreFiltersOpen) return undefined;
 
         const handlePointerDown = (event) => {
