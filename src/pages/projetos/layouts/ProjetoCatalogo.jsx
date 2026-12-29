@@ -613,33 +613,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                         {primeiroProjetoVisivel}–{ultimoProjetoVisivel} de {projetosFiltrados.length} projetos
                     </p>
 
-                    <motion.button
-                        type="button"
-                        aria-pressed={somenteEstudosDeCaso}
-                        aria-controls="lista-projetos"
-                        onPointerDown={() => playUiSound("press")}
-                        onClick={() => {
-                            pageChangeSequenceRef.current += 1;
-                            setSomenteEstudosDeCaso((current) => !current);
-                            setCurrentPage(1);
-                            setHoveredPaginationControl(null);
-                        }}
-                        whileTap={{ scale: 0.97 }}
-                        className={`
-                            control-size-standard inline-flex items-center justify-center gap-2 border px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300
-                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne
-                            ${somenteEstudosDeCaso
-                                ? "border-bronze bg-bronze/10 text-champagne"
-                                : "border-graphite text-steel hover:border-bronze/60 hover:text-ivory"
-                            }
-                        `}
-                    >
-                        <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
-                        <span>Estudos de caso</span>
-                        <span className="font-bebas text-sm">
-                            {String(ESTUDOS_DE_CASO_IDS.length).padStart(2, "0")}
-                        </span>
-                    </motion.button>
+
                 </div>
 
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
