@@ -115,11 +115,12 @@ describe("catálogo compartilhado de projetos", () => {
         const backEnd = filtrarProjetosCatalogo(projetosCatalogo, "Back-end");
 
         expect(todos).toBe(projetosCatalogo);
+        // O filtro preserva a ordem original do catálogo (01, 03, 06, 19).
         expect(estudos.map((projeto) => projeto.id)).toEqual([
             "hauy-conecta",
-            "agiperto",
             "my-sales",
             "gta-vi",
+            "agiperto",
         ]);
         expect(frontEnd).toEqual(
             projetosCatalogo.filter((projeto) => projeto.categoria === "Front-end"),
