@@ -619,7 +619,7 @@ function ProjetoCatalogo({ experienceMode = "full" }) {
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-steel">
                     Filtrar por tipo ou categoria
                 </p>
-                <div aria-label="Filtrar projetos por tipo ou categoria" className="flex flex-wrap gap-2" role="group">
+                <div aria-label="Filtrar projetos por categoria" className="flex flex-wrap gap-2" role="group">
                     <CategoriaFilterButton
                         categoria="Todos"
                         quantidade={projetosCatalogo.filter((projeto) => (
