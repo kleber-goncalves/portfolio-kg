@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `16a31bc1080792df9ddf2c503693d5d8774191af`
-- **Data do commit analisado:** 2026-12-30T20:37:47-03:00
-- **Mensagem do commit:** fix: align architecture minimap viewport
+- **Commit de código analisado:** `49ec6e4a7b0c8f4f67f10f5c7109ae6c1300ca87`
+- **Data do commit analisado:** 2026-12-30T20:40:25-03:00
+- **Mensagem do commit:** revert: restore previous architecture minimap
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `49ec6e4` | 2026-12-30 | revert: restore previous architecture minimap |
+| `7e519ba` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `16a31bc` | 2026-12-30 | fix: align architecture minimap viewport |
 | `7165cc3` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `dc886ef` | 2026-12-30 | refactor: simplificar estrutura do componente ArchitectureDiagram |
 | `cc71fb0` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `8a96517` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `34f4d8b` | 2026-12-30 | docs: document architecture card and connector refinements |
-| `005f8c5` | 2026-12-30 | style: refine Hauy architecture spacing and connectors |
-| `5f3fdbe` | 2026-12-30 | fix: improve architecture card readability and edge labels |
 
 <!-- END AUTO-GENERATED SECTION -->
 
