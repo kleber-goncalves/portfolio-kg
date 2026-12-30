@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -63,6 +63,28 @@ const CAPABILITIES = [
 ];
 
 
+const VIDEO_DEMONSTRATIONS = [
+    {
+        id: "assistant",
+        src: hauyConectaVisuals.videos.assistant,
+        poster: hauyConectaVisuals.gallery.find((item) => item.id === "assistente")?.src,
+        alt: "Demonstração do Assistente Hauy recebendo uma pergunta e apresentando tutoriais relacionados.",
+        title: "Orientação com contexto",
+        description:
+            "O Assistente consulta a base de tutoriais e usa conteúdos relacionados como contexto para responder.",
+        placeholderLabel: "Vídeo do assistente será adicionado",
+    },
+    {
+        id: "offline",
+        src: hauyConectaVisuals.videos.offline,
+        poster: hauyConectaVisuals.gallery.find((item) => item.id === "offline")?.src,
+        alt: "Demonstração de um tutorial salvo e consultado sem conexão com a internet.",
+        title: "Continuidade sem conexão",
+        description:
+            "A pessoa pode salvar tutoriais específicos no dispositivo para consultar os recursos disponíveis offline.",
+        placeholderLabel: "Vídeo do acesso offline será adicionado",
+    },
+];
 
 function CaseExternalLink({ href, children, primary = false }) {
     return (
@@ -261,6 +283,100 @@ function JourneyFan({ steps }) {
     );
 }
 
+function AlternatingVideoShowcase() {
+    const videosRef = useRef(null);
+    const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+    const [isShowcaseVisible, setIsShowcaseVisible] = useState(false);
+
+    useEffect(() => {
+        const showcase = videosRef.current;
+
+        if (!showcase) {
+            return undefined;
+        }
+
+        if (typeof IntersectionObserver === "undefined") {
+            setIsShowcaseVisible(true);
+            return undefined;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsShowcaseVisible(Boolean(entry?.isIntersecting));
+            },
+            { threshold: 0.01 },
+        );
+
+        observer.observe(showcase);
+
+        return () => observer.disconnect();
+    }, []);
+
+    const handleVideoEnded = () => {
+        setActiveVideoIndex(
+            (currentIndex) => (currentIndex + 1) % VIDEO_DEMONSTRATIONS.length,
+        );
+    };
+
+    return (
+        <section
+            aria-labelledby="hauy-video-showcase-title"
+            className="border-b border-graphite py-12 b-md:py-20"
+        >
+            <div className="mb-8 flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
+                <div>
+                    <h2
+                        id="hauy-video-showcase-title"
+                        className="max-w-2xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl"
+                    >
+                        Veja além da página inicial.
+                    </h2>
+                </div>
+            </div>
+
+            <div
+                ref={videosRef}
+                className="grid gap-8 b-md:grid-cols-2 b-md:gap-10"
+            >
+                {VIDEO_DEMONSTRATIONS.map((video, index) => {
+                    const isActive =
+                        isShowcaseVisible && activeVideoIndex === index;
+
+                    return (
+                        <article key={video.id} className="relative min-w-0">
+                            <div
+                                className={[
+                                    "relative rounded-xl transition-all duration-700 ease-out motion-reduce:transition-none",
+                                    isActive
+                                        ? "z-10 scale-[1.04] ring-1 ring-bronze shadow-[0_18px_48px_rgba(168,120,82,0.18)] motion-reduce:scale-100"
+                                        : "z-0 scale-100 ring-1 ring-transparent",
+                                ].join(" ")}
+                            >
+                                <VideoFrame
+                                    src={video.src}
+                                    poster={video.poster}
+                                    alt={video.alt}
+                                    sizes="(max-width: 768px) 100vw, 44vw"
+                                    placeholderLabel={video.placeholderLabel}
+                                    isActive={isActive}
+                                    onEnded={handleVideoEnded}
+                                />
+                            </div>
+
+                            <h3 className="mt-5 font-space text-lg font-semibold text-ivory">
+                                {video.title}
+                            </h3>
+                            <p className="mt-2 max-w-xl text-sm leading-6 text-steel">
+                                {video.description}
+                            </p>
+                        </article>
+                    );
+                })}
+            </div>
+        </section>
+    );
+}
+
 function HauyConectaCaseStudy({
     entranceKey = 0,
     isRouteTransitioning = false,
@@ -356,53 +472,7 @@ function HauyConectaCaseStudy({
                     <JourneyFan steps={JOURNEY_STEPS} />
                 </section>
 
-                <section className="border-b border-graphite py-12 b-md:py-20">
-                    <div className="mb-8 flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
-                        <div>
-
-                            <h2 className="max-w-2xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
-                                Veja além da página inicial.
-                            </h2>
-                        </div>
-                    
-                    </div>
-
-                    <div className="grid gap-8 b-md:grid-cols-2 b-md:gap-10">
-                        <article className="min-w-0">
-                            <VideoFrame
-                                src={hauyConectaVisuals.videos.assistant}
-                                poster={hauyConectaVisuals.gallery.find((item) => item.id === "assistente")?.src}
-                                alt="Demonstração do Assistente Hauy recebendo uma pergunta e apresentando tutoriais relacionados."
-                               
-                                sizes="(max-width: 768px) 100vw, 44vw"
-                                placeholderLabel="Vídeo do assistente será adicionado"
-                            />
-                            <h3 className="mt-5 font-space text-lg font-semibold text-ivory">
-                                Orientação com contexto
-                            </h3>
-                            <p className="mt-2 max-w-xl text-sm leading-6 text-steel">
-                                O Assistente consulta a base de tutoriais e usa conteúdos relacionados como contexto para responder.
-                            </p>
-                        </article>
-
-                        <article className="min-w-0">
-                            <VideoFrame
-                                src={hauyConectaVisuals.videos.offline}
-                                poster={hauyConectaVisuals.gallery.find((item) => item.id === "offline")?.src}
-                                alt="Demonstração de um tutorial salvo e consultado sem conexão com a internet."
-                                
-                                sizes="(max-width: 768px) 100vw, 44vw"
-                                placeholderLabel="Vídeo do acesso offline será adicionado"
-                            />
-                            <h3 className="mt-5 font-space text-lg font-semibold text-ivory">
-                                Continuidade sem conexão
-                            </h3>
-                            <p className="mt-2 max-w-xl text-sm leading-6 text-steel">
-                                A pessoa pode salvar tutoriais específicos no dispositivo para consultar os recursos disponíveis offline.
-                            </p>
-                        </article>
-                    </div>
-                </section>
+                <AlternatingVideoShowcase />
 
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
