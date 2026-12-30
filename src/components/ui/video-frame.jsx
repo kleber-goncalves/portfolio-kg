@@ -15,6 +15,8 @@ export default function VideoFrame({
     caption,
     aspectRatio = "16 / 9",
     sizes = "100vw",
+    posterLoading = "lazy",
+    posterFetchPriority = "auto",
     placeholderLabel = "Demonstração em vídeo será adicionada",
     className = "",
 }) {
@@ -57,7 +59,8 @@ export default function VideoFrame({
                                 height={720}
                                 aspectRatio={aspectRatio}
                                 sizes={sizes}
-                                loading="lazy"
+                                loading={posterLoading}
+                                fetchPriority={posterFetchPriority}
                                 wrapperClassName="absolute inset-0 h-full w-full"
                                 className="h-full w-full object-cover opacity-45"
                             />
