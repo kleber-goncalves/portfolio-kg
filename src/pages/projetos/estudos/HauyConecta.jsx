@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
@@ -283,9 +283,10 @@ function JourneyFan({ steps }) {
     );
 }
 
-function AlternatingVideoShowcase() {
+function InteractiveVideoShowcase() {
     const videosRef = useRef(null);
-    const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+    const [selectedVideoIndex, setSelectedVideoIndex] = useState(0);
+    const [playbackRequest, setPlaybackRequest] = useState(0);
     const [isShowcaseVisible, setIsShowcaseVisible] = useState(false);
 
     useEffect(() => {
@@ -312,10 +313,9 @@ function AlternatingVideoShowcase() {
         return () => observer.disconnect();
     }, []);
 
-    const handleVideoEnded = () => {
-        setActiveVideoIndex(
-            (currentIndex) => (currentIndex + 1) % VIDEO_DEMONSTRATIONS.length,
-        );
+    const handleVideoSelect = (index) => {
+        setSelectedVideoIndex(index);
+        setPlaybackRequest((currentRequest) => currentRequest + 1);
     };
 
     return (
@@ -323,7 +323,7 @@ function AlternatingVideoShowcase() {
             aria-labelledby="hauy-video-showcase-title"
             className="border-b border-graphite py-12 b-md:py-20"
         >
-            <div className="mb-8 flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
+            <div className="mb-8 flex flex-col gap-3 b-md:flex-row b-md:items-end b-md:justify-between">
                 <div>
                     <h2
                         id="hauy-video-showcase-title"
@@ -331,6 +331,9 @@ function AlternatingVideoShowcase() {
                     >
                         Veja além da página inicial.
                     </h2>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-steel">
+                        Escolha uma demonstração para assistir. O vídeo selecionado ganha destaque e começa a reproduzir.
+                    </p>
                 </div>
             </div>
 
@@ -339,36 +342,77 @@ function AlternatingVideoShowcase() {
                 className="grid gap-8 b-md:grid-cols-2 b-md:gap-10"
             >
                 {VIDEO_DEMONSTRATIONS.map((video, index) => {
-                    const isActive =
-                        isShowcaseVisible && activeVideoIndex === index;
+                    const isSelected = selectedVideoIndex === index;
+                    const shouldPlay = isShowcaseVisible && isSelected;
 
                     return (
                         <article key={video.id} className="relative min-w-0">
                             <div
                                 className={[
                                     "relative rounded-xl transition-all duration-700 ease-out motion-reduce:transition-none",
-                                    isActive
+                                    isSelected
                                         ? "z-10 scale-[1.03] b-md:scale-[1.06] ring-1 ring-bronze shadow-[0_18px_48px_rgba(168,120,82,0.18)] motion-reduce:scale-100"
                                         : "z-0 scale-100 ring-1 ring-transparent",
                                 ].join(" ")}
                             >
-                                <VideoFrame
-                                    src={video.src}
-                                    poster={video.poster}
-                                    alt={video.alt}
-                                    sizes="(max-width: 768px) 100vw, 44vw"
-                                    placeholderLabel={video.placeholderLabel}
-                                    isActive={isActive}
-                                    onEnded={handleVideoEnded}
-                                />
+                                <div
+                                    className={[
+                                        "transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                                        isSelected ? "opacity-100" : "opacity-[0.58]",
+                                    ].join(" ")}
+                                >
+                                    <VideoFrame
+                                        src={video.src}
+                                        poster={video.poster}
+                                        alt={video.alt}
+                                        sizes="(max-width: 768px) 100vw, 44vw"
+                                        placeholderLabel={video.placeholderLabel}
+                                        isActive={shouldPlay}
+                                        playbackRequest={playbackRequest}
+                                    />
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => handleVideoSelect(index)}
+                                    aria-pressed={isSelected}
+                                    aria-label={
+                                        isSelected
+                                            ? `Reiniciar demonstração: ${video.title}`
+                                            : `Assistir demonstração: ${video.title}`
+                                    }
+                                    className="absolute inset-0 z-20 flex items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-champagne"
+                                >
+                                    {!isSelected && (
+                                        <span className="pointer-events-none inline-flex items-center gap-2 rounded-full border border-bronze/70 bg-obsidian/90 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory shadow-lg transition-colors duration-300 hover:bg-carbon">
+                                            <Play
+                                                aria-hidden="true"
+                                                className="size-3.5 fill-current"
+                                            />
+                                            Assistir demonstração
+                                        </span>
+                                    )}
+                                </button>
                             </div>
 
-                            <h3 className="mt-5 font-space text-lg font-semibold text-ivory">
-                                {video.title}
-                            </h3>
-                            <p className="mt-2 max-w-xl text-sm leading-6 text-steel">
-                                {video.description}
-                            </p>
+                            <div className="mt-5">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-[9px] uppercase tracking-[0.16em] text-bronze">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                    {isSelected && (
+                                        <span className="text-[9px] uppercase tracking-[0.14em] text-bronze/80">
+                                            Selecionado
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="mt-2 font-space text-lg font-semibold text-ivory">
+                                    {video.title}
+                                </h3>
+                                <p className="mt-2 max-w-xl text-sm leading-6 text-steel">
+                                    {video.description}
+                                </p>
+                            </div>
                         </article>
                     );
                 })}
@@ -472,7 +516,7 @@ function HauyConectaCaseStudy({
                     <JourneyFan steps={JOURNEY_STEPS} />
                 </section>
 
-                <AlternatingVideoShowcase />
+                <InteractiveVideoShowcase />
 
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
