@@ -157,7 +157,6 @@ export default function PanelFlow({
     const stageRef = useRef(null);
     const gestureRef = useRef(null);
     const pointersRef = useRef(new Map());
-    const hasInitialFit = useRef(false);
     const autoFit = useRef(true);
     const viewportRef = useRef({ x: 0, y: 0, zoom: 1 });
     const patternId = "panel-flow-dots-" + useId().replace(/:/g, "");
@@ -220,7 +219,6 @@ export default function PanelFlow({
             y: (stageSize.height - graphHeight * zoom) / 2 - bounds.top * zoom,
             zoom,
         });
-        hasInitialFit.current = true;
         autoFit.current = true;
         gestureRef.current = null;
     }, [bounds, nodes.length, stageSize.height, stageSize.width]);
@@ -229,7 +227,9 @@ export default function PanelFlow({
         const stage = stageRef.current;
         if (!stage) return undefined;
 
+        let active = true;
         const updateSize = () => {
+            if (!active) return;
             const rect = stage.getBoundingClientRect();
             setStageSize({
                 width: rect.width,
@@ -237,19 +237,39 @@ export default function PanelFlow({
             });
         };
 
-        updateSize();
         if (typeof ResizeObserver !== "undefined") {
             const observer = new ResizeObserver(updateSize);
             observer.observe(stage);
-            return () => observer.disconnect();
+            return () => {
+                active = false;
+                observer.disconnect();
+            };
         }
 
+        const frame = typeof window.requestAnimationFrame === "function"
+            ? window.requestAnimationFrame(updateSize)
+            : null;
+        if (frame === null) Promise.resolve().then(updateSize);
         window.addEventListener("resize", updateSize);
-        return () => window.removeEventListener("resize", updateSize);
+        return () => {
+            active = false;
+            if (frame !== null && typeof window.cancelAnimationFrame === "function") {
+                window.cancelAnimationFrame(frame);
+            }
+            window.removeEventListener("resize", updateSize);
+        };
     }, []);
 
     useEffect(() => {
-        if (stageSize.width > 0 && autoFit.current) fitView();
+        if (stageSize.width <= 0 || !autoFit.current) return undefined;
+        let active = true;
+        const frame = window.requestAnimationFrame(() => {
+            if (active && autoFit.current) fitView();
+        });
+        return () => {
+            active = false;
+            window.cancelAnimationFrame(frame);
+        };
     }, [fitView, stageSize.height, stageSize.width]);
 
     const nodeMap = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
@@ -504,6 +524,7 @@ export default function PanelFlow({
         const movement = movements[event.key];
         if (!movement || locked) return;
         event.preventDefault();
+        autoFit.current = false;
         const multiplier = event.shiftKey ? 4 : 1;
         setNodes((current) =>
             current.map((item) =>
@@ -529,6 +550,7 @@ export default function PanelFlow({
         const movement = movements[event.key];
         if (!movement) return;
         event.preventDefault();
+        autoFit.current = false;
         setViewport((current) => ({
             ...current,
             x: current.x + movement[0],
@@ -783,7 +805,7 @@ export default function PanelFlow({
 
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 left-4 z-20 hidden rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:block"
+                className="pointer-events-none absolute right-3 top-3 z-20 scale-75 origin-top-right rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:bottom-4 sm:left-4 sm:right-auto sm:top-auto sm:scale-100"
             >
                 <svg
                     width={minimap.width}
