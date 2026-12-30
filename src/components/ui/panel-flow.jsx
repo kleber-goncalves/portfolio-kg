@@ -37,7 +37,7 @@ function getEdgeGeometry(edge, nodeMap) {
 
     const sourcePoint = getNodePoint(source, edge.sourceSide || "right");
     const targetPoint = getNodePoint(target, edge.targetSide || "left");
-    let path = "";
+    let path;
     let labelPoint = {
         x: (sourcePoint.x + targetPoint.x) / 2,
         y: (sourcePoint.y + targetPoint.y) / 2,
@@ -173,6 +173,7 @@ export default function PanelFlow({
     const [stageSize, setStageSize] = useState({ width: 0, height: STAGE_HEIGHT });
     const [locked, setLocked] = useState(false);
     const [wire, setWire] = useState(null);
+    const [isPanning, setIsPanning] = useState(false);
 
     useEffect(() => {
         viewportRef.current = viewport;
@@ -500,6 +501,7 @@ export default function PanelFlow({
         }
 
         setWire(null);
+        setIsPanning(false);
     };
 
     const handleWheel = (event) => {
@@ -618,7 +620,7 @@ export default function PanelFlow({
             className="relative mt-9 w-full overflow-hidden rounded-2xl border border-[#34302c] bg-[#0b0b0b] shadow-[0_22px_70px_rgba(0,0,0,0.28)] outline-none focus-visible:border-[#A87852]/70"
             style={{
                 height: STAGE_HEIGHT,
-                cursor: locked ? "default" : gestureRef.current?.type === "pan" ? "grabbing" : "grab",
+                cursor: locked ? "default" : isPanning ? "grabbing" : "grab",
                 touchAction: "none",
             }}
         >
@@ -796,6 +798,7 @@ export default function PanelFlow({
                         setLocked((current) => !current);
                         gestureRef.current = null;
                         setWire(null);
+                        setIsPanning(false);
                     }}
                     className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
                 >
