@@ -131,6 +131,15 @@ function JourneyFan({ steps }) {
 
         const context = gsap.context(() => {
             positionCardsAsStack = () => {
+                // Remove a pilha anterior antes de medir as posições reais do grid.
+                gsap.set(cards, {
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    rotation: 0,
+                    zIndex: "auto",
+                });
+
                 const firstCard = cards[0].getBoundingClientRect();
 
                 cards.forEach((card, index) => {
@@ -156,7 +165,13 @@ function JourneyFan({ steps }) {
                 paused: true,
                 defaults: { ease: "power3.out" },
                 onComplete: () => {
-                    gsap.set(cards, { clearProps: "x,y,scale,zIndex" });
+                    // Mantém apenas a inclinação final e remove os deslocamentos da pilha.
+                    gsap.set(cards, {
+                        x: 0,
+                        y: 0,
+                        scale: 1,
+                        zIndex: "auto",
+                    });
                 },
             });
 
