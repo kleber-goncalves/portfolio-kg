@@ -198,16 +198,14 @@ export default function PanelFlow({
     const viewportRef = useRef({ x: 0, y: 0, zoom: 1 });
     const patternId = "panel-flow-dots-" + useId().replace(/:/g, "");
 
-    const originalNodesRef = useRef(null);
-    if (originalNodesRef.current === null) {
-        originalNodesRef.current = initialNodes.map((node, index) => ({
+    const [originalNodes] = useState(() =>
+        initialNodes.map((node, index) => ({
             ...node,
             x: Number.isFinite(node.x) ? node.x : 48 + index * NODE_STEP,
             y: Number.isFinite(node.y) ? node.y : NODE_TOP,
-        }));
-    }
-
-    const [nodes, setNodes] = useState(() => originalNodesRef.current);
+        })),
+    );
+    const [nodes, setNodes] = useState(() => originalNodes);
     const [edges] = useState(initialEdges);
     const [viewport, setViewport] = useState({ x: 0, y: 0, zoom: 1 });
     const [stageSize, setStageSize] = useState({ width: 0, height: STAGE_HEIGHT });
@@ -237,10 +235,10 @@ export default function PanelFlow({
     }, [bounds, nodes.length, stageSize.height, stageSize.width]);
 
     const resetDiagram = useCallback(() => {
-        const originalNodes = originalNodesRef.current;
-        const originalBounds = getDiagramBounds(originalNodes, regions);
+        const restoredNodes = originalNodes;
+        const originalBounds = getDiagramBounds(restoredNodes, regions);
 
-        setNodes(originalNodes);
+        setNodes(restoredNodes);
         autoFit.current = true;
         gestureRef.current = null;
         pointersRef.current.clear();
