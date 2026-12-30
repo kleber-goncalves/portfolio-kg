@@ -631,7 +631,7 @@ A seção **“Veja além da página inicial.”** mantém as duas demonstraçõ
 4. Um botão acessível ocupa a área de cada demonstração. Clique, toque ou teclado seleciona o vídeo e inicia sua reprodução. O item não selecionado também exibe a indicação **“Assistir demonstração”**.
 5. Clicar novamente no vídeo já selecionado reinicia sua reprodução desde o início.
 6. Ao terminar, o vídeo permanece selecionado e pausado. Não há troca automática para o outro vídeo.
-7. Ao sair da seção ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou, exceto quando já terminou.
+7. Ao sair da seção ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou; se já terminou, permanece pausado até uma nova seleção manual.
 8. Apenas o vídeo selecionado e visível pode reproduzir. A preferência `prefers-reduced-motion` continua respeitada.
 
 ### Arquivos alterados
