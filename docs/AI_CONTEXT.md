@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `5f3fdbe2cea311644a02c013bc33551d102ec8a5`
-- **Data do commit analisado:** 2026-12-30T20:13:15-03:00
-- **Mensagem do commit:** fix: improve architecture card readability and edge labels
+- **Commit de código analisado:** `34f4d8b589acd932bb44afef1dea8eef7fceb90c`
+- **Data do commit analisado:** 2026-12-30T20:13:20-03:00
+- **Mensagem do commit:** docs: document architecture card and connector refinements
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `34f4d8b` | 2026-12-30 | docs: document architecture card and connector refinements |
+| `005f8c5` | 2026-12-30 | style: refine Hauy architecture spacing and connectors |
 | `5f3fdbe` | 2026-12-30 | fix: improve architecture card readability and edge labels |
 | `e6a9421` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `c5c220b` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `3f6aef8` | 2026-12-30 | fix: include original node layout in reset callback dependencies |
 | `b4faed3` | 2026-12-30 | refactor: keep original diagram positions in state |
 | `bc6e3f4` | 2026-12-30 | docs: document architecture diagram reset control |
-| `7f91fbc` | 2026-12-30 | feat: add reset control to architecture diagram |
-| `9946610` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
