@@ -613,26 +613,40 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta reorganização. A validação automatizada não substitui a revisão visual em Preview e a checagem em dispositivo físico.
 
 
-## 20. Vídeos alternados — estudo de caso Hauy Conecta (30/12/2026)
+## 20. Primeira versão — alternância automática dos vídeos do Hauy Conecta (30/12/2026)
 
-### Comportamento implementado
+> **Registro histórico:** a primeira implementação alternava automaticamente entre os vídeos do Assistente Hauy e do Acesso Offline quando cada reprodução terminava. Essa experiência foi substituída pela seleção manual descrita na seção 21, para que o visitante controle qual demonstração deseja assistir.
 
-A seção **“Veja além da página inicial.”** mantém os dois vídeos demonstrativos e suas descrições, mas agora funciona como uma apresentação sequencial:
+A primeira versão introduziu os props opcionais `isActive` e `onEnded` em `VideoFrame`, mantendo o autoplay autônomo anterior quando `isActive` não era informado. O destaque visual utilizava escala responsiva e contorno bronze. Os arquivos MP4 não foram alterados.
 
-1. Quando a grade de vídeos entra na área visível, o primeiro vídeo recebe destaque visual e começa a reproduzir.
-2. O vídeo ativo cresce suavemente com `scale(1.03)` no mobile e `scale(1.06)` a partir do breakpoint `b-md` e recebe um contorno bronze. O outro permanece no tamanho normal e pausado.
-3. Ao receber o evento nativo `ended`, o vídeo atual reduz ao tamanho normal e o próximo assume o destaque e inicia a reprodução.
-4. Depois do segundo vídeo, a sequência volta ao primeiro. Ao sair completamente da área de demonstração, a reprodução é pausada; ao retornar, o vídeo ativo continua do ponto em que parou.
+## 21. Seleção manual dos vídeos — estudo de caso Hauy Conecta (30/12/2026)
 
-A troca não depende de temporizadores nem de durações fixas. Apenas um vídeo controlado pode reproduzir por vez. A implementação mantém o modo de autoplay anterior do `VideoFrame` para os demais usos do componente. O modo controlado respeita a preferência de movimento reduzido e a visibilidade da aba.
+### Comportamento vigente
+
+A seção **“Veja além da página inicial.”** mantém as duas demonstrações visíveis, mas transfere ao visitante o controle sobre qual vídeo será reproduzido:
+
+1. O Assistente Hauy começa selecionado quando a seção entra na área visível.
+2. O outro vídeo permanece visível, pausado e com opacidade de 58%. Os títulos e as descrições não recebem opacidade reduzida, preservando a leitura.
+3. O vídeo selecionado recebe contorno bronze e cresce com `scale(1.03)` no mobile e `scale(1.06)` a partir de `b-md`. O vídeo não selecionado permanece em escala normal.
+4. Um botão acessível ocupa a área de cada demonstração. Clique, toque ou teclado seleciona o vídeo e inicia sua reprodução. O item não selecionado também exibe a indicação **“Assistir demonstração”**.
+5. Clicar novamente no vídeo já selecionado reinicia sua reprodução desde o início.
+6. Ao terminar, o vídeo permanece selecionado e pausado. Não há troca automática para o outro vídeo.
+7. Ao sair da seção ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou, exceto quando já terminou.
+8. Apenas o vídeo selecionado e visível pode reproduzir. A preferência `prefers-reduced-motion` continua respeitada.
 
 ### Arquivos alterados
 
-- `src/pages/projetos/estudos/HauyConecta.jsx`: os dois itens foram centralizados em `VIDEO_DEMONSTRATIONS`; o componente `AlternatingVideoShowcase` controla visibilidade, índice ativo, escala, contorno e alternância por término.
-- `src/components/ui/video-frame.jsx`: adicionados os props opcionais `isActive` e `onEnded`. Quando `isActive` é booleano, o componente segue a reprodução controlada pelo pai; sem esse prop, preserva o comportamento autônomo anterior.
+- `src/pages/projetos/estudos/HauyConecta.jsx`: componente `InteractiveVideoShowcase`, estados de seleção e visibilidade, ação de seleção, botão acessível e estados visuais.
+- `src/components/ui/video-frame.jsx`: prop opcional `playbackRequest` reinicia o vídeo a cada nova escolha manual. A pausa por visibilidade/aba e o comportamento autônomo padrão permanecem preservados para os demais usos.
 
 ### Validação
 
-O commit `129103b6179128e934d24f929b11b095d87d6cd2` disparou os workflows de Unit Tests, Route UI UX Audit, Lighthouse Performance Route Matrix, Accessibility and SEO Audit, deploy Vercel e sincronização do contexto. Os resultados devem ser consultados antes de declarar a implementação validada. A revisão visual do Preview em desktop/mobile e a conferência do comportamento com movimento reduzido continuam necessárias.
+- Confirmar que o segundo vídeo aparece desde o início com opacidade reduzida e não reproduz antes da seleção.
+- Confirmar que clicar, tocar ou usar teclado em cada vídeo muda o destaque e inicia somente o selecionado.
+- Confirmar que clicar novamente no item selecionado reinicia o vídeo.
+- Confirmar que o evento `ended` não seleciona automaticamente o outro vídeo.
+- Conferir a retomada ao sair e retornar à seção, a pausa com aba oculta e o comportamento com `prefers-reduced-motion`.
+- Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse nos commits desta alteração.
+- Fazer revisão visual do Preview em desktop e mobile. Não considerar a alteração validada apenas pela existência do commit ou pelo estado READY do deploy.
 
-Esta alteração não modifica os arquivos MP4 nem tenta recuperar nitidez por pós-processamento; atua somente na apresentação e no controle sequencial dos vídeos. A branch `feat/pagina-curriculo` continua isolada: não fazer merge em `main` ou `dev` sem autorização explícita.
+Os arquivos MP4 não foram modificados. A branch `feat/pagina-curriculo` permanece isolada: não fazer merge em `main` ou `dev` sem autorização explícita.
