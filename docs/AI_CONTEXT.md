@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `620a09633f251750300f391b0de38ff7f708021b`
-- **Data do commit analisado:** 2026-12-30T19:36:18-03:00
-- **Mensagem do commit:** feat: add interactive panel flow canvas
+- **Commit de código analisado:** `76112bec8df9d8d0932d0940b3bee5eaca7382aa`
+- **Data do commit analisado:** 2026-12-30T19:38:05-03:00
+- **Mensagem do commit:** feat: implement interactive horizontal Hauy architecture flow
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `76112be` | 2026-12-30 | feat: implement interactive horizontal Hauy architecture flow |
+| `ca61c6d` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `620a096` | 2026-12-30 | feat: add interactive panel flow canvas |
 | `1075ffd` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `d4a6736` | 2026-12-30 | fix: preserve video fallback without visibility observer |
 | `e8dec85` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `1290900` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `e08d38e` | 2026-12-30 | docs: organize Hauy architecture context |
-| `10a2551` | 2026-12-30 | feat: add Hauy Conecta architecture diagram |
-| `c7cedd9` | 2026-12-30 | feat: add illustrative posters to Hauy video demos |
 
 <!-- END AUTO-GENERATED SECTION -->
 
