@@ -847,3 +847,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 - A implementação de GTA VI não modifica o repositório original do estudo nem \`main\`/\`dev\`.
 - UI/UX run \`52393374153\`, Accessibility/SEO run \`52393374240\` e Lighthouse run \`52393374188\` precisam ter o estado atualizado consultado; não registrar aprovação enquanto estiverem em execução.
 - Antes do estudo GTA VI, auditorias no commit My Sales \`1f96d92021fe0d71d07b8d14447d28c99afa2a1f\` apontaram dois H1 visíveis no My Sales (corrigido com Hero customizado) e o retry de Contato expirando em desktop/mobile. Lighthouse mobile passou; o gate desktop falhou em Home, Hauy, AgiPerto, Sobre e Currículo. Estes itens não devem ser atribuídos automaticamente ao GTA VI.
+
+
+## Ajuste do diagrama de arquitetura — Hauy Conecta (30/12/2026)
+
+- A disposição anterior em uma única linha foi corrigida na branch `feat/pagina-curriculo`.
+- O fluxo principal permanece horizontal: Interface React → Dados e busca → API + Gemini.
+- Validação e registro e PWA + Workbox ficam em ramificações abaixo da interface; as setas fixas representam o envio de dúvidas e o acesso a recursos offline.
+- Build e publicação fica em uma região visual própria, sem conexão com os serviços de execução, pois representa CI/CD e entrega.
+- `src/components/ui/panel-flow.jsx` aceita regiões visuais e inclui seus limites no enquadramento automático. Os cards continuam reposicionáveis, mas as conexões permanecem predefinidas e não editáveis.
+- A documentação detalhada da arquitetura, das interações e dos critérios de validação está na seção 23 de `docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md`.
+- Validar Unit Tests, ESLint, build, Preview visual, UI/UX, Accessibility/SEO/Axe e Lighthouse para o commit desta alteração. Manter a branch isolada; sem merge em `main`/`dev` ou deploy de produção sem autorização.
