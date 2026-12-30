@@ -60,9 +60,13 @@ export default function VideoFrame({
                     return;
                 }
 
-                // Uma nova seleção reinicia o vídeo; ao voltar à seção,
-                // a reprodução retoma do ponto em que foi pausada.
-                if (playbackRequestChanged || video.ended) {
+                // Só uma nova escolha manual reinicia o vídeo.
+                // Se ele já terminou, voltar à seção não inicia outro ciclo sozinho.
+                if (video.ended && !playbackRequestChanged) {
+                    return;
+                }
+
+                if (playbackRequestChanged) {
                     video.currentTime = 0;
                 }
 
