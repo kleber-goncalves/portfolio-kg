@@ -645,9 +645,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `c7a95b4b87ef13dd18c18527973bbe6a00dae132`
-- **Data do commit analisado:** 2026-12-29T17:14:02-03:00
-- **Mensagem do commit:** fix(projects): remove redundant mobile filter effect
+- **Commit de código analisado:** `ff58b8b4fef7f97d2b01c8cb706409286c10bf56`
+- **Data do commit analisado:** 2026-12-30T14:41:26-03:00
+- **Mensagem do commit:** feat(media): add lazy video frame for project demos
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -770,14 +770,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `ff58b8b` | 2026-12-30 | feat(media): add lazy video frame for project demos |
+| `b6d22e1` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `c7a95b4` | 2026-12-29 | fix(projects): remove redundant mobile filter effect |
 | `b71aef9` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `cabe7ec` | 2026-12-29 | feat(projects): redesign mobile catalog filters |
 | `fad184a` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 | `d87a9d0` | 2026-12-29 | test(projects): preserve catalog order in study filter |
 | `26da957` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `e9f0d24` | 2026-12-29 | fix(projects): make catalog filters mutually exclusive |
-| `ffcab52` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
