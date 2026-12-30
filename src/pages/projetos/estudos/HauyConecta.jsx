@@ -90,8 +90,8 @@ function SectionEyebrow({ children }) {
 const ARCHITECTURE_NODES = [
     {
         id: "interface",
-        x: 42,
-        y: 176,
+        x: 64,
+        y: 150,
         icon: AppWindow,
         eyebrow: "01 / Navegador",
         title: "Interface React",
@@ -101,8 +101,8 @@ const ARCHITECTURE_NODES = [
     },
     {
         id: "content",
-        x: 266,
-        y: 176,
+        x: 360,
+        y: 150,
         icon: Database,
         eyebrow: "02 / Conteúdo local",
         title: "Dados e busca",
@@ -112,8 +112,8 @@ const ARCHITECTURE_NODES = [
     },
     {
         id: "assistant",
-        x: 490,
-        y: 176,
+        x: 656,
+        y: 150,
         icon: Bot,
         eyebrow: "03 / Assistente",
         title: "API + Gemini",
@@ -123,8 +123,8 @@ const ARCHITECTURE_NODES = [
     },
     {
         id: "support",
-        x: 714,
-        y: 176,
+        x: 278,
+        y: 470,
         icon: ShieldCheck,
         eyebrow: "04 / Suporte",
         title: "Validação e registro",
@@ -134,8 +134,8 @@ const ARCHITECTURE_NODES = [
     },
     {
         id: "pwa",
-        x: 938,
-        y: 176,
+        x: 560,
+        y: 470,
         icon: Workflow,
         eyebrow: "05 / Camada offline",
         title: "PWA + Workbox",
@@ -145,14 +145,47 @@ const ARCHITECTURE_NODES = [
     },
     {
         id: "delivery",
-        x: 1162,
-        y: 176,
+        x: 990,
+        y: 470,
         icon: Cloud,
         eyebrow: "06 / Pipeline independente",
         title: "Build e publicação",
         meta: "Actions · Vite · Astratra · dist/ · Vercel",
         description: "O pipeline gera e pré-renderiza o site antes da publicação. Não faz parte do fluxo de execução no navegador.",
         tags: ["Pré-render", "Deploy"],
+    },
+];
+
+const ARCHITECTURE_REGIONS = [
+    {
+        id: "main-flow",
+        x: 32,
+        y: 112,
+        width: 840,
+        height: 248,
+        label: "Fluxo principal",
+        detail: "Navegador · catálogo local · assistente",
+        tone: "primary",
+    },
+    {
+        id: "supporting-flows",
+        x: 246,
+        y: 430,
+        width: 572,
+        height: 252,
+        label: "Ramificações da interface",
+        detail: "Suporte externo · consulta offline",
+        tone: "secondary",
+    },
+    {
+        id: "delivery-pipeline",
+        x: 950,
+        y: 430,
+        width: 286,
+        height: 252,
+        label: "CI/CD · publicação",
+        detail: "Fora da execução",
+        tone: "independent",
     },
 ];
 
@@ -177,21 +210,27 @@ const ARCHITECTURE_EDGES = [
         target: "assistant",
         label: "pergunta",
         route: "top",
+        offset: 24,
     },
     {
         id: "interface-support",
         source: "interface",
         target: "support",
+        sourceSide: "bottom",
+        targetSide: "top",
         label: "envio de dúvida",
-        route: "top",
-        offset: 46,
+        labelOffset: { x: -68, y: -12 },
+        route: "smooth",
     },
     {
         id: "interface-pwa",
         source: "interface",
         target: "pwa",
+        sourceSide: "bottom",
+        targetSide: "top",
         label: "recursos offline",
-        route: "bottom",
+        labelOffset: { x: 68, y: 12 },
+        route: "smooth",
     },
 ];
 
@@ -212,21 +251,23 @@ function ArchitectureDiagram() {
                     </h2>
                 </div>
                 <p className="max-w-md text-sm leading-6 text-steel">
-                    Os seis blocos ficam em uma única linha. A visualização enquadra o
-                    conjunto e permite aproximar cada parte sem empilhar os fluxos.
+                    O fluxo principal segue na horizontal. Suporte e acesso offline aparecem
+                    como ramificações da interface, enquanto o pipeline de publicação fica
+                    separado por acontecer fora da execução no navegador.
                 </p>
             </div>
 
             <PanelFlow
                 initialNodes={ARCHITECTURE_NODES}
                 initialEdges={ARCHITECTURE_EDGES}
+                regions={ARCHITECTURE_REGIONS}
                 label="Arquitetura interativa do Hauy Conecta"
             />
 
             <p className="mt-3 text-[10px] leading-5 text-steel">
-                Arraste os cards para reorganizar, o fundo para mover o canvas e use os
-                controles ou a pinça para ajustar o zoom. O pipeline de publicação é
-                independente dos serviços usados durante a navegação.
+                Arraste os cards para reorganizar e o fundo para mover o canvas. As conexões
+                são predefinidas e não podem ser editadas; use os controles ou a pinça para
+                aproximar os detalhes.
             </p>
         </section>
     );
