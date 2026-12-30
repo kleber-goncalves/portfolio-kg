@@ -601,22 +601,12 @@ export default function PanelFlow({
         >
             <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
                 <defs>
-                    <pattern
-                        id={patternId}
-                        width="22"
-                        height="22"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform={
-                            "translate(" + viewport.x.toFixed(2) + " " + viewport.y.toFixed(2) + ") scale(" + viewport.zoom.toFixed(4) + ")"
-                        }
-                    >
+                    <pattern id={patternId} width="22" height="22" patternUnits="userSpaceOnUse" patternTransform={"translate(" + viewport.x.toFixed(2) + " " + viewport.y.toFixed(2) + ") scale(" + viewport.zoom.toFixed(4) + ")"}>
                         <circle cx="11" cy="11" r="1.05" fill="#D8C2AA" opacity="0.35" />
                     </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill={"url(#" + patternId + ")"} />
             </svg>
-
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(168,120,82,0.13),transparent_54%)]" />
 
             <div
                 className="absolute left-0 top-0"
@@ -630,7 +620,7 @@ export default function PanelFlow({
                 {regions.map((region) => {
                     const tones = {
                         primary: {
-                            border: "rgba(168,120,82,0.42)",
+                            border: "rgba(150, 67, 0, 0.42)",
                             background: "rgba(168,120,82,0.045)",
                             label: "#C49A78",
                             detail: "#8F7A69",
@@ -668,21 +658,12 @@ export default function PanelFlow({
                             }}
                         >
                             <div className="absolute left-4 right-4 top-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                                <span
-                                    className="inline-flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.17em]"
-                                    style={{ color: tone.label }}
-                                >
-                                    <span
-                                        className="size-1.5 rounded-full"
-                                        style={{ background: tone.dot }}
-                                    />
+                                <span className="inline-flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.17em]" style={{ color: tone.label }}>
+                                    <span className="size-1.5 rounded-full" style={{ background: tone.dot }} />
                                     {region.label}
                                 </span>
                                 {region.detail ? (
-                                    <span
-                                        className="text-[8px] tracking-[0.04em]"
-                                        style={{ color: tone.detail }}
-                                    >
+                                    <span className="text-[8px] tracking-[0.04em]" style={{ color: tone.detail }}>
                                         {region.detail}
                                     </span>
                                 ) : null}
@@ -691,21 +672,9 @@ export default function PanelFlow({
                     );
                 })}
 
-                <svg
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-0 top-0 overflow-visible"
-                    width={worldWidth}
-                    height={worldHeight}
-                >
+                <svg aria-hidden="true" className="pointer-events-none absolute left-0 top-0 overflow-visible" width={worldWidth} height={worldHeight}>
                     <defs>
-                        <marker
-                            id={patternId + "-arrow"}
-                            markerWidth="8"
-                            markerHeight="8"
-                            refX="6"
-                            refY="4"
-                            orient="auto"
-                        >
+                        <marker id={patternId + "-arrow"} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                             <path d="M0 0L8 4L0 8Z" fill="#C49A78" />
                         </marker>
                     </defs>
@@ -713,42 +682,12 @@ export default function PanelFlow({
                     {edgeGeometries.map(({ edge, geometry }) =>
                         geometry ? (
                             <g key={edge.id}>
-                                <path
-                                    d={geometry.path}
-                                    fill="none"
-                                    stroke="#0b0b0b"
-                                    strokeWidth="5"
-                                    strokeLinecap="round"
-                                />
-                                <path
-                                    d={geometry.path}
-                                    fill="none"
-                                    stroke={edge.color || "#C49A78"}
-                                    strokeWidth={edge.dashed ? "1.4" : "1.8"}
-                                    strokeDasharray={edge.dashed ? "6 6" : undefined}
-                                    strokeOpacity={edge.opacity || 0.86}
-                                    strokeLinecap="round"
-                                    markerEnd={"url(#" + patternId + "-arrow)"}
-                                />
+                                <path d={geometry.path} fill="none" stroke="#0b0b0b" strokeWidth="5" strokeLinecap="round" />
+                                <path d={geometry.path} fill="none" stroke={edge.color || "#C49A78"} strokeWidth={edge.dashed ? "1.4" : "1.8"} strokeDasharray={edge.dashed ? "6 6" : undefined} strokeOpacity={edge.opacity || 0.86} strokeLinecap="round" markerEnd={"url(#" + patternId + "-arrow)"} />
                                 {edge.label ? (
                                     <g transform={"translate(" + geometry.labelPoint.x + " " + geometry.labelPoint.y + ")"}>
-                                        <rect
-                                            x={-Math.max(28, edge.label.length * 3.1 + 10)}
-                                            y="-9"
-                                            width={Math.max(56, edge.label.length * 6.2 + 20)}
-                                            height="18"
-                                            rx="9"
-                                            fill="#171513"
-                                            stroke="#594638"
-                                            strokeWidth="0.8"
-                                        />
-                                        <text
-                                            textAnchor="middle"
-                                            dominantBaseline="central"
-                                            fill="#D8C2AA"
-                                            fontSize="8"
-                                            letterSpacing="0.3"
-                                        >
+                                        <rect x={-Math.max(28, edge.label.length * 3.1 + 10)} y="-9" width={Math.max(56, edge.label.length * 6.2 + 20)} height="18" rx="9" fill="#171513" stroke="#594638" strokeWidth="0.8" />
+                                        <text textAnchor="middle" dominantBaseline="central" fill="#D8C2AA" fontSize="8" letterSpacing="0.3">
                                             {edge.label}
                                         </text>
                                     </g>
@@ -756,75 +695,28 @@ export default function PanelFlow({
                             </g>
                         ) : null,
                     )}
-
                 </svg>
 
                 {nodes.map((node) => (
-                    <FlowNode
-                        key={node.id}
-                        node={node}
-                        locked={locked}
-                        onNodePointerDown={handleNodePointerDown}
-                        onNodeKeyDown={handleNodeDragKey}
-                    />
+                    <FlowNode key={node.id} node={node} locked={locked} onNodePointerDown={handleNodePointerDown} onNodeKeyDown={handleNodeDragKey} />
                 ))}
             </div>
 
-            <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 text-[8px] uppercase tracking-[0.18em] text-[#9E9387]">
-                <span className="size-1.5 rounded-full bg-[#C49A78]" />
-                Canvas interativo
-            </div>
 
-            <div
-                data-flow-control
-                className="absolute bottom-4 right-4 z-30 flex items-center gap-1 rounded-xl border border-[#433a32] bg-[#151515]/95 p-1.5 shadow-lg backdrop-blur"
-                role="group"
-                aria-label="Controles do diagrama"
-            >
-                <button
-                    type="button"
-                    data-flow-control
-                    aria-label="Aumentar zoom"
-                    title="Aumentar zoom"
-                    disabled={locked}
-                    onClick={() => zoomBy(1.25)}
-                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35"
-                >
+
+            <div data-flow-control className="absolute bottom-4 right-4 z-30 flex items-center gap-1 rounded-xl border border-[#433a32] bg-[#151515]/95 p-1.5 shadow-lg backdrop-blur" role="group" aria-label="Controles do diagrama">
+                <button type="button" data-flow-control aria-label="Aumentar zoom" title="Aumentar zoom" disabled={locked} onClick={() => zoomBy(1.25)} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35">
                     <Plus className="size-4" />
                 </button>
-                <button
-                    type="button"
-                    data-flow-control
-                    aria-label="Diminuir zoom"
-                    title="Diminuir zoom"
-                    disabled={locked}
-                    onClick={() => zoomBy(1 / 1.25)}
-                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35"
-                >
+                <button type="button" data-flow-control aria-label="Diminuir zoom" title="Diminuir zoom" disabled={locked} onClick={() => zoomBy(1 / 1.25)} className="flex cursor-pointer size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35">
                     <Minus className="size-4" />
                 </button>
-                <span className="min-w-10 px-1 text-center font-mono text-[9px] tabular-nums text-[#A5A09A]">
-                    {Math.round(viewport.zoom * 100)}%
-                </span>
+                <span className="min-w-10  px-1 text-center font-mono text-[9px] tabular-nums text-[#A5A09A]">{Math.round(viewport.zoom * 100)}%</span>
                 <span className="mx-0.5 h-5 w-px bg-[#40372f]" />
-                <button
-                    type="button"
-                    data-flow-control
-                    aria-label="Enquadrar diagrama"
-                    title="Enquadrar tudo"
-                    onClick={fitView}
-                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
-                >
+                <button type="button" data-flow-control aria-label="Enquadrar diagrama" title="Enquadrar tudo" onClick={fitView} className="flex cursor-pointer size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20">
                     <Maximize2 className="size-4" />
                 </button>
-                <button
-                    type="button"
-                    data-flow-control
-                    aria-label="Redefinir diagrama"
-                    title="Redefinir diagrama"
-                    onClick={resetDiagram}
-                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
-                >
+                <button type="button" data-flow-control aria-label="Redefinir diagrama" title="Redefinir diagrama" onClick={resetDiagram} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20">
                     <RotateCcw className="size-4" />
                 </button>
                 <button
@@ -838,50 +730,22 @@ export default function PanelFlow({
                         gestureRef.current = null;
                         setIsPanning(false);
                     }}
-                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
+                    className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
                 >
                     {locked ? <Lock className="size-4" /> : <Unlock className="size-4" />}
                 </button>
             </div>
 
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-3 z-20 scale-75 origin-top-right rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:bottom-4 sm:left-4 sm:right-auto sm:top-auto sm:scale-100"
-            >
-                <svg
-                    width={minimap.width}
-                    height={minimap.height}
-                    viewBox={"0 0 " + minimap.width + " " + minimap.height}
-                >
+            <div aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-20 scale-75 origin-top-right rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:bottom-4 sm:left-4 sm:right-auto sm:top-auto sm:scale-100">
+                <svg width={minimap.width} height={minimap.height} viewBox={"0 0 " + minimap.width + " " + minimap.height}>
                     {nodes.map((node) => (
-                        <rect
-                            key={node.id}
-                            x={minimap.mapX(node.x)}
-                            y={minimap.mapY(node.y)}
-                            width={NODE_WIDTH * minimap.scale}
-                            height={NODE_HEIGHT * minimap.scale}
-                            rx="2"
-                            fill="#A87852"
-                            fillOpacity="0.55"
-                        />
+                        <rect key={node.id} x={minimap.mapX(node.x)} y={minimap.mapY(node.y)} width={NODE_WIDTH * minimap.scale} height={NODE_HEIGHT * minimap.scale} rx="2" fill="#A87852" fillOpacity="0.55" />
                     ))}
-                    <rect
-                        x={minimap.view.x}
-                        y={minimap.view.y}
-                        width={minimap.view.width}
-                        height={minimap.view.height}
-                        rx="2"
-                        fill="#D8C2AA"
-                        fillOpacity="0.08"
-                        stroke="#D8C2AA"
-                        strokeWidth="1.2"
-                    />
+                    <rect x={minimap.view.x} y={minimap.view.y} width={minimap.view.width} height={minimap.view.height} rx="2" fill="#D8C2AA" fillOpacity="0.08" stroke="#D8C2AA" strokeWidth="1.2" />
                 </svg>
             </div>
 
-            <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-[8px] tracking-[0.08em] text-[#80786F] sm:block">
-                Arraste os cards · arraste o fundo · Ctrl + scroll / pinça para zoom
-            </div>
+            <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-[8px] tracking-[0.08em] text-[#80786F] sm:block">Arraste os cards · arraste o fundo · Ctrl + scroll / pinça para zoom</div>
         </div>
     );
 }

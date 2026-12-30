@@ -240,7 +240,7 @@ function ArchitectureDiagram() {
         >
             <div className="flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
                 <div>
-                    <SectionEyebrow>03 / Arquitetura</SectionEyebrow>
+                 
                     <h2
                         id="hauy-architecture-title"
                         className="max-w-2xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl"
@@ -248,11 +248,7 @@ function ArchitectureDiagram() {
                         Uma interface. Diferentes fluxos trabalhando juntos.
                     </h2>
                 </div>
-                <p className="max-w-md text-sm leading-6 text-steel">
-                    O fluxo principal segue na horizontal. Suporte e acesso offline aparecem
-                    como ramificações da interface, enquanto o pipeline de publicação fica
-                    separado por acontecer fora da execução no navegador.
-                </p>
+                
             </div>
 
             <PanelFlow
@@ -262,11 +258,7 @@ function ArchitectureDiagram() {
                 label="Arquitetura interativa do Hauy Conecta"
             />
 
-            <p className="mt-3 text-[10px] leading-5 text-steel">
-                Arraste os cards para reorganizar e o fundo para mover o canvas. As conexões
-                são predefinidas e não podem ser editadas; use os controles ou a pinça para
-                aproximar os detalhes.
-            </p>
+           
         </section>
     );
 }
