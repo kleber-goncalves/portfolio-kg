@@ -348,7 +348,7 @@ function AlternatingVideoShowcase() {
                                 className={[
                                     "relative rounded-xl transition-all duration-700 ease-out motion-reduce:transition-none",
                                     isActive
-                                        ? "z-10 scale-[1.04] ring-1 ring-bronze shadow-[0_18px_48px_rgba(168,120,82,0.18)] motion-reduce:scale-100"
+                                        ? "z-10 scale-[1.03] b-md:scale-[1.06] ring-1 ring-bronze shadow-[0_18px_48px_rgba(168,120,82,0.18)] motion-reduce:scale-100"
                                         : "z-0 scale-100 ring-1 ring-transparent",
                                 ].join(" ")}
                             >
