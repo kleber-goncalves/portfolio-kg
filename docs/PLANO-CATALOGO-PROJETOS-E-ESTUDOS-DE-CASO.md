@@ -1,6 +1,6 @@
 # Plano de continuidade — Catálogo de Projetos e Estudos de Caso
 
-**Atualizado em:** 29/12/2026  
+**Atualizado em:** 30/12/2026  
 **Repositório:** `kleber-goncalves/portfolio-kg`  
 **Branch de trabalho desta frente:** `feat/pagina-curriculo`  
 **HEAD:** confirmar o commit atual de `feat/pagina-curriculo` antes de retomar.  
@@ -670,3 +670,35 @@ Os arquivos MP4 não foram modificados. A branch `feat/pagina-curriculo` permane
 - Conferir desktop/mobile e validar que os textos das capas continuam legíveis.
 - Confirmar que uma captura real futura substitui automaticamente o poster conceitual.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta alteração. A revisão visual no Preview continua necessária.
+
+
+## 23. Diagrama de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
+
+### Composição implementada
+
+A seção antiga **“Recursos conectados a uma mesma proposta.”**, que apresentava quatro cards de capacidades, foi substituída por um diagrama técnico com linguagem visual inspirada no Panel Flow: canvas pontilhado, nós em cards, grupos e conexões SVG com setas. A visualização é estática; não permite arrastar nós ou criar conexões.
+
+O mapa separa três áreas para não sugerir uma única sequência linear:
+
+1. **Execução do produto:** interface React; arquivos de conteúdo em src/data/*.js; busca compartilhada em src/lib/searchTutorials.js; Assistente em /api/assistant com contexto de tutoriais e Gemini; envio de dúvidas em /api/support, validação Zod, Google Apps Script e Google Sheets.
+2. **PWA:** Service Worker/Workbox como camada paralela; Cache Storage para recursos do app shell, imagens e itens dos pacotes offline; IndexedDB para metadados dos pacotes. O Assistente e o envio externo de dúvidas continuam exigindo internet.
+3. **Build e publicação:** GitHub Actions, Vite, pré-renderização Astratra, artefato dist/ e Vercel. A publicação do site é separada dos fluxos executados pelo visitante.
+
+### Integridade técnica e apresentação
+
+- O catálogo principal permanece em arquivos JavaScript versionados; não há banco SQL/NoSQL central representado no diagrama.
+- IndexedDB é identificado apenas como armazenamento de metadados dos pacotes offline, não como banco de conteúdo.
+- O fluxo do Assistente aponta para @google/genai/Gemini após a seleção de tutoriais relevantes.
+- O fluxo de suporte mostra a validação com questionSchema/Zod antes do encaminhamento ao Apps Script e ao registro no Sheets.
+- Em telas menores, os grupos são empilhados; o diagrama não é reduzido como uma imagem larga.
+- Linhas SVG e nós entram com animação GSAP acionada por IntersectionObserver; prefers-reduced-motion evita a animação. Nenhuma dependência foi adicionada.
+- A jornada, os dois vídeos, os links externos e o encerramento da página devem permanecer inalterados.
+
+### Critérios de validação
+
+- Confirmar que a seção de quatro cards e a constante CAPABILITIES foram removidas sem afetar as outras seções.
+- Conferir setas entre a interface e os três fluxos principais em desktop; conferir legibilidade e empilhamento em mobile.
+- Confirmar que Cache Storage e IndexedDB possuem responsabilidades distintas no texto.
+- Conferir a nota de dependência de internet para Gemini e envio externo de dúvidas.
+- Executar testes, ESLint e build; revisar UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview desktop/mobile. A aprovação do build não substitui a revisão visual.
+- Manter a branch feat/pagina-curriculo isolada; não integrar à main/dev nem publicar em produção sem autorização explícita.
