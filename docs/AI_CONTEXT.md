@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `34f4d8b589acd932bb44afef1dea8eef7fceb90c`
-- **Data do commit analisado:** 2026-12-30T20:13:20-03:00
-- **Mensagem do commit:** docs: document architecture card and connector refinements
+- **Commit de código analisado:** `dc886efeedf4831cd58813c34be91a3b42033509`
+- **Data do commit analisado:** 2026-12-30T20:34:03-03:00
+- **Mensagem do commit:** refactor: simplificar estrutura do componente ArchitectureDiagram
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `dc886ef` | 2026-12-30 | refactor: simplificar estrutura do componente ArchitectureDiagram |
+| `cc71fb0` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
+| `8a96517` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `34f4d8b` | 2026-12-30 | docs: document architecture card and connector refinements |
 | `005f8c5` | 2026-12-30 | style: refine Hauy architecture spacing and connectors |
 | `5f3fdbe` | 2026-12-30 | fix: improve architecture card readability and edge labels |
 | `e6a9421` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `c5c220b` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `3f6aef8` | 2026-12-30 | fix: include original node layout in reset callback dependencies |
-| `b4faed3` | 2026-12-30 | refactor: keep original diagram positions in state |
-| `bc6e3f4` | 2026-12-30 | docs: document architecture diagram reset control |
 
 <!-- END AUTO-GENERATED SECTION -->
 
