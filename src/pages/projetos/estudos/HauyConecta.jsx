@@ -61,23 +61,7 @@ const CAPABILITIES = [
     },
 ];
 
-const TRANSPARENCY_ITEMS = [
-    {
-        title: "Pesquisa inicial",
-        description:
-            "As 19 respostas ajudaram a priorizar conteúdos; não comprovam adoção em escala nem impacto na aprendizagem.",
-    },
-    {
-        title: "Assistente",
-        description:
-            "As respostas com IA dependem de conexão com a internet, da disponibilidade do Gemini e da chave no servidor.",
-    },
-    {
-        title: "Conteúdo offline",
-        description:
-            "Os tutoriais salvos ficam no navegador e dispositivo escolhidos. Não há sincronização automática entre aparelhos.",
-    },
-];
+
 
 function CaseExternalLink({ href, children, primary = false }) {
     return (
@@ -315,27 +299,6 @@ function HauyConectaCaseStudy({
                     </div>
                 </section>
 
-                <section className="grid gap-7 py-12 b-md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] b-md:gap-14 b-md:py-20">
-                    <div>
-                        <SectionEyebrow>04 / Escopo e transparência</SectionEyebrow>
-                        <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
-                            O que o projeto ainda não comprova.
-                        </h2>
-                    </div>
-
-                    <div className="grid gap-5 sm:grid-cols-2">
-                        {TRANSPARENCY_ITEMS.map((item) => (
-                            <div key={item.title} className="border-l border-graphite pl-4">
-                                <h3 className="font-space text-sm font-semibold text-ivory">
-                                    {item.title}
-                                </h3>
-                                <p className="mt-2 text-xs leading-6 text-steel">
-                                    {item.description}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
 
                 <section className="border-y border-bronze/40 bg-carbon/40 px-5 py-8 b-md:px-10 b-md:py-10">
                     <div className="flex flex-col gap-5 b-md:flex-row b-md:items-center b-md:justify-between">
