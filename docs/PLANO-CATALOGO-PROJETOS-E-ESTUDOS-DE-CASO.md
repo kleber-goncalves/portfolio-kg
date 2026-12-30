@@ -695,6 +695,8 @@ As três regiões visuais são enquadradas junto com os nós pelo cálculo autom
 - **Redefinir diagrama** restaura as posições originais dos cards e o zoom/deslocamento inicial, sem alterar as conexões nem o estado independente de bloqueio.
 - O minimapa representa os nós e a região atualmente visível.
 - As conexões são fixas e somente demonstrativas. Não existem alças de entrada/saída nem ações para criar, remover ou editar relações.
+- Os cards usam 220 × 224 px e permitem até cinco linhas de descrição; as dimensões ficam centralizadas em `NODE_WIDTH` e `NODE_HEIGHT` no componente.
+- As etiquetas das curvas são posicionadas sobre o ponto médio real do caminho Bézier. Os conectores horizontais têm espaçamento maior para acomodar os rótulos sem encostá-los nos cards.
 - O teclado move o nó focado pelas setas e desloca o canvas quando a região principal está focada.
 - O fundo pontilhado acompanha a posição e a escala do viewport.
 - O enquadramento inicial considera os limites das regiões e dos cards, não apenas os nós. Em viewports estreitas, o zoom reduz para apresentar a composição completa; os controles permitem aproximar cada parte.
@@ -719,6 +721,6 @@ As três regiões visuais são enquadradas junto com os nós pelo cálculo autom
 - Testar o enquadramento inicial, o minimapa, o bloqueio e a movimentação por teclado. Confirmar que não existem handles nem formas de criar ou editar conexões.
 - Alterar zoom, deslocar o canvas e arrastar cards; acionar **Redefinir diagrama** e confirmar que posições, zoom e deslocamento retornam ao padrão inicial, preservando o estado de bloqueio.
 - Confirmar que o padrão pontilhado acompanha pan e zoom.
-- Conferir legibilidade e enquadramento em desktop, tablet e telas estreitas.
+- Conferir legibilidade e enquadramento em desktop, tablet e telas estreitas; confirmar que as descrições de até cinco linhas não são cortadas e que as etiquetas permanecem junto às curvas.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview. A validação automatizada não substitui a revisão visual.
 - Manter `feat/pagina-curriculo` isolada; não integrar em `main`/`dev` nem publicar em produção sem autorização explícita.
