@@ -5,6 +5,7 @@ import {
     Minus,
     Plus,
     Unlock,
+    RotateCcw,
 } from "lucide-react";
 
 const NODE_WIDTH = 190;
@@ -28,6 +29,58 @@ function getNodePoint(node, side) {
     if (side === "bottom") return { x: node.x + NODE_WIDTH / 2, y: node.y + NODE_HEIGHT };
     if (side === "left") return { x: node.x, y: node.y + NODE_HEIGHT / 2 };
     return { x: node.x + NODE_WIDTH, y: node.y + NODE_HEIGHT / 2 };
+}
+
+function getDiagramBounds(nodes, regions) {
+    const nodeBounds = nodes.length
+        ? nodes.reduce(
+            (result, node) => ({
+                left: Math.min(result.left, node.x),
+                top: Math.min(result.top, node.y),
+                right: Math.max(result.right, node.x + NODE_WIDTH),
+                bottom: Math.max(result.bottom, node.y + NODE_HEIGHT),
+            }),
+            {
+                left: Infinity,
+                top: Infinity,
+                right: -Infinity,
+                bottom: -Infinity,
+            },
+        )
+        : { left: 0, top: 0, right: 800, bottom: 420 };
+
+    return regions.reduce(
+        (result, region) => ({
+            left: Math.min(result.left, region.x),
+            top: Math.min(result.top, region.y),
+            right: Math.max(result.right, region.x + region.width),
+            bottom: Math.max(result.bottom, region.y + region.height),
+        }),
+        nodeBounds,
+    );
+}
+
+function getFitViewport(bounds, width, height) {
+    if (!width || !height) return null;
+
+    const padding = 36;
+    const graphWidth = Math.max(1, bounds.right - bounds.left);
+    const graphHeight = Math.max(1, bounds.bottom - bounds.top);
+    const zoom = clamp(
+        Math.min(
+            (width - padding * 2) / graphWidth,
+            (height - padding * 2) / graphHeight,
+            1,
+        ),
+        MIN_ZOOM,
+        1,
+    );
+
+    return {
+        x: (width - graphWidth * zoom) / 2 - bounds.left * zoom,
+        y: (height - graphHeight * zoom) / 2 - bounds.top * zoom,
+        zoom,
+    };
 }
 
 function getEdgeGeometry(edge, nodeMap) {
@@ -145,13 +198,16 @@ export default function PanelFlow({
     const viewportRef = useRef({ x: 0, y: 0, zoom: 1 });
     const patternId = "panel-flow-dots-" + useId().replace(/:/g, "");
 
-    const [nodes, setNodes] = useState(() =>
-        initialNodes.map((node, index) => ({
+    const originalNodesRef = useRef(null);
+    if (originalNodesRef.current === null) {
+        originalNodesRef.current = initialNodes.map((node, index) => ({
             ...node,
             x: Number.isFinite(node.x) ? node.x : 48 + index * NODE_STEP,
             y: Number.isFinite(node.y) ? node.y : NODE_TOP,
-        })),
-    );
+        }));
+    }
+
+    const [nodes, setNodes] = useState(() => originalNodesRef.current);
     const [edges] = useState(initialEdges);
     const [viewport, setViewport] = useState({ x: 0, y: 0, zoom: 1 });
     const [stageSize, setStageSize] = useState({ width: 0, height: STAGE_HEIGHT });
@@ -162,61 +218,45 @@ export default function PanelFlow({
         viewportRef.current = viewport;
     }, [viewport]);
 
-    const bounds = useMemo(() => {
-        const nodeBounds = nodes.length
-            ? nodes.reduce(
-                (result, node) => ({
-                    left: Math.min(result.left, node.x),
-                    top: Math.min(result.top, node.y),
-                    right: Math.max(result.right, node.x + NODE_WIDTH),
-                    bottom: Math.max(result.bottom, node.y + NODE_HEIGHT),
-                }),
-                {
-                    left: Infinity,
-                    top: Infinity,
-                    right: -Infinity,
-                    bottom: -Infinity,
-                },
-            )
-            : { left: 0, top: 0, right: 800, bottom: 420 };
-
-        return regions.reduce(
-            (result, region) => ({
-                left: Math.min(result.left, region.x),
-                top: Math.min(result.top, region.y),
-                right: Math.max(result.right, region.x + region.width),
-                bottom: Math.max(result.bottom, region.y + region.height),
-            }),
-            nodeBounds,
-        );
-    }, [nodes, regions]);
+    const bounds = useMemo(
+        () => getDiagramBounds(nodes, regions),
+        [nodes, regions],
+    );
 
     const worldWidth = Math.max(800, bounds.right + 56);
     const worldHeight = Math.max(480, bounds.bottom + 96);
 
     const fitView = useCallback(() => {
-        if (!stageSize.width || !stageSize.height || !nodes.length) return;
-        const padding = 36;
-        const graphWidth = Math.max(1, bounds.right - bounds.left);
-        const graphHeight = Math.max(1, bounds.bottom - bounds.top);
-        const zoom = clamp(
-            Math.min(
-                (stageSize.width - padding * 2) / graphWidth,
-                (stageSize.height - padding * 2) / graphHeight,
-                1,
-            ),
-            MIN_ZOOM,
-            1,
-        );
+        const nextViewport = getFitViewport(bounds, stageSize.width, stageSize.height);
+        if (!nextViewport || !nodes.length) return;
 
-        setViewport({
-            x: (stageSize.width - graphWidth * zoom) / 2 - bounds.left * zoom,
-            y: (stageSize.height - graphHeight * zoom) / 2 - bounds.top * zoom,
-            zoom,
-        });
+        setViewport(nextViewport);
+        viewportRef.current = nextViewport;
         autoFit.current = true;
         gestureRef.current = null;
     }, [bounds, nodes.length, stageSize.height, stageSize.width]);
+
+    const resetDiagram = useCallback(() => {
+        const originalNodes = originalNodesRef.current;
+        const originalBounds = getDiagramBounds(originalNodes, regions);
+
+        setNodes(originalNodes);
+        autoFit.current = true;
+        gestureRef.current = null;
+        pointersRef.current.clear();
+        setIsPanning(false);
+
+        const nextViewport = getFitViewport(
+            originalBounds,
+            stageSize.width,
+            stageSize.height,
+        );
+
+        if (nextViewport) {
+            setViewport(nextViewport);
+            viewportRef.current = nextViewport;
+        }
+    }, [regions, stageSize.height, stageSize.width]);
 
     useEffect(() => {
         const stage = stageRef.current;
@@ -775,6 +815,16 @@ export default function PanelFlow({
                     className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
                 >
                     <Maximize2 className="size-4" />
+                </button>
+                <button
+                    type="button"
+                    data-flow-control
+                    aria-label="Redefinir diagrama"
+                    title="Redefinir diagrama"
+                    onClick={resetDiagram}
+                    className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"
+                >
+                    <RotateCcw className="size-4" />
                 </button>
                 <button
                     type="button"
