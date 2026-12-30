@@ -23,12 +23,18 @@ export default function VideoFrame({
     className = "",
     isActive,
     onEnded,
+    playbackRequest = 0,
 }) {
     const videoRef = useRef(null);
+    const previousPlaybackRequestRef = useRef(playbackRequest);
     const hasVideo = typeof src === "string" && src.trim().length > 0;
 
     useEffect(() => {
         const video = videoRef.current;
+        const playbackRequestChanged =
+            previousPlaybackRequestRef.current !== playbackRequest;
+
+        previousPlaybackRequestRef.current = playbackRequest;
 
         if (!hasVideo || !video) {
             return undefined;
@@ -38,7 +44,7 @@ export default function VideoFrame({
             "(prefers-reduced-motion: reduce)",
         );
 
-        // A reprodução controlada é usada em sequências que alternam vídeos.
+        // A reprodução controlada permite que o pai escolha o vídeo ativo.
         // Os demais usos preservam o autoplay condicionado à visibilidade.
         if (typeof isActive === "boolean") {
             video.muted = true;
@@ -54,8 +60,9 @@ export default function VideoFrame({
                     return;
                 }
 
-                // Ao retornar a um vídeo já concluído, reinicia o ciclo do início.
-                if (video.ended) {
+                // Uma nova seleção reinicia o vídeo; ao voltar à seção,
+                // a reprodução retoma do ponto em que foi pausada.
+                if (playbackRequestChanged || video.ended) {
                     video.currentTime = 0;
                 }
 
@@ -216,7 +223,7 @@ export default function VideoFrame({
 
             video.pause();
         };
-    }, [hasVideo, src, isActive]);
+    }, [hasVideo, src, isActive, playbackRequest]);
 
     return (
         <figure
