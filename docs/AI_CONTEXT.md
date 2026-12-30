@@ -645,9 +645,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `e08d38e07f3fc501be28ca6e00b1a726b122d297`
-- **Data do commit analisado:** 2026-12-30T19:20:09-03:00
-- **Mensagem do commit:** docs: organize Hauy architecture context
+- **Commit de código analisado:** `d4a67366df8f089782fa9836958d926d6f60b399`
+- **Data do commit analisado:** 2026-12-30T19:23:44-03:00
+- **Mensagem do commit:** fix: preserve video fallback without visibility observer
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -770,14 +770,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `d4a6736` | 2026-12-30 | fix: preserve video fallback without visibility observer |
+| `e8dec85` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
+| `1290900` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `e08d38e` | 2026-12-30 | docs: organize Hauy architecture context |
 | `10a2551` | 2026-12-30 | feat: add Hauy Conecta architecture diagram |
 | `c7cedd9` | 2026-12-30 | feat: add illustrative posters to Hauy video demos |
 | `62d8101` | 2026-12-30 | docs: clarify ended video remains paused |
 | `2596640` | 2026-12-30 | docs: clarify ended video remains paused |
-| `ff8f380` | 2026-12-30 | fix(video): avoid replay after returning to section |
-| `16c9a00` | 2026-12-30 | docs: record manual Hauy video selection |
-| `ce643c2` | 2026-12-30 | docs: update AI context for selectable Hauy videos |
 
 <!-- END AUTO-GENERATED SECTION -->
 
