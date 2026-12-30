@@ -21,6 +21,15 @@ const videoModules = import.meta.glob(
     },
 );
 
+const posterModules = import.meta.glob(
+    "../assets/hauy-conecta/posters/*.svg",
+    {
+        eager: true,
+        import: "default",
+        query: "?url",
+    },
+);
+
 const imagesByName = Object.fromEntries(
     Object.entries(imageModules).map(([path, url]) => {
         const filename = path.split("/").pop() ?? "";
@@ -38,6 +47,19 @@ const videosByName = Object.fromEntries(
         return [name, url];
     }),
 );
+
+const postersByName = Object.fromEntries(
+    Object.entries(posterModules).map(([path, url]) => {
+        const filename = path.split("/").pop() ?? "";
+        const name = filename.replace(/\.svg$/i, "");
+
+        return [name, url];
+    }),
+);
+
+function getPoster(name) {
+    return postersByName[name] ?? null;
+}
 
 function getImage(name) {
     return imagesByName[name] ?? null;
@@ -88,6 +110,8 @@ export const hauyConectaVisuals = {
     videos: {
         overview: getVideo("hauy-conecta-overview"),
         assistant: getVideo("hauy-conecta-assistente"),
+        assistantPoster: getPoster("hauy-conecta-assistente-poster"),
         offline: getVideo("hauy-conecta-offline"),
+        offlinePoster: getPoster("hauy-conecta-offline-poster"),
     },
 };

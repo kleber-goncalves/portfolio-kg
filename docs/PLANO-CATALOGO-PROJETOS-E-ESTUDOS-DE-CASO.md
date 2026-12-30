@@ -650,3 +650,23 @@ A seção **“Veja além da página inicial.”** mantém as duas demonstraçõ
 - Fazer revisão visual do Preview em desktop e mobile. Não considerar a alteração validada apenas pela existência do commit ou pelo estado READY do deploy.
 
 Os arquivos MP4 não foram modificados. A branch `feat/pagina-curriculo` permanece isolada: não fazer merge em `main` ou `dev` sem autorização explícita.
+
+
+## 22. Posters dos vídeos — estudo de caso Hauy Conecta (30/12/2026)
+
+### Implementação
+
+- Criadas duas capas vetoriais 16:9 em `src/pages/projetos/assets/hauy-conecta/posters/`, uma para o Assistente Hauy e outra para o Acesso Offline.
+- As imagens usam a identidade escura e bronze do portfólio, com ilustrações conceituais e rótulo explícito de que não são capturas reais da interface.
+- `hauyConectaVisuals.js` carrega os arquivos SVG por um glob dedicado, sem misturá-los ao pipeline de otimização de capturas raster.
+- `HauyConecta.jsx` prioriza uma captura real da galeria quando existir e utiliza o poster vetorial como fallback.
+- O `VideoFrame` já aceitava `poster` e já o aplicava ao elemento nativo `video`; não foi criado um segundo mecanismo de poster.
+
+### Critérios de validação
+
+- Confirmar que os dois posters carregam sem erro no Preview.
+- Confirmar que o poster do vídeo não selecionado permanece visível enquanto o vídeo está pausado.
+- Confirmar que o poster aparece durante o carregamento do vídeo selecionado e dá lugar ao primeiro frame da reprodução.
+- Conferir desktop/mobile e validar que os textos das capas continuam legíveis.
+- Confirmar que uma captura real futura substitui automaticamente o poster conceitual.
+- Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta alteração. A revisão visual no Preview continua necessária.

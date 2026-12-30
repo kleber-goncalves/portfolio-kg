@@ -67,7 +67,9 @@ const VIDEO_DEMONSTRATIONS = [
     {
         id: "assistant",
         src: hauyConectaVisuals.videos.assistant,
-        poster: hauyConectaVisuals.gallery.find((item) => item.id === "assistente")?.src,
+        poster:
+            hauyConectaVisuals.gallery.find((item) => item.id === "assistente")?.src ??
+            hauyConectaVisuals.videos.assistantPoster,
         alt: "Demonstração do Assistente Hauy recebendo uma pergunta e apresentando tutoriais relacionados.",
         title: "Orientação com contexto",
         description:
@@ -77,7 +79,9 @@ const VIDEO_DEMONSTRATIONS = [
     {
         id: "offline",
         src: hauyConectaVisuals.videos.offline,
-        poster: hauyConectaVisuals.gallery.find((item) => item.id === "offline")?.src,
+        poster:
+            hauyConectaVisuals.gallery.find((item) => item.id === "offline")?.src ??
+            hauyConectaVisuals.videos.offlinePoster,
         alt: "Demonstração de um tutorial salvo e consultado sem conexão com a internet.",
         title: "Continuidade sem conexão",
         description:

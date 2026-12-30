@@ -32,6 +32,12 @@ exibir um botão de reprodução que não funcionaria.
 
 Consulte [o guia de gravação](./videos/README.md) antes de produzir os arquivos.
 
+## Posters das demonstrações
+
+A pasta `posters/` contém capas vetoriais ilustrativas para os vídeos do Assistente Hauy e do Acesso Offline. Elas são carregadas separadamente pelo módulo visual e usadas como poster nativo do elemento `video`, sem entrar no workflow de otimização de capturas.
+
+As capas são ilustrações conceituais, não screenshots da aplicação. Quando uma captura real com o mesmo nome-base for adicionada na pasta principal, a página prioriza essa captura e mantém o SVG como fallback.
+
 ## Como adicionar capturas
 
 1. Faça a captura real da tela e revise se não há dados pessoais ou informações

@@ -87,6 +87,14 @@
 - **Deployment Hauy:** Vercel `READY`, commit `0a4d6635d0a25e0b6b5866f296b308dc1c34b64d`; o workflow de validação foi executado em commit `78f23c9690f17892e788d9cb89cc8755cbf57165`. São referências distintas.
 - **Preview atual do portfólio:** Vercel deployment `dpl_AuA1wnixxqBFb3oAKdGRkibn6zfv`, `READY`, commit `e8f2455c0b8b85a5f4fe9bb56ff435b455058557`; URL: `https://portfolio-j7jxtvptv-kleber-goncalves-s-projects.vercel.app`. A rota `/projetos/hauy-conecta` respondeu HTTP 200. A página permanece apenas no Preview; não foi integrada à produção.
 
+### Posters das demonstrações (30/12/2026)
+
+- Foram adicionadas duas capas vetoriais ilustrativas em `src/pages/projetos/assets/hauy-conecta/posters/`: `hauy-conecta-assistente-poster.svg` e `hauy-conecta-offline-poster.svg`.
+- O módulo `hauyConectaVisuals.js` carrega esses SVGs por um glob separado; eles não entram no pipeline de otimização das capturas raster.
+- `HauyConecta.jsx` prioriza uma captura real correspondente na galeria (`assistente` ou `offline`) e usa o poster vetorial como fallback. Os posters conceituais são identificados visualmente como ilustrações, não como screenshots reais.
+- O componente `VideoFrame` já possuía suporte ao atributo nativo `poster`; não foi necessário criar outro componente nem alterar o player compartilhado.
+- Os MP4s e a reprodução interativa não foram alterados nesta tarefa.
+
 ### Segundo estudo de caso — AgiPerto
 
 **Estado:** conteúdo, rota, catálogo, SEO e sete testes dedicados preservados; apresentação editorial reconstruída em `feat/pagina-curriculo`. A nova versão usa a capa pública existente e slots identificados para capturas internas. No commit `8b443a17e8d0c901da5d00def791cf230975033b`, passaram 21 arquivos/134 testes, ESLint com zero erros e seis avisos, build de produção e deploy Vercel Preview. A rota respondeu HTTP 200. UI/UX, acessibilidade/SEO e Lighthouse continuam pendentes.
