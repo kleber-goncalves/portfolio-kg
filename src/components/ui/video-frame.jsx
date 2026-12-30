@@ -21,6 +21,8 @@ export default function VideoFrame({
     posterFetchPriority = "auto",
     placeholderLabel = "Demonstração em vídeo será adicionada",
     className = "",
+    isActive,
+    onEnded,
 }) {
     const videoRef = useRef(null);
     const hasVideo = typeof src === "string" && src.trim().length > 0;
@@ -28,16 +30,107 @@ export default function VideoFrame({
     useEffect(() => {
         const video = videoRef.current;
 
-        if (!hasVideo || !video || typeof IntersectionObserver === "undefined") {
+        if (!hasVideo || !video) {
             return undefined;
         }
 
         const motionPreference = window.matchMedia?.(
             "(prefers-reduced-motion: reduce)",
         );
+
+        // A reprodução controlada é usada em sequências que alternam vídeos.
+        // Os demais usos preservam o autoplay condicionado à visibilidade.
+        if (typeof isActive === "boolean") {
+            video.muted = true;
+
+            if (!isActive) {
+                video.pause();
+                return undefined;
+            }
+
+            const playWhenAllowed = () => {
+                if (document.hidden || motionPreference?.matches) {
+                    video.pause();
+                    return;
+                }
+
+                // Ao retornar a um vídeo já concluído, reinicia o ciclo do início.
+                if (video.ended) {
+                    video.currentTime = 0;
+                }
+
+                if (!video.paused) {
+                    return;
+                }
+
+                video.muted = true;
+                const playAttempt = video.play();
+
+                // Mantém o poster se o navegador bloquear o autoplay.
+                if (playAttempt && typeof playAttempt.catch === "function") {
+                    playAttempt.catch(() => video.pause());
+                }
+            };
+
+            const handleVisibilityChange = () => {
+                if (document.hidden) {
+                    video.pause();
+                } else {
+                    playWhenAllowed();
+                }
+            };
+
+            const handleMotionPreferenceChange = (event) => {
+                if (event.matches) {
+                    video.pause();
+                } else {
+                    playWhenAllowed();
+                }
+            };
+
+            playWhenAllowed();
+            document.addEventListener(
+                "visibilitychange",
+                handleVisibilityChange,
+            );
+
+            if (motionPreference?.addEventListener) {
+                motionPreference.addEventListener(
+                    "change",
+                    handleMotionPreferenceChange,
+                );
+            } else {
+                motionPreference?.addListener?.(handleMotionPreferenceChange);
+            }
+
+            return () => {
+                document.removeEventListener(
+                    "visibilitychange",
+                    handleVisibilityChange,
+                );
+
+                if (motionPreference?.removeEventListener) {
+                    motionPreference.removeEventListener(
+                        "change",
+                        handleMotionPreferenceChange,
+                    );
+                } else {
+                    motionPreference?.removeListener?.(
+                        handleMotionPreferenceChange,
+                    );
+                }
+
+                video.pause();
+            };
+        }
+
+        if (typeof IntersectionObserver === "undefined") {
+            return undefined;
+        }
+
         let isVisible = false;
 
-        // O autoplay só deve acontecer sem áudio e após o vídeo entrar na tela.
+        // O autoplay padrão só acontece sem áudio e após o vídeo entrar na tela.
         video.muted = true;
 
         const playWhenAllowed = () => {
@@ -123,7 +216,7 @@ export default function VideoFrame({
 
             video.pause();
         };
-    }, [hasVideo, src]);
+    }, [hasVideo, src, isActive]);
 
     return (
         <figure
@@ -141,6 +234,7 @@ export default function VideoFrame({
                         aria-label={alt || "Demonstração em vídeo do projeto"}
                         width="1280"
                         height="720"
+                        onEnded={onEnded}
                         className="aspect-video w-full bg-obsidian object-contain"
                     >
                         <source src={src} type="video/mp4" />
