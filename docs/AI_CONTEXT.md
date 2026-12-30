@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `eaff28858bd9a898deb417ef1e7f1df7d201ce19`
-- **Data do commit analisado:** 2026-12-30T19:55:24-03:00
-- **Mensagem do commit:** docs: record Hauy architecture diagram correction
+- **Commit de código analisado:** `b4faed3661a6957650bb33a84d2224e402f10e87`
+- **Data do commit analisado:** 2026-12-30T19:58:51-03:00
+- **Mensagem do commit:** refactor: keep original diagram positions in state
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `b4faed3` | 2026-12-30 | refactor: keep original diagram positions in state |
+| `bc6e3f4` | 2026-12-30 | docs: document architecture diagram reset control |
+| `7f91fbc` | 2026-12-30 | feat: add reset control to architecture diagram |
+| `9946610` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
+| `7c90b8c` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `eaff288` | 2026-12-30 | docs: record Hauy architecture diagram correction |
 | `063cbbf` | 2026-12-30 | docs: update Hauy architecture diagram layout |
 | `c12f490` | 2026-12-30 | feat: organize Hauy architecture as horizontal flow with branches |
-| `a416588` | 2026-12-30 | refactor: support grouped architecture diagram regions |
-| `063a8f4` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `b17f18d` | 2026-12-30 | fix: remove unused canvas coordinate helper |
-| `5483254` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `961a016` | 2026-12-30 | fix: make architecture connections read-only |
 
 <!-- END AUTO-GENERATED SECTION -->
 
