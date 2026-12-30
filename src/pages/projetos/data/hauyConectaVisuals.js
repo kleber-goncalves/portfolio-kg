@@ -1,10 +1,19 @@
 /*
- * As capturas são descobertas automaticamente pelos nomes dos arquivos.
- * Basta adicionar a imagem correspondente em assets/hauy-conecta/.
- * O workflow Optimize project images gera as variantes WebP e os metadados.
+ * Capturas e vídeos são descobertos automaticamente pelos nomes dos arquivos.
+ * As imagens passam pelo workflow Optimize project images.
+ * Os MP4s ficam separados para não entrarem no processamento de imagens.
  */
 const imageModules = import.meta.glob(
     "../assets/hauy-conecta/*.{avif,jpg,jpeg,png,webp}",
+    {
+        eager: true,
+        import: "default",
+        query: "?url",
+    },
+);
+
+const videoModules = import.meta.glob(
+    "../assets/hauy-conecta/videos/*.mp4",
     {
         eager: true,
         import: "default",
@@ -21,8 +30,21 @@ const imagesByName = Object.fromEntries(
     }),
 );
 
+const videosByName = Object.fromEntries(
+    Object.entries(videoModules).map(([path, url]) => {
+        const filename = path.split("/").pop() ?? "";
+        const name = filename.replace(/\.mp4$/i, "");
+
+        return [name, url];
+    }),
+);
+
 function getImage(name) {
     return imagesByName[name] ?? null;
+}
+
+function getVideo(name) {
+    return videosByName[name] ?? null;
 }
 
 export const hauyConectaVisuals = {
@@ -63,4 +85,9 @@ export const hauyConectaVisuals = {
             caption: "Salvamento offline",
         },
     ],
+    videos: {
+        overview: getVideo("hauy-conecta-overview"),
+        assistant: getVideo("hauy-conecta-assistente"),
+        offline: getVideo("hauy-conecta-offline"),
+    },
 };
