@@ -250,19 +250,6 @@ export default function PanelFlow({
 
     const nodeMap = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
 
-    const screenToWorld = useCallback(
-        (clientX, clientY) => {
-            const rect = stageRef.current?.getBoundingClientRect();
-            if (!rect) return { x: 0, y: 0 };
-            const current = viewportRef.current;
-            return {
-                x: (clientX - rect.left - current.x) / current.zoom,
-                y: (clientY - rect.top - current.y) / current.zoom,
-            };
-        },
-        [],
-    );
-
     const zoomAbout = useCallback((nextZoom, clientX, clientY) => {
         if (locked) return;
         autoFit.current = false;
