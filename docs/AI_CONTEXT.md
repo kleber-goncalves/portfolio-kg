@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `b571695fb39724351663629e63ffbcd0a18d86ff`
-- **Data do commit analisado:** 2026-12-30T19:38:45-03:00
-- **Mensagem do commit:** fix: harden panel flow gestures and responsive fit
+- **Commit de código analisado:** `4e2bbc82e45bd2d5217c2dcec0961595bb5b84cc`
+- **Data do commit analisado:** 2026-12-30T19:39:56-03:00
+- **Mensagem do commit:** fix: resolve panel flow lint findings
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `4e2bbc8` | 2026-12-30 | fix: resolve panel flow lint findings |
+| `cfd2514` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `b571695` | 2026-12-30 | fix: harden panel flow gestures and responsive fit |
 | `b2bf460` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `76112be` | 2026-12-30 | feat: implement interactive horizontal Hauy architecture flow |
 | `ca61c6d` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `620a096` | 2026-12-30 | feat: add interactive panel flow canvas |
 | `1075ffd` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `d4a6736` | 2026-12-30 | fix: preserve video fallback without visibility observer |
-| `e8dec85` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
