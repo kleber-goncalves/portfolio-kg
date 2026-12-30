@@ -674,29 +674,29 @@ Os arquivos MP4 não foram modificados. A branch `feat/pagina-curriculo` permane
 
 ## 23. Diagrama interativo de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
 
-### Composição implementada
+### Composição vigente
 
 A antiga seção **“Recursos conectados a uma mesma proposta.”** foi substituída por um canvas interativo inspirado no Panel Flow. O componente reutilizável está em `src/components/ui/panel-flow.jsx` e é usado em `HauyConecta.jsx`.
 
-Os seis nós são apresentados em uma única faixa horizontal, sem empilhamento em telas menores:
+A composição prioriza o eixo horizontal sem obrigar todos os elementos a ficarem na mesma linha:
 
-1. **Interface React:** React 19 e React Router 7, ponto de entrada das interações no navegador.
-2. **Dados e busca:** tutoriais, categorias, FAQ e ferramentas em `src/data/*.js`, com busca compartilhada em `src/lib/searchTutorials.js`.
-3. **Assistente:** `POST /api/assistant`, recuperação de contexto local e chamada ao Gemini por `@google/genai`.
-4. **Suporte:** `POST /api/support`, validação com Zod, encaminhamento ao Google Apps Script e registro no Google Sheets.
-5. **PWA:** Service Worker/Workbox; Cache Storage para os corpos dos recursos e IndexedDB para metadados dos pacotes offline.
-6. **Build e publicação:** GitHub Actions, Vite, pré-renderização Astratra, artefato `dist/` e Vercel. Este pipeline é independente da execução no navegador.
+1. **Fluxo principal:** Interface React → Dados e busca → API + Gemini. Os três blocos ficam alinhados na faixa superior para representar a navegação, a consulta local e o uso do assistente.
+2. **Ramificação de suporte:** Validação e registro fica abaixo do fluxo principal. A interface envia a dúvida para `POST /api/support`, que valida com Zod, encaminha ao Google Apps Script e registra no Google Sheets.
+3. **Ramificação offline:** PWA + Workbox também fica abaixo do fluxo principal. A relação parte da interface e representa o acesso aos recursos preparados para consulta offline.
+4. **Pipeline independente:** Build e publicação ocupa uma região separada, à direita da faixa inferior. GitHub Actions, Vite, pré-renderização Astratra, artefato `dist/` e Vercel pertencem à entrega, não à execução no navegador.
+
+As três regiões visuais são enquadradas junto com os nós pelo cálculo automático de limites. O diagrama cresce predominantemente na horizontal e usa o eixo vertical para deixar claras as ramificações e a separação do CI/CD.
 
 ### Interações e enquadramento
 
-- Arrastar os cards altera suas posições; as conexões SVG recalculam os caminhos conforme os nós se movem.
+- Arrastar os cards altera suas posições; as conexões SVG predefinidas recalculam os caminhos conforme os nós se movem.
 - Arrastar o fundo desloca o canvas; Ctrl/Command + roda do mouse e gesto de pinça ajustam o zoom.
 - Os controles oferecem zoom in/out, enquadramento e bloqueio do canvas.
 - O minimapa representa os nós e a região atualmente visível.
-- As conexões são predefinidas e somente demonstrativas. Não existem alças de entrada/saída nem ações para criar, remover ou editar relações.
+- As conexões são fixas e somente demonstrativas. Não existem alças de entrada/saída nem ações para criar, remover ou editar relações.
 - O teclado move o nó focado pelas setas e desloca o canvas quando a região principal está focada.
 - O fundo pontilhado acompanha a posição e a escala do viewport.
-- Os seis nós começam alinhados horizontalmente. Em viewports estreitas, o enquadramento inicial reduz o zoom para manter o diagrama inteiro visível; os controles permitem ampliar cada bloco. O reposicionamento manual dos nós é livre.
+- O enquadramento inicial considera os limites das regiões e dos cards, não apenas os nós. Em viewports estreitas, o zoom reduz para apresentar a composição completa; os controles permitem aproximar cada parte.
 
 ### Integridade técnica e limites
 
@@ -704,16 +704,19 @@ Os seis nós são apresentados em uma única faixa horizontal, sem empilhamento 
 - IndexedDB não é descrito como banco de conteúdo: mantém apenas metadados dos pacotes offline.
 - Cache Storage contém os corpos dos recursos em cache.
 - O Assistente e o envio externo de dúvidas continuam dependentes de internet.
+- O pipeline de publicação não possui ligação com os nós de execução, pois representa uma etapa independente.
 - O componente foi implementado em JSX e utiliza React e Lucide já existentes no projeto; nenhuma migração para TypeScript ou dependência adicional foi introduzida.
 - O restante do estudo de caso — jornada, vídeos, posters, links e encerramento — permanece inalterado.
 
 ### Critérios de validação
 
-- Confirmar que os seis nós começam alinhados em uma única linha em desktop e mobile.
+- Confirmar que Interface React, Dados e busca e API + Gemini formam a faixa principal horizontal.
+- Confirmar que Suporte e PWA ficam em ramificações inferiores, com setas saindo da Interface React.
+- Confirmar que Build e publicação aparece em uma região independente, sem conexão com o fluxo de execução.
 - Arrastar cada card e conferir que suas conexões acompanham a posição.
 - Mover o canvas; testar zoom pelos botões, Ctrl/Command + roda e pinça.
 - Testar o enquadramento inicial, o minimapa, o bloqueio e a movimentação por teclado. Confirmar que não existem handles nem formas de criar ou editar conexões.
 - Confirmar que o padrão pontilhado acompanha pan e zoom.
-- Conferir legibilidade depois de aproximar os blocos em telas estreitas.
+- Conferir legibilidade e enquadramento em desktop, tablet e telas estreitas.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview. A validação automatizada não substitui a revisão visual.
-- Manter `feat/pagina-curriculo` isolada; não integrar em `main`/ `dev` nem publicar em produção sem autorização explícita.
+- Manter `feat/pagina-curriculo` isolada; não integrar em `main`/`dev` nem publicar em produção sem autorização explícita.
