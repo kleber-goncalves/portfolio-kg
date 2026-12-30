@@ -11,7 +11,7 @@ const NODE_WIDTH = 190;
 const NODE_HEIGHT = 176;
 const NODE_STEP = 224;
 const NODE_TOP = 176;
-const STAGE_HEIGHT = 470;
+const STAGE_HEIGHT = 540;
 const MIN_ZOOM = 0.16;
 const MAX_ZOOM = 2.4;
 
@@ -63,6 +63,13 @@ function getEdgeGeometry(edge, nodeMap) {
         ].join(" ");
     } else {
         path = ["M", sourcePoint.x, sourcePoint.y, "L", targetPoint.x, targetPoint.y].join(" ");
+    }
+
+    if (edge.labelOffset) {
+        labelPoint = {
+            x: labelPoint.x + (edge.labelOffset.x || 0),
+            y: labelPoint.y + (edge.labelOffset.y || 0),
+        };
     }
 
     return { path, labelPoint };
@@ -128,6 +135,7 @@ function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
 export default function PanelFlow({
     initialNodes = [],
     initialEdges = [],
+    regions = [],
     label = "Diagrama interativo da arquitetura",
 }) {
     const stageRef = useRef(null);
@@ -155,22 +163,33 @@ export default function PanelFlow({
     }, [viewport]);
 
     const bounds = useMemo(() => {
-        if (!nodes.length) return { left: 0, top: 0, right: 800, bottom: 420 };
-        return nodes.reduce(
-            (result, node) => ({
-                left: Math.min(result.left, node.x),
-                top: Math.min(result.top, node.y),
-                right: Math.max(result.right, node.x + NODE_WIDTH),
-                bottom: Math.max(result.bottom, node.y + NODE_HEIGHT),
+        const nodeBounds = nodes.length
+            ? nodes.reduce(
+                (result, node) => ({
+                    left: Math.min(result.left, node.x),
+                    top: Math.min(result.top, node.y),
+                    right: Math.max(result.right, node.x + NODE_WIDTH),
+                    bottom: Math.max(result.bottom, node.y + NODE_HEIGHT),
+                }),
+                {
+                    left: Infinity,
+                    top: Infinity,
+                    right: -Infinity,
+                    bottom: -Infinity,
+                },
+            )
+            : { left: 0, top: 0, right: 800, bottom: 420 };
+
+        return regions.reduce(
+            (result, region) => ({
+                left: Math.min(result.left, region.x),
+                top: Math.min(result.top, region.y),
+                right: Math.max(result.right, region.x + region.width),
+                bottom: Math.max(result.bottom, region.y + region.height),
             }),
-            {
-                left: Infinity,
-                top: Infinity,
-                right: -Infinity,
-                bottom: -Infinity,
-            },
+            nodeBounds,
         );
-    }, [nodes]);
+    }, [nodes, regions]);
 
     const worldWidth = Math.max(800, bounds.right + 56);
     const worldHeight = Math.max(480, bounds.bottom + 96);
@@ -567,6 +586,70 @@ export default function PanelFlow({
                     transformOrigin: "0 0",
                 }}
             >
+                {regions.map((region) => {
+                    const tones = {
+                        primary: {
+                            border: "rgba(168,120,82,0.42)",
+                            background: "rgba(168,120,82,0.045)",
+                            label: "#C49A78",
+                            detail: "#8F7A69",
+                            dot: "#C49A78",
+                        },
+                        secondary: {
+                            border: "rgba(216,194,170,0.2)",
+                            background: "rgba(255,255,255,0.018)",
+                            label: "#C5B7A8",
+                            detail: "#817B74",
+                            dot: "#A99A89",
+                        },
+                        independent: {
+                            border: "rgba(132,157,139,0.36)",
+                            background: "rgba(132,157,139,0.035)",
+                            label: "#AFC1B1",
+                            detail: "#7F9183",
+                            dot: "#AFC1B1",
+                        },
+                    };
+                    const tone = tones[region.tone] || tones.secondary;
+
+                    return (
+                        <div
+                            key={region.id}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute rounded-2xl border"
+                            style={{
+                                left: region.x,
+                                top: region.y,
+                                width: region.width,
+                                height: region.height,
+                                borderColor: tone.border,
+                                background: tone.background,
+                            }}
+                        >
+                            <div className="absolute left-4 right-4 top-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                                <span
+                                    className="inline-flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.17em]"
+                                    style={{ color: tone.label }}
+                                >
+                                    <span
+                                        className="size-1.5 rounded-full"
+                                        style={{ background: tone.dot }}
+                                    />
+                                    {region.label}
+                                </span>
+                                {region.detail ? (
+                                    <span
+                                        className="text-[8px] tracking-[0.04em]"
+                                        style={{ color: tone.detail }}
+                                    >
+                                        {region.detail}
+                                    </span>
+                                ) : null}
+                            </div>
+                        </div>
+                    );
+                })}
+
                 <svg
                     aria-hidden="true"
                     className="pointer-events-none absolute left-0 top-0 overflow-visible"
