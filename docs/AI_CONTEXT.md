@@ -132,26 +132,32 @@
 3. O estudo de caso AgiPerto foi implementado; validar sua nova rota no Preview, nos workflows UI/UX, Accessibility/SEO e Lighthouse antes de considerar a frente concluída.
 4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
 
-## Atividade mais recente em 30/12/2026 — vídeos alternados do Hauy Conecta
+## Atividade mais recente em 30/12/2026 — seleção manual dos vídeos do Hauy Conecta
 
 **Branch ativa:** `feat/pagina-curriculo`. Continuar nesta branch. Não alterar `main` ou `dev`, nem abrir PR/merge sem autorização explícita.
 
-Na seção **“Veja além da página inicial.”** da rota `/projetos/hauy-conecta`, os vídeos do Assistente Hauy e do Acesso Offline agora alternam automaticamente:
+Na seção **“Veja além da página inicial.”** da rota `/projetos/hauy-conecta`, os vídeos do Assistente Hauy e do Acesso Offline ficam visíveis ao mesmo tempo, mas a pessoa escolhe qual deseja assistir.
 
-- A grade começa a reproduzir quando entra na área visível. O Assistente é o primeiro; o Acesso Offline fica pausado e no tamanho normal.
-- O vídeo ativo cresce com `scale(1.03)` no mobile e `scale(1.06)` a partir de `b-md`, recebendo contorno bronze.
-- O evento nativo `ended` reduz o atual e ativa o próximo. Depois do vídeo offline, o ciclo retorna ao Assistente.
-- Ao sair da área de demonstração, os vídeos são pausados. Ao retornar, o vídeo ativo retoma do ponto em que parou. A reprodução também pausa quando a aba fica oculta.
-- A preferência `prefers-reduced-motion` impede autoplay e transições de escala; o contorno continua identificando o item selecionado.
+- O Assistente Hauy começa selecionado quando a seção entra na área visível.
+- O outro vídeo permanece visível, pausado e com opacidade de 58%; títulos e descrições continuam com opacidade normal para preservar a leitura.
+- O vídeo selecionado recebe contorno bronze e escala de 1.03 no mobile e 1.06 a partir de `b-md`. A transição respeita `prefers-reduced-motion`.
+- Um botão acessível ocupa a área de cada vídeo. Clique, toque ou teclado seleciona a demonstração; a seleção troca o vídeo ativo e inicia a reprodução daquele item.
+- Clicar novamente no vídeo já selecionado reinicia sua reprodução desde o início. Quando o vídeo termina, ele permanece selecionado e pausado; não existe alternância automática.
+- Ao sair da área da demonstração ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou, exceto quando já terminou.
+- Apenas o vídeo selecionado e visível pode reproduzir. O modo autônomo anterior de `VideoFrame` continua preservado para os demais usos do componente.
 
 **Arquivos alterados:**
-- `src/pages/projetos/estudos/HauyConecta.jsx`: lista `VIDEO_DEMONSTRATIONS` e componente `AlternatingVideoShowcase`.
-- `src/components/ui/video-frame.jsx`: props opcionais `isActive` e `onEnded`. Sem `isActive`, o autoplay anterior condicionado à visibilidade permanece como padrão para os outros usos.
-- `docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md`: seção 20 registra a decisão, os arquivos e a validação pendente.
+- `src/pages/projetos/estudos/HauyConecta.jsx`: componente `InteractiveVideoShowcase`, estado de seleção, botão de escolha e apresentação visual do item selecionado.
+- `src/components/ui/video-frame.jsx`: prop opcional `playbackRequest` para reiniciar o vídeo mediante uma nova escolha, sem reiniciar quando a pessoa apenas retorna à seção.
+- `docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md`: seção 20 mantida como histórico da primeira versão automática e seção 21 registra a seleção manual vigente.
 
-**Commits da implementação:** `129103b6179128e934d24f929b11b095d87d6cd2`; comentários e refinamento responsivo em `765d8161267239ea9e597638ef5b1c14583d4870` e `e26590bd1e0782c0b5c43d1920061bea2a9a0099`. Documentação atualizada em `43fc9abb45a8507fcb6e6ca53f90071c12cc0b94).
+**Commits funcionais:**
+- `3ab947bda1b01bcf68b0256b840d3d978b06b4267` — suporte ao reinício por seleção manual em `VideoFrame`.
+- `1634892b79be4dbe29d76504013ee1f5e88caeba` — seleção manual e apresentação dos vídeos no estudo de caso.
 
-**Validação pendente na última consulta:** para o commit funcional `129103b6179128e934d24f929b11b095d87d6cd2), Unit Tests run `52830005044`, Route UI UX Audit `52830005273`, Lighthouse Performance Route Matrix `52830005194`, Accessibility and SEO Audit `52830005220` e deploy Vercel `52830005065` estavam em fila. O AI Context Sync run `52830005054` foi cancelado. Consultar os estados atuais e confirmar o Preview antes de declarar a etapa validada. Ainda é necessária revisão visual em desktop/mobile e com movimento reduzido.
+**Validação pendente:** consultar os workflows disparados para os commits acima, confirmar o Preview correspondente e revisar visualmente desktop/mobile, seleção por teclado, fim do vídeo, alternância manual, retorno à seção e preferência de movimento reduzido. Não declarar a etapa validada somente pela existência dos commits.
+
+A alteração não modifica os arquivos MP4 nem tenta recuperar nitidez por pós-processamento. A branch continua isolada: não fazer merge em `main` ou `dev` sem autorização explícita.
 
 ## 3. Estado atual versus plano futuro
 
