@@ -143,7 +143,7 @@ Na seção **“Veja além da página inicial.”** da rota `/projetos/hauy-cone
 - O vídeo selecionado recebe contorno bronze e escala de 1.03 no mobile e 1.06 a partir de `b-md`. A transição respeita `prefers-reduced-motion`.
 - Um botão acessível ocupa a área de cada vídeo. Clique, toque ou teclado seleciona a demonstração; a seleção troca o vídeo ativo e inicia a reprodução daquele item.
 - Clicar novamente no vídeo já selecionado reinicia sua reprodução desde o início. Quando o vídeo termina, ele permanece selecionado e pausado; não existe alternância automática.
-- Ao sair da área da demonstração ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou, exceto quando já terminou.
+- Ao sair da área da demonstração ou ocultar a aba, o vídeo ativo pausa. Ao retornar à seção, retoma do ponto em que parou; se já terminou, permanece pausado até uma nova seleção manual.
 - Apenas o vídeo selecionado e visível pode reproduzir. O modo autônomo anterior de `VideoFrame` continua preservado para os demais usos do componente.
 
 **Arquivos alterados:**
