@@ -824,16 +824,12 @@ function InteractiveVideoShowcase() {
     const [selectedVideoIndex, setSelectedVideoIndex] = useState(0);
     const [playbackRequest, setPlaybackRequest] = useState(0);
     const [isShowcaseVisible, setIsShowcaseVisible] = useState(false);
+    const supportsVisibilityObserver = typeof IntersectionObserver !== "undefined";
 
     useEffect(() => {
         const showcase = videosRef.current;
 
-        if (!showcase) {
-            return undefined;
-        }
-
-        if (typeof IntersectionObserver === "undefined") {
-            setIsShowcaseVisible(true);
+        if (!showcase || !supportsVisibilityObserver) {
             return undefined;
         }
 
@@ -879,7 +875,8 @@ function InteractiveVideoShowcase() {
             >
                 {VIDEO_DEMONSTRATIONS.map((video, index) => {
                     const isSelected = selectedVideoIndex === index;
-                    const shouldPlay = isShowcaseVisible && isSelected;
+                    const shouldPlay =
+                        isSelected && (isShowcaseVisible || !supportsVisibilityObserver);
 
                     return (
                         <article key={video.id} className="relative min-w-0">
