@@ -691,7 +691,8 @@ As três regiões visuais são enquadradas junto com os nós pelo cálculo autom
 
 - Arrastar os cards altera suas posições; as conexões SVG predefinidas recalculam os caminhos conforme os nós se movem.
 - Arrastar o fundo desloca o canvas; Ctrl/Command + roda do mouse e gesto de pinça ajustam o zoom.
-- Os controles oferecem zoom in/out, enquadramento e bloqueio do canvas.
+- Os controles oferecem zoom in/out, enquadramento, redefinição completa e bloqueio do canvas.
+- **Redefinir diagrama** restaura as posições originais dos cards e o zoom/deslocamento inicial, sem alterar as conexões nem o estado independente de bloqueio.
 - O minimapa representa os nós e a região atualmente visível.
 - As conexões são fixas e somente demonstrativas. Não existem alças de entrada/saída nem ações para criar, remover ou editar relações.
 - O teclado move o nó focado pelas setas e desloca o canvas quando a região principal está focada.
@@ -716,6 +717,7 @@ As três regiões visuais são enquadradas junto com os nós pelo cálculo autom
 - Arrastar cada card e conferir que suas conexões acompanham a posição.
 - Mover o canvas; testar zoom pelos botões, Ctrl/Command + roda e pinça.
 - Testar o enquadramento inicial, o minimapa, o bloqueio e a movimentação por teclado. Confirmar que não existem handles nem formas de criar ou editar conexões.
+- Alterar zoom, deslocar o canvas e arrastar cards; acionar **Redefinir diagrama** e confirmar que posições, zoom e deslocamento retornam ao padrão inicial, preservando o estado de bloqueio.
 - Confirmar que o padrão pontilhado acompanha pan e zoom.
 - Conferir legibilidade e enquadramento em desktop, tablet e telas estreitas.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview. A validação automatizada não substitui a revisão visual.
