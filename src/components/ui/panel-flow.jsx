@@ -266,9 +266,10 @@ export default function PanelFlow({
         let active = true;
         const updateSize = () => {
             if (!active) return;
+            const rect = stage.getBoundingClientRect();
             setStageSize({
-                width: stage.clientWidth,
-                height: stage.clientHeight || STAGE_HEIGHT,
+                width: rect.width,
+                height: rect.height || STAGE_HEIGHT,
             });
         };
 
@@ -312,12 +313,11 @@ export default function PanelFlow({
     const zoomAbout = useCallback((nextZoom, clientX, clientY) => {
         if (locked) return;
         autoFit.current = false;
-        const stage = stageRef.current;
-        const rect = stage?.getBoundingClientRect();
-        if (!stage || !rect) return;
+        const rect = stageRef.current?.getBoundingClientRect();
+        if (!rect) return;
         const current = viewportRef.current;
-        const pointX = clientX - rect.left - stage.clientLeft;
-        const pointY = clientY - rect.top - stage.clientTop;
+        const pointX = clientX - rect.left;
+        const pointY = clientY - rect.top;
         const zoom = clamp(nextZoom, MIN_ZOOM, MAX_ZOOM);
         const worldX = (pointX - current.x) / current.zoom;
         const worldY = (pointY - current.y) / current.zoom;
@@ -329,13 +329,12 @@ export default function PanelFlow({
     }, [locked]);
 
     const zoomBy = useCallback((factor) => {
-        const stage = stageRef.current;
-        const rect = stage?.getBoundingClientRect();
-        if (!stage || !rect) return;
+        const rect = stageRef.current?.getBoundingClientRect();
+        if (!rect) return;
         zoomAbout(
             viewportRef.current.zoom * factor,
-            rect.left + stage.clientLeft + stage.clientWidth / 2,
-            rect.top + stage.clientTop + stage.clientHeight / 2,
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
         );
     }, [zoomAbout]);
 
@@ -357,12 +356,11 @@ export default function PanelFlow({
                 x: (points[0].x + points[1].x) / 2,
                 y: (points[0].y + points[1].y) / 2,
             };
-            const stage = stageRef.current;
-            const rect = stage?.getBoundingClientRect();
+            const rect = stageRef.current?.getBoundingClientRect();
             const current = viewportRef.current;
             const localCenter = {
-                x: center.x - (rect?.left || 0) - (stage?.clientLeft || 0),
-                y: center.y - (rect?.top || 0) - (stage?.clientTop || 0),
+                x: center.x - (rect?.left || 0),
+                y: center.y - (rect?.top || 0),
             };
 
             gestureRef.current = {
@@ -419,11 +417,10 @@ export default function PanelFlow({
         if (gesture.type === "pinch") {
             const points = [...pointersRef.current.values()];
             if (points.length < 2) return;
-            const stage = stageRef.current;
-            const rect = stage?.getBoundingClientRect();
+            const rect = stageRef.current?.getBoundingClientRect();
             const center = {
-                x: (points[0].x + points[1].x) / 2 - (rect?.left || 0) - (stage?.clientLeft || 0),
-                y: (points[0].y + points[1].y) / 2 - (rect?.top || 0) - (stage?.clientTop || 0),
+                x: (points[0].x + points[1].x) / 2 - (rect?.left || 0),
+                y: (points[0].y + points[1].y) / 2 - (rect?.top || 0),
             };
             const nextZoom = clamp(
                 gesture.startZoom * (distance(points[0], points[1]) / Math.max(1, gesture.startDistance)),
@@ -553,54 +550,34 @@ export default function PanelFlow({
         const width = 148;
         const height = 62;
         const padding = 12;
-        const innerWidth = width - padding * 2;
-        const innerHeight = height - padding * 2;
         const graphWidth = Math.max(1, bounds.right - bounds.left);
         const graphHeight = Math.max(1, bounds.bottom - bounds.top);
         const scale = Math.min(
-            innerWidth / graphWidth,
-            innerHeight / graphHeight,
+            (width - padding * 2) / graphWidth,
+            (height - padding * 2) / graphHeight,
         );
-        const offsetX = padding + (innerWidth - graphWidth * scale) / 2;
-        const offsetY = padding + (innerHeight - graphHeight * scale) / 2;
-        const mapX = (value) => offsetX + (value - bounds.left) * scale;
-        const mapY = (value) => offsetY + (value - bounds.top) * scale;
+        const mapX = (value) => padding + (value - bounds.left) * scale;
+        const mapY = (value) => padding + (value - bounds.top) * scale;
         const currentView = {
             x: -viewport.x / viewport.zoom,
             y: -viewport.y / viewport.zoom,
             width: stageSize.width / viewport.zoom,
             height: stageSize.height / viewport.zoom,
         };
-
-        const viewLeft = Math.max(bounds.left, currentView.x);
-        const viewTop = Math.max(bounds.top, currentView.y);
-        const viewRight = Math.min(bounds.right, currentView.x + currentView.width);
-        const viewBottom = Math.min(bounds.bottom, currentView.y + currentView.height);
-        const viewIsVisible = viewRight > viewLeft && viewBottom > viewTop;
-
         return {
             width,
             height,
             scale,
             mapX,
             mapY,
-            regions: regions.map((region) => ({
-                id: region.id,
-                x: mapX(region.x),
-                y: mapY(region.y),
-                width: region.width * scale,
-                height: region.height * scale,
-                tone: region.tone,
-            })),
             view: {
-                visible: viewIsVisible,
-                x: mapX(viewLeft),
-                y: mapY(viewTop),
-                width: viewIsVisible ? (viewRight - viewLeft) * scale : 0,
-                height: viewIsVisible ? (viewBottom - viewTop) * scale : 0,
+                x: mapX(currentView.x),
+                y: mapY(currentView.y),
+                width: currentView.width * scale,
+                height: currentView.height * scale,
             },
         };
-    }, [bounds, regions, stageSize.height, stageSize.width, viewport]);
+    }, [bounds, stageSize.height, stageSize.width, viewport]);
 
     return (
         <div
@@ -761,44 +738,10 @@ export default function PanelFlow({
 
             <div aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-20 scale-75 origin-top-right rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:bottom-4 sm:left-4 sm:right-auto sm:top-auto sm:scale-100">
                 <svg width={minimap.width} height={minimap.height} viewBox={"0 0 " + minimap.width + " " + minimap.height}>
-                    {minimap.regions.map((region) => {
-                        const tone = region.tone === "primary"
-                            ? "#A87852"
-                            : region.tone === "independent"
-                                ? "#AFC1B1"
-                                : "#A5A09A";
-
-                        return (
-                            <rect
-                                key={region.id}
-                                x={region.x}
-                                y={region.y}
-                                width={region.width}
-                                height={region.height}
-                                rx="2"
-                                fill={tone}
-                                fillOpacity="0.045"
-                                stroke={tone}
-                                strokeOpacity="0.48"
-                                strokeWidth="0.65"
-                            />
-                        );
-                    })}
                     {nodes.map((node) => (
-                        <rect key={node.id} x={minimap.mapX(node.x)} y={minimap.mapY(node.y)} width={NODE_WIDTH * minimap.scale} height={NODE_HEIGHT * minimap.scale} rx="2" fill="#A87852" fillOpacity="0.72" />
+                        <rect key={node.id} x={minimap.mapX(node.x)} y={minimap.mapY(node.y)} width={NODE_WIDTH * minimap.scale} height={NODE_HEIGHT * minimap.scale} rx="2" fill="#A87852" fillOpacity="0.55" />
                     ))}
-                    <rect
-                        x={minimap.view.x}
-                        y={minimap.view.y}
-                        width={minimap.view.width}
-                        height={minimap.view.height}
-                        rx="2"
-                        fill="#D8C2AA"
-                        fillOpacity="0.08"
-                        stroke="#D8C2AA"
-                        strokeWidth="1.2"
-                        display={minimap.view.visible ? undefined : "none"}
-                    />
+                    <rect x={minimap.view.x} y={minimap.view.y} width={minimap.view.width} height={minimap.view.height} rx="2" fill="#D8C2AA" fillOpacity="0.08" stroke="#D8C2AA" strokeWidth="1.2" />
                 </svg>
             </div>
 
