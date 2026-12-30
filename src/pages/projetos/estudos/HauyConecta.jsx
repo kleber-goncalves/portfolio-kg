@@ -1,10 +1,11 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { AppWindow, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bot, Cloud, Database, FileCode2, HardDrive, Layers3, MessageSquare, Play, Search, Server, ShieldCheck, Workflow } from "lucide-react";
+import { AppWindow, ArrowLeft, ArrowUpRight, Bot, Cloud, Database, Play, Search, ShieldCheck, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
 import VideoFrame from "../../../components/ui/video-frame";
+import PanelFlow from "../../../components/ui/panel-flow";
 import { hauyConectaCaseStudy as study } from "../data/hauyConectaCase";
 import { hauyConectaVisuals } from "../data/hauyConectaVisuals";
 
@@ -86,194 +87,115 @@ function SectionEyebrow({ children }) {
 }
 
 
-function ArchitectureNode({ icon: Icon, eyebrow, title, description, badges = [] }) {
-    return (
-        <article
-            data-architecture-node
-            className="rounded-xl border border-graphite bg-[#11100f]/95 p-4 shadow-[0_12px_34px_rgba(0,0,0,0.22)] transition-colors duration-300 hover:border-bronze/60 b-md:p-5"
-        >
-            <div className="flex items-center justify-between gap-3">
-                <span className="text-[9px] font-medium uppercase tracking-[0.17em] text-bronze">
-                    {eyebrow}
-                </span>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-bronze/25 bg-bronze/[0.08] text-champagne">
-                    <Icon aria-hidden="true" className="size-4" />
-                </span>
-            </div>
+const ARCHITECTURE_NODES = [
+    {
+        id: "interface",
+        x: 42,
+        y: 176,
+        icon: AppWindow,
+        eyebrow: "01 / Navegador",
+        title: "Interface React",
+        meta: "React 19 · React Router 7",
+        description: "Páginas e interações que iniciam a navegação, as consultas e o envio de solicitações.",
+        tags: ["JavaScript / JSX", "Vite"],
+    },
+    {
+        id: "content",
+        x: 266,
+        y: 176,
+        icon: Database,
+        eyebrow: "02 / Conteúdo local",
+        title: "Dados e busca",
+        meta: "src/data/*.js · searchTutorials.js",
+        description: "Tutoriais, categorias, FAQ e ferramentas ficam versionados em módulos JavaScript.",
+        tags: ["Catálogo local", "Relevância"],
+    },
+    {
+        id: "assistant",
+        x: 490,
+        y: 176,
+        icon: Bot,
+        eyebrow: "03 / Assistente",
+        title: "API + Gemini",
+        meta: "POST /api/assistant · @google/genai",
+        description: "A API recupera tutoriais relacionados e envia a pergunta com contexto ao Gemini. Requer internet.",
+        tags: ["Busca contextual", "IA externa"],
+    },
+    {
+        id: "support",
+        x: 714,
+        y: 176,
+        icon: ShieldCheck,
+        eyebrow: "04 / Suporte",
+        title: "Validação e registro",
+        meta: "POST /api/support · Zod",
+        description: "A API valida os dados e encaminha a solicitação ao Apps Script, que registra no Google Sheets. Requer internet.",
+        tags: ["Apps Script", "Google Sheets"],
+    },
+    {
+        id: "pwa",
+        x: 938,
+        y: 176,
+        icon: Workflow,
+        eyebrow: "05 / Camada offline",
+        title: "PWA + Workbox",
+        meta: "Service Worker",
+        description: "Cache Storage guarda recursos; IndexedDB mantém metadados dos pacotes de tutoriais salvos.",
+        tags: ["Cache Storage", "IndexedDB"],
+    },
+    {
+        id: "delivery",
+        x: 1162,
+        y: 176,
+        icon: Cloud,
+        eyebrow: "06 / Pipeline independente",
+        title: "Build e publicação",
+        meta: "Actions · Vite · Astratra · dist/ · Vercel",
+        description: "O pipeline gera e pré-renderiza o site antes da publicação. Não faz parte do fluxo de execução no navegador.",
+        tags: ["Pré-render", "Deploy"],
+    },
+];
 
-            <h3 className="mt-3 font-space text-base font-semibold text-ivory b-md:text-lg">
-                {title}
-            </h3>
-            <p className="mt-2 text-xs leading-5 text-steel b-md:text-[13px] b-md:leading-6">
-                {description}
-            </p>
-
-            {badges.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                    {badges.map((badge) => (
-                        <span
-                            key={badge}
-                            className="rounded-md border border-graphite bg-carbon/90 px-2 py-1 font-mono text-[9px] text-steel"
-                        >
-                            {badge}
-                        </span>
-                    ))}
-                </div>
-            )}
-        </article>
-    );
-}
-
-function ArchitectureFlowStep({ number, icon: Icon, code, title, detail }) {
-    return (
-        <div
-            data-architecture-node
-            className="rounded-lg border border-graphite/90 bg-[#0d0d0d]/90 p-3 transition-colors duration-300 hover:border-bronze/50"
-        >
-            <div className="flex items-start gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-carbon text-champagne">
-                    <Icon aria-hidden="true" className="size-4" />
-                </span>
-                <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="font-bebas text-base leading-none text-bronze">
-                            {number}
-                        </span>
-                        {code && (
-                            <code className="break-all text-[9px] text-steel">
-                                {code}
-                            </code>
-                        )}
-                    </div>
-                    <h4 className="mt-1.5 font-space text-sm font-semibold text-ivory">
-                        {title}
-                    </h4>
-                    <p className="mt-1 text-[11px] leading-5 text-steel">
-                        {detail}
-                    </p>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function ArchitectureFlowConnector() {
-    return (
-        <div
-            aria-hidden="true"
-            className="flex h-5 items-center justify-center text-bronze/75"
-        >
-            <span className="h-3 w-px bg-gradient-to-b from-bronze/70 to-graphite" />
-            <ArrowDown className="ml-[-6px] size-3.5 translate-y-1" />
-        </div>
-    );
-}
+const ARCHITECTURE_EDGES = [
+    {
+        id: "interface-content",
+        source: "interface",
+        target: "content",
+        label: "consulta local",
+        route: "straight",
+    },
+    {
+        id: "content-assistant",
+        source: "content",
+        target: "assistant",
+        label: "contexto",
+        route: "straight",
+    },
+    {
+        id: "interface-assistant",
+        source: "interface",
+        target: "assistant",
+        label: "pergunta",
+        route: "top",
+    },
+    {
+        id: "interface-support",
+        source: "interface",
+        target: "support",
+        label: "envio de dúvida",
+        route: "top",
+        offset: 46,
+    },
+    {
+        id: "interface-pwa",
+        source: "interface",
+        target: "pwa",
+        label: "recursos offline",
+        route: "bottom",
+    },
+];
 
 function ArchitectureDiagram() {
-    const diagramRef = useRef(null);
-
-    useLayoutEffect(() => {
-        const diagram = diagramRef.current;
-
-        if (
-            !diagram ||
-            typeof IntersectionObserver === "undefined" ||
-            window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-        ) {
-            return undefined;
-        }
-
-        const nodes = Array.from(
-            diagram.querySelectorAll("[data-architecture-node]"),
-        );
-        const edges = Array.from(
-            diagram.querySelectorAll("path[data-architecture-edge]"),
-        );
-
-        let timeline;
-
-        const context = gsap.context(() => {
-            gsap.set(nodes, { autoAlpha: 0, y: 12 });
-
-            edges.forEach((edge) => {
-                const length = edge.getTotalLength();
-                gsap.set(edge, {
-                    strokeDasharray: length,
-                    strokeDashoffset: length,
-                });
-            });
-
-            timeline = gsap.timeline({ paused: true });
-            timeline
-                .to(edges, {
-                    strokeDashoffset: 0,
-                    duration: 0.75,
-                    stagger: 0.12,
-                    ease: "power2.out",
-                })
-                .to(
-                    nodes,
-                    {
-                        autoAlpha: 1,
-                        y: 0,
-                        duration: 0.42,
-                        stagger: 0.055,
-                        ease: "power2.out",
-                    },
-                    "-=0.3",
-                );
-        }, diagram);
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (!entry?.isIntersecting) return;
-                observer.disconnect();
-                timeline?.play(0);
-            },
-            { threshold: 0.08 },
-        );
-
-        observer.observe(diagram);
-
-        return () => {
-            observer.disconnect();
-            context.revert();
-        };
-    }, []);
-
-    const deliverySteps = [
-        {
-            number: "01",
-            icon: Workflow,
-            title: "GitHub Actions",
-            detail: "Orquestra a geração do site.",
-        },
-        {
-            number: "02",
-            icon: Layers3,
-            title: "Build Vite",
-            detail: "Gera os arquivos e metadados.",
-        },
-        {
-            number: "03",
-            icon: FileCode2,
-            title: "Pré-render",
-            detail: "Astratra gera as páginas HTML.",
-        },
-        {
-            number: "04",
-            icon: HardDrive,
-            title: "Artefato dist/",
-            detail: "Reúne o site pronto para publicar.",
-        },
-        {
-            number: "05",
-            icon: Cloud,
-            title: "Vercel",
-            detail: "Entrega o site e executa as APIs.",
-        },
-    ];
-
     return (
         <section
             aria-labelledby="hauy-architecture-title"
@@ -290,361 +212,22 @@ function ArchitectureDiagram() {
                     </h2>
                 </div>
                 <p className="max-w-md text-sm leading-6 text-steel">
-                    O mapa separa o que acontece no navegador, os serviços externos,
-                    a experiência offline e a publicação do projeto.
+                    Os seis blocos ficam em uma única linha. A visualização enquadra o
+                    conjunto e permite aproximar cada parte sem empilhar os fluxos.
                 </p>
             </div>
 
-            <figure
-                ref={diagramRef}
-                className="relative mt-9 overflow-hidden rounded-2xl border border-graphite bg-[#0b0b0b] shadow-[0_22px_70px_rgba(0,0,0,0.2)]"
-            >
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        backgroundImage:
-                            "radial-gradient(rgba(216,194,170,0.12) 0.8px, transparent 0.8px)",
-                        backgroundSize: "18px 18px",
-                    }}
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(168,120,82,0.12),transparent_48%)]"
-                />
+            <PanelFlow
+                initialNodes={ARCHITECTURE_NODES}
+                initialEdges={ARCHITECTURE_EDGES}
+                label="Arquitetura interativa do Hauy Conecta"
+            />
 
-                <div className="relative p-4 sm:p-6 b-md:p-8">
-                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-[9px] uppercase tracking-[0.18em] text-bronze">
-                            Runtime / visão de execução
-                        </span>
-                        <span className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.14em] text-steel">
-                            <span className="size-1.5 rounded-full bg-bronze" />
-                            Fluxos da aplicação
-                        </span>
-                    </div>
-
-                    <div className="mx-auto max-w-lg">
-                        <ArchitectureNode
-                            icon={AppWindow}
-                            eyebrow="01 / Navegador"
-                            title="Interface do Hauy Conecta"
-                            description="React 19 e React Router organizam as páginas, os tutoriais e as interações que iniciam os fluxos."
-                            badges={["JavaScript / JSX", "React Router 7", "Vite"]}
-                        />
-                    </div>
-
-                    <div
-                        aria-hidden="true"
-                        className="mx-auto flex h-8 justify-center b-md:hidden"
-                    >
-                        <span className="w-px bg-gradient-to-b from-bronze/70 to-graphite" />
-                    </div>
-
-                    <svg
-                        aria-hidden="true"
-                        className="hidden h-[84px] w-full overflow-visible b-md:block"
-                        viewBox="0 0 1000 84"
-                        preserveAspectRatio="none"
-                    >
-                        <defs>
-                            <marker
-                                id="hauy-architecture-arrow"
-                                markerWidth="7"
-                                markerHeight="7"
-                                refX="5"
-                                refY="3.5"
-                                orient="auto"
-                            >
-                                <path d="M0 0L7 3.5L0 7Z" fill="#C49A78" />
-                            </marker>
-                        </defs>
-                        <path
-                            data-architecture-edge
-                            d="M500 0V18H166.7V80"
-                            fill="none"
-                            stroke="#C49A78"
-                            strokeOpacity="0.72"
-                            strokeWidth="1.5"
-                            markerEnd="url(#hauy-architecture-arrow)"
-                        />
-                        <path
-                            data-architecture-edge
-                            d="M500 0V80"
-                            fill="none"
-                            stroke="#C49A78"
-                            strokeOpacity="0.72"
-                            strokeWidth="1.5"
-                            markerEnd="url(#hauy-architecture-arrow)"
-                        />
-                        <path
-                            data-architecture-edge
-                            d="M500 18H833.3V80"
-                            fill="none"
-                            stroke="#C49A78"
-                            strokeOpacity="0.72"
-                            strokeWidth="1.5"
-                            markerEnd="url(#hauy-architecture-arrow)"
-                        />
-                    </svg>
-
-                    <div className="grid gap-3 b-md:grid-cols-3 b-md:gap-4">
-                        <div className="rounded-xl border border-graphite/90 bg-carbon/55 p-3.5 sm:p-4">
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <span className="text-[9px] uppercase tracking-[0.15em] text-bronze">
-                                    02 / Conteúdo local
-                                </span>
-                                <Database aria-hidden="true" className="size-4 text-steel" />
-                            </div>
-                            <ArchitectureFlowStep
-                                number="01"
-                                icon={FileCode2}
-                                code="src/data/*.js"
-                                title="Dados versionados"
-                                detail="Tutoriais, categorias, FAQ e ferramentas ficam em módulos JavaScript do próprio projeto."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="02"
-                                icon={Search}
-                                code="src/lib/searchTutorials.js"
-                                title="Busca compartilhada"
-                                detail="Normaliza termos e calcula relevância para encontrar conteúdos relacionados."
-                            />
-                        </div>
-
-                        <div className="rounded-xl border border-graphite/90 bg-carbon/55 p-3.5 sm:p-4">
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <span className="text-[9px] uppercase tracking-[0.15em] text-bronze">
-                                    03 / Assistente
-                                </span>
-                                <Bot aria-hidden="true" className="size-4 text-steel" />
-                            </div>
-                            <ArchitectureFlowStep
-                                number="01"
-                                icon={Server}
-                                code="POST /api/assistant"
-                                title="Função serverless"
-                                detail="Recebe a pergunta e prepara a consulta no servidor."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="02"
-                                icon={Search}
-                                code="searchTutorialsWithRelevance()"
-                                title="Contexto dos tutoriais"
-                                detail="Usa a base local e a busca compartilhada para selecionar conteúdos relacionados."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="03"
-                                icon={Cloud}
-                                code="@google/genai"
-                                title="Gemini"
-                                detail="Recebe a pergunta com contexto e devolve a resposta para a interface."
-                            />
-                        </div>
-
-                        <div className="rounded-xl border border-graphite/90 bg-carbon/55 p-3.5 sm:p-4">
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <span className="text-[9px] uppercase tracking-[0.15em] text-bronze">
-                                    04 / Envio de dúvidas
-                                </span>
-                                <MessageSquare aria-hidden="true" className="size-4 text-steel" />
-                            </div>
-                            <ArchitectureFlowStep
-                                number="01"
-                                icon={Server}
-                                code="POST /api/support"
-                                title="Função serverless"
-                                detail="Recebe a dúvida enviada pelo formulário do portal."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="02"
-                                icon={ShieldCheck}
-                                code="questionSchema · Zod"
-                                title="Validação"
-                                detail="Verifica o formato e os limites da entrada antes do encaminhamento."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="03"
-                                icon={Workflow}
-                                code="Google Apps Script"
-                                title="Automação externa"
-                                detail="Recebe a solicitação e executa o fluxo de registro."
-                            />
-                            <ArchitectureFlowConnector />
-                            <ArchitectureFlowStep
-                                number="04"
-                                icon={Database}
-                                code="Google Sheets"
-                                title="Registro da dúvida"
-                                detail="Armazena os dados encaminhados pela automação."
-                            />
-                        </div>
-                    </div>
-
-                    <div className="mt-7 border-t border-graphite/80 pt-6">
-                        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                            <div>
-                                <span className="text-[9px] uppercase tracking-[0.17em] text-bronze">
-                                    05 / Camada paralela
-                                </span>
-                                <h3 className="mt-1 font-space text-lg font-semibold text-ivory">
-                                    PWA e continuidade no dispositivo
-                                </h3>
-                            </div>
-                            <p className="max-w-md text-xs leading-5 text-steel">
-                                O Service Worker administra recursos locais sem substituir
-                                os serviços de internet.
-                            </p>
-                        </div>
-
-                        <div className="mx-auto max-w-md">
-                            <ArchitectureNode
-                                icon={Workflow}
-                                eyebrow="Service Worker + Workbox"
-                                title="Controle de recursos offline"
-                                description="Pré-carrega o app shell e coordena o cache de imagens e os pacotes de tutoriais escolhidos pela pessoa."
-                                badges={["Precache", "Runtime cache", "Pacotes sob demanda"]}
-                            />
-                        </div>
-
-                        <div
-                            aria-hidden="true"
-                            className="mx-auto flex h-7 justify-center b-md:hidden"
-                        >
-                            <span className="w-px bg-gradient-to-b from-bronze/70 to-graphite" />
-                        </div>
-
-                        <svg
-                            aria-hidden="true"
-                            className="hidden h-[64px] w-full b-md:block"
-                            viewBox="0 0 1000 64"
-                            preserveAspectRatio="none"
-                        >
-                            <defs>
-                                <marker
-                                    id="hauy-pwa-arrow"
-                                    markerWidth="7"
-                                    markerHeight="7"
-                                    refX="5"
-                                    refY="3.5"
-                                    orient="auto"
-                                >
-                                    <path d="M0 0L7 3.5L0 7Z" fill="#C49A78" />
-                                </marker>
-                            </defs>
-                            <path
-                                data-architecture-edge
-                                d="M500 0V14H250V60"
-                                fill="none"
-                                stroke="#C49A78"
-                                strokeOpacity="0.65"
-                                strokeWidth="1.5"
-                                markerEnd="url(#hauy-pwa-arrow)"
-                            />
-                            <path
-                                data-architecture-edge
-                                d="M500 14H750V60"
-                                fill="none"
-                                stroke="#C49A78"
-                                strokeOpacity="0.65"
-                                strokeWidth="1.5"
-                                markerEnd="url(#hauy-pwa-arrow)"
-                            />
-                        </svg>
-
-                        <div className="grid gap-3 b-md:grid-cols-2 b-md:gap-4">
-                            <ArchitectureNode
-                                icon={HardDrive}
-                                eyebrow="Armazenamento de recursos"
-                                title="Cache Storage"
-                                description="Guarda os arquivos do app shell, imagens acessadas e os recursos dos tutoriais incluídos em pacotes offline."
-                                badges={["HTML · JS · CSS", "Imagens", "Mídia opcional"]}
-                            />
-                            <ArchitectureNode
-                                icon={Database}
-                                eyebrow="Metadados locais"
-                                title="IndexedDB"
-                                description="Mantém os metadados dos pacotes de tutoriais salvos; não funciona como banco central do catálogo."
-                                badges={["Pacotes offline", "No dispositivo"]}
-                            />
-                        </div>
-
-                        <div className="mt-4 flex items-start gap-3 rounded-lg border border-bronze/25 bg-bronze/[0.06] p-3.5">
-                            <Cloud aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-champagne" />
-                            <p className="text-[11px] leading-5 text-steel">
-                                <strong className="font-medium text-ivory">Limite importante:</strong>{" "}
-                                tutoriais previamente disponibilizados e recursos em cache podem
-                                continuar acessíveis offline. O Assistente depende da API Gemini e
-                                o envio de dúvidas depende do serviço externo; ambos precisam de internet.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="mt-7 border-t border-graphite/80 pt-6">
-                        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                            <div>
-                                <span className="text-[9px] uppercase tracking-[0.17em] text-bronze">
-                                    06 / Build e publicação
-                                </span>
-                                <h3 className="mt-1 font-space text-lg font-semibold text-ivory">
-                                    Do código ao site publicado
-                                </h3>
-                            </div>
-                            <p className="max-w-md text-xs leading-5 text-steel">
-                                Este fluxo acontece antes da entrega ao visitante, separado da execução no navegador.
-                            </p>
-                        </div>
-
-                        <div className="flex flex-col gap-2 b-md:flex-row b-md:items-stretch">
-                            {deliverySteps.map((step, index) => (
-                                <Fragment key={step.number}>
-                                    <div
-                                        data-architecture-node
-                                        className="min-w-0 flex-1 rounded-lg border border-graphite bg-carbon/55 p-3"
-                                    >
-                                        <div className="flex items-center justify-between gap-2">
-                                            <span className="font-bebas text-lg leading-none text-bronze">
-                                                {step.number}
-                                            </span>
-                                            <step.icon
-                                                aria-hidden="true"
-                                                className="size-4 text-steel"
-                                            />
-                                        </div>
-                                        <h4 className="mt-3 font-space text-xs font-semibold text-ivory">
-                                            {step.title}
-                                        </h4>
-                                        <p className="mt-1 text-[10px] leading-5 text-steel">
-                                            {step.detail}
-                                        </p>
-                                    </div>
-
-                                    {index < deliverySteps.length - 1 && (
-                                        <div
-                                            aria-hidden="true"
-                                            className="flex h-5 shrink-0 items-center justify-center text-bronze/75 b-md:h-auto b-md:w-4"
-                                        >
-                                            <ArrowDown className="size-3.5 b-md:hidden" />
-                                            <ArrowRight className="hidden size-3.5 b-md:block" />
-                                        </div>
-                                    )}
-                                </Fragment>
-                            ))}
-                        </div>
-                    </div>
-
-                    <figcaption className="mt-6 border-t border-graphite/70 pt-4 text-[10px] leading-5 text-steel">
-                        Mapa baseado na estrutura atual do repositório Hauy Conecta. O catálogo
-                        principal é versionado em arquivos JavaScript; não há banco de dados
-                        central representado neste fluxo.
-                    </figcaption>
-                </div>
-            </figure>
+            <p className="mt-3 text-[10px] leading-5 text-steel">
+                Arraste os cards para reorganizar, o fundo para mover o canvas e use os
+                controles ou a pinça para ajustar o zoom. O pipeline de publicação é
+                independente dos serviços usados durante a navegação.
+            </p>
         </section>
     );
 }

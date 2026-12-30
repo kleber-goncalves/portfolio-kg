@@ -158,6 +158,7 @@ export default function PanelFlow({
     const gestureRef = useRef(null);
     const pointersRef = useRef(new Map());
     const hasInitialFit = useRef(false);
+    const autoFit = useRef(true);
     const viewportRef = useRef({ x: 0, y: 0, zoom: 1 });
     const patternId = "panel-flow-dots-" + useId().replace(/:/g, "");
 
@@ -220,6 +221,7 @@ export default function PanelFlow({
             zoom,
         });
         hasInitialFit.current = true;
+        autoFit.current = true;
         gestureRef.current = null;
     }, [bounds, nodes.length, stageSize.height, stageSize.width]);
 
@@ -247,8 +249,8 @@ export default function PanelFlow({
     }, []);
 
     useEffect(() => {
-        if (!hasInitialFit.current && stageSize.width > 0) fitView();
-    }, [fitView, stageSize.width]);
+        if (stageSize.width > 0 && autoFit.current) fitView();
+    }, [fitView, stageSize.height, stageSize.width]);
 
     const nodeMap = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
 
@@ -267,6 +269,7 @@ export default function PanelFlow({
 
     const zoomAbout = useCallback((nextZoom, clientX, clientY) => {
         if (locked) return;
+        autoFit.current = false;
         const rect = stageRef.current?.getBoundingClientRect();
         if (!rect) return;
         const current = viewportRef.current;
@@ -293,7 +296,7 @@ export default function PanelFlow({
     }, [zoomAbout]);
 
     const handlePointerDownCapture = (event) => {
-        if (event.target.closest?.("[data-flow-control]")) return;
+        if (event.target.closest?.("[data-flow-control]:not([data-flow-handle])")) return;
         try {
             stageRef.current?.setPointerCapture(event.pointerId);
         } catch {
@@ -304,6 +307,7 @@ export default function PanelFlow({
         pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
         if (pointersRef.current.size === 2 && !locked) {
+            autoFit.current = false;
             const points = [...pointersRef.current.values()];
             const center = {
                 x: (points[0].x + points[1].x) / 2,
@@ -329,7 +333,8 @@ export default function PanelFlow({
     };
 
     const handlePointerDown = (event) => {
-        if (locked || event.button > 0) return;
+        if (locked || event.button > 0 || pointersRef.current.size > 1) return;
+        autoFit.current = false;
         if (event.target.closest?.("[data-flow-node]")) return;
         if (event.target.closest?.("[data-flow-control]")) return;
 
@@ -342,7 +347,8 @@ export default function PanelFlow({
     };
 
     const handleNodePointerDown = (event, node) => {
-        if (locked || event.button > 0) return;
+        if (locked || event.button > 0 || pointersRef.current.size > 1) return;
+        autoFit.current = false;
         event.stopPropagation();
         gestureRef.current = {
             type: "node",
@@ -357,7 +363,8 @@ export default function PanelFlow({
     };
 
     const handleHandlePointerDown = (event, nodeId, isInput = false) => {
-        if (locked || event.button > 0) return;
+        if (locked || event.button > 0 || pointersRef.current.size > 1) return;
+        autoFit.current = false;
         event.stopPropagation();
         const point = screenToWorld(event.clientX, event.clientY);
         gestureRef.current = {
@@ -572,8 +579,6 @@ export default function PanelFlow({
             },
         };
     }, [bounds, stageSize.height, stageSize.width, viewport]);
-
-    const isPinching = gestureRef.current?.type === "pinch";
 
     return (
         <div

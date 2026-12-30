@@ -95,14 +95,16 @@
 - O componente `VideoFrame` já possuía suporte ao atributo nativo `poster`; não foi necessário criar outro componente nem alterar o player compartilhado.
 - Os MP4s e a reprodução interativa não foram alterados nesta tarefa.
 
-### Diagrama de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
+### Diagrama interativo de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
 
-- A seção antiga de quatro cards de capacidades foi substituída por um mapa de arquitetura com linguagem visual inspirada no Panel Flow: canvas pontilhado, nós em cards, conexões SVG com setas e grupos de fluxo.
-- O diagrama representa separadamente: interface React; dados locais em src/data/*.js e busca compartilhada em src/lib/searchTutorials.js; API /api/assistant com busca contextual e Gemini; API /api/support com Zod, Google Apps Script e Google Sheets; camada PWA; pipeline GitHub Actions/Vite/Astratra/dist/Vercel.
-- A camada PWA distingue Cache Storage (corpos dos recursos) de IndexedDB (metadados dos pacotes offline). O texto público deixa explícito que as APIs do Assistente e do envio de dúvidas continuam dependendo de internet.
-- O catálogo permanece representado como arquivos JavaScript versionados; não foi inventado banco SQL/NoSQL central.
-- A visualização é estática e responsiva, com linhas SVG e cartões sem interação de edição. Em telas menores, os grupos são empilhados para preservar legibilidade.
-- A entrada do diagrama usa GSAP e IntersectionObserver, respeitando prefers-reduced-motion. Nenhuma dependência foi adicionada e os demais blocos da página — jornada, vídeos, links e conteúdo — foram preservados.
+- A seção de capacidades foi substituída por um canvas Panel Flow implementado em JSX em `src/components/ui/panel-flow.jsx`, sem introduzir TypeScript nem novas dependências.
+- Os seis nós permanecem alinhados em uma única faixa horizontal: Interface React; Dados e busca local; API do Assistente/Gemini; API de suporte/validação/registro; PWA/armazenamento offline; Build e publicação. O pipeline é apresentado como independente dos fluxos de runtime.
+- Relações visuais: interface → dados locais; dados → contexto do Assistente; interface → Assistente; interface → suporte; interface → camada PWA. A arquitetura não é apresentada como uma sequência única de execução.
+- Interações: arrastar nós, mover o canvas pelo fundo, zoom por controles, Ctrl/Command + roda do mouse e pinça, enquadramento automático, bloqueio, minimapa, movimentação por teclado e criação de conexões por handles. As linhas acompanham os nós.
+- O padrão de pontos usa a transformação do viewport, portanto acompanha o movimento e o zoom do canvas; não é um fundo pontilhado estático.
+- Em telas estreitas, o enquadramento inicial reduz o zoom para manter a linha completa na área disponível. A pessoa pode aproximar para ler detalhes. Os nós podem ser reposicionados livremente após o enquadramento.
+- O catálogo segue em arquivos JavaScript versionados; não há banco SQL/NoSQL central. Cache Storage mantém os corpos dos recursos; IndexedDB armazena metadados dos pacotes offline. O Assistente e o envio de dúvidas exigem internet.
+- A jornada, os vídeos, os links, os posters e o encerramento da página permanecem fora do escopo desta mudança.
 
 ### Segundo estudo de caso — AgiPerto
 

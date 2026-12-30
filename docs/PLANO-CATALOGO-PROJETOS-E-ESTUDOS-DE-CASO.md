@@ -672,33 +672,48 @@ Os arquivos MP4 não foram modificados. A branch `feat/pagina-curriculo` permane
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta alteração. A revisão visual no Preview continua necessária.
 
 
-## 23. Diagrama de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
+## 23. Diagrama interativo de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
 
 ### Composição implementada
 
-A seção antiga **“Recursos conectados a uma mesma proposta.”**, que apresentava quatro cards de capacidades, foi substituída por um diagrama técnico com linguagem visual inspirada no Panel Flow: canvas pontilhado, nós em cards, grupos e conexões SVG com setas. A visualização é estática; não permite arrastar nós ou criar conexões.
+A antiga seção **“Recursos conectados a uma mesma proposta.”** foi substituída por um canvas interativo inspirado no Panel Flow. O componente reutilizável está em `src/components/ui/panel-flow.jsx` e é usado em `HauyConecta.jsx`.
 
-O mapa separa três áreas para não sugerir uma única sequência linear:
+Os seis nós são apresentados em uma única faixa horizontal, sem empilhamento em telas menores:
 
-1. **Execução do produto:** interface React; arquivos de conteúdo em src/data/*.js; busca compartilhada em src/lib/searchTutorials.js; Assistente em /api/assistant com contexto de tutoriais e Gemini; envio de dúvidas em /api/support, validação Zod, Google Apps Script e Google Sheets.
-2. **PWA:** Service Worker/Workbox como camada paralela; Cache Storage para recursos do app shell, imagens e itens dos pacotes offline; IndexedDB para metadados dos pacotes. O Assistente e o envio externo de dúvidas continuam exigindo internet.
-3. **Build e publicação:** GitHub Actions, Vite, pré-renderização Astratra, artefato dist/ e Vercel. A publicação do site é separada dos fluxos executados pelo visitante.
+1. **Interface React:** React 19 e React Router 7, ponto de entrada das interações no navegador.
+2. **Dados e busca:** tutoriais, categorias, FAQ e ferramentas em `src/data/*.js`, com busca compartilhada em `src/lib/searchTutorials.js`.
+3. **Assistente:** `POST /api/assistant`, recuperação de contexto local e chamada ao Gemini por `@google/genai`.
+4. **Suporte:** `POST /api/support`, validação com Zod, encaminhamento ao Google Apps Script e registro no Google Sheets.
+5. **PWA:** Service Worker/Workbox; Cache Storage para os corpos dos recursos e IndexedDB para metadados dos pacotes offline.
+6. **Build e publicação:** GitHub Actions, Vite, pré-renderização Astratra, artefato `dist/` e Vercel. Este pipeline é independente da execução no navegador.
 
-### Integridade técnica e apresentação
+### Interações e enquadramento
 
-- O catálogo principal permanece em arquivos JavaScript versionados; não há banco SQL/NoSQL central representado no diagrama.
-- IndexedDB é identificado apenas como armazenamento de metadados dos pacotes offline, não como banco de conteúdo.
-- O fluxo do Assistente aponta para @google/genai/Gemini após a seleção de tutoriais relevantes.
-- O fluxo de suporte mostra a validação com questionSchema/Zod antes do encaminhamento ao Apps Script e ao registro no Sheets.
-- Em telas menores, os grupos são empilhados; o diagrama não é reduzido como uma imagem larga.
-- Linhas SVG e nós entram com animação GSAP acionada por IntersectionObserver; prefers-reduced-motion evita a animação. Nenhuma dependência foi adicionada.
-- A jornada, os dois vídeos, os links externos e o encerramento da página devem permanecer inalterados.
+- Arrastar os cards altera suas posições; as conexões SVG recalculam os caminhos conforme os nós se movem.
+- Arrastar o fundo desloca o canvas; Ctrl/Command + roda do mouse e gesto de pinça ajustam o zoom.
+- Os controles oferecem zoom in/out, enquadramento e bloqueio do canvas.
+- O minimapa representa os nós e a região atualmente visível.
+- As alças de entrada/saída permitem desenhar novas conexões; as conexões adicionadas permanecem durante a sessão atual da página.
+- O teclado move o nó focado pelas setas e desloca o canvas quando a região principal está focada.
+- O fundo pontilhado acompanha a posição e a escala do viewport.
+- Os seis nós começam alinhados horizontalmente. Em viewports estreitas, o enquadramento inicial reduz o zoom para manter o diagrama inteiro visível; os controles permitem ampliar cada bloco. O reposicionamento manual dos nós é livre.
+
+### Integridade técnica e limites
+
+- O catálogo continua em arquivos JavaScript; não existe banco SQL/NoSQL central representado.
+- IndexedDB não é descrito como banco de conteúdo: mantém apenas metadados dos pacotes offline.
+- Cache Storage contém os corpos dos recursos em cache.
+- O Assistente e o envio externo de dúvidas continuam dependentes de internet.
+- O componente foi implementado em JSX e utiliza React e Lucide já existentes no projeto; nenhuma migração para TypeScript ou dependência adicional foi introduzida.
+- O restante do estudo de caso — jornada, vídeos, posters, links e encerramento — permanece inalterado.
 
 ### Critérios de validação
 
-- Confirmar que a seção de quatro cards e a constante CAPABILITIES foram removidas sem afetar as outras seções.
-- Conferir setas entre a interface e os três fluxos principais em desktop; conferir legibilidade e empilhamento em mobile.
-- Confirmar que Cache Storage e IndexedDB possuem responsabilidades distintas no texto.
-- Conferir a nota de dependência de internet para Gemini e envio externo de dúvidas.
-- Executar testes, ESLint e build; revisar UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview desktop/mobile. A aprovação do build não substitui a revisão visual.
-- Manter a branch feat/pagina-curriculo isolada; não integrar à main/dev nem publicar em produção sem autorização explícita.
+- Confirmar que os seis nós começam alinhados em uma única linha em desktop e mobile.
+- Arrastar cada card e conferir que suas conexões acompanham a posição.
+- Mover o canvas; testar zoom pelos botões, Ctrl/Command + roda e pinça.
+- Testar o enquadramento inicial, o minimapa, o bloqueio, o teclado e a criação de conexões.
+- Confirmar que o padrão pontilhado acompanha pan e zoom.
+- Conferir legibilidade depois de aproximar os blocos em telas estreitas.
+- Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview. A validação automatizada não substitui a revisão visual.
+- Manter `feat/pagina-curriculo` isolada; não integrar em `main`/ `dev` nem publicar em produção sem autorização explícita.
