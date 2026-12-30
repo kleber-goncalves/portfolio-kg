@@ -185,6 +185,8 @@ function HauyConectaCaseStudy({
                             alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta."
                             caption="Tour principal: navegação, pesquisa e consulta de um tutorial."
                             sizes="(max-width: 768px) 100vw, 88vw"
+                            posterLoading="eager"
+                            posterFetchPriority="high"
                             placeholderLabel="Vídeo de apresentação será adicionado"
                         />
                     </div>
