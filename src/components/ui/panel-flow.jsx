@@ -254,7 +254,7 @@ export default function PanelFlow({
             setViewport(nextViewport);
             viewportRef.current = nextViewport;
         }
-    }, [regions, stageSize.height, stageSize.width]);
+    }, [originalNodes, regions, stageSize.height, stageSize.width]);
 
     useEffect(() => {
         const stage = stageRef.current;
