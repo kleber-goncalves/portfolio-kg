@@ -645,9 +645,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `ff58b8b4fef7f97d2b01c8cb706409286c10bf56`
-- **Data do commit analisado:** 2026-12-30T14:41:26-03:00
-- **Mensagem do commit:** feat(media): add lazy video frame for project demos
+- **Commit de código analisado:** `e08d38e07f3fc501be28ca6e00b1a726b122d297`
+- **Data do commit analisado:** 2026-12-30T19:20:09-03:00
+- **Mensagem do commit:** docs: organize Hauy architecture context
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -770,14 +770,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| `ff58b8b` | 2026-12-30 | feat(media): add lazy video frame for project demos |
-| `b6d22e1` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `c7a95b4` | 2026-12-29 | fix(projects): remove redundant mobile filter effect |
-| `b71aef9` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `cabe7ec` | 2026-12-29 | feat(projects): redesign mobile catalog filters |
-| `fad184a` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
-| `d87a9d0` | 2026-12-29 | test(projects): preserve catalog order in study filter |
-| `26da957` | 2026-12-29 | docs(ai-context): atualizar snapshot automaticamente |
+| `e08d38e` | 2026-12-30 | docs: organize Hauy architecture context |
+| `10a2551` | 2026-12-30 | feat: add Hauy Conecta architecture diagram |
+| `c7cedd9` | 2026-12-30 | feat: add illustrative posters to Hauy video demos |
+| `62d8101` | 2026-12-30 | docs: clarify ended video remains paused |
+| `2596640` | 2026-12-30 | docs: clarify ended video remains paused |
+| `ff8f380` | 2026-12-30 | fix(video): avoid replay after returning to section |
+| `16c9a00` | 2026-12-30 | docs: record manual Hauy video selection |
+| `ce643c2` | 2026-12-30 | docs: update AI context for selectable Hauy videos |
 
 <!-- END AUTO-GENERATED SECTION -->
 
