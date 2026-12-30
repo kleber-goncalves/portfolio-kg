@@ -131,6 +131,28 @@
 2. Fazer revisão visual manual do Preview em desktop/mobile e Full/Reduced, incluindo transição/preloader, foco/teclado, links e conteúdo.
 3. O estudo de caso AgiPerto foi implementado; validar sua nova rota no Preview, nos workflows UI/UX, Accessibility/SEO e Lighthouse antes de considerar a frente concluída.
 4. Completar a verificação dos links externos do catálogo e resolver campos `a-confirmar` com evidência ou confirmação.
+
+## Atividade mais recente em 30/12/2026 — vídeos alternados do Hauy Conecta
+
+**Branch ativa:** `feat/pagina-curriculo`. Continuar nesta branch. Não alterar `main` ou `dev`, nem abrir PR/merge sem autorização explícita.
+
+Na seção **“Veja além da página inicial.”** da rota `/projetos/hauy-conecta`, os vídeos do Assistente Hauy e do Acesso Offline agora alternam automaticamente:
+
+- A grade começa a reproduzir quando entra na área visível. O Assistente é o primeiro; o Acesso Offline fica pausado e no tamanho normal.
+- O vídeo ativo cresce com `scale(1.03)` no mobile e `scale(1.06)` a partir de `b-md`, recebendo contorno bronze.
+- O evento nativo `ended` reduz o atual e ativa o próximo. Depois do vídeo offline, o ciclo retorna ao Assistente.
+- Ao sair da área de demonstração, os vídeos são pausados. Ao retornar, o vídeo ativo retoma do ponto em que parou. A reprodução também pausa quando a aba fica oculta.
+- A preferência `prefers-reduced-motion` impede autoplay e transições de escala; o contorno continua identificando o item selecionado.
+
+**Arquivos alterados:**
+- `src/pages/projetos/estudos/HauyConecta.jsx`: lista `VIDEO_DEMONSTRATIONS` e componente `AlternatingVideoShowcase`.
+- `src/components/ui/video-frame.jsx`: props opcionais `isActive` e `onEnded`. Sem `isActive`, o autoplay anterior condicionado à visibilidade permanece como padrão para os outros usos.
+- `docs/PLANO-CATALOGO-PROJETOS-E-ESTUDOS-DE-CASO.md`: seção 20 registra a decisão, os arquivos e a validação pendente.
+
+**Commits da implementação:** `129103b6179128e934d24f929b11b095d87d6cd2`; comentários e refinamento responsivo em `765d8161267239ea9e597638ef5b1c14583d4870` e `e26590bd1e0782c0b5c43d1920061bea2a9a0099`. Documentação atualizada em `43fc9abb45a8507fcb6e6ca53f90071c12cc0b94).
+
+**Validação pendente na última consulta:** para o commit funcional `129103b6179128e934d24f929b11b095d87d6cd2), Unit Tests run `52830005044`, Route UI UX Audit `52830005273`, Lighthouse Performance Route Matrix `52830005194`, Accessibility and SEO Audit `52830005220` e deploy Vercel `52830005065` estavam em fila. O AI Context Sync run `52830005054` foi cancelado. Consultar os estados atuais e confirmar o Preview antes de declarar a etapa validada. Ainda é necessária revisão visual em desktop/mobile e com movimento reduzido.
+
 ## 3. Estado atual versus plano futuro
 
 ### Auditoria de fluidez pós-separação — Home (28–30/11/2026)
