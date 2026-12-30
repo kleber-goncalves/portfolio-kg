@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Video } from "lucide-react";
 
 import OptimizedImage from "../OptimizedImage";
@@ -5,8 +6,9 @@ import OptimizedImage from "../OptimizedImage";
 /**
  * Moldura de vídeo para demonstrações de projetos.
  *
+ * O vídeo começa silenciosamente quando pelo menos 50% dele está visível
+ * e pausa quando sai dessa área. Não exibe controles nativos.
  * Sem arquivo de vídeo, mantém uma prévia visual explícita como pendente.
- * Quando o MP4 é adicionado, usa o player nativo sem autoplay ou preload.
  */
 export default function VideoFrame({
     src = null,
@@ -20,7 +22,108 @@ export default function VideoFrame({
     placeholderLabel = "Demonstração em vídeo será adicionada",
     className = "",
 }) {
+    const videoRef = useRef(null);
     const hasVideo = typeof src === "string" && src.trim().length > 0;
+
+    useEffect(() => {
+        const video = videoRef.current;
+
+        if (!hasVideo || !video || typeof IntersectionObserver === "undefined") {
+            return undefined;
+        }
+
+        const motionPreference = window.matchMedia?.(
+            "(prefers-reduced-motion: reduce)",
+        );
+        let isVisible = false;
+
+        // O autoplay só deve acontecer sem áudio e após o vídeo entrar na tela.
+        video.muted = true;
+
+        const playWhenAllowed = () => {
+            if (
+                !isVisible ||
+                document.hidden ||
+                motionPreference?.matches ||
+                !video.paused
+            ) {
+                return;
+            }
+
+            video.muted = true;
+
+            const playAttempt = video.play();
+
+            // Alguns navegadores ou modos de economia podem bloquear o autoplay.
+            // Nesse caso, o poster permanece visível e nenhum erro fica sem tratamento.
+            if (playAttempt && typeof playAttempt.catch === "function") {
+                playAttempt.catch(() => video.pause());
+            }
+        };
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                isVisible =
+                    entry.isIntersecting && entry.intersectionRatio >= 0.5;
+
+                if (isVisible) {
+                    playWhenAllowed();
+                } else {
+                    video.pause();
+                }
+            },
+            { threshold: [0, 0.5] },
+        );
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                video.pause();
+            } else {
+                playWhenAllowed();
+            }
+        };
+
+        const handleMotionPreferenceChange = (event) => {
+            if (event.matches) {
+                video.pause();
+            } else {
+                playWhenAllowed();
+            }
+        };
+
+        observer.observe(video);
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        if (motionPreference?.addEventListener) {
+            motionPreference.addEventListener(
+                "change",
+                handleMotionPreferenceChange,
+            );
+        } else {
+            motionPreference?.addListener?.(handleMotionPreferenceChange);
+        }
+
+        return () => {
+            observer.disconnect();
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibilityChange,
+            );
+
+            if (motionPreference?.removeEventListener) {
+                motionPreference.removeEventListener(
+                    "change",
+                    handleMotionPreferenceChange,
+                );
+            } else {
+                motionPreference?.removeListener?.(
+                    handleMotionPreferenceChange,
+                );
+            }
+
+            video.pause();
+        };
+    }, [hasVideo, src]);
 
     return (
         <figure
@@ -30,10 +133,10 @@ export default function VideoFrame({
             <div className="overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm">
                 {hasVideo ? (
                     <video
-                        controls
-                        preload="none"
-                        loading="lazy"
+                        ref={videoRef}
+                        muted
                         playsInline
+                        preload="none"
                         poster={poster || undefined}
                         aria-label={alt || "Demonstração em vídeo do projeto"}
                         width="1280"
