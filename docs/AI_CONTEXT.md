@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `961a0169902e088a0a98427a22cb51c759586ec7`
-- **Data do commit analisado:** 2026-12-30T19:48:04-03:00
-- **Mensagem do commit:** fix: make architecture connections read-only
+- **Commit de código analisado:** `b17f18dd38c76860b8c3932d359255d1fbbf94c4`
+- **Data do commit analisado:** 2026-12-30T19:49:19-03:00
+- **Mensagem do commit:** fix: remove unused canvas coordinate helper
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `b17f18d` | 2026-12-30 | fix: remove unused canvas coordinate helper |
+| `5483254` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `961a016` | 2026-12-30 | fix: make architecture connections read-only |
 | `61ea1c9` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `4e2bbc8` | 2026-12-30 | fix: resolve panel flow lint findings |
 | `cfd2514` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `b571695` | 2026-12-30 | fix: harden panel flow gestures and responsive fit |
 | `b2bf460` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `76112be` | 2026-12-30 | feat: implement interactive horizontal Hauy architecture flow |
-| `ca61c6d` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
