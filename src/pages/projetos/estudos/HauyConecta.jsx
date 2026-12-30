@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -87,6 +88,176 @@ function SectionEyebrow({ children }) {
         <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-bronze">
             {children}
         </p>
+    );
+}
+
+function JourneyFan({ steps }) {
+    const deckRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const deck = deckRef.current;
+        const cards = Array.from(
+            deck?.querySelectorAll("[data-journey-card]") ?? [],
+        );
+
+        if (
+            !deck ||
+            cards.length < 2 ||
+            typeof IntersectionObserver === "undefined" ||
+            window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ) {
+            return undefined;
+        }
+
+        let hasPlayed = false;
+        let timeline = null;
+        let positionCardsAsStack = null;
+
+        const context = gsap.context(() => {
+            positionCardsAsStack = () => {
+                // Remove a pilha anterior antes de medir as posições reais do grid.
+                gsap.set(cards, {
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    rotation: 0,
+                    zIndex: "auto",
+                });
+
+                const firstCard = cards[0].getBoundingClientRect();
+
+                cards.forEach((card, index) => {
+                    const cardRect = card.getBoundingClientRect();
+
+                    gsap.set(card, {
+                        x: firstCard.left - cardRect.left,
+                        y: firstCard.top - cardRect.top,
+                        scale: index === 0 ? 1 : 0.985,
+                        rotation: 0,
+                        zIndex: cards.length - index,
+                    });
+                });
+            };
+
+            positionCardsAsStack();
+
+            const fanRotations = window.matchMedia("(min-width: 768px)").matches
+                ? [-3.5, -1.5, 1.5, 3.5]
+                : [-1.5, -0.5, 0.5, 1.5];
+
+            timeline = gsap.timeline({
+                paused: true,
+                defaults: { ease: "power3.out" },
+                onComplete: () => {
+                    // Mantém apenas a inclinação final e remove os deslocamentos da pilha.
+                    gsap.set(cards, {
+                        x: 0,
+                        y: 0,
+                        scale: 1,
+                        zIndex: "auto",
+                    });
+                },
+            });
+
+            timeline.to(
+                cards[0],
+                {
+                    rotation: fanRotations[0],
+                    duration: 0.65,
+                },
+                0.08,
+            );
+
+            timeline.to(
+                cards.slice(1),
+                {
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    rotation: (index) => fanRotations[index + 1],
+                    duration: 0.72,
+                    ease: "back.out(1.15)",
+                    stagger: 0.17,
+                },
+                0.18,
+            );
+        }, deck);
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry?.isIntersecting || entry.intersectionRatio < 0.3) {
+                    return;
+                }
+
+                hasPlayed = true;
+                observer.disconnect();
+                timeline?.play(0);
+            },
+            { threshold: [0, 0.3] },
+        );
+
+        const handleResize = () => {
+            if (!hasPlayed && positionCardsAsStack) {
+                // Recalcula a pilha se a viewport mudar antes da animação.
+                context.add(positionCardsAsStack)();
+            }
+        };
+
+        observer.observe(deck);
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("resize", handleResize);
+            context.revert();
+        };
+    }, [steps.length]);
+
+    return (
+        <ol
+            ref={deckRef}
+            aria-label="Etapas da jornada no Hauy Conecta"
+            className="relative isolate grid grid-cols-2 gap-3 b-md:grid-cols-4 b-md:gap-4"
+        >
+            {steps.map((step) => (
+                <li
+                    key={step.number}
+                    data-journey-card
+                    className="relative min-w-0"
+                >
+                    <article className="relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-xl border border-graphite bg-carbon p-4 shadow-[0_14px_40px_rgba(0,0,0,0.18)] b-md:min-h-[224px] b-md:p-5">
+                        <div className="flex items-center justify-between gap-3">
+                            <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-steel">
+                                Etapa
+                            </span>
+                            <span className="font-bebas text-2xl leading-none text-bronze b-md:text-3xl">
+                                {step.number}
+                            </span>
+                        </div>
+
+                        <div className="mt-auto pt-7">
+                            <span
+                                aria-hidden="true"
+                                className="mb-3 block h-px w-9 bg-bronze/70"
+                            />
+                            <h3 className="font-space text-base font-semibold text-ivory b-md:text-xl">
+                                {step.title}
+                            </h3>
+                            <p className="mt-2 max-w-[24ch] text-xs leading-5 text-steel b-md:text-sm b-md:leading-6">
+                                {step.detail}
+                            </p>
+                        </div>
+
+                        <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-10 -right-5 font-bebas text-[112px] leading-none text-ivory/[0.025]"
+                        >
+                            {step.number}
+                        </span>
+                    </article>
+                </li>
+            ))}
+        </ol>
     );
 }
 
@@ -179,7 +350,7 @@ function HauyConectaCaseStudy({
         >
             <article className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
                 <section className="border-b border-graphite py-12 b-md:py-20">
-                    <div className="grid gap-7 b-md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] b-md:gap-14">
+                    <div className="grid gap-6 b-md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] b-md:items-end b-md:gap-14">
                         <div>
                             <SectionEyebrow>01 / O ponto de partida</SectionEyebrow>
                             <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
@@ -187,28 +358,12 @@ function HauyConectaCaseStudy({
                             </h2>
                         </div>
 
-                        <div>
-                            <p className="text-sm leading-7 text-steel b-md:text-base">
-                                Formatar um trabalho, compartilhar um arquivo ou criar uma planilha pode ser difícil quando falta uma orientação clara. O Hauy Conecta reúne esse apoio em um só lugar, com linguagem acessível e instruções por etapas.
-                            </p>
-
-                            <ol className="mt-7 grid grid-cols-2 gap-x-5 gap-y-5">
-                                {JOURNEY_STEPS.map((step) => (
-                                    <li key={step.number} className="border-t border-graphite pt-3">
-                                        <span className="font-bebas text-xl text-bronze">
-                                            {step.number}
-                                        </span>
-                                        <h3 className="mt-1 font-space text-sm font-semibold text-ivory">
-                                            {step.title}
-                                        </h3>
-                                        <p className="mt-1 text-xs leading-5 text-steel">
-                                            {step.detail}
-                                        </p>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
+                        <p className="max-w-2xl text-sm leading-7 text-steel b-md:pb-1 b-md:text-base">
+                            Formatar um trabalho, compartilhar um arquivo ou criar uma planilha pode ser difícil quando falta uma orientação clara. O Hauy Conecta reúne esse apoio em um só lugar, com linguagem acessível e instruções por etapas.
+                        </p>
                     </div>
+
+                    <JourneyFan steps={JOURNEY_STEPS} />
                 </section>
 
                 <section className="border-b border-graphite py-12 b-md:py-20">
