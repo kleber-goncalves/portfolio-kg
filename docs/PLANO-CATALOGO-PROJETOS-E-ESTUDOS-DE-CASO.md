@@ -620,7 +620,7 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 A seção **“Veja além da página inicial.”** mantém os dois vídeos demonstrativos e suas descrições, mas agora funciona como uma apresentação sequencial:
 
 1. Quando a grade de vídeos entra na área visível, o primeiro vídeo recebe destaque visual e começa a reproduzir.
-2. O vídeo ativo cresce suavemente com `transform: scale(1.04)` e recebe um contorno bronze. O outro permanece no tamanho normal e pausado.
+2. O vídeo ativo cresce suavemente com `scale(1.03)` no mobile e `scale(1.06)` a partir do breakpoint `b-md` e recebe um contorno bronze. O outro permanece no tamanho normal e pausado.
 3. Ao receber o evento nativo `ended`, o vídeo atual reduz ao tamanho normal e o próximo assume o destaque e inicia a reprodução.
 4. Depois do segundo vídeo, a sequência volta ao primeiro. Ao sair completamente da área de demonstração, a reprodução é pausada; ao retornar, o vídeo ativo continua do ponto em que parou.
 
