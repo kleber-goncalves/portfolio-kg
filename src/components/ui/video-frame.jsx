@@ -6,9 +6,9 @@ import OptimizedImage from "../OptimizedImage";
 /**
  * Moldura de vídeo para demonstrações de projetos.
  *
- * O vídeo começa silenciosamente quando pelo menos 50% dele está visível
- * e pausa quando sai dessa área. Não exibe controles nativos.
- * Sem arquivo de vídeo, mantém uma prévia visual explícita como pendente.
+ * Por padrão, começa silenciosamente quando pelo menos 50% fica visível
+ * e pausa ao sair dessa área. Com isActive, segue o controle de sequência do pai.
+ * Não exibe controles nativos; sem arquivo, mantém uma prévia explícita como pendente.
  */
 export default function VideoFrame({
     src = null,
