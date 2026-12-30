@@ -217,7 +217,7 @@ function JourneyFan({ steps }) {
         <ol
             ref={deckRef}
             aria-label="Etapas da jornada no Hauy Conecta"
-            className="relative isolate grid grid-cols-2 gap-3 b-md:grid-cols-4 b-md:gap-4"
+            className="relative isolate grid grid-cols-2 mt-18 gap-3 b-md:grid-cols-4 b-md:gap-4"
         >
             {steps.map((step) => (
                 <li
@@ -322,23 +322,13 @@ function HauyConectaCaseStudy({
                     </div>
 
                     <div className="mt-8">
-                        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-                            <div>
-                                <SectionEyebrow>Demonstração principal</SectionEyebrow>
-                                <h2 className="font-space text-xl font-semibold text-ivory b-md:text-2xl">
-                                    Da pesquisa ao tutorial.
-                                </h2>
-                            </div>
-                            <span className="text-[10px] uppercase tracking-[0.14em] text-steel">
-                                Visão geral do produto
-                            </span>
-                        </div>
+
 
                         <VideoFrame
                             src={hauyConectaVisuals.videos.overview}
                             poster={hauyConectaVisuals.cover.src ?? study.coverUrl}
                             alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta."
-                            caption="Tour principal: navegação, pesquisa e consulta de um tutorial."
+                          
                             sizes="(max-width: 768px) 100vw, 88vw"
                             posterLoading="eager"
                             posterFetchPriority="high"
@@ -352,7 +342,7 @@ function HauyConectaCaseStudy({
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="grid gap-6 b-md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] b-md:items-end b-md:gap-14">
                         <div>
-                            <SectionEyebrow>01 / O ponto de partida</SectionEyebrow>
+  
                             <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
                                 Nem toda dúvida digital deveria virar um obstáculo.
                             </h2>
@@ -369,14 +359,12 @@ function HauyConectaCaseStudy({
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="mb-8 flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
                         <div>
-                            <SectionEyebrow>02 / Recursos em ação</SectionEyebrow>
-                            <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
+
+                            <h2 className="max-w-2xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
                                 Veja além da página inicial.
                             </h2>
                         </div>
-                        <p className="max-w-md text-sm leading-6 text-steel">
-                            Duas demonstrações curtas destacam recursos que complementam a biblioteca de tutoriais.
-                        </p>
+                    
                     </div>
 
                     <div className="grid gap-8 b-md:grid-cols-2 b-md:gap-10">
@@ -385,7 +373,7 @@ function HauyConectaCaseStudy({
                                 src={hauyConectaVisuals.videos.assistant}
                                 poster={hauyConectaVisuals.gallery.find((item) => item.id === "assistente")?.src}
                                 alt="Demonstração do Assistente Hauy recebendo uma pergunta e apresentando tutoriais relacionados."
-                                caption="Demonstração curta · Assistente Hauy"
+                               
                                 sizes="(max-width: 768px) 100vw, 44vw"
                                 placeholderLabel="Vídeo do assistente será adicionado"
                             />
@@ -402,7 +390,7 @@ function HauyConectaCaseStudy({
                                 src={hauyConectaVisuals.videos.offline}
                                 poster={hauyConectaVisuals.gallery.find((item) => item.id === "offline")?.src}
                                 alt="Demonstração de um tutorial salvo e consultado sem conexão com a internet."
-                                caption="Demonstração curta · Acesso offline"
+                                
                                 sizes="(max-width: 768px) 100vw, 44vw"
                                 placeholderLabel="Vídeo do acesso offline será adicionado"
                             />
@@ -419,7 +407,7 @@ function HauyConectaCaseStudy({
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="flex flex-col gap-4 b-md:flex-row b-md:items-end b-md:justify-between">
                         <div>
-                            <SectionEyebrow>03 / O que sustenta a experiência</SectionEyebrow>
+   
                             <h2 className="max-w-2xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
                                 Recursos conectados a uma mesma proposta.
                             </h2>
