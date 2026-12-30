@@ -127,9 +127,10 @@ function JourneyFan({ steps }) {
 
         let hasPlayed = false;
         let timeline = null;
+        let positionCardsAsStack = null;
 
         const context = gsap.context(() => {
-            const positionCardsAsStack = () => {
+            positionCardsAsStack = () => {
                 const firstCard = cards[0].getBoundingClientRect();
 
                 cards.forEach((card, index) => {
@@ -197,24 +198,9 @@ function JourneyFan({ steps }) {
         );
 
         const handleResize = () => {
-            if (!hasPlayed) {
-                // Mantém os cards empilhados corretamente se a viewport mudar
-                // antes de a seção entrar na área visível.
-                context.add(() => {
-                    const firstCard = cards[0].getBoundingClientRect();
-
-                    cards.forEach((card, index) => {
-                        const cardRect = card.getBoundingClientRect();
-
-                        gsap.set(card, {
-                            x: firstCard.left - cardRect.left,
-                            y: firstCard.top - cardRect.top,
-                            scale: index === 0 ? 1 : 0.985,
-                            rotation: 0,
-                            zIndex: cards.length - index,
-                        });
-                    });
-                });
+            if (!hasPlayed && positionCardsAsStack) {
+                // Recalcula a pilha se a viewport mudar antes da animação.
+                context.add(positionCardsAsStack)();
             }
         };
 
