@@ -8,8 +8,8 @@ import {
     RotateCcw,
 } from "lucide-react";
 
-const NODE_WIDTH = 190;
-const NODE_HEIGHT = 176;
+const NODE_WIDTH = 220;
+const NODE_HEIGHT = 224;
 const NODE_STEP = 224;
 const NODE_TOP = 176;
 const STAGE_HEIGHT = 540;
@@ -105,7 +105,10 @@ function getEdgeGeometry(edge, nodeMap) {
             targetPoint.x, controlY,
             targetPoint.x, targetPoint.y,
         ].join(" ");
-        labelPoint = { x: (sourcePoint.x + targetPoint.x) / 2, y: controlY };
+        labelPoint = {
+            x: (sourcePoint.x + targetPoint.x) / 2,
+            y: (sourcePoint.y + 6 * controlY + targetPoint.y) / 8,
+        };
     } else if (edge.route === "smooth") {
         const middleX = (sourcePoint.x + targetPoint.x) / 2;
         path = [
@@ -164,7 +167,7 @@ function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
             <p className="mt-1 font-mono text-[8px] leading-4 text-[#C49A78]">
                 {node.meta}
             </p>
-            <p className="mt-2 line-clamp-3 text-[10px] leading-[1.45] text-[#A5A09A]">
+            <p className="mt-2 line-clamp-5 text-[10px] leading-[1.45] text-[#A5A09A]">
                 {node.description}
             </p>
 
