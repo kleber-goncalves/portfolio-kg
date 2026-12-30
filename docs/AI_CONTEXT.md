@@ -89,6 +89,12 @@
 
 ### Posters das demonstrações (30/12/2026)
 
+- Foram adicionadas duas capas vetoriais ilustrativas em `src/pages/projetos/assets/hauy-conecta/posters/`: `hauy-conecta-assistente-poster.svg` e `hauy-conecta-offline-poster.svg`.
+- O módulo `hauyConectaVisuals.js` carrega esses SVGs por um glob separado; eles não entram no pipeline de otimização das capturas raster.
+- `HauyConecta.jsx` prioriza uma captura real correspondente na galeria (`assistente` ou `offline`) e usa o poster vetorial como fallback. Os posters conceituais são identificados visualmente como ilustrações, não como screenshots reais.
+- O componente `VideoFrame` já possuía suporte ao atributo nativo `poster`; não foi necessário criar outro componente nem alterar o player compartilhado.
+- Os MP4s e a reprodução interativa não foram alterados nesta tarefa.
+
 ### Diagrama de arquitetura — estudo de caso Hauy Conecta (30/12/2026)
 
 - A seção antiga de quatro cards de capacidades foi substituída por um mapa de arquitetura com linguagem visual inspirada no Panel Flow: canvas pontilhado, nós em cards, conexões SVG com setas e grupos de fluxo.
@@ -97,13 +103,6 @@
 - O catálogo permanece representado como arquivos JavaScript versionados; não foi inventado banco SQL/NoSQL central.
 - A visualização é estática e responsiva, com linhas SVG e cartões sem interação de edição. Em telas menores, os grupos são empilhados para preservar legibilidade.
 - A entrada do diagrama usa GSAP e IntersectionObserver, respeitando prefers-reduced-motion. Nenhuma dependência foi adicionada e os demais blocos da página — jornada, vídeos, links e conteúdo — foram preservados.
-
-
-- Foram adicionadas duas capas vetoriais ilustrativas em `src/pages/projetos/assets/hauy-conecta/posters/`: `hauy-conecta-assistente-poster.svg` e `hauy-conecta-offline-poster.svg`.
-- O módulo `hauyConectaVisuals.js` carrega esses SVGs por um glob separado; eles não entram no pipeline de otimização das capturas raster.
-- `HauyConecta.jsx` prioriza uma captura real correspondente na galeria (`assistente` ou `offline`) e usa o poster vetorial como fallback. Os posters conceituais são identificados visualmente como ilustrações, não como screenshots reais.
-- O componente `VideoFrame` já possuía suporte ao atributo nativo `poster`; não foi necessário criar outro componente nem alterar o player compartilhado.
-- Os MP4s e a reprodução interativa não foram alterados nesta tarefa.
 
 ### Segundo estudo de caso — AgiPerto
 
