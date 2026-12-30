@@ -611,3 +611,28 @@ O GTA VI é uma landing page estática de estudo pessoal, inspirada na apresenta
 - Verificar o grupo de filtros em desktop e mobile: `Todos`, `Projetos de estudo` e categorias técnicas; confirmar combinações, contagens, estado vazio e paginação.
 - Confirmar que cada projeto aparece uma única vez nos 42 registros e que as quatro ações individuais de estudo continuam levando às rotas corretas.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO e Lighthouse no commit desta reorganização. A validação automatizada não substitui a revisão visual em Preview e a checagem em dispositivo físico.
+
+
+## 20. Vídeos alternados — estudo de caso Hauy Conecta (30/12/2026)
+
+### Comportamento implementado
+
+A seção **“Veja além da página inicial.”** mantém os dois vídeos demonstrativos e suas descrições, mas agora funciona como uma apresentação sequencial:
+
+1. Quando a grade de vídeos entra na área visível, o primeiro vídeo recebe destaque visual e começa a reproduzir.
+2. O vídeo ativo cresce suavemente com `transform: scale(1.04)` e recebe um contorno bronze. O outro permanece no tamanho normal e pausado.
+3. Ao receber o evento nativo `ended`, o vídeo atual reduz ao tamanho normal e o próximo assume o destaque e inicia a reprodução.
+4. Depois do segundo vídeo, a sequência volta ao primeiro. Ao sair completamente da área de demonstração, a reprodução é pausada; ao retornar, o vídeo ativo continua do ponto em que parou.
+
+A troca não depende de temporizadores nem de durações fixas. Apenas um vídeo controlado pode reproduzir por vez. A implementação mantém o modo de autoplay anterior do `VideoFrame` para os demais usos do componente. O modo controlado respeita a preferência de movimento reduzido e a visibilidade da aba.
+
+### Arquivos alterados
+
+- `src/pages/projetos/estudos/HauyConecta.jsx`: os dois itens foram centralizados em `VIDEO_DEMONSTRATIONS`; o componente `AlternatingVideoShowcase` controla visibilidade, índice ativo, escala, contorno e alternância por término.
+- `src/components/ui/video-frame.jsx`: adicionados os props opcionais `isActive` e `onEnded`. Quando `isActive` é booleano, o componente segue a reprodução controlada pelo pai; sem esse prop, preserva o comportamento autônomo anterior.
+
+### Validação
+
+O commit `129103b6179128e934d24f929b11b095d87d6cd2` disparou os workflows de Unit Tests, Route UI UX Audit, Lighthouse Performance Route Matrix, Accessibility and SEO Audit, deploy Vercel e sincronização do contexto. Os resultados devem ser consultados antes de declarar a implementação validada. A revisão visual do Preview em desktop/mobile e a conferência do comportamento com movimento reduzido continuam necessárias.
+
+Esta alteração não modifica os arquivos MP4 nem tenta recuperar nitidez por pós-processamento; atua somente na apresentação e no controle sequencial dos vídeos. A branch `feat/pagina-curriculo` continua isolada: não fazer merge em `main` ou `dev` sem autorização explícita.
