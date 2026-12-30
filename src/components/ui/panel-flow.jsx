@@ -68,7 +68,7 @@ function getEdgeGeometry(edge, nodeMap) {
     return { path, labelPoint };
 }
 
-function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown, onHandlePointerDown }) {
+function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
     const Icon = node.icon;
 
     return (
@@ -121,30 +121,6 @@ function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown, onHandlePoin
                 </div>
             ) : null}
 
-            <button
-                type="button"
-                data-flow-handle
-                data-flow-control
-                aria-label={"Criar conexão a partir de " + node.title}
-                title="Arraste para criar uma conexão"
-                disabled={locked}
-                onPointerDown={(event) => onHandlePointerDown(event, node.id)}
-                className="absolute -right-2.5 top-1/2 z-20 size-5 -translate-y-1/2 rounded-full border-2 border-[#0b0b0b] bg-[#C49A78] shadow-[0_0_0_3px_rgba(196,154,120,0.15)] transition-transform hover:scale-125 disabled:opacity-30"
-            >
-                <span className="sr-only">Saída</span>
-            </button>
-            <button
-                type="button"
-                data-flow-handle
-                data-flow-control
-                aria-label={"Conectar em " + node.title}
-                title="Solte aqui para conectar"
-                disabled={locked}
-                onPointerDown={(event) => onHandlePointerDown(event, node.id, true)}
-                className="absolute -left-2.5 top-1/2 z-20 size-5 -translate-y-1/2 rounded-full border-2 border-[#0b0b0b] bg-[#8B8B8B] shadow-[0_0_0_3px_rgba(139,139,139,0.12)] transition-transform hover:scale-125 disabled:opacity-30"
-            >
-                <span className="sr-only">Entrada</span>
-            </button>
         </article>
     );
 }
@@ -168,11 +144,10 @@ export default function PanelFlow({
             y: Number.isFinite(node.y) ? node.y : NODE_TOP,
         })),
     );
-    const [edges, setEdges] = useState(initialEdges);
+    const [edges] = useState(initialEdges);
     const [viewport, setViewport] = useState({ x: 0, y: 0, zoom: 1 });
     const [stageSize, setStageSize] = useState({ width: 0, height: STAGE_HEIGHT });
     const [locked, setLocked] = useState(false);
-    const [wire, setWire] = useState(null);
     const [isPanning, setIsPanning] = useState(false);
 
     useEffect(() => {
@@ -317,7 +292,7 @@ export default function PanelFlow({
     }, [zoomAbout]);
 
     const handlePointerDownCapture = (event) => {
-        if (event.target.closest?.("[data-flow-control]:not([data-flow-handle])")) return;
+        if (event.target.closest?.("[data-flow-control]")) return;
         try {
             stageRef.current?.setPointerCapture(event.pointerId);
         } catch {
@@ -383,19 +358,6 @@ export default function PanelFlow({
         event.preventDefault();
     };
 
-    const handleHandlePointerDown = (event, nodeId, isInput = false) => {
-        if (locked || event.button > 0 || pointersRef.current.size > 1) return;
-        autoFit.current = false;
-        event.stopPropagation();
-        const point = screenToWorld(event.clientX, event.clientY);
-        gestureRef.current = {
-            type: "connect",
-            source: nodeId,
-            reverse: isInput,
-        };
-        setWire({ source: nodeId, point });
-        event.preventDefault();
-    };
 
     const handlePointerMove = (event) => {
         if (pointersRef.current.has(event.pointerId)) {
@@ -454,43 +416,10 @@ export default function PanelFlow({
             return;
         }
 
-        if (gesture.type === "connect") {
-            setWire({ source: gesture.source, point: screenToWorld(event.clientX, event.clientY) });
-        }
     };
 
     const handlePointerUp = (event) => {
         const gesture = gestureRef.current;
-
-        if (gesture?.type === "connect") {
-            const target = document
-                .elementFromPoint(event.clientX, event.clientY)
-                ?.closest?.("[data-node-id]");
-            const targetId = target?.getAttribute("data-node-id");
-            if (targetId && targetId !== gesture.source) {
-                const source = gesture.reverse ? targetId : gesture.source;
-                const destination = gesture.reverse ? gesture.source : targetId;
-                setEdges((current) => {
-                    const exists = current.some(
-                        (edge) =>
-                            edge.source === source &&
-                            edge.target === destination,
-                    );
-                    if (exists) return current;
-                    return [
-                        ...current,
-                        {
-                            id: "custom-" + current.length + "-" + source + "-" + destination,
-                            source,
-                            target: destination,
-                            label: "conexão manual",
-                            route: "smooth",
-                            dashed: true,
-                        },
-                    ];
-                });
-            }
-        }
 
         if (gesture?.type === "pinch") {
             pointersRef.current.delete(event.pointerId);
@@ -500,7 +429,6 @@ export default function PanelFlow({
             gestureRef.current = null;
         }
 
-        setWire(null);
         setIsPanning(false);
     };
 
@@ -718,15 +646,6 @@ export default function PanelFlow({
                         ) : null,
                     )}
 
-                    {wire ? (
-                        <path
-                            d={"M " + getNodePoint(nodeMap.get(wire.source), "right").x + " " + getNodePoint(nodeMap.get(wire.source), "right").y + " L " + wire.point.x + " " + wire.point.y}
-                            fill="none"
-                            stroke="#D8C2AA"
-                            strokeWidth="1.8"
-                            strokeDasharray="5 5"
-                        />
-                    ) : null}
                 </svg>
 
                 {nodes.map((node) => (
@@ -736,7 +655,6 @@ export default function PanelFlow({
                         locked={locked}
                         onNodePointerDown={handleNodePointerDown}
                         onNodeKeyDown={handleNodeDragKey}
-                        onHandlePointerDown={handleHandlePointerDown}
                     />
                 ))}
             </div>
@@ -797,7 +715,6 @@ export default function PanelFlow({
                     onClick={() => {
                         setLocked((current) => !current);
                         gestureRef.current = null;
-                        setWire(null);
                         setIsPanning(false);
                     }}
                     className="flex size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20"

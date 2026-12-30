@@ -693,7 +693,7 @@ Os seis nós são apresentados em uma única faixa horizontal, sem empilhamento 
 - Arrastar o fundo desloca o canvas; Ctrl/Command + roda do mouse e gesto de pinça ajustam o zoom.
 - Os controles oferecem zoom in/out, enquadramento e bloqueio do canvas.
 - O minimapa representa os nós e a região atualmente visível.
-- As alças de entrada/saída permitem desenhar novas conexões; as conexões adicionadas permanecem durante a sessão atual da página.
+- As conexões são predefinidas e somente demonstrativas. Não existem alças de entrada/saída nem ações para criar, remover ou editar relações.
 - O teclado move o nó focado pelas setas e desloca o canvas quando a região principal está focada.
 - O fundo pontilhado acompanha a posição e a escala do viewport.
 - Os seis nós começam alinhados horizontalmente. Em viewports estreitas, o enquadramento inicial reduz o zoom para manter o diagrama inteiro visível; os controles permitem ampliar cada bloco. O reposicionamento manual dos nós é livre.
@@ -712,7 +712,7 @@ Os seis nós são apresentados em uma única faixa horizontal, sem empilhamento 
 - Confirmar que os seis nós começam alinhados em uma única linha em desktop e mobile.
 - Arrastar cada card e conferir que suas conexões acompanham a posição.
 - Mover o canvas; testar zoom pelos botões, Ctrl/Command + roda e pinça.
-- Testar o enquadramento inicial, o minimapa, o bloqueio, o teclado e a criação de conexões.
+- Testar o enquadramento inicial, o minimapa, o bloqueio e a movimentação por teclado. Confirmar que não existem handles nem formas de criar ou editar conexões.
 - Confirmar que o padrão pontilhado acompanha pan e zoom.
 - Conferir legibilidade depois de aproximar os blocos em telas estreitas.
 - Executar Unit Tests, ESLint, build, UI/UX, Accessibility/SEO/Axe e Lighthouse no Preview. A validação automatizada não substitui a revisão visual.
