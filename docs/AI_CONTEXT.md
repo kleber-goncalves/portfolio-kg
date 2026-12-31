@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `971e85e819d2d63aa19bdf6c4a1fd25b76e2f118`
-- **Data do commit analisado:** 2026-12-30T22:23:47-03:00
-- **Mensagem do commit:** Ajustar largura máxima do componente HauyConecta e adicionar SVG de apresentação
+- **Commit de código analisado:** `6f34e2b64e96dcdd74467b448f17bc66922b7146`
+- **Data do commit analisado:** 2026-12-30T22:25:25-03:00
+- **Mensagem do commit:** style: rotate Hauy tablet frame to landscape
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6f34e2b` | 2026-12-30 | style: rotate Hauy tablet frame to landscape |
+| `2a0f278` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `971e85e` | 2026-12-30 | Ajustar largura máxima do componente HauyConecta e adicionar SVG de apresentação |
 | `38f0ee2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `07f9c1c` | 2026-12-30 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
 | `a471053` | 2026-12-30 | Implement code changes to enhance functionality and improve performance |
 | `65eb090` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `bffd8b2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `2ef227c` | 2026-12-30 | feat: aplicar moldura de notebook ao vídeo de abertura do Hauy Conecta |
-| `e0664cc` | 2026-12-30 | feat: registrar moldura do notebook nos visuais do Hauy Conecta |
 
 <!-- END AUTO-GENERATED SECTION -->
 
