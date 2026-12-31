@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `23fa62ef8034e6c9a668fa26b9db0df5afd5107f`
-- **Data do commit analisado:** 2026-12-31T15:04:37-03:00
-- **Mensagem do commit:** fix: keep arrow icon import for shared external links
+- **Commit de código analisado:** `36cdf5471dbe7cc7768901f01fb0b977a8c1243b`
+- **Data do commit analisado:** 2026-12-31T15:24:48-03:00
+- **Mensagem do commit:** feat: update Hauy Conecta case study layout and add logo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `36cdf54` | 2026-12-31 | feat: update Hauy Conecta case study layout and add logo |
+| `c11e8ce` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
+| `64ed96d` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `23fa62e` | 2026-12-31 | fix: keep arrow icon import for shared external links |
 | `9e8a6c3` | 2026-12-31 | refactor: reuse shared magnetic links in Hauy case study |
 | `2132d7f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `e034571` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `0a88141` | 2026-12-31 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
-| `fab3b53` | 2026-12-31 | feat: advance video showcase automatically on end |
-| `c21c851` | 2026-12-31 | refactor: ajustar tempos de animação e layout na seção de jornada |
-| `0f9a06c` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
