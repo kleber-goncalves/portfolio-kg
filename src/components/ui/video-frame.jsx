@@ -236,7 +236,7 @@ export default function VideoFrame({
             data-slot="video-frame"
             className={["group min-w-0", className].filter(Boolean).join(" ")}
         >
-            <div className={hasDeviceFrame ? "relative aspect-[1040/760] w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none" : "overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm"}>
+            <div className={hasDeviceFrame ? "relative aspect-[1056/776] w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none" : "overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm"}>
                 {hasVideo ? (
                     <video
                         ref={videoRef}
@@ -248,7 +248,7 @@ export default function VideoFrame({
                         width="1280"
                         height="720"
                         onEnded={onEnded}
-                        className={hasDeviceFrame ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[3.85%] b-md:top-[5.26%] b-md:aspect-auto b-md:h-[89.48%] b-md:w-[92.3%]" : "aspect-video w-full bg-obsidian object-contain"}
+                        className={hasDeviceFrame ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%]" : "aspect-video w-full bg-obsidian object-contain"}
                     >
                         <source src={src} type="video/mp4" />
                         Seu navegador não conseguiu reproduzir este vídeo.
