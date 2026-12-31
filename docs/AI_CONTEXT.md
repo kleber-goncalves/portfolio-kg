@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `e0356e55ca38b2b6c01ae44c03bb24ac52367e0a`
-- **Data do commit analisado:** 2026-12-31T14:18:29-03:00
-- **Mensagem do commit:** feat: substituir deviceFrame por tabletFrame e ajustar a exibição do vídeo
+- **Commit de código analisado:** `39416b9069cb67407aa330c1ebe75a224fbbca78`
+- **Data do commit analisado:** 2026-12-31T14:20:42-03:00
+- **Mensagem do commit:** fix: restore notebook frame on Hauy overview
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `39416b9` | 2026-12-31 | fix: restore notebook frame on Hauy overview |
+| `44a6399` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `e0356e5` | 2026-12-31 | feat: substituir deviceFrame por tabletFrame e ajustar a exibição do vídeo |
 | `fc0d673` | 2026-12-31 | refactor: substituir tabletFrame por deviceFrame e otimizar formatação de código |
 | `5118e2f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `c281098` | 2026-12-31 | fix: align overview video with notebook frame |
 | `bc25172` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `2c40d95` | 2026-12-30 | fix: fill landscape tablet screen with overview video |
-| `a4275d3` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `c2b0ada` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
