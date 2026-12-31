@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `0a881410193180bc660885fff3c50520e18813d3`
-- **Data do commit analisado:** 2026-12-31T14:56:47-03:00
-- **Mensagem do commit:** Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo
+- **Commit de código analisado:** `9e8a6c35dd1b21d93d35571847c6fe4fffdf6208`
+- **Data do commit analisado:** 2026-12-31T15:04:26-03:00
+- **Mensagem do commit:** refactor: reuse shared magnetic links in Hauy case study
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `9e8a6c3` | 2026-12-31 | refactor: reuse shared magnetic links in Hauy case study |
+| `2132d7f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
+| `e034571` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `0a88141` | 2026-12-31 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
 | `fab3b53` | 2026-12-31 | feat: advance video showcase automatically on end |
 | `c21c851` | 2026-12-31 | refactor: ajustar tempos de animação e layout na seção de jornada |
 | `0f9a06c` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `2fb21c7` | 2026-12-31 | feat: add configurable delay to JourneyFan animation |
-| `31db131` | 2026-12-31 | refactor: ajustar layout e remover elementos desnecessários na seção de estudo de caso |
-| `ba440a2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `39416b9` | 2026-12-31 | fix: restore notebook frame on Hauy overview |
 
 <!-- END AUTO-GENERATED SECTION -->
 
