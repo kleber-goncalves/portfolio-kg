@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `f676f0427a7560979638116214c61a8ecc2ee86a`
-- **Data do commit analisado:** 2026-12-31T15:53:34-03:00
-- **Mensagem do commit:** fix: enlarge diagram touch controls on mobile
+- **Commit de código analisado:** `6122a32198d6947f7c1f9f503ab0f7c269e02c0c`
+- **Data do commit analisado:** 2026-12-31T16:03:24-03:00
+- **Mensagem do commit:** perf: smooth JourneyFan animation on mobile
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6122a32` | 2026-12-31 | perf: smooth JourneyFan animation on mobile |
+| `cd50612` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `f676f04` | 2026-12-31 | fix: enlarge diagram touch controls on mobile |
 | `1608917` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `d2c7a3c` | 2026-12-31 | feat: improve Hauy Conecta mobile experience |
 | `183e51b` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `a90b931` | 2026-12-31 | refactor: ajustar layout e otimizar componentes na página Hauy Conecta |
 | `4857e49` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `e741782` | 2026-12-31 | fix: integrate Hauy Conecta logo with page heading |
-| `348ef43` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
