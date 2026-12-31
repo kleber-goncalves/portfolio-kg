@@ -255,7 +255,7 @@ export default function VideoFrame({
                         onEnded={onEnded}
                         className={hasDeviceFrame
                             ? deviceFrameVariant === "notebook"
-                                ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[12.94%] b-md:top-[1.23%] b-md:aspect-auto b-md:h-[92.33%] b-md:w-[73.93%] b-md:object-cover b-md:object-center"
+                                ? "absolute left-[8.48%] top-[1.23%] h-[92.33%] w-[82.82%] bg-obsidian object-cover object-center b-md:left-[12.94%] b-md:top-[1.23%] b-md:h-[92.33%] b-md:w-[73.93%]"
                                 : "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%] b-md:object-cover b-md:object-center"
                             : "aspect-video w-full bg-obsidian object-contain"}
                     >
@@ -308,7 +308,7 @@ export default function VideoFrame({
                         src={deviceFrame}
                         alt=""
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full object-contain b-md:block"
+                        className="pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-center b-md:object-contain"
                     />
                 ) : null}
             </div>
