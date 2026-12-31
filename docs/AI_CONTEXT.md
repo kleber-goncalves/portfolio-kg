@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2c40d955e6ada42cd31e4c78a0a1caab961ee1dd`
-- **Data do commit analisado:** 2026-12-30T22:39:53-03:00
-- **Mensagem do commit:** fix: fill landscape tablet screen with overview video
+- **Commit de código analisado:** `c28109805c81f54820d13f21bb9d690a4a1984ab`
+- **Data do commit analisado:** 2026-12-31T14:09:05-03:00
+- **Mensagem do commit:** fix: align overview video with notebook frame
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `c281098` | 2026-12-31 | fix: align overview video with notebook frame |
+| `bc25172` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `2c40d95` | 2026-12-30 | fix: fill landscape tablet screen with overview video |
 | `a4275d3` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `c2b0ada` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `677274c` | 2026-12-30 | fix: align overview video with landscape tablet screen |
 | `24c2d63` | 2026-12-30 | fix: reference existing transparent tablet asset |
 | `d9951a2` | 2026-12-30 | fix: rotate transparent tablet frame to landscape |
-| `72a236f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `286502b` | 2026-12-30 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
 
 <!-- END AUTO-GENERATED SECTION -->
 
