@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `07f9c1ced8d72c5378968b4c22817e007f36b1b6`
-- **Data do commit analisado:** 2026-12-30T21:38:52-03:00
-- **Mensagem do commit:** Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo
+- **Commit de código analisado:** `1dc11df7c8a9a7341e2d94c51289e52d99b81fa3`
+- **Data do commit analisado:** 2026-12-30T22:25:32-03:00
+- **Mensagem do commit:** feat: replace notebook mockup with landscape tablet in Hauy overview
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `1dc11df` | 2026-12-30 | feat: replace notebook mockup with landscape tablet in Hauy overview |
+| `bef2b66` | 2026-12-30 | style: fit Hauy overview video inside landscape tablet |
+| `e51a920` | 2026-12-30 | refactor: use landscape tablet frame for Hauy Conecta |
+| `6f34e2b` | 2026-12-30 | style: rotate Hauy tablet frame to landscape |
+| `2a0f278` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
+| `971e85e` | 2026-12-30 | Ajustar largura máxima do componente HauyConecta e adicionar SVG de apresentação |
+| `38f0ee2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `07f9c1c` | 2026-12-30 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
-| `a471053` | 2026-12-30 | Implement code changes to enhance functionality and improve performance |
-| `65eb090` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `bffd8b2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `2ef227c` | 2026-12-30 | feat: aplicar moldura de notebook ao vídeo de abertura do Hauy Conecta |
-| `e0664cc` | 2026-12-30 | feat: registrar moldura do notebook nos visuais do Hauy Conecta |
-| `9f7ca69` | 2026-12-30 | feat: adicionar suporte opcional a moldura de notebook no player |
-| `cfdd727` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
