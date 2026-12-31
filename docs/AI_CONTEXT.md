@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `2fb21c78693fdebae430fa615ed8111c780543c7`
-- **Data do commit analisado:** 2026-12-31T14:36:40-03:00
-- **Mensagem do commit:** feat: add configurable delay to JourneyFan animation
+- **Commit de código analisado:** `fab3b53689785fde7222caffa77b38e813c3a134`
+- **Data do commit analisado:** 2026-12-31T14:56:39-03:00
+- **Mensagem do commit:** feat: advance video showcase automatically on end
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `fab3b53` | 2026-12-31 | feat: advance video showcase automatically on end |
+| `0f9a06c` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `2fb21c7` | 2026-12-31 | feat: add configurable delay to JourneyFan animation |
 | `31db131` | 2026-12-31 | refactor: ajustar layout e remover elementos desnecessários na seção de estudo de caso |
 | `ba440a2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `39416b9` | 2026-12-31 | fix: restore notebook frame on Hauy overview |
 | `44a6399` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `e0356e5` | 2026-12-31 | feat: substituir deviceFrame por tabletFrame e ajustar a exibição do vídeo |
-| `fc0d673` | 2026-12-31 | refactor: substituir tabletFrame por deviceFrame e otimizar formatação de código |
-| `5118e2f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
