@@ -107,6 +107,7 @@ export const hauyConectaVisuals = {
             caption: "Salvamento offline",
         },
     ],
+    notebookFrame: getImage("hauy-conecta-notebook"),
     videos: {
         overview: getVideo("hauy-conecta-overview"),
         assistant: getVideo("hauy-conecta-assistente"),
