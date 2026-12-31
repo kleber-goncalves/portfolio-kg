@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { AppWindow, ArrowLeft, Bot, Cloud, Database, Play, ShieldCheck, Workflow } from "lucide-react";
+import { AppWindow, ArrowLeft, ArrowUpRight, Bot, Cloud, Database, Play, ShieldCheck, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
