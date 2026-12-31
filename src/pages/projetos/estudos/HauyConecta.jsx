@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { AppWindow, ArrowLeft, ArrowUpRight, Bot, Cloud, Database, Play, ShieldCheck, Workflow } from "lucide-react";
+import { AppWindow, ArrowLeft, Bot, Cloud, Database, Play, ShieldCheck, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
+import MagneticExternalLink from "../../../components/MagneticExternalLink";
 import VideoFrame from "../../../components/ui/video-frame";
 import PanelFlow from "../../../components/ui/panel-flow";
 import { hauyConectaCaseStudy as study } from "../data/hauyConectaCase";
@@ -58,25 +59,6 @@ const VIDEO_DEMONSTRATIONS = [
         placeholderLabel: "Vídeo do acesso offline será adicionado",
     },
 ];
-
-function CaseExternalLink({ href, children, primary = false }) {
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={[
-                "inline-flex min-h-11 items-center justify-center gap-2 border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.1em] transition-colors duration-300",
-                primary
-                    ? "border-bronze bg-bronze text-obsidian hover:border-champagne hover:bg-champagne"
-                    : "border-graphite text-ivory hover:border-bronze hover:text-champagne",
-            ].join(" ")}
-        >
-            {children}
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-        </a>
-    );
-}
 
 function SectionEyebrow({ children }) {
     return (
@@ -600,10 +582,32 @@ function HauyConectaCaseStudy({
                         </div>
 
                         <div className="flex flex-wrap gap-2 b-md:justify-end">
-                            <CaseExternalLink href={study.demoUrl} primary>
+                            <MagneticExternalLink
+                                href={study.demoUrl}
+                                accent="#C49A78"
+                                borderColor="#A87852"
+                                textColor="#0D0D0D"
+                                hoverTextColor="#0D0D0D"
+                                px="px-4"
+                                py="py-2.5"
+                                className="min-h-11 bg-bronze"
+                                Icon={ArrowUpRight}
+                            >
                                 Abrir projeto
-                            </CaseExternalLink>
-                            <CaseExternalLink href={study.repositoryUrl}>GitHub</CaseExternalLink>
+                            </MagneticExternalLink>
+                            <MagneticExternalLink
+                                href={study.repositoryUrl}
+                                accent="#A87852"
+                                borderColor="#242424"
+                                textColor="#F2F0EC"
+                                hoverTextColor="#0D0D0D"
+                                px="px-4"
+                                py="py-2.5"
+                                className="min-h-11"
+                                Icon={ArrowUpRight}
+                            >
+                                GitHub
+                            </MagneticExternalLink>
                         </div>
                     </div>
 
@@ -653,10 +657,32 @@ function HauyConectaCaseStudy({
                             <h2 className="font-space text-2xl font-semibold text-ivory b-md:text-3xl">Explore o Hauy Conecta.</h2>
                         </div>
                         <div className="flex flex-wrap gap-3">
-                            <CaseExternalLink href={study.demoUrl} primary>
+                            <MagneticExternalLink
+                                href={study.demoUrl}
+                                accent="#C49A78"
+                                borderColor="#A87852"
+                                textColor="#0D0D0D"
+                                hoverTextColor="#0D0D0D"
+                                px="px-4"
+                                py="py-2.5"
+                                className="min-h-11 bg-bronze"
+                                Icon={ArrowUpRight}
+                            >
                                 Abrir projeto
-                            </CaseExternalLink>
-                            <CaseExternalLink href={study.repositoryUrl}>Ver código</CaseExternalLink>
+                            </MagneticExternalLink>
+                            <MagneticExternalLink
+                                href={study.repositoryUrl}
+                                accent="#A87852"
+                                borderColor="#242424"
+                                textColor="#F2F0EC"
+                                hoverTextColor="#0D0D0D"
+                                px="px-4"
+                                py="py-2.5"
+                                className="min-h-11"
+                                Icon={ArrowUpRight}
+                            >
+                                Ver código
+                            </MagneticExternalLink>
                             <Link to="/projetos" className="inline-flex min-h-11 items-center gap-2 px-2 py-2 text-xs uppercase tracking-[0.1em] text-steel transition-colors hover:text-champagne">
                                 <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                                 Projetos
