@@ -588,13 +588,9 @@ function HauyConectaCaseStudy({
             heroContent={
                 <header className="mx-auto w-full page-container px-5 pb-12 pt-8 b-md:px-10 b-md:pb-16 b-md:pt-4">
                     <div className="mb-5 flex flex-wrap items-center gap-3">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-bronze">
-                            Estudo de caso · Educação
-                        </span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-bronze">Estudo de caso · Educação</span>
                         <span aria-hidden="true" className="h-px w-10 bg-graphite" />
-                        <span className="text-[10px] uppercase tracking-[0.16em] text-steel">
-                            Projeto acadêmico em equipe
-                        </span>
+                        <span className="text-[10px] uppercase tracking-[0.16em] text-steel">Projeto acadêmico em equipe</span>
                     </div>
 
                     <div className="grid items-end gap-6 b-md:grid-cols-[minmax(0,1fr)_auto] b-md:gap-10">
@@ -602,10 +598,7 @@ function HauyConectaCaseStudy({
                             <h1 className="font-bebas text-6xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">
                                 HAUY <span className="text-bronze">CONECTA</span>
                             </h1>
-                            <p
-                                data-route-entrance="description"
-                                className="mt-5 max-w-2xl font-space text-base leading-7 text-ivory/80 b-md:text-xl"
-                            >
+                            <p data-route-entrance="description" className="mt-5 max-w-2xl font-space text-base leading-7 text-ivory/80 b-md:text-xl">
                                 Uma central de ajuda digital para transformar dúvidas do cotidiano escolar em orientações simples e acessíveis.
                             </p>
                         </div>
@@ -614,9 +607,7 @@ function HauyConectaCaseStudy({
                             <CaseExternalLink href={study.demoUrl} primary>
                                 Abrir projeto
                             </CaseExternalLink>
-                            <CaseExternalLink href={study.repositoryUrl}>
-                                GitHub
-                            </CaseExternalLink>
+                            <CaseExternalLink href={study.repositoryUrl}>GitHub</CaseExternalLink>
                         </div>
                     </div>
 
@@ -629,20 +620,7 @@ function HauyConectaCaseStudy({
                     </div>
 
                     <div className="mt-8">
-
-
-                        <VideoFrame
-                            src={hauyConectaVisuals.videos.overview}
-                            poster={hauyConectaVisuals.cover.src ?? study.coverUrl}
-                            alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta."
-                          
-                            sizes="(max-width: 768px) 100vw, 88vw"
-                            posterLoading="eager"
-                            posterFetchPriority="high"
-                            placeholderLabel="Vídeo de apresentação será adicionado"
-                            deviceFrame={hauyConectaVisuals.tabletFrame}
-                            className="mx-auto w-full max-w-8xl"
-                        />
+                        <VideoFrame src={hauyConectaVisuals.videos.overview} poster={hauyConectaVisuals.cover.src ?? study.coverUrl} alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta." sizes="(max-width: 768px) 100vw, 88vw" posterLoading="eager" posterFetchPriority="high" placeholderLabel="Vídeo de apresentação será adicionado" deviceFrame={hauyConectaVisuals.deviceFrame} className="mx-auto w-full max-w-8xl" />
                     </div>
                 </header>
             }
@@ -651,15 +629,10 @@ function HauyConectaCaseStudy({
                 <section className="border-b border-graphite py-12 b-md:py-20">
                     <div className="grid gap-6 b-md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] b-md:items-end b-md:gap-14">
                         <div>
-  
-                            <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">
-                                Nem toda dúvida digital deveria virar um obstáculo.
-                            </h2>
+                            <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">Nem toda dúvida digital deveria virar um obstáculo.</h2>
                         </div>
 
-                        <p className="max-w-2xl text-sm leading-7 text-steel b-md:pb-1 b-md:text-base">
-                            Formatar um trabalho, compartilhar um arquivo ou criar uma planilha pode ser difícil quando falta uma orientação clara. O Hauy Conecta reúne esse apoio em um só lugar, com linguagem acessível e instruções por etapas.
-                        </p>
+                        <p className="max-w-2xl text-sm leading-7 text-steel b-md:pb-1 b-md:text-base">Formatar um trabalho, compartilhar um arquivo ou criar uma planilha pode ser difícil quando falta uma orientação clara. O Hauy Conecta reúne esse apoio em um só lugar, com linguagem acessível e instruções por etapas.</p>
                     </div>
 
                     <JourneyFan steps={JOURNEY_STEPS} />
@@ -669,28 +642,18 @@ function HauyConectaCaseStudy({
 
                 <ArchitectureDiagram />
 
-
-
-
                 <section className="border-y border-bronze/40 bg-carbon/40 px-5 py-8 b-md:px-10 b-md:py-10">
                     <div className="flex flex-col gap-5 b-md:flex-row b-md:items-center b-md:justify-between">
                         <div>
                             <SectionEyebrow>Conheça a solução</SectionEyebrow>
-                            <h2 className="font-space text-2xl font-semibold text-ivory b-md:text-3xl">
-                                Explore o Hauy Conecta.
-                            </h2>
+                            <h2 className="font-space text-2xl font-semibold text-ivory b-md:text-3xl">Explore o Hauy Conecta.</h2>
                         </div>
                         <div className="flex flex-wrap gap-3">
                             <CaseExternalLink href={study.demoUrl} primary>
                                 Abrir projeto
                             </CaseExternalLink>
-                            <CaseExternalLink href={study.repositoryUrl}>
-                                Ver código
-                            </CaseExternalLink>
-                            <Link
-                                to="/projetos"
-                                className="inline-flex min-h-11 items-center gap-2 px-2 py-2 text-xs uppercase tracking-[0.1em] text-steel transition-colors hover:text-champagne"
-                            >
+                            <CaseExternalLink href={study.repositoryUrl}>Ver código</CaseExternalLink>
+                            <Link to="/projetos" className="inline-flex min-h-11 items-center gap-2 px-2 py-2 text-xs uppercase tracking-[0.1em] text-steel transition-colors hover:text-champagne">
                                 <ArrowLeft aria-hidden="true" className="h-4 w-4" />
                                 Projetos
                             </Link>
