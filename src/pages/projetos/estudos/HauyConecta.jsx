@@ -4,6 +4,7 @@ import { AppWindow, ArrowLeft, ArrowUpRight, Bot, Cloud, Database, Play, ShieldC
 import { Link } from "react-router-dom";
 
 import InteriorPageLayout from "../../../layouts/InteriorPageLayout";
+import OptimizedImage from "../../../components/OptimizedImage";
 import MagneticExternalLink from "../../../components/MagneticExternalLink";
 import VideoFrame from "../../../components/ui/video-frame";
 import PanelFlow from "../../../components/ui/panel-flow";
@@ -572,9 +573,20 @@ function HauyConectaCaseStudy({
                 <header className="mx-auto w-full page-container px-5 pb-12 pt-8 b-md:px-10 b-md:pb-16 b-md:pt-4">
                     <div className="grid items-end gap-6 b-md:grid-cols-[minmax(0,1fr)_auto] b-md:gap-10">
                         <div data-route-entrance="title" className="max-w-5xl">
-                            <div>
-                                <img src="../assets/hauy-conecta/logo-hauy-conecta.svg" alt="" srcset="" />
-                                <h1 className="font-bebas text-6xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">HAUY CONECTA</h1>
+                            <div className="flex flex-wrap items-center gap-3 b-md:flex-nowrap b-md:gap-5">
+                                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ivory p-1.5 b-md:size-20 b-md:p-2">
+                                    <OptimizedImage
+                                        src={hauyConectaVisuals.brandLogo}
+                                        alt=""
+                                        width={1299}
+                                        height={1211}
+                                        loading="eager"
+                                        fetchPriority="high"
+                                        wrapperClassName="h-full w-full"
+                                        className="object-contain"
+                                    />
+                                </div>
+                                <h1 className="min-w-0 font-bebas text-5xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">HAUY CONECTA</h1>
                             </div>
 
                             <p data-route-entrance="description" className="mt-5 max-w-2xl font-space text-base leading-7 text-ivory/80 b-md:text-xl">

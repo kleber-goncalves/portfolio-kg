@@ -1,3 +1,4 @@
+import brandLogo from "../assets/hauy-conecta/logo-hauy-conecta.svg";
 import tabletFrame from "../assets/hauy-conecta/freeicons-tablet-transparent-screen-space-grey.svg";
 import notebookFrame from "../assets/hauy-conecta/hauy-conecta-notebook.png";
 
@@ -73,6 +74,7 @@ function getVideo(name) {
 }
 
 export const hauyConectaVisuals = {
+    brandLogo,
     cover: {
         src: getImage("hauy-conecta-cover"),
         alt: "Página inicial do Hauy Conecta, com busca de orientações digitais.",
