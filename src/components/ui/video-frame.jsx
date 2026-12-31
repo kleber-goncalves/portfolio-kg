@@ -22,6 +22,7 @@ export default function VideoFrame({
     placeholderLabel = "Demonstração em vídeo será adicionada",
     className = "",
     deviceFrame = null,
+    deviceFrameVariant = "tablet",
     isActive,
     onEnded,
     playbackRequest = 0,
@@ -236,7 +237,11 @@ export default function VideoFrame({
             data-slot="video-frame"
             className={["group min-w-0", className].filter(Boolean).join(" ")}
         >
-            <div className={hasDeviceFrame ? "relative aspect-[1056/776] w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none" : "overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm"}>
+            <div className={hasDeviceFrame
+                ? deviceFrameVariant === "notebook"
+                    ? "relative aspect-video w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:aspect-[2597/1304] b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
+                    : "relative aspect-[1056/776] w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
+                : "overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm"}>
                 {hasVideo ? (
                     <video
                         ref={videoRef}
@@ -248,7 +253,11 @@ export default function VideoFrame({
                         width="1280"
                         height="720"
                         onEnded={onEnded}
-                        className={hasDeviceFrame ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%] b-md:object-cover b-md:object-center" : "aspect-video w-full bg-obsidian object-contain"}
+                        className={hasDeviceFrame
+                            ? deviceFrameVariant === "notebook"
+                                ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[12.94%] b-md:top-[1.23%] b-md:aspect-auto b-md:h-[92.33%] b-md:w-[73.93%] b-md:object-cover b-md:object-center"
+                                : "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%] b-md:object-cover b-md:object-center"
+                            : "aspect-video w-full bg-obsidian object-contain"}
                     >
                         <source src={src} type="video/mp4" />
                         Seu navegador não conseguiu reproduzir este vídeo.

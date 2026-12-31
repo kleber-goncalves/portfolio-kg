@@ -620,7 +620,20 @@ function HauyConectaCaseStudy({
                     </div>
 
                     <div className="mt-8">
-                        <VideoFrame src={hauyConectaVisuals.videos.overview} poster={hauyConectaVisuals.cover.src ?? study.coverUrl} alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta." sizes="(max-width: 768px) 100vw, 88vw" posterLoading="eager" posterFetchPriority="high" placeholderLabel="Vídeo de apresentação será adicionado" deviceFrame={hauyConectaVisuals.deviceFrame} className="mx-auto w-full max-w-8xl" />
+
+
+                        <VideoFrame
+                            src={hauyConectaVisuals.videos.overview}
+                            poster={hauyConectaVisuals.cover.src ?? study.coverUrl}
+                            alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta."
+                          
+                            sizes="(max-width: 768px) 100vw, 88vw"
+                            posterLoading="eager"
+                            posterFetchPriority="high"
+                            placeholderLabel="Vídeo de apresentação será adicionado"
+                            deviceFrame={hauyConectaVisuals.tabletFrame}
+                            className="mx-auto w-full max-w-8xl"
+                        />
                     </div>
                 </header>
             }

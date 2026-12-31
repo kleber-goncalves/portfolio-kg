@@ -1,4 +1,4 @@
-import deviceFrame from "../assets/hauy-conecta/hauy-conecta-notebook.png";
+import tabletFrame from "../assets/hauy-conecta/freeicons-tablet-transparent-screen-space-grey.svg";
 
 /*
  * Capturas e vídeos são descobertos automaticamente pelos nomes dos arquivos.
@@ -109,7 +109,7 @@ export const hauyConectaVisuals = {
             caption: "Salvamento offline",
         },
     ],
-    deviceFrame,
+    tabletFrame,
     videos: {
         overview: getVideo("hauy-conecta-overview"),
         assistant: getVideo("hauy-conecta-assistente"),
