@@ -740,7 +740,7 @@ export default function PanelFlow({
                 <button type="button" data-flow-control aria-label="Aumentar zoom" title="Aumentar zoom" disabled={locked} onClick={() => zoomBy(1.25)} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35 b-md:size-8">
                     <Plus className="size-4" />
                 </button>
-                <button type="button" data-flow-control aria-label="Diminuir zoom" title="Diminuir zoom" disabled={locked} onClick={() => zoomBy(1 / 1.25)} className="flex cursor-pointer size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35">
+                <button type="button" data-flow-control aria-label="Diminuir zoom" title="Diminuir zoom" disabled={locked} onClick={() => zoomBy(1 / 1.25)} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35 b-md:size-8">
                     <Minus className="size-4" />
                 </button>
                 <span className="min-w-10  px-1 text-center font-mono text-[9px] tabular-nums text-[#A5A09A]">{Math.round(viewport.zoom * 100)}%</span>
@@ -748,7 +748,7 @@ export default function PanelFlow({
                 <button type="button" data-flow-control aria-label={stageSize.width < 640 ? "Voltar ao início do diagrama" : "Enquadrar diagrama"} title={stageSize.width < 640 ? "Voltar ao início" : "Enquadrar tudo"} onClick={fitView} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 b-md:size-8">
                     <Maximize2 className="size-4" />
                 </button>
-                <button type="button" data-flow-control aria-label="Redefinir diagrama" title="Redefinir diagrama" onClick={resetDiagram} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20">
+                <button type="button" data-flow-control aria-label="Redefinir diagrama" title="Redefinir diagrama" onClick={resetDiagram} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 b-md:size-8">
                     <RotateCcw className="size-4" />
                 </button>
 {allowNodeDrag ? (
