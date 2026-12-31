@@ -462,6 +462,19 @@ function InteractiveVideoShowcase() {
         setPlaybackRequest((currentRequest) => currentRequest + 1);
     };
 
+    const handleVideoEnded = (index) => {
+        // Só avança se o vídeo que terminou ainda for o selecionado.
+        // Isso evita que um evento atrasado troque uma escolha manual recente.
+        if (index !== selectedVideoIndex) {
+            return;
+        }
+
+        const nextVideoIndex = (index + 1) % VIDEO_DEMONSTRATIONS.length;
+
+        setSelectedVideoIndex(nextVideoIndex);
+        setPlaybackRequest((currentRequest) => currentRequest + 1);
+    };
+
     return (
         <section
             aria-labelledby="hauy-video-showcase-title"
@@ -511,6 +524,7 @@ function InteractiveVideoShowcase() {
                                         sizes="(max-width: 768px) 100vw, 44vw"
                                         placeholderLabel={video.placeholderLabel}
                                         isActive={shouldPlay}
+                                        onEnded={() => handleVideoEnded(index)}
                                         playbackRequest={playbackRequest}
                                     />
                                 </div>
