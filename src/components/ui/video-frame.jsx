@@ -248,7 +248,7 @@ export default function VideoFrame({
                         width="1280"
                         height="720"
                         onEnded={onEnded}
-                        className={hasDeviceFrame ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%]" : "aspect-video w-full bg-obsidian object-contain"}
+                        className={hasDeviceFrame ? "aspect-video w-full bg-obsidian object-contain b-md:absolute b-md:left-[4.55%] b-md:top-[6.19%] b-md:aspect-auto b-md:h-[87.63%] b-md:w-[90.91%] b-md:object-cover b-md:object-center" : "aspect-video w-full bg-obsidian object-contain"}
                     >
                         <source src={src} type="video/mp4" />
                         Seu navegador não conseguiu reproduzir este vídeo.
