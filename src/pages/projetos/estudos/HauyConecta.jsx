@@ -262,14 +262,19 @@ function JourneyFan({ steps }) {
             return undefined;
         }
 
+        const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
+
         let hasPlayed = false;
+        let isWaitingForScroll = false;
         let timeline = null;
         let startDelay = null;
+        let settleFrameId = null;
         let positionCardsAsStack = null;
+        let observer = null;
 
         const context = gsap.context(() => {
             positionCardsAsStack = () => {
-                // Remove a pilha anterior antes de medir as posições reais do grid.
+                // Limpa a pilha anterior em lote antes de medir o grid.
                 gsap.set(cards, {
                     x: 0,
                     y: 0,
@@ -278,32 +283,47 @@ function JourneyFan({ steps }) {
                     zIndex: "auto",
                 });
 
-                const firstCard = cards[0].getBoundingClientRect();
-
-                cards.forEach((card, index) => {
+                // Lê todas as posições antes de aplicar novas transformações.
+                const firstCardRect = cards[0].getBoundingClientRect();
+                const stackOffsets = cards.map((card) => {
                     const cardRect = card.getBoundingClientRect();
 
-                    gsap.set(card, {
-                        x: firstCard.left - cardRect.left,
-                        y: firstCard.top - cardRect.top,
-                        scale: index === 0 ? 1 : 0.985,
-                        rotation: 0,
-                        zIndex: cards.length - index,
-                    });
+                    return {
+                        x: firstCardRect.left - cardRect.left,
+                        y: firstCardRect.top - cardRect.top,
+                    };
+                });
+
+                // As escritas acontecem em lote, sem leituras de layout no loop.
+                gsap.set(cards, {
+                    x: (index) => stackOffsets[index].x,
+                    y: (index) => stackOffsets[index].y,
+                    scale: (index) => (
+                        !isMobileViewport && index > 0 ? 0.985 : 1
+                    ),
+                    rotation: 0,
+                    zIndex: (index) => cards.length - index,
                 });
             };
 
             positionCardsAsStack();
 
-            const fanRotations = window.matchMedia("(min-width: 768px)").matches
-                ? [-3.5, -1.5, 1.5, 3.5]
-                : [-1.5, -0.5, 0.5, 1.5];
+            const fanRotations = [-3.5, -1.5, 1.5, 3.5];
 
             timeline = gsap.timeline({
                 paused: true,
                 defaults: { ease: "power3.out" },
                 onComplete: () => {
-                    // Mantém apenas a inclinação final e remove os deslocamentos da pilha.
+                    if (isMobileViewport) {
+                        // No mobile, remove todo o transform ao concluir a abertura.
+                        gsap.set(cards, {
+                            clearProps: "transform",
+                            zIndex: "auto",
+                        });
+                        return;
+                    }
+
+                    // No desktop, preserva a inclinação final do leque.
                     gsap.set(cards, {
                         x: 0,
                         y: 0,
@@ -313,6 +333,23 @@ function JourneyFan({ steps }) {
                 },
             });
 
+            if (isMobileViewport) {
+                // Mobile: somente translação, sem rotação, escala ou ressalto.
+                timeline.to(
+                    cards.slice(1),
+                    {
+                        x: 0,
+                        y: 0,
+                        duration: 0.58,
+                        ease: "power2.out",
+                        stagger: 0.18,
+                    },
+                    0.08,
+                );
+                return;
+            }
+
+            // Desktop: mantém a composição original do leque.
             timeline.to(
                 cards[0],
                 {
@@ -337,17 +374,80 @@ function JourneyFan({ steps }) {
             );
         }, deck);
 
-        const observer = new IntersectionObserver(
+        const startTimeline = () => {
+            if (hasPlayed) return;
+
+            hasPlayed = true;
+            isWaitingForScroll = false;
+            observer?.disconnect();
+
+            if (isMobileViewport) {
+                timeline?.play(0);
+                return;
+            }
+
+            startDelay = gsap.delayedCall(JOURNEY_START_DELAY_SECONDS, () => {
+                timeline?.play(0);
+            });
+        };
+
+        const waitForScrollToSettle = () => {
+            settleFrameId = null;
+
+            if (hasPlayed || !isWaitingForScroll) return;
+
+            const deckRect = deck.getBoundingClientRect();
+            const isDeckInViewport =
+                deckRect.bottom > 0 && deckRect.top < window.innerHeight;
+
+            // Se a pessoa continuar descendo, espera a próxima entrada na seção.
+            if (!isDeckInViewport) {
+                isWaitingForScroll = false;
+                return;
+            }
+
+            const currentScroll = window.scrollY;
+
+            if (Math.abs(currentScroll - previousScroll) < 1) {
+                stableFrames += 1;
+            } else {
+                stableFrames = 0;
+            }
+
+            previousScroll = currentScroll;
+
+            // Três frames estáveis evitam iniciar junto com a inércia da rolagem.
+            if (stableFrames >= 3) {
+                startTimeline();
+                return;
+            }
+
+            settleFrameId = window.requestAnimationFrame(waitForScrollToSettle);
+        };
+
+        let previousScroll = window.scrollY;
+        let stableFrames = 0;
+
+        observer = new IntersectionObserver(
             ([entry]) => {
-                if (!entry?.isIntersecting || entry.intersectionRatio < 0.3) {
+                if (
+                    !entry?.isIntersecting ||
+                    entry.intersectionRatio < 0.3 ||
+                    hasPlayed ||
+                    isWaitingForScroll
+                ) {
                     return;
                 }
 
-                hasPlayed = true;
-                observer.disconnect();
-                startDelay = gsap.delayedCall(JOURNEY_START_DELAY_SECONDS, () => {
-                    timeline?.play(0);
-                });
+                if (!isMobileViewport) {
+                    startTimeline();
+                    return;
+                }
+
+                isWaitingForScroll = true;
+                previousScroll = window.scrollY;
+                stableFrames = 0;
+                settleFrameId = window.requestAnimationFrame(waitForScrollToSettle);
             },
             { threshold: [0, 0.3] },
         );
@@ -363,8 +463,13 @@ function JourneyFan({ steps }) {
         window.addEventListener("resize", handleResize);
 
         return () => {
-            observer.disconnect();
+            observer?.disconnect();
             window.removeEventListener("resize", handleResize);
+
+            if (settleFrameId !== null) {
+                window.cancelAnimationFrame(settleFrameId);
+            }
+
             startDelay?.kill();
             context.revert();
         };
@@ -382,7 +487,7 @@ function JourneyFan({ steps }) {
                     data-journey-card
                     className="relative min-w-0"
                 >
-                    <article className="relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-xl border border-graphite bg-carbon p-4 shadow-[0_14px_40px_rgba(0,0,0,0.18)] b-md:min-h-[24px] b-md:p-5">
+                    <article className="relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-xl border border-graphite bg-carbon p-4 shadow-none b-md:min-h-[24px] b-md:p-5 b-md:shadow-[0_14px_40px_rgba(0,0,0,0.18)]">
                         <div className="flex items-center justify-between gap-3">
                             <span className="text-[13px] font-medium uppercase tracking-[0.18em] text-steel">
                                 Etapa
@@ -393,7 +498,6 @@ function JourneyFan({ steps }) {
                         </div>
 
                         <div className="mt-5">
-            
                             <h3 className="font-space text-base font-semibold text-ivory b-md:text-xl">
                                 {step.title}
                             </h3>
@@ -401,7 +505,6 @@ function JourneyFan({ steps }) {
                                 {step.detail}
                             </p>
                         </div>
-
                     </article>
                 </li>
             ))}
