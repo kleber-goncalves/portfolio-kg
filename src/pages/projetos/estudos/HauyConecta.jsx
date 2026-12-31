@@ -263,6 +263,9 @@ function ArchitectureDiagram() {
     );
 }
 
+// Tempo de espera entre a entrada da seção na tela e o início da animação.
+const JOURNEY_START_DELAY_SECONDS = 0.8;
+
 function JourneyFan({ steps }) {
     const deckRef = useRef(null);
 
@@ -283,6 +286,7 @@ function JourneyFan({ steps }) {
 
         let hasPlayed = false;
         let timeline = null;
+        let startDelay = null;
         let positionCardsAsStack = null;
 
         const context = gsap.context(() => {
@@ -363,7 +367,9 @@ function JourneyFan({ steps }) {
 
                 hasPlayed = true;
                 observer.disconnect();
-                timeline?.play(0);
+                startDelay = gsap.delayedCall(JOURNEY_START_DELAY_SECONDS, () => {
+                    timeline?.play(0);
+                });
             },
             { threshold: [0, 0.3] },
         );
@@ -381,6 +387,7 @@ function JourneyFan({ steps }) {
         return () => {
             observer.disconnect();
             window.removeEventListener("resize", handleResize);
+            startDelay?.kill();
             context.revert();
         };
     }, [steps.length]);
