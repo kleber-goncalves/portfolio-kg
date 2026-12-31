@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `fab3b53689785fde7222caffa77b38e813c3a134`
-- **Data do commit analisado:** 2026-12-31T14:56:39-03:00
-- **Mensagem do commit:** feat: advance video showcase automatically on end
+- **Commit de código analisado:** `0a881410193180bc660885fff3c50520e18813d3`
+- **Data do commit analisado:** 2026-12-31T14:56:47-03:00
+- **Mensagem do commit:** Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `0a88141` | 2026-12-31 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
 | `fab3b53` | 2026-12-31 | feat: advance video showcase automatically on end |
+| `c21c851` | 2026-12-31 | refactor: ajustar tempos de animação e layout na seção de jornada |
 | `0f9a06c` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `2fb21c7` | 2026-12-31 | feat: add configurable delay to JourneyFan animation |
 | `31db131` | 2026-12-31 | refactor: ajustar layout e remover elementos desnecessários na seção de estudo de caso |
 | `ba440a2` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `39416b9` | 2026-12-31 | fix: restore notebook frame on Hauy overview |
-| `44a6399` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `e0356e5` | 2026-12-31 | feat: substituir deviceFrame por tabletFrame e ajustar a exibição do vídeo |
 
 <!-- END AUTO-GENERATED SECTION -->
 
