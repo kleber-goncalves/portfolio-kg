@@ -587,16 +587,11 @@ function HauyConectaCaseStudy({
             onRouteNavigationElementChange={onRouteNavigationElementChange}
             heroContent={
                 <header className="mx-auto w-full page-container px-5 pb-12 pt-8 b-md:px-10 b-md:pb-16 b-md:pt-4">
-                    <div className="mb-5 flex flex-wrap items-center gap-3">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-bronze">Estudo de caso · Educação</span>
-                        <span aria-hidden="true" className="h-px w-10 bg-graphite" />
-                        <span className="text-[10px] uppercase tracking-[0.16em] text-steel">Projeto acadêmico em equipe</span>
-                    </div>
-
+                    
                     <div className="grid items-end gap-6 b-md:grid-cols-[minmax(0,1fr)_auto] b-md:gap-10">
                         <div data-route-entrance="title" className="max-w-5xl">
                             <h1 className="font-bebas text-6xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">
-                                HAUY <span className="text-bronze">CONECTA</span>
+                                HAUY CONECTA
                             </h1>
                             <p data-route-entrance="description" className="mt-5 max-w-2xl font-space text-base leading-7 text-ivory/80 b-md:text-xl">
                                 Uma central de ajuda digital para transformar dúvidas do cotidiano escolar em orientações simples e acessíveis.
@@ -611,15 +606,9 @@ function HauyConectaCaseStudy({
                         </div>
                     </div>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-graphite py-3 text-[10px] uppercase tracking-[0.14em] text-steel">
-                        <span>Full-stack</span>
-                        <span aria-hidden="true" className="size-1 rounded-full bg-bronze" />
-                        <span>PWA</span>
-                        <span aria-hidden="true" className="size-1 rounded-full bg-bronze" />
-                        <span>Assistente com IA</span>
-                    </div>
+                  
 
-                    <div className="mt-8">
+                    <div className="mt-24">
 
 
                         <VideoFrame
