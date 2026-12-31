@@ -1,4 +1,4 @@
-import tabletFrame from "../assets/hauy-conecta/freeicons-tablet-green-screen-white.svg";
+import tabletFrame from "../assets/hauy-conecta/freeicons-tablet-transparent-screen-space-grey.svg";
 
 /*
  * Capturas e vídeos são descobertos automaticamente pelos nomes dos arquivos.
