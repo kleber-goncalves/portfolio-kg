@@ -570,65 +570,30 @@ function HauyConectaCaseStudy({
             onRouteNavigationElementChange={onRouteNavigationElementChange}
             heroContent={
                 <header className="mx-auto w-full page-container px-5 pb-12 pt-8 b-md:px-10 b-md:pb-16 b-md:pt-4">
-                    
                     <div className="grid items-end gap-6 b-md:grid-cols-[minmax(0,1fr)_auto] b-md:gap-10">
                         <div data-route-entrance="title" className="max-w-5xl">
-                            <h1 className="font-bebas text-6xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">
-                                HAUY CONECTA
-                            </h1>
+                            <div>
+                                <img src="../assets/hauy-conecta/logo-hauy-conecta.svg" alt="" srcset="" />
+                                <h1 className="font-bebas text-6xl leading-[0.88] tracking-wide text-ivory b-md:text-8xl c-lg:text-9xl">HAUY CONECTA</h1>
+                            </div>
+
                             <p data-route-entrance="description" className="mt-5 max-w-2xl font-space text-base leading-7 text-ivory/80 b-md:text-xl">
                                 Uma central de ajuda digital para transformar dúvidas do cotidiano escolar em orientações simples e acessíveis.
                             </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-2 b-md:justify-end">
-                            <MagneticExternalLink
-                                href={study.demoUrl}
-                                accent="#C49A78"
-                                borderColor="#A87852"
-                                textColor="#0D0D0D"
-                                hoverTextColor="#0D0D0D"
-                                px="px-4"
-                                py="py-2.5"
-                                className="min-h-11 bg-bronze"
-                                Icon={ArrowUpRight}
-                            >
+                        <div className="flex flex-wrap gap-5 b-md:justify-end">
+                            <MagneticExternalLink href={study.demoUrl} Icon={ArrowUpRight}>
                                 Abrir projeto
                             </MagneticExternalLink>
-                            <MagneticExternalLink
-                                href={study.repositoryUrl}
-                                accent="#A87852"
-                                borderColor="#242424"
-                                textColor="#F2F0EC"
-                                hoverTextColor="#0D0D0D"
-                                px="px-4"
-                                py="py-2.5"
-                                className="min-h-11"
-                                Icon={ArrowUpRight}
-                            >
+                            <MagneticExternalLink href={study.repositoryUrl} accent="#0d0d0d" textColor="#0d0d0d" hoverTextColor="white" className="bg-ivory px-5 py-3" borderColor="transparent" Icon={ArrowUpRight}>
                                 GitHub
                             </MagneticExternalLink>
                         </div>
                     </div>
 
-                  
-
                     <div className="mt-24">
-
-
-                        <VideoFrame
-                            src={hauyConectaVisuals.videos.overview}
-                            poster={hauyConectaVisuals.cover.src ?? study.coverUrl}
-                            alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta."
-                          
-                            sizes="(max-width: 768px) 100vw, 88vw"
-                            posterLoading="eager"
-                            posterFetchPriority="high"
-                            placeholderLabel="Vídeo de apresentação será adicionado"
-                            deviceFrame={hauyConectaVisuals.notebookFrame}
-                            deviceFrameVariant="notebook"
-                            className="mx-auto w-full max-w-8xl"
-                        />
+                        <VideoFrame src={hauyConectaVisuals.videos.overview} poster={hauyConectaVisuals.cover.src ?? study.coverUrl} alt="Demonstração guiada da página inicial, busca e consulta a um tutorial no Hauy Conecta." sizes="(max-width: 768px) 100vw, 88vw" posterLoading="eager" posterFetchPriority="high" placeholderLabel="Vídeo de apresentação será adicionado" deviceFrame={hauyConectaVisuals.notebookFrame} deviceFrameVariant="notebook" className="mx-auto w-full max-w-8xl" />
                     </div>
                 </header>
             }
@@ -657,30 +622,10 @@ function HauyConectaCaseStudy({
                             <h2 className="font-space text-2xl font-semibold text-ivory b-md:text-3xl">Explore o Hauy Conecta.</h2>
                         </div>
                         <div className="flex flex-wrap gap-3">
-                            <MagneticExternalLink
-                                href={study.demoUrl}
-                                accent="#C49A78"
-                                borderColor="#A87852"
-                                textColor="#0D0D0D"
-                                hoverTextColor="#0D0D0D"
-                                px="px-4"
-                                py="py-2.5"
-                                className="min-h-11 bg-bronze"
-                                Icon={ArrowUpRight}
-                            >
+                            <MagneticExternalLink href={study.demoUrl} accent="#C49A78" borderColor="#A87852" textColor="#0D0D0D" hoverTextColor="#0D0D0D" px="px-4" py="py-2.5" className="min-h-11 bg-bronze" Icon={ArrowUpRight}>
                                 Abrir projeto
                             </MagneticExternalLink>
-                            <MagneticExternalLink
-                                href={study.repositoryUrl}
-                                accent="#A87852"
-                                borderColor="#242424"
-                                textColor="#F2F0EC"
-                                hoverTextColor="#0D0D0D"
-                                px="px-4"
-                                py="py-2.5"
-                                className="min-h-11"
-                                Icon={ArrowUpRight}
-                            >
+                            <MagneticExternalLink href={study.repositoryUrl} accent="#A87852" borderColor="#242424" textColor="#F2F0EC" hoverTextColor="#0D0D0D" px="px-4" py="py-2.5" className="min-h-11" Icon={ArrowUpRight}>
                                 Ver código
                             </MagneticExternalLink>
                             <Link to="/projetos" className="inline-flex min-h-11 items-center gap-2 px-2 py-2 text-xs uppercase tracking-[0.1em] text-steel transition-colors hover:text-champagne">
