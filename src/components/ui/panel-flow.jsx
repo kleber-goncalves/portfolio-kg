@@ -556,7 +556,8 @@ export default function PanelFlow({
             (width - padding * 2) / graphWidth,
             (height - padding * 2) / graphHeight,
         );
-        const mapX = (value) => padding + (value - bounds.left) * scale;
+        const horizontalOffset = (width - padding * 2 - graphWidth * scale) / 2;
+        const mapX = (value) => padding + horizontalOffset + (value - bounds.left) * scale;
         const mapY = (value) => padding + (value - bounds.top) * scale;
         const currentView = {
             x: -viewport.x / viewport.zoom,
