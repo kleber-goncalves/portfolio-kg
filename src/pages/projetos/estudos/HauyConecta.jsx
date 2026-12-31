@@ -264,7 +264,7 @@ function ArchitectureDiagram() {
 }
 
 // Tempo de espera entre a entrada da seção na tela e o início da animação.
-const JOURNEY_START_DELAY_SECONDS = 0.8;
+const JOURNEY_START_DELAY_SECONDS = 0.3;
 
 function JourneyFan({ steps }) {
     const deckRef = useRef(null);
@@ -396,7 +396,7 @@ function JourneyFan({ steps }) {
         <ol
             ref={deckRef}
             aria-label="Etapas da jornada no Hauy Conecta"
-            className="relative isolate grid grid-cols-2 mt-18 gap-3 b-md:grid-cols-4 b-md:gap-4"
+            className="relative isolate grid grid-cols-2 mt-25 gap-3 b-md:grid-cols-4 b-md:gap-4"
         >
             {steps.map((step) => (
                 <li
@@ -404,9 +404,9 @@ function JourneyFan({ steps }) {
                     data-journey-card
                     className="relative min-w-0"
                 >
-                    <article className="relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-xl border border-graphite bg-carbon p-4 shadow-[0_14px_40px_rgba(0,0,0,0.18)] b-md:min-h-[224px] b-md:p-5">
+                    <article className="relative flex h-full min-h-[178px] flex-col overflow-hidden rounded-xl border border-graphite bg-carbon p-4 shadow-[0_14px_40px_rgba(0,0,0,0.18)] b-md:min-h-[24px] b-md:p-5">
                         <div className="flex items-center justify-between gap-3">
-                            <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-steel">
+                            <span className="text-[13px] font-medium uppercase tracking-[0.18em] text-steel">
                                 Etapa
                             </span>
                             <span className="font-bebas text-2xl leading-none text-bronze b-md:text-3xl">
@@ -414,11 +414,8 @@ function JourneyFan({ steps }) {
                             </span>
                         </div>
 
-                        <div className="mt-auto pt-7">
-                            <span
-                                aria-hidden="true"
-                                className="mb-3 block h-px w-9 bg-bronze/70"
-                            />
+                        <div className="mt-5">
+            
                             <h3 className="font-space text-base font-semibold text-ivory b-md:text-xl">
                                 {step.title}
                             </h3>
@@ -427,12 +424,6 @@ function JourneyFan({ steps }) {
                             </p>
                         </div>
 
-                        <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -bottom-10 -right-5 font-bebas text-[112px] leading-none text-ivory/[0.025]"
-                        >
-                            {step.number}
-                        </span>
                     </article>
                 </li>
             ))}
@@ -476,7 +467,7 @@ function InteractiveVideoShowcase() {
             aria-labelledby="hauy-video-showcase-title"
             className="border-b border-graphite py-12 b-md:py-20"
         >
-            <div className="mb-8 flex flex-col gap-3 b-md:flex-row b-md:items-end b-md:justify-between">
+            <div className="mb-21 flex flex-col gap-3 b-md:flex-row b-md:items-end b-md:justify-between">
                 <div>
                     <h2
                         id="hauy-video-showcase-title"
@@ -484,9 +475,7 @@ function InteractiveVideoShowcase() {
                     >
                         Veja além da página inicial.
                     </h2>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-steel">
-                        Escolha uma demonstração para assistir. O vídeo selecionado ganha destaque e começa a reproduzir.
-                    </p>
+                   
                 </div>
             </div>
 
@@ -505,7 +494,7 @@ function InteractiveVideoShowcase() {
                                 className={[
                                     "relative rounded-xl transition-all duration-700 ease-out motion-reduce:transition-none",
                                     isSelected
-                                        ? "z-10 scale-[1.03] b-md:scale-[1.06] ring-1 ring-bronze shadow-[0_18px_48px_rgba(168,120,82,0.18)] motion-reduce:scale-100"
+                                        ? "z-10 scale-[1.03] b-md:scale-[1.06] ring-1 ring-bronze  motion-reduce:scale-100"
                                         : "z-0 scale-100 ring-1 ring-transparent",
                                 ].join(" ")}
                             >
@@ -535,7 +524,7 @@ function InteractiveVideoShowcase() {
                                             ? `Reiniciar demonstração: ${video.title}`
                                             : `Assistir demonstração: ${video.title}`
                                     }
-                                    className="absolute inset-0 z-20 flex items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-champagne"
+                                    className="absolute inset-0 z-20 flex items-center cursor-pointer justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-champagne"
                                 >
                                     {!isSelected && (
                                         <span className="pointer-events-none inline-flex items-center gap-2 rounded-full border border-bronze/70 bg-obsidian/90 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory shadow-lg transition-colors duration-300 hover:bg-carbon">
@@ -550,16 +539,7 @@ function InteractiveVideoShowcase() {
                             </div>
 
                             <div className="mt-5">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-[9px] uppercase tracking-[0.16em] text-bronze">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </span>
-                                    {isSelected && (
-                                        <span className="text-[9px] uppercase tracking-[0.14em] text-bronze/80">
-                                            Selecionado
-                                        </span>
-                                    )}
-                                </div>
+
                                 <h3 className="mt-2 font-space text-lg font-semibold text-ivory">
                                     {video.title}
                                 </h3>
@@ -636,7 +616,7 @@ function HauyConectaCaseStudy({
             }
         >
             <article className="mx-auto w-full page-container px-5 pb-16 b-md:px-10 b-md:pb-24">
-                <section className="border-b border-graphite py-12 b-md:py-20">
+                <section className="border-b border-graphite py-12 b-md:py-30">
                     <div className="grid gap-6 b-md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] b-md:items-end b-md:gap-14">
                         <div>
                             <h2 className="max-w-xl font-space text-3xl font-semibold leading-[1.08] tracking-tight text-ivory b-md:text-4xl c-lg:text-5xl">Nem toda dúvida digital deveria virar um obstáculo.</h2>
