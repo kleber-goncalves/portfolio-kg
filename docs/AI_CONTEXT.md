@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `677274c729e80b72808d38fd97287ec1d5d1f088`
-- **Data do commit analisado:** 2026-12-30T22:36:36-03:00
-- **Mensagem do commit:** fix: align overview video with landscape tablet screen
+- **Commit de código analisado:** `2c40d955e6ada42cd31e4c78a0a1caab961ee1dd`
+- **Data do commit analisado:** 2026-12-30T22:39:53-03:00
+- **Mensagem do commit:** fix: fill landscape tablet screen with overview video
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `2c40d95` | 2026-12-30 | fix: fill landscape tablet screen with overview video |
+| `a4275d3` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
+| `c2b0ada` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `677274c` | 2026-12-30 | fix: align overview video with landscape tablet screen |
 | `24c2d63` | 2026-12-30 | fix: reference existing transparent tablet asset |
 | `d9951a2` | 2026-12-30 | fix: rotate transparent tablet frame to landscape |
 | `72a236f` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `286502b` | 2026-12-30 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
-| `7c3eed1` | 2026-12-30 | Adicionar novo ícone SVG de tablet com fundo transparente |
-| `350cde3` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `b95cc03` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
