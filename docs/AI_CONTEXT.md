@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `b46c2a95d3014c6f34f00c606749f8a4ea1ffdbc`
-- **Data do commit analisado:** 2026-12-30T21:05:59-03:00
-- **Mensagem do commit:** fix: centralizar conteúdo horizontal do minimapa
+- **Commit de código analisado:** `2ef227cc2894e90eeaa4ff982230b9d0d97c46db`
+- **Data do commit analisado:** 2026-12-30T21:36:14-03:00
+- **Mensagem do commit:** feat: aplicar moldura de notebook ao vídeo de abertura do Hauy Conecta
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `2ef227c` | 2026-12-30 | feat: aplicar moldura de notebook ao vídeo de abertura do Hauy Conecta |
+| `e0664cc` | 2026-12-30 | feat: registrar moldura do notebook nos visuais do Hauy Conecta |
+| `9f7ca69` | 2026-12-30 | feat: adicionar suporte opcional a moldura de notebook no player |
+| `cfdd727` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `b46c2a9` | 2026-12-30 | fix: centralizar conteúdo horizontal do minimapa |
 | `5082e6b` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 | `49ec6e4` | 2026-12-30 | revert: restore previous architecture minimap |
 | `7e519ba` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `16a31bc` | 2026-12-30 | fix: align architecture minimap viewport |
-| `7165cc3` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
-| `dc886ef` | 2026-12-30 | refactor: simplificar estrutura do componente ArchitectureDiagram |
-| `cc71fb0` | 2026-12-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
 
