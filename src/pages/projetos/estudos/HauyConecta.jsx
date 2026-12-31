@@ -641,7 +641,7 @@ function HauyConectaCaseStudy({
                             posterFetchPriority="high"
                             placeholderLabel="Vídeo de apresentação será adicionado"
                             deviceFrame={hauyConectaVisuals.notebookFrame}
-                            className="mx-auto w-full max-w-6xl"
+                            className="mx-auto w-full max-w-8xl"
                         />
                     </div>
                 </header>
