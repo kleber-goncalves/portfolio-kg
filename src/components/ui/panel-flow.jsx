@@ -66,18 +66,26 @@ function getFitViewport(bounds, width, height) {
     const padding = 36;
     const graphWidth = Math.max(1, bounds.right - bounds.left);
     const graphHeight = Math.max(1, bounds.bottom - bounds.top);
-    const zoom = clamp(
-        Math.min(
-            (width - padding * 2) / graphWidth,
-            (height - padding * 2) / graphHeight,
+    const isNarrowViewport = width < 640;
+    const heightFit = clamp((height - padding * 2) / graphHeight, MIN_ZOOM, 1);
+    const zoom = isNarrowViewport
+        ? Math.min(0.84, heightFit)
+        : clamp(
+            Math.min(
+                (width - padding * 2) / graphWidth,
+                heightFit,
+                1,
+            ),
+            MIN_ZOOM,
             1,
-        ),
-        MIN_ZOOM,
-        1,
-    );
+        );
 
     return {
-        x: (width - graphWidth * zoom) / 2 - bounds.left * zoom,
+        // No celular, enquadra a altura e mantém o início do fluxo visível.
+        // A navegação horizontal revela as demais colunas sem reduzir tudo a miniaturas.
+        x: isNarrowViewport
+            ? padding - bounds.left * zoom
+            : (width - graphWidth * zoom) / 2 - bounds.left * zoom,
         y: (height - graphHeight * zoom) / 2 - bounds.top * zoom,
         zoom,
     };
@@ -131,7 +139,7 @@ function getEdgeGeometry(edge, nodeMap) {
     return { path, labelPoint };
 }
 
-function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
+function FlowNode({ node, locked, allowDrag = true, onNodePointerDown, onNodeKeyDown }) {
     const Icon = node.icon;
 
     return (
@@ -139,7 +147,9 @@ function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
             data-flow-node
             data-node-id={node.id}
             tabIndex={0}
-            aria-label={node.title + ". Arraste para reposicionar ou use as setas do teclado."}
+            aria-label={allowDrag
+                ? node.title + ". Arraste para reposicionar ou use as setas do teclado."
+                : node.title + ". Elemento fixo. Arraste para explorar o diagrama."}
             onPointerDown={(event) => onNodePointerDown(event, node)}
             onKeyDown={(event) => onNodeKeyDown(event, node)}
             className="group absolute flex flex-col rounded-xl border border-[#40372f] bg-[#151515]/[0.97] p-3.5 shadow-[0_16px_34px_rgba(0,0,0,0.38)] outline-none transition-[border-color,box-shadow] duration-200 hover:border-[#A87852]/80 focus-visible:border-[#C49A78] focus-visible:ring-1 focus-visible:ring-[#C49A78]/60"
@@ -149,7 +159,7 @@ function FlowNode({ node, locked, onNodePointerDown, onNodeKeyDown }) {
                 width: NODE_WIDTH,
                 height: NODE_HEIGHT,
                 cursor: locked ? "default" : "grab",
-                touchAction: "none",
+                touchAction: allowDrag ? "none" : "pan-y pinch-zoom",
             }}
         >
             <div className="flex items-start justify-between gap-2">
@@ -193,6 +203,7 @@ export default function PanelFlow({
     initialEdges = [],
     regions = [],
     label = "Diagrama interativo da arquitetura",
+    allowNodeDrag = true,
 }) {
     const stageRef = useRef(null);
     const gestureRef = useRef(null);
@@ -386,13 +397,32 @@ export default function PanelFlow({
             lastX: event.clientX,
             lastY: event.clientY,
         };
-        event.preventDefault();
+        if (!(event.pointerType === "touch" && stageSize.width < 640)) {
+            event.preventDefault();
+        }
     };
 
     const handleNodePointerDown = (event, node) => {
         if (locked || event.button > 0 || pointersRef.current.size > 1) return;
         autoFit.current = false;
         event.stopPropagation();
+        event.currentTarget.focus({ preventScroll: true });
+
+        if (!allowNodeDrag) {
+            // Os nós permanecem fixos; tocar e arrastar sobre eles move apenas a viewport.
+            gestureRef.current = {
+                type: "pan",
+                lastX: event.clientX,
+                lastY: event.clientY,
+            };
+            setIsPanning(true);
+
+            if (!(event.pointerType === "touch" && stageSize.width < 640)) {
+                event.preventDefault();
+            }
+            return;
+        }
+
         gestureRef.current = {
             type: "node",
             id: node.id,
@@ -401,7 +431,6 @@ export default function PanelFlow({
             pointerX: event.clientX,
             pointerY: event.clientY,
         };
-        event.currentTarget.focus({ preventScroll: true });
         event.preventDefault();
     };
 
@@ -438,7 +467,8 @@ export default function PanelFlow({
 
         if (gesture.type === "pan") {
             const dx = event.clientX - gesture.lastX;
-            const dy = event.clientY - gesture.lastY;
+            const isNarrowTouch = event.pointerType === "touch" && stageSize.width < 640;
+            const dy = isNarrowTouch ? 0 : event.clientY - gesture.lastY;
             gesture.lastX = event.clientX;
             gesture.lastY = event.clientY;
             setViewport((current) => ({
@@ -446,7 +476,9 @@ export default function PanelFlow({
                 x: current.x + dx,
                 y: current.y + dy,
             }));
-            event.preventDefault();
+            if (!(event.pointerType === "touch" && stageSize.width < 640)) {
+                event.preventDefault();
+            }
             return;
         }
 
@@ -499,7 +531,7 @@ export default function PanelFlow({
             ArrowRight: [12, 0],
         };
         const movement = movements[event.key];
-        if (!movement || locked) return;
+        if (!movement || locked || !allowNodeDrag) return;
         event.preventDefault();
         autoFit.current = false;
         const multiplier = event.shiftKey ? 4 : 1;
@@ -593,11 +625,10 @@ export default function PanelFlow({
             onPointerCancel={handlePointerUp}
             onWheel={handleWheel}
             onKeyDown={handleCanvasKeyDown}
-            className="relative mt-9 w-full overflow-hidden rounded-2xl border border-[#34302c] bg-[#0b0b0b] shadow-[0_22px_70px_rgba(0,0,0,0.28)] outline-none focus-visible:border-[#A87852]/70"
+            className="relative mt-9 h-[clamp(560px,72svh,680px)] w-full overflow-hidden rounded-2xl border border-[#34302c] bg-[#0b0b0b] shadow-[0_22px_70px_rgba(0,0,0,0.28)] outline-none focus-visible:border-[#A87852]/70 b-md:h-[540px]"
             style={{
-                height: STAGE_HEIGHT,
                 cursor: locked ? "default" : isPanning ? "grabbing" : "grab",
-                touchAction: "none",
+                touchAction: stageSize.width < 640 ? "pan-y pinch-zoom" : "none",
             }}
         >
             <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
@@ -699,14 +730,14 @@ export default function PanelFlow({
                 </svg>
 
                 {nodes.map((node) => (
-                    <FlowNode key={node.id} node={node} locked={locked} onNodePointerDown={handleNodePointerDown} onNodeKeyDown={handleNodeDragKey} />
+                    <FlowNode key={node.id} node={node} locked={locked} allowDrag={allowNodeDrag} onNodePointerDown={handleNodePointerDown} onNodeKeyDown={handleNodeDragKey} />
                 ))}
             </div>
 
 
 
-            <div data-flow-control className="absolute bottom-4 right-4 z-30 flex items-center gap-1 rounded-xl border border-[#433a32] bg-[#151515]/95 p-1.5 shadow-lg backdrop-blur" role="group" aria-label="Controles do diagrama">
-                <button type="button" data-flow-control aria-label="Aumentar zoom" title="Aumentar zoom" disabled={locked} onClick={() => zoomBy(1.25)} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35">
+            <div data-flow-control className="absolute bottom-3 right-3 z-30 flex items-center gap-1 rounded-xl border border-[#433a32] bg-[#151515]/95 p-1.5 shadow-lg backdrop-blur b-md:bottom-4 b-md:right-4" role="group" aria-label="Controles do diagrama">
+                <button type="button" data-flow-control aria-label="Aumentar zoom" title="Aumentar zoom" disabled={locked} onClick={() => zoomBy(1.25)} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35 b-md:size-8">
                     <Plus className="size-4" />
                 </button>
                 <button type="button" data-flow-control aria-label="Diminuir zoom" title="Diminuir zoom" disabled={locked} onClick={() => zoomBy(1 / 1.25)} className="flex cursor-pointer size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 disabled:opacity-35">
@@ -714,12 +745,13 @@ export default function PanelFlow({
                 </button>
                 <span className="min-w-10  px-1 text-center font-mono text-[9px] tabular-nums text-[#A5A09A]">{Math.round(viewport.zoom * 100)}%</span>
                 <span className="mx-0.5 h-5 w-px bg-[#40372f]" />
-                <button type="button" data-flow-control aria-label="Enquadrar diagrama" title="Enquadrar tudo" onClick={fitView} className="flex cursor-pointer size-8 items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20">
+                <button type="button" data-flow-control aria-label={stageSize.width < 640 ? "Voltar ao início do diagrama" : "Enquadrar diagrama"} title={stageSize.width < 640 ? "Voltar ao início" : "Enquadrar tudo"} onClick={fitView} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20 b-md:size-8">
                     <Maximize2 className="size-4" />
                 </button>
                 <button type="button" data-flow-control aria-label="Redefinir diagrama" title="Redefinir diagrama" onClick={resetDiagram} className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-[#D8C2AA] transition-colors hover:bg-[#A87852]/20">
                     <RotateCcw className="size-4" />
                 </button>
+{allowNodeDrag ? (
                 <button
                     type="button"
                     data-flow-control
@@ -735,9 +767,10 @@ export default function PanelFlow({
                 >
                     {locked ? <Lock className="size-4" /> : <Unlock className="size-4" />}
                 </button>
+                ) : null}
             </div>
 
-            <div aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-20 scale-75 origin-top-right rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 sm:bottom-4 sm:left-4 sm:right-auto sm:top-auto sm:scale-100">
+            <div aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-20 hidden rounded-lg border border-[#40372f] bg-[#151515]/85 p-1.5 b-md:bottom-4 b-md:left-4 b-md:right-auto b-md:top-auto b-md:block">
                 <svg width={minimap.width} height={minimap.height} viewBox={"0 0 " + minimap.width + " " + minimap.height}>
                     {nodes.map((node) => (
                         <rect key={node.id} x={minimap.mapX(node.x)} y={minimap.mapY(node.y)} width={NODE_WIDTH * minimap.scale} height={NODE_HEIGHT * minimap.scale} rx="2" fill="#A87852" fillOpacity="0.55" />
@@ -746,7 +779,8 @@ export default function PanelFlow({
                 </svg>
             </div>
 
-            <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-[8px] tracking-[0.08em] text-[#80786F] sm:block">Arraste os cards · arraste o fundo · Ctrl + scroll / pinça para zoom</div>
+            <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-md border border-[#40372f] bg-[#151515]/90 px-2.5 py-1.5 text-[9px] tracking-[0.04em] text-[#A5A09A] b-md:hidden">Arraste para os lados · use + e − para zoom</div>
+            <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-[8px] tracking-[0.08em] text-[#80786F] b-md:block">Arraste os cards · arraste o fundo · Ctrl + scroll / pinça para zoom</div>
         </div>
     );
 }
