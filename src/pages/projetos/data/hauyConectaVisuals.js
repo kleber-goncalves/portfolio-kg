@@ -1,3 +1,5 @@
+import tabletFrame from "../assets/hauy-conecta/freeicons-tablet-green-screen-white.svg";
+
 /*
  * Capturas e vídeos são descobertos automaticamente pelos nomes dos arquivos.
  * As imagens passam pelo workflow Optimize project images.
@@ -107,7 +109,7 @@ export const hauyConectaVisuals = {
             caption: "Salvamento offline",
         },
     ],
-    notebookFrame: getImage("hauy-conecta-notebook"),
+    tabletFrame,
     videos: {
         overview: getVideo("hauy-conecta-overview"),
         assistant: getVideo("hauy-conecta-assistente"),
