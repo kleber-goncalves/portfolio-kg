@@ -239,8 +239,8 @@ export default function VideoFrame({
         >
             <div className={hasDeviceFrame
                 ? deviceFrameVariant === "notebook"
-                    ? "relative aspect-video w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:aspect-[2597/1304] b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
-                    : "relative aspect-[1056/776] w-full overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
+                    ? "relative aspect-video w-full overflow-hidden rounded-xl  shadow-sm b-md:aspect-[2597/1304] b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
+                    : "relative aspect-[1056/776] w-full overflow-hidden rounded-xl shadow-sm b-md:rounded-none b-md:border-0 b-md:bg-transparent b-md:shadow-none"
                 : "overflow-hidden rounded-xl border border-graphite bg-carbon shadow-sm"}>
                 {hasVideo ? (
                     <video
