@@ -519,6 +519,7 @@ function InteractiveVideoShowcase() {
     const [selectedVideoIndex, setSelectedVideoIndex] = useState(0);
     const [playbackRequest, setPlaybackRequest] = useState(0);
     const [visibleVideoIndexes, setVisibleVideoIndexes] = useState(() => new Set());
+    const visibleVideoRatiosRef = useRef(new Map());
     const supportsVisibilityObserver = typeof IntersectionObserver !== "undefined";
 
     useEffect(() => {
@@ -530,6 +531,17 @@ function InteractiveVideoShowcase() {
 
         const observer = new IntersectionObserver(
             (entries) => {
+                entries.forEach((entry) => {
+                    const index = Number(entry.target.dataset.videoIndex);
+
+                    if (!Number.isNaN(index)) {
+                        visibleVideoRatiosRef.current.set(
+                            index,
+                            entry.isIntersecting ? entry.intersectionRatio : 0,
+                        );
+                    }
+                });
+
                 setVisibleVideoIndexes((currentIndexes) => {
                     const nextIndexes = new Set(currentIndexes);
 
@@ -546,28 +558,28 @@ function InteractiveVideoShowcase() {
                     return nextIndexes;
                 });
 
-                const mostVisible = entries
-                    .filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.55)
-                    .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+                // No desktop, a seleção é deliberada: somente o vídeo escolhido toca.
+                // No mobile, acompanha o card mais visível no viewport da página.
+                if (!window.matchMedia("(max-width: 767px)").matches) return;
+
+                const mostVisible = Array.from(visibleVideoRatiosRef.current.entries())
+                    .filter(([, ratio]) => ratio >= 0.55)
+                    .sort((first, second) => second[1] - first[1])[0];
 
                 if (!mostVisible) return;
 
-                const nextIndex = Number(mostVisible.target.dataset.videoIndex);
+                const [nextIndex] = mostVisible;
 
-                if (
-                    Number.isNaN(nextIndex) ||
-                    nextIndex === selectedVideoIndexRef.current
-                ) {
-                    return;
-                }
+                if (nextIndex === selectedVideoIndexRef.current) return;
 
-                // A seleção acompanha o cartão que ocupa a maior parte da faixa.
                 selectedVideoIndexRef.current = nextIndex;
                 setSelectedVideoIndex(nextIndex);
                 setPlaybackRequest((currentRequest) => currentRequest + 1);
             },
             {
-                root: track,
+                // O viewport do documento garante que vídeos fora da tela não sejam ativados.
+                // O recorte horizontal do track continua sendo considerado pelo navegador.
+                root: null,
                 threshold: [0, 0.5, 0.55, 0.75],
             },
         );
