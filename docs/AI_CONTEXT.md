@@ -647,9 +647,9 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 > Esta seção é gerada por `scripts/update-ai-context.mjs`. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de código analisado:** `73da0e656ddc1272d2bde72d2be259b31563b2cb`
-- **Data do commit analisado:** 2026-12-31T16:55:53-03:00
-- **Mensagem do commit:** fix: show notebook frame on mobile
+- **Commit de código analisado:** `6a40ac68cc270ecb58980112ce653f82b4a09acd`
+- **Data do commit analisado:** 2027-01-01T15:42:14-03:00
+- **Mensagem do commit:** refactor: ajustar estilos da moldura de vídeo e adicionar novos vídeos de projeto
 - **Branch de referência desta execução:** feat/pagina-curriculo
 - **Versão declarada do projeto:** portfolio-kg@0.0.0
 - **Scripts npm declarados:** 7
@@ -772,14 +772,14 @@ Não repetir correções já concluídas: contraste dos marcadores e header resp
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| `6a40ac6` | 2027-01-01 | refactor: ajustar estilos da moldura de vídeo e adicionar novos vídeos de projeto |
+| `2d11c29` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `73da0e6` | 2026-12-31 | fix: show notebook frame on mobile |
 | `f558e45` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `ff13c2c` | 2026-12-31 | Merge branch 'feat/pagina-curriculo' of https://github.com/kleber-goncalves/portfolio-kg into feat/pagina-curriculo |
 | `7ffefcc` | 2026-12-31 | adicionar vídeo de visão geral do Hauy Conecta |
 | `83c6c58` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
 | `599feaa` | 2026-12-31 | remover vídeo antigo e adicionar novas versões em MKV e MP4 |
-| `f23041c` | 2026-12-31 | docs(ai-context): atualizar snapshot automaticamente |
-| `6122a32` | 2026-12-31 | perf: smooth JourneyFan animation on mobile |
 
 <!-- END AUTO-GENERATED SECTION -->
 
